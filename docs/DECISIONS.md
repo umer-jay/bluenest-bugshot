@@ -1,0 +1,237 @@
+# Decisions
+
+Each record gives the decision, its date, why it was made, and what was rejected. Don't edit a past
+decision; add a new one that replaces it, and mark the old one `Superseded by Dn`.
+
+## D1: Vanilla JS, no build step (2026-10-30), for v1
+
+- **Why:** fastest path to a working internal MVP, and easy to debug unpacked.
+- **Rejected:** a bundler or framework at that stage.
+- **Status:** expected to be superseded by D7 for v2.
+
+## D2: Pixelation, not Gaussian blur, for redaction (2026-11-01)
+
+- **Why:** pixelation at a large block size destroys the detail. A Gaussian blur can sometimes be
+  partly reversed.
+
+## D3: Per-user Notion OAuth through a Cloudflare Worker (2026-11-01)
+
+- **Why:**
+  - No shared secret gets passed around.
+  - Each person authorizes with their own Notion login.
+  - The client secret stays on the Worker.
+- **Trade-off accepted:** tokens expire, and refresh tokens rotate (at most 180 days, or 30 days
+  without use), so some people will have to reconnect.
+- **Status:** may change with open decision 3 (the Worker owns the token, per the Chirp spec).
+
+## D4: Create the QA database inline inside a page (2026-11-04)
+
+- **Why:** a top-level database has come back with an empty `data_sources` array.
+- **Also decided:** Status is created as a Select column, because a new Status column only gets
+  Notion's default options.
+
+## D5: Shopify alert system out of scope (2026-11-15)
+
+- **Why:** Umer confirmed this project is the bug tool only.
+
+## D9: The product is named Chirp (2026-11-15)
+
+- **Decision:** Axel suggested the name and Umer adopted it. It replaces "Bluenest Bugshot" in the
+  extension's visible name, page titles, docs, and logs.
+- **Kept on purpose:** the `bluenest-bugshot/` folder, the Worker name and URL
+  (`bluenest-bugshot-oauth`), and the repo folder name. Renaming the Worker breaks the OAuth redirect
+  and host permission. Renaming the folder breaks every teammate's unpacked install path. The
+  extension ID is pinned by `manifest.json`'s `"key"`, so the display name change is safe.
+- **Manual follow-ups:**
+  - Rename the Notion public integration (in Notion's developer portal) so the consent screen says
+    Chirp.
+  - Redeploy the Worker so its `/privacy` page shows the new name.
+
+## D19: v1→v2 switch, shared site mapping, beta testers (2026-11-15)
+
+Umer: "defaults are fine".
+
+- **v1→v2:** when v2 ships, everyone moves to the new Bugs database. Old v1 "QA Pipeline" databases
+  stay as an archive, and their cards are not migrated.
+- **Site → database + project mapping:** one list shared by the whole team, stored on the Worker
+  (e.g. KV), editable by any teammate. Nobody configures each client site individually.
+- **Beta:** Umer plus one or two QA teammates use the beta on real client work from week 2.
+
+## D18: Start fresh: Chirp creates the Bugs database (2026-11-15)
+
+- **Decision (Umer):** assume no existing Bugs database. Chirp creates it via Settings → Create new
+  (D17), with Axel's full schema.
+- **What the created database contains:**
+  - Name, Project, Priority (default Medium), Deadline, Assignee.
+  - Status with Triage, In review and the team's other states.
+  - The six Chirp columns: Page URL, Environment, Console errors, Failed requests, Chirp ID, Reported
+    by.
+- **Status column type:** creating it ourselves means we control its options. Use a Select, as v1
+  does, unless a test shows a Status-type column can be created with custom options. Either way,
+  Triage and In review must exist from day one.
+- **Spec change:** Axel's line "keep the properties the team already uses" no longer applies. There's
+  nothing to keep or migrate. "Connect existing" (D17) stays as an option for other databases.
+- **No access to an existing team database is needed.**
+
+## D16: chirp-fix lives in one shared BlueNest skills repo (2026-11-15)
+
+- **Decision (Umer):** one shared BlueNest skills repository, installed once per developer (e.g. into
+  `~/.claude/skills/`). It works in every client repo without adding a copy to each. This settles
+  Axel's A9.5.
+
+## D17: Destinations: choose the database and the project; create or connect databases (2026-11-15)
+
+- **Decision (Umer):**
+  - The composer's "Change" link switches **both** the destination database and the project.
+  - Settings can **create** a new correctly shaped database, or **connect** an existing one if its
+    columns match.
+- **Composer:**
+  - "Change" opens a picker: database (from those connected), then project.
+  - The project options come from the chosen database's own Project select.
+  - Defaults are remembered per site (site → database + project), so "Change" is the exception.
+- **Settings:**
+  - **Create new:** builds Axel's full schema (extends v1.6.0's `buildQaDatabaseSchema`).
+  - **Connect existing:** checks the schema. Missing columns are offered as one-click
+    "Add the missing columns" (Notion's update data source API) instead of refusing.
+  - **Exception:** Notion's API can't add options to a Status-type column. If "Triage" or "In
+    review" is missing, Chirp names the exact option to add by hand in Notion.
+- **Send-time rule unchanged:** a database with missing required columns is refused before
+  uploading anything (as in v1), never partially filled.
+- **Effect on Axel's Bugs database:** he only needs to share it and agree to Chirp adding its
+  columns. No manual schema work.
+
+## D15: Request and response bodies (2026-11-15)
+
+- **Decision (Umer):** "masking makes sense". Axel's A9.4 proposal is adopted as written:
+  - Keep request and response bodies **only for failed requests** (4xx, 5xx, network errors).
+  - **Mask** email, phone, address, password, token and card fields before anything leaves the page.
+  - **Never keep bodies** on checkout or account pages.
+- **Applies everywhere** bodies appear: the Failed requests toggle, `chirp-context.json` and
+  `network.har.json`. The same masking rules apply to typed values in the timeline (A5.8) and to
+  `page.html` (A6.3).
+
+## D14: Private Chrome Web Store listing for now (2026-11-15)
+
+- **Decision (Umer):** private listing, restricted to the BlueNest Google Workspace domain. Going
+  public may be considered later.
+- **What it means in practice:**
+  - Only people signed in to Chrome with a `@bluenestagency.com` Google account can install it.
+  - Freelancers or client staff outside the domain can't install it. They can still use recording
+    links, if built.
+  - Updates still go through Chrome Web Store review.
+- **Switching later is a dashboard setting.** Going public will also need:
+  - a store listing with screenshots;
+  - privacy fields that match what we collect, including Limited Use;
+  - a support contact;
+  - and broad permissions (all-sites, `debugger`) would get extra review scrutiny.
+
+  Design with that in mind (minimal permissions, opt-ins), so going public isn't a rewrite.
+
+## D13: Slack posting (2026-11-15)
+
+- **Decision (Umer), answering Q7:**
+  - The Slack channel is chosen from a dropdown, not typed.
+  - Posting is **on by default** and can be switched off.
+- **Design:**
+  - **Chirp settings:** each project (the site→project mapping) gets a channel dropdown, listing the
+    workspace's channels.
+  - **Composer:** a "Post to #channel" toggle, on by default, so a single chirp can skip Slack.
+  - **Sending:** the Worker posts after the Notion page is created, with the title, priority, project,
+    reporter and Notion link.
+- **Needs:**
+  - A BlueNest Slack app with `channels:read` (for the dropdown) and `chat:write` (plus
+    `chat:write.public` to post without joining public channels; private channels need the app
+    invited).
+  - Its bot token stored as a Wrangler secret on the Worker, never in the extension.
+- **Failure rule:** a Slack error never fails the chirp. The Notion card is the record; Slack is a
+  notification.
+
+## D11: Each person connects their own Notion account (2026-11-15)
+
+- **Decision (Umer):** keep per-user Notion OAuth (Option B). This replaces the single shared BlueNest
+  token in Axel's spec (A7) and settles open question 3 and Q1.
+- **The Worker still does the sending:**
+  - It already stores each install's own token in KV, so it writes cards *as that person*.
+  - It keeps everything A7 wanted from Worker-side sending: duplicate check by Chirp ID, multi-part
+    video upload, and batched appends.
+- **Why:** with one shared token, Notion would likely show the integration as "Created by" on every
+  card, not the reporter.
+- **Attribution guarantee:** the OAuth token response includes the user's Notion ID. If the "Created
+  by" test shows Notion still records the integration, Chirp fills an explicit "Reported by" People
+  property instead. The test now decides which of the two fields we use; it doesn't block this
+  decision.
+- **Trade-off accepted:**
+  - Each teammate connects once.
+  - Tokens lapse after 30 days unused (180 days at most), so occasional users must reconnect.
+    Settings should show this clearly.
+- **Supersedes:** the "Status" note on D3.
+
+## D12: Optional theme snippet, planned for the "always on" phase (2026-11-15)
+
+- **Decision (Umer):** build the Shopify theme snippet as an **optional** feature, not a requirement.
+- **Rules:**
+  - Chirp works fully without it (recording from the click).
+  - It's off by default, switched on per site in Chirp settings, and the extension auto-detects it.
+  - It buffers in page memory only, sends nothing until a chirp is filed, and masks personal data at
+    the source.
+  - Removing the one theme line turns it off.
+- **Gives:** data from before the click, and logs for recording links on BlueNest-managed sites, with
+  no all-sites extension permission.
+- **Timing:** the "always on" phase (D8 phase 4), after the first release.
+- **Tell Axel as an FYI** before building, since it runs on client storefronts.
+
+## D10: Axel's answers on the feasibility doc (2026-11-15)
+
+Axel's reply in Slack: "I don't think we need device emulation, we just need the size screen of the
+window we're reviewing … everything else seems ok!"
+
+- **A3.9 emulated device: cut.** The fact sheet and Environment show the reviewed window's size
+  (viewport and pixel ratio), which already reflects device mode when it's on.
+- **Platform:** the extension, not a desktop app. Approved as recommended in the doc and the Slack
+  message.
+- **Recording:** from the click in the first release. The always-on buffer is a later opt-in.
+- **Deep capture:** the full network log (including non-fetch/XHR requests) and event listeners are
+  deferred to a later opt-in mode.
+- **Video:** WebM accepted.
+- **Not covered by "everything else seems ok":**
+  - Token ownership (question 5 in the doc was an either/or, not a proposal). Settle it with the
+    "Created by" test, then confirm with Axel.
+  - Mobile: **not needed for now** (confirmed by Umer, 2026-11-15). Revisit as a separate project if
+    that changes.
+
+## D6: Proposed workflow for v2 (2026-11-15), pending team agreement
+
+1. **Pitch:** Axel's spec.
+2. **SPEC.md:** written through an interview, then reviewed in a fresh session.
+3. **Spike the riskiest unknowns first.** Record each result as a decision.
+4. **Week 1:** one thin version working end to end.
+5. **One piece per branch, as a small PR.** A reviewer checks it against SPEC.md, and the PR includes
+   evidence (tests, screenshots).
+6. **Weekly demo.** When a time budget runs out, ship or rescope.
+
+**Guardrails:**
+- Turn rules in CLAUDE.md into tests or hooks, and keep CLAUDE.md under 200 lines.
+- Rely on tests, not on how productive AI-assisted coding feels. METR measured experienced developers
+  as 19% slower with AI tools.
+
+## D7: Proposed stack for v2 (2026-11-15), pending
+
+| Area | Choice |
+|---|---|
+| Extension | WXT + TypeScript, Preact rendered in a shadow root |
+| Repo | pnpm monorepo: `apps/extension`, `apps/worker`, `packages/shared` |
+| Tests | Vitest (with fakeBrowser) and Playwright (Chromium with a persistent context). The Worker uses `@cloudflare/vitest-plugin`. |
+| Environments | `wrangler.jsonc` with staging and production |
+| CI | GitHub Actions: `wxt submit` and `wrangler-action` |
+| Errors | Sentry `BrowserClient` |
+| Store | Separate beta and production listings |
+
+## D8: Proposed phases for v2 (2026-11-15), pending
+
+| Phase | Scope | Time |
+|---|---|---|
+| 0 | Foundation | 1 week |
+| 1 | Popup, composer, new schema, send through the Worker | 2 weeks |
+| 2 | Capture from the click (console, network, actions, DOM, Shopify) | 2 weeks |
+| 3 | Video | 2 weeks |
+| 4 | Opt-in always-on buffer, and deep capture through `debugger` | Not set |

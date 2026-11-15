@@ -23,8 +23,20 @@ it changes where the Notion token and database ID come from without changing how
 the Notion API. Status: built, Worker deployed and responding, OAuth consent flow reaches Settings
 successfully; end-to-end testing (send a real capture via an OAuth-sourced token) not yet confirmed.
 
-The extension is named **Bluenest Bugshot** (the Chrome-visible name); `plan.md` and code comments may
-still refer to it by its working title, "QA Screenshot to Notion."
+The project is named **Chirp** (Axel's name, adopted 2026-11-15; formerly "Bluenest Bugshot",
+working title "QA Screenshot to Notion"). Use "Chirp" in all new UI text, docs, and log prefixes
+(`[chirp]`). **Don't rename** the `bluenest-bugshot/` folder, the Worker `bluenest-bugshot-oauth`, or
+its URL: those are technical identifiers, and renaming them breaks OAuth and teammates' installs (see
+`docs/DECISIONS.md` D9).
+
+## Project docs: keep them current
+
+`docs/` is the living record (index: `docs/README.md`). At the start of a session read
+`docs/HANDOFF.md`, `docs/PREFERENCES.md` and the latest `docs/DEVLOG.md` entry. If other agents may be
+working in parallel, follow `AGENTS.md` (claim the task in HANDOFF's In flight table, use your own
+branch or worktree). When the user states a new preference, add it to `docs/PREFERENCES.md`. **After any change that ships a feature, alters a requirement, makes a decision, or
+bumps the version, update the matching file in the same commit.** At the end of each work session,
+add a dated entry to `docs/DEVLOG.md`. Release notes live only in `docs/CHANGELOG.md`.
 
 ## What this is
 

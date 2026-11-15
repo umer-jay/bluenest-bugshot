@@ -1,0 +1,230 @@
+# Research
+
+_Research done 2026-11-15. Re-check anything time-sensitive (prices, limits, review times) before relying on it._
+
+Record of research done for this project: the question, what we found, and the sources. Add new
+research as a new dated section; don't rewrite old findings, mark them outdated instead.
+
+---
+
+## R1: How strong teams build projects like this (workflow)
+
+**Question:** We built v1 by "vibe coding." What do experienced teams do for a product this size,
+especially with AI coding tools?
+
+**Findings**
+
+1. **Write the spec first.** Spec-driven development: write requirements and acceptance checks
+   first, then plan, then build in small tasks. Tools like GitHub Spec Kit, Kiro specs and BMAD use
+   this approach. Short design docs and RFDs are the non-AI version of the same idea.
+2. **Set a time budget per piece, and keep the circuit breaker.** Basecamp's Shape Up gives each piece
+   a fixed "appetite". When that time runs out, you ship or cut scope rather than extending by default.
+3. **Build one thin version end to end early.** The Pragmatic Programmer calls this a tracer bullet:
+   one thin path through every layer early, then thicken it. This exposes integration risk in week 1.
+4. **Spike the unknowns.** Throwaway prototypes answer the riskiest questions, and each answer becomes
+   a decision record (Nygard ADRs).
+5. **Practitioners who use AI tools well work in small, reviewed, tested steps.**
+   - Simon Willison: "vibe engineering" vs vibe coding.
+   - Mitchell Hashimoto, Armin Ronacher, Harper Reed and Kent Beck ("augmented coding") describe the
+     same pattern.
+   - They plan before coding, give the agent one task per session, put tests in as guardrails, and
+     have a human review every diff.
+6. **The evidence says AI speed-up is not automatic.**
+   - METR's 2025 study found experienced open-source developers were 19% slower with AI tools, even
+     though they believed they were faster. METR published an update in Feb 2026; read it before
+     quoting numbers.
+   - DORA 2025 and CodeRabbit's report find AI amplifies existing practices and raises defect rates
+     unless review and tests are strong.
+7. **Write issues as small concrete tasks, not user stories** (Linear Method).
+8. **Keep CLAUDE.md short, and enforce rules with tests and hooks** where possible (Claude Code best
+   practices).
+
+**Outcome:** the proposed workflow in [WORKFLOW.md](WORKFLOW.md) Part B, and D6 in
+[DECISIONS.md](DECISIONS.md).
+
+**Sources**
+- **Spec-driven development:**
+  - https://github.com/github/spec-kit/blob/main/spec-driven.md
+  - https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/
+  - https://kiro.dev/docs/specs/
+  - https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html
+  - https://github.com/bmad-code-org/BMAD-METHOD
+- **Design docs and decision records:**
+  - https://www.industrialempathy.com/posts/design-docs-at-google/
+  - https://rfd.shared.oxide.computer/rfd/0001
+  - https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions
+- **Shape Up:**
+  - https://basecamp.com/shapeup/1.2-chapter-03
+  - https://basecamp.com/shapeup/3.2-chapter-11
+  - https://basecamp.com/shapeup/3.4-chapter-13
+- **Tracer bullets:**
+  - https://www.artima.com/articles/tracer-bullets-and-prototypes
+  - https://www.oreilly.com/library/view/the-pragmatic-programmer/9780135956977/f_0030.xhtml
+- **Practitioners:**
+  - https://simonwillison.net/2025/Oct/7/vibe-engineering/
+  - https://mitchellh.com/writing/my-ai-adoption-journey
+  - https://lucumr.pocoo.org/2025/6/12/agentic-coding/
+  - https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/
+  - https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes
+- **Evidence:**
+  - https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
+  - https://metr.org/blog/2026-02-24-uplift-update/
+  - https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf
+  - https://www.coderabbit.ai/blog/state-of-ai-vs-human-code-generation-report
+  - https://leaddev.com/ai/code-maintainability-plummets-in-the-ai-coding-era
+- **Process:**
+  - https://linear.app/method
+  - https://code.claude.com/docs/en/best-practices
+
+---
+
+## R2: Extension framework and tooling
+
+**Question:** What should v2 be built on?
+
+**Findings**
+- **WXT is the strongest current choice.** It's actively maintained, supports multiple browsers, works
+  with any UI framework, has built-in shadow-root UI for content scripts, and comes with unit test
+  (fakeBrowser), end-to-end and publishing (`wxt submit`) guides.
+- **Plasmo** has slowed down.
+- **CRXJS** is a lighter Vite plugin with less built in.
+- **Preact** keeps the in-page popup bundle small.
+- **Playwright** can load an unpacked extension in Chromium with `launchPersistentContext`.
+- **Cloudflare:** Wrangler environments give staging and production. `@cloudflare/vitest-plugin` runs
+  Worker tests in the real runtime. `wrangler-action` deploys from CI.
+- **Sentry** in an extension needs a manually created `BrowserClient`, not `Sentry.init`, to avoid
+  polluting the host page.
+
+**Outcome:** D7 in [DECISIONS.md](DECISIONS.md).
+
+**Sources**
+- **WXT:**
+  - https://wxt.dev/guide/resources/compare
+  - https://wxt.dev/guide/essentials/content-scripts
+  - https://wxt.dev/guide/essentials/unit-testing
+  - https://wxt.dev/guide/essentials/e2e-testing
+  - https://wxt.dev/guide/essentials/publishing
+- **Framework comparisons:**
+  - https://merginit.com/blog/23082026-plasmo-vs-wxt-vs-crxjs-extension-js
+  - https://dev.to/quangpl/plasmo-vs-crxjs-vs-wxt-which-chrome-extension-framework-should-you-use-in-2026-37o4
+  - https://github.com/crxjs/chrome-extension-tools
+- **UI and end-to-end testing:**
+  - https://preactjs.com/
+  - https://playwright.dev/docs/chrome-extensions
+- **Chrome testing guides:**
+  - https://developer.chrome.com/docs/extensions/how-to/test/unit-testing
+  - https://developer.chrome.com/docs/extensions/how-to/test/end-to-end-testing
+- **Cloudflare:**
+  - https://developers.cloudflare.com/workers/wrangler/environments/
+  - https://developers.cloudflare.com/workers/testing/vitest-integration/
+  - https://github.com/cloudflare/wrangler-action
+- **Sentry:** https://docs.sentry.io/platforms/javascript/best-practices/browser-extensions/
+
+---
+
+## R3: Feasibility of the Chirp spec in a Chrome extension
+
+**Question:** Can a Chrome extension do everything in Axel's spec?
+
+**Findings:** the full table is in [REQUIREMENTS.md](REQUIREMENTS.md) Part B, under "Feasibility".
+Summary:
+- **Feasible:** most of the spec.
+- **Partial:** the before-the-click buffer, full network coverage, DOM in iframes, event listeners,
+  and large video.
+- **Not feasible:** detecting DevTools emulation, and capturing restricted pages.
+
+**Jam is mainly an extension (checked 2026-11-15).**
+- The core product is a Chrome extension. Its popup offers screenshot, "Record Desktop" with a
+  Tab / Desktop area choice and a microphone toggle, and "Create Recording Link" (lets someone
+  without the extension record a bug).
+- Jam for Mac (a menu-bar app) and Jam for iOS exist too. Jam's docs say Mac recordings include
+  console and network data only when the Chrome extension is also installed.
+- No Jam product is documented as detecting DevTools device emulation.
+- Sources: https://jam.dev/docs/extension-setup, https://jam.dev/docs/devtools.md
+
+**How comparable tools do it**
+- **Jam:** "Instant Replay" keeps a DOM replay buffer (rrweb-style), not video, for the time before the
+  click.
+- **PostHog, Bird Eats Bug and Sentry:** record network data by patching fetch/XHR in the page.
+
+**Sources**
+- **Jam:**
+  - https://jam.dev/docs/instant-replay-performance.md
+  - https://jam.dev/docs/devtools
+- **rrweb:** https://github.com/rrweb-io/rrweb/blob/master/guide.md
+- **Network recording in comparable tools:**
+  - https://posthog.com/docs/session-replay/network-recording
+  - https://docs.birdeatsbug.com/latest/recording/network.html
+  - https://docs.sentry.io/platforms/javascript/session-replay/configuration/
+- **Chrome APIs:**
+  - https://developer.chrome.com/docs/extensions/how-to/web-platform/screen-capture
+  - https://developer.chrome.com/docs/extensions/reference/api/debugger
+  - https://developer.chrome.com/docs/extensions/reference/permissions-list
+- **Notion:**
+  - https://developers.notion.com/guides/data-apis/working-with-files-and-media
+  - https://developers.notion.com/reference/request-limits
+- **Cloudflare:** https://developers.cloudflare.com/workers/wrangler/configuration/
+
+---
+
+## R4: Chrome Web Store distribution
+
+**Findings**
+- **Permissions and review time:** `debugger`, `<all_urls>` and broad host access trigger in-depth
+  review (third parties report 1–3 weeks).
+- **Optional permissions:** requesting them as optional, at the moment the user needs them, reduces
+  warnings.
+- **Private listings:** a listing can be private to a Google Workspace domain, or unlisted.
+- **Privacy:** the Limited Use policy applies to captured page data, and the privacy fields in the
+  dashboard must match what we actually collect.
+- **Publishing from CI:** use the Chrome Web Store API (or `wxt submit` / `chrome-webstore-upload-cli`).
+
+**Sources**
+- **Review:** https://developer.chrome.com/docs/webstore/review-process
+- **Privacy and Limited Use:**
+  - https://developer.chrome.com/docs/webstore/program-policies/limited-use
+  - https://developer.chrome.com/docs/webstore/cws-dashboard-privacy
+- **Distribution:**
+  - https://developer.chrome.com/docs/webstore/cws-dashboard-distribution
+  - https://support.google.com/chrome/a/answer/2649489
+- **Publishing:**
+  - https://developer.chrome.com/docs/webstore/using-api
+  - https://github.com/fregante/chrome-webstore-upload-cli
+
+---
+
+## R5: Jam's full feature set (from Jam workspace screenshots, 2026-11-15)
+
+**Question:** What does Jam offer beyond the capture popup, and what matters for Chirp?
+
+**Already covered by the spec, or free with Notion**
+- MCP for Claude Code, Cursor, Codex and VS Code: covered by Notion MCP and `chirp-fix`.
+- Slack integration: in the spec (A7.5).
+- Members, roles, invite links, SSO, link access, domain auto-join, folders, email notifications,
+  retention: covered by Notion's own permissions, views and notifications.
+- Linear, Jira and GitHub integrations, and webhooks: not needed, since Notion is the tracker.
+
+**Worth considering**
+- **Jam SDK** (Connect Domain). A site snippet (`<meta name="jam:team">` plus `recorder.js` and
+  `capture.js` in `<head>`; templates for HTML, Next.js, Angular and GTM; domain verification). Gives
+  "debug logs, auto-blurring and more" for recording links from that domain.
+- **CLI and agent skills.** Agents read and record jams from the terminal and "record proof of their
+  work".
+- **Optional AI summaries and repro steps.** Note: Axel chose a non-AI summary line (A5.4).
+- **Jam for Mac:** Safari and Electron logs, 4K recording, camera bubble. Safari logs are the one
+  thing a Chrome-only extension can't match.
+- **Jam for Fin:** helpdesk (Intercom) "record screen" requests to customers.
+
+**Context:** Jam's Free plan is capped at 30 jams a month.
+
+**Outcome:** a site snippet is a third capture route alongside the extension and recording links.
+It works only on sites we control (BlueNest's Shopify themes), but there it can provide
+before-the-click data with no extension permissions. Added to the ideas list in
+[FEATURES.md](FEATURES.md).
+
+## Research still to do
+
+- Read the METR Feb 2026 update and correct R1 if the numbers changed.
+- Run spikes for tab video (offscreen document + MediaRecorder), multi-part Notion upload through the
+  Worker, and the cost of patching fetch/XHR on heavy Shopify themes.
+- Decide between rrweb and a custom actions recorder for the timeline.

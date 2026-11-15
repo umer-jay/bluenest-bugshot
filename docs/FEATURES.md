@@ -1,0 +1,75 @@
+# Features
+
+_Last updated: 2026-11-15. For release notes, see [CHANGELOG.md](CHANGELOG.md)._
+
+## Shipped (v1.6.0)
+
+### Capture
+
+| Feature | How | Since |
+|---|---|---|
+| Region select | Toolbar icon or Cmd/Ctrl+Shift+U. Drag on the page; Esc cancels. | v1.0.0 |
+| Visible area | Right-click the toolbar icon, or Cmd/Ctrl+Shift+Y | v1.2.0 |
+| Full page | Right-click the toolbar icon, or Cmd/Ctrl+Shift+F. Scrolls and stitches up to 25 screens or 30,000px. | v1.2.0 |
+| Restricted-page notice | A system notification on `chrome://` and Web Store pages | v1.0.0 |
+
+**Known limitation:** fixed or sticky headers appear again at each stitch seam in full-page captures.
+
+### Editor (opens in a new tab)
+
+| Feature | Notes | Since |
+|---|---|---|
+| Text | Click to place. Size is adjustable from 10 to 48px. | v1.0.0 (size control in v1.1.0) |
+| Arrow and rectangle | Preset colors, default red | v1.0.0 |
+| Move | Drag an existing annotation. Esc cancels. | v1.1.0 |
+| Undo | A snapshot history that covers add, move, clear, and crop | v1.1.0 |
+| Crop | Can be nested and undone, and doesn't change the original image | v1.3.0 |
+| Blur | Real pixelation, so it can't be reversed | v1.4.0 |
+| Copy image | Copies a PNG to the clipboard | v1.0.0 |
+
+### Notion
+
+| Feature | Notes | Since |
+|---|---|---|
+| Send to Notion | Uploads the image, then creates the page with properties and the image block | v1.0.0 |
+| Schema-aware properties | Status can be a Status or a Select column. Missing columns block the send. | v1.0.0 |
+| Connect with OAuth | Through the Cloudflare Worker. The manual token stays available as an Advanced fallback. | v1.5.0 |
+| Database picker | A dropdown built on Notion search | v1.5.0 |
+| Create QA database | Created inside a chosen page, including an Assignee column | v1.6.0 |
+
+### Reliability and security
+
+| Feature | Since |
+|---|---|
+| Explicit CSP | v1.1.1 |
+| 20s request timeout | v1.1.1 |
+| Sender and message validation | v1.1.1 |
+| Double-submit guard | v1.0.0 |
+| Retry on rate limit (429) | v1.0.0 |
+
+## Planned (Chirp v2)
+
+See [REQUIREMENTS.md](REQUIREMENTS.md) Part B for detail and feasibility.
+
+| Feature | Phase | Status |
+|---|---|---|
+| Foundation: WXT + TypeScript, tests, CI, staging and production | 0 | Planned |
+| In-page popup, new composer, new schema, send through the Worker | 1 | Planned |
+| Console, network, actions, DOM, and Shopify capture (from the click) | 2 | Planned |
+| Tab video with trim | 3 | Planned |
+| Opt-in always-on buffer, and deep capture through `debugger` | 4 | Planned |
+| "Copy for agent" and the `chirp-fix` skill | 1–2 | Planned |
+| Destination picker (database and project) with per-site defaults; Settings can create a database or connect an existing one, with "Add the missing columns" (D17) | 1 | Planned |
+| Slack post per chirp: channel dropdown per project, on by default, toggle in the composer (D13) | 1–2 | Planned |
+
+## Ideas (seen in Jam, not in Axel's spec)
+
+Not committed. Raise with Axel before planning.
+
+| Idea | How Jam does it | How Chirp could do it | Limit | Status |
+|---|---|---|---|---|
+| **Desktop recording** | In the extension popup: "Record Desktop", with a Tab / Desktop area choice and a microphone toggle | Chrome's screen-share picker (`desktopCapture` / `getDisplayMedia`), in the same extension | Console and network data come only from the browser tab | Open question |
+| **Recording links** for people without the extension (e.g. clients) | "Create recording link". Optional name (e.g. "Ticket #4215"). Recording happens on Jam's hosted page (`recorder.jam.dev`), with a choice of destination folder. | The Worker hosts a recorder page per link, carrying project and name. It records via `getDisplayMedia` and files the result as a Chirp card in Notion. | Video and voice only. No console or network data unless the site has a Chirp snippet (e.g. a Shopify theme snippet). | Open question |
+| **Site snippet** (like the Jam SDK) | A few lines in the site's `<head>`, with domain verification. Gives logs and auto-blurring for links from that domain. | A Chirp script in BlueNest-managed Shopify themes. It keeps a rolling buffer of console, network and actions; the extension or a recording link reads it when a chirp is filed. Masks personal data at the source. | Only on sites we control; must be installed and maintained per theme. In return, it gives before-the-click data with no extension permissions. | **Planned (optional), phase 4** (D12) |
+| **Agent proof of work** | Jam's CLI agent skills "record proof of their work" | `chirp-fix` attaches a screenshot or test output to the Notion card when moving it to In review | Depends on the agent's environment | Open question |
+| **Optional AI summary and repro steps** | A workspace toggle | An extra AI section, alongside Axel's deterministic summary line | Axel chose a non-AI summary (A5.4), so it needs his OK | Open question |

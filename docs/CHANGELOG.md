@@ -1,0 +1,65 @@
+# Changelog
+
+Format: newest first. One entry per version in `manifest.json`. Dates come from the release commit.
+
+## Unreleased
+
+- **Renamed to Chirp** (was "Bluenest Bugshot"). Covers the extension name, page titles, the Settings
+  header, the privacy page (live after the next Worker deploy), and console log prefixes. The folder
+  and Worker names are unchanged. (2026-11-15)
+
+- Docs: added `docs/` (context, handoff, onboarding, structure, requirements, features, changelog,
+  dev log, decisions, research, workflow, preferences) and a root `AGENTS.md` for parallel agents.
+  (2026-11-15)
+
+## v1.6.0 (2026-11-04)
+
+- **Create a QA database from Settings.** Open "Don't have a QA database yet? Create one" and pick a
+  Notion page. Chirp creates a database inside that page with every column it needs and selects it.
+- Databases created this way also get an optional **Assignee** (Person) column. Existing databases
+  without it keep working.
+
+## Unversioned (2026-11-01)
+
+- Added a privacy policy for a Chrome Web Store submission. It's now served by the Worker at `/privacy`.
+
+## v1.5.0 (2026-11-01)
+
+- **Team OAuth.** Settings has a "Connect to Notion" button backed by a Cloudflare Worker (`worker/`),
+  so teammates don't create their own integration or paste tokens. This is the project's first backend.
+- **Database picker.** A dropdown of the databases your connection can see.
+- The manual token path is still available as an Advanced fallback.
+
+## v1.4.0 (2026-11-01)
+
+- **Blur tool.** Pixelates sensitive areas. It uses real pixelation rather than a soft blur, so the
+  detail is destroyed. Works with Move, Undo, and Crop.
+
+## v1.3.0 (2026-11-01)
+
+- **Crop tool** in the editor, and you can undo it. Useful after a visible-area or full-page capture.
+
+## v1.2.0 (2026-11-01)
+
+- **Capture visible area** and **Capture full page** (scroll and stitch), from the right-click menu or
+  keyboard shortcuts.
+
+## v1.1.1 (2026-11-01)
+
+- Hardening from a best-practices audit: an explicit CSP, a 20s timeout on Notion calls, and message
+  validation. No visible change.
+
+## v1.1.0 (2026-10-30)
+
+- **Move tool.** Undo is now a real history, so it reverts moves instead of deleting shapes.
+- **Text size stepper** (10–48px).
+
+## v1.0.1 (2026-10-30)
+
+- Real app icon.
+- Text annotation fixes: the committed size and position now match what you typed, and white text is
+  visible while typing.
+
+## v1.0.0 (2026-10-30)
+
+- First release. Region capture, the annotation editor (text, arrow, rectangle), and Notion send.

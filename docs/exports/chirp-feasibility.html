@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chirp feasibility</title>
+<meta name="description" content="What a Chrome extension can't do, or can only partly do, for the Chirp spec, and what we propose instead.">
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --text: #1d2430;
+    --muted: #5b6573;
+    --border: #dfe5ee;
+    --navy: #1f3a5f;
+    --accent: #2e6fbf;
+    --accent-soft: #eaf1fb;
+    --red: #b42318;
+    --red-soft: #fdecea;
+    --amber: #a15c07;
+    --amber-soft: #fff4e0;
+    --green: #157f3b;
+    --green-soft: #e7f6ec;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 4px 16px rgba(16, 24, 40, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f141b;
+      --surface: #171e28;
+      --text: #e6ebf2;
+      --muted: #9aa5b4;
+      --border: #2a3442;
+      --navy: #c9dbf5;
+      --accent: #6ea8ff;
+      --accent-soft: #1b2a40;
+      --red: #ff8a80;
+      --red-soft: #3a1d1d;
+      --amber: #ffc46b;
+      --amber-soft: #3a2c14;
+      --green: #6fdc95;
+      --green-soft: #15301f;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f141b; --surface: #171e28; --text: #e6ebf2; --muted: #9aa5b4; --border: #2a3442;
+    --navy: #c9dbf5; --accent: #6ea8ff; --accent-soft: #1b2a40; --red: #ff8a80; --red-soft: #3a1d1d;
+    --amber: #ffc46b; --amber-soft: #3a2c14; --green: #6fdc95; --green-soft: #15301f; --shadow: none;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+  .page { max-width: 1040px; margin: 0 auto; padding: 48px 24px 64px; }
+
+  header { margin-bottom: 28px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  h1 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; color: var(--navy); margin: 0 0 10px; letter-spacing: -.01em; }
+  .subtitle { font-size: 18px; color: var(--muted); margin: 0 0 16px; max-width: 680px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .meta b { color: var(--text); font-weight: 600; }
+
+  .summary {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 28px 0 20px;
+  }
+  .summary h2 { font-size: 16px; margin: 0 0 6px; color: var(--navy); }
+  .summary p { margin: 0; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 40px; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .stat .n { font-size: 28px; font-weight: 700; line-height: 1.1; }
+  .stat .l { font-size: 14px; color: var(--muted); }
+  .stat.ok .n { color: var(--green); }
+  .stat.part .n { color: var(--amber); }
+  .stat.no .n { color: var(--red); }
+
+  section { margin: 0 0 44px; }
+  .section-head { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
+  .section-head h2 { font-size: 24px; color: var(--navy); margin: 0; }
+  .badge { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .badge.no { background: var(--red-soft); color: var(--red); }
+  .badge.part { background: var(--amber-soft); color: var(--amber); }
+  .badge.ok { background: var(--green-soft); color: var(--green); }
+  .lead { color: var(--muted); margin: 0 0 16px; }
+
+  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+  th { font-size: 13px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); background: color-mix(in srgb, var(--surface) 92%, var(--navy)); }
+  tr:last-child td { border-bottom: 0; }
+  td.item { font-weight: 600; color: var(--text); }
+  td.item small { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; font-size: 13px; }
+  .no-table td.item { box-shadow: inset 3px 0 0 var(--red); }
+  .part-table td.item { box-shadow: inset 3px 0 0 var(--amber); }
+  td.proposal { color: var(--text); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+
+  .decisions { list-style: none; counter-reset: d; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .decisions li {
+    counter-increment: d;
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px 14px 56px;
+    box-shadow: var(--shadow);
+  }
+  .decisions li::before {
+    content: counter(d);
+    position: absolute; left: 16px; top: 13px;
+    width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--accent); color: #fff; font-size: 13px; font-weight: 700;
+  }
+  .decisions .q { font-weight: 600; }
+  .decisions .why { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+  .works { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); }
+  .works ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .works li { background: var(--green-soft); color: var(--green); font-size: 14px; font-weight: 500; padding: 4px 10px; border-radius: 999px; }
+
+  footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 16px; }
+
+  /* Phones: tables become stacked cards */
+  @media (max-width: 720px) {
+    .page { padding: 28px 16px 48px; }
+    .stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .stat { padding: 10px 12px; }
+    .stat .n { font-size: 22px; }
+    .stat .l { font-size: 12px; }
+    .table-wrap { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+    table, thead, tbody, tr, td { display: block; width: 100%; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    tr { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    td { border-bottom: 1px solid var(--border); padding: 12px 14px; }
+    tr td:last-child { border-bottom: 0; }
+    td[data-label]:not(.item)::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+    td.item { font-size: 16px; }
+    .decisions li { padding-left: 50px; }
+    .decisions li::before { left: 12px; }
+  }
+
+  @media print {
+    :root { --bg: #fff; --shadow: none; }
+    .page { padding: 0; max-width: none; }
+    tr, .decisions li { break-inside: avoid; }
+    h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header>
+    <p class="eyebrow">Chirp · Feasibility review</p>
+    <h1>What a Chrome extension can't fully do</h1>
+    <p class="subtitle">Items in the Chirp spec that can't be built, or can only partly be built, in a Chrome extension, with the reason and what we propose instead.</p>
+    <div class="meta">
+      <span><b>For</b> Axel</span>
+      <span><b>From</b> Umer</span>
+      <span><b>Date</b> 15 November 2026</span>
+      <span><b>Based on</b> "Chirp → Notion: data and agent spec" (8 November) and the Figma file</span>
+    </div>
+  </header>
+
+  <div class="summary">
+    <h2>In short</h2>
+    <p>About 80% of the Chirp spec works as written in a Chrome extension. Most of the partial items come down to one trade-off: data from before the click and full network detail need broad permissions, which slow Chrome Web Store review and show stronger install warnings. We propose shipping without them first and adding them later as opt-in modes.</p>
+  </div>
+
+  <div class="stats" aria-label="Summary counts">
+    <div class="stat ok"><div class="n">~80%</div><div class="l">works as written</div></div>
+    <div class="stat part"><div class="n">9</div><div class="l">partial</div></div>
+    <div class="stat no"><div class="n">3</div><div class="l">not feasible (1 in spec)</div></div>
+  </div>
+
+  <section>
+    <div class="section-head"><h2>Not feasible</h2><span class="badge no">3 items</span></div>
+    <p class="lead">These can't be built in any Chrome extension. Only the first is in the spec.</p>
+    <div class="table-wrap">
+      <table class="no-table">
+        <thead><tr><th style="width:24%">Item</th><th style="width:34%">Why it can't be done</th><th>Alternative</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="item">Emulated device<small>DevTools device mode, in the fact sheet</small></td>
+            <td data-label="Why it can't be done">Chrome gives extensions no way to tell that DevTools emulation is on. The viewport and user agent change, but they also change on a real small window or a real phone.</td>
+            <td class="proposal" data-label="Alternative">Drop the field, or show "unknown". The fact sheet already records viewport, pixel ratio and browser, which is what a developer needs to reproduce the bug.</td>
+          </tr>
+          <tr>
+            <td class="item">Restricted pages<small><code>chrome://</code> pages, the Chrome Web Store, other extensions</small></td>
+            <td data-label="Why it can't be done">Chrome blocks every extension on these pages.</td>
+            <td class="proposal" data-label="Alternative">None needed. Client sites are never affected. Chirp shows a clear "can't capture this page" message, as the current version does today.</td>
+          </tr>
+          <tr>
+            <td class="item">Real mobile devices<small>Not in the spec</small></td>
+            <td data-label="Why it can't be done">An extension only runs in desktop Chrome. A desktop app wouldn't help either.</td>
+            <td class="proposal" data-label="Alternative">If mobile bugs matter, a small script in the Shopify theme could collect the same data on phones. That would be a separate project.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Partial</h2><span class="badge part">9 items</span></div>
+    <p class="lead">These work, but with a limit. Each row says what we'd build for the first release and what could come later.</p>
+    <div class="table-wrap">
+      <table class="part-table">
+        <thead><tr><th style="width:19%">Item</th><th style="width:21%">What works</th><th style="width:31%">The catch</th><th>Proposal</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="item">Data from before the click<small>Console, requests, actions</small></td>
+            <td data-label="What works">Everything from the moment the reporter opens Chirp</td>
+            <td data-label="The catch">Recording earlier means running on every site at page load. That needs the "all sites" permission, a stronger install warning and longer Web Store review (1 to 3 weeks reported). Video from before the click isn't possible at all.</td>
+            <td class="proposal" data-label="Proposal">First release records from the click. Later: an opt-in "always on" switch, plus a replay of the page (what Jam does) instead of video.</td>
+          </tr>
+          <tr>
+            <td class="item">Full network log</td>
+            <td data-label="What works">fetch and XHR calls with bodies, which is where cart and API bugs show up</td>
+            <td data-label="The catch">Page loads, images, fonts and service-worker requests come without bodies, or in full only through Chrome's debugger permission. That shows a yellow "being debugged" bar and gets in-depth review.</td>
+            <td class="proposal" data-label="Proposal">Ship fetch and XHR first. Offer an opt-in "deep capture" mode later.</td>
+          </tr>
+          <tr>
+            <td class="item">Event listeners<small>On the picked element</small></td>
+            <td data-label="What works">Selector, HTML, box and computed styles</td>
+            <td data-label="The catch">Only Chrome's debugger API lists listeners accurately.</td>
+            <td class="proposal" data-label="Proposal">Leave them out of the first release, or put them in deep capture.</td>
+          </tr>
+          <tr>
+            <td class="item">DOM snapshot<small><code>page.html</code></small></td>
+            <td data-label="What works">The main page, with styles resolved and secrets masked</td>
+            <td data-label="The catch">Iframes from other domains (payment widgets, some review apps) need a separate capture. Some third-party widgets hide their markup completely.</td>
+            <td class="proposal" data-label="Proposal">Capture the main page and mark the gaps in the file.</td>
+          </tr>
+          <tr>
+            <td class="item">Network speed</td>
+            <td data-label="What works">Connection type and a rough speed</td>
+            <td data-label="The catch">Chrome reports only an estimate, capped at about 10 Mbps.</td>
+            <td class="proposal" data-label="Proposal">Keep it, labelled "approximate".</td>
+          </tr>
+          <tr>
+            <td class="item">Video trim</td>
+            <td data-label="What works">Recording and the filmstrip</td>
+            <td data-label="The catch">Cutting the file means re-encoding it in the browser, which is slow on long clips.</td>
+            <td class="proposal" data-label="Proposal">Save trim points with the chirp. Re-encode only if it proves fast enough.</td>
+          </tr>
+          <tr>
+            <td class="item">Video as MP4<small><code>recording.mp4</code></small></td>
+            <td data-label="What works">Recording</td>
+            <td data-label="The catch">Chrome records WebM natively. MP4 depends on the Chrome version.</td>
+            <td class="proposal" data-label="Proposal">Upload WebM (Notion accepts it), or MP4 where Chrome supports it.</td>
+          </tr>
+          <tr>
+            <td class="item">Large videos through the Worker</td>
+            <td data-label="What works">Multi-part upload on the paid workspace</td>
+            <td data-label="The catch">Cloudflare caps a Worker at 100 MB per request and 128 MB of memory.</td>
+            <td class="proposal" data-label="Proposal">Stream video to Notion in 10 MiB parts, never holding a whole file in the Worker.</td>
+          </tr>
+          <tr>
+            <td class="item">"Reported by"<small>As Notion's Created by</small></td>
+            <td data-label="What works">Notion fills it automatically</td>
+            <td data-label="The catch">If the Worker sends every chirp with one BlueNest token, Notion will probably show the integration as creator on every card, not the person. We need to test this.</td>
+            <td class="proposal" data-label="Proposal">Per-user Notion sign-in (the current version has it) keeps the real person. Or Chirp fills a People property from the signed-in user.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Decisions needed from you</h2></div>
+    <p class="lead">A yes or no on each of these lets us lock the spec and start building.</p>
+    <ol class="decisions">
+      <li><span class="q">Drop "emulated device" from the fact sheet, or show "unknown"?</span></li>
+      <li><span class="q">First release records from the click, with an opt-in "always on" mode later. OK?</span><span class="why">Keeps the first release out of in-depth Web Store review.</span></li>
+      <li><span class="q">Full network log and event listeners in a later opt-in "deep capture" mode. OK?</span></li>
+      <li><span class="q">Recordings uploaded as WebM instead of MP4. OK?</span></li>
+      <li><span class="q">Who sends to Notion: the Worker with one BlueNest token, or each person's own Notion sign-in?</span><span class="why">This decides whether "Reported by" shows the real person.</span></li>
+      <li><span class="q">Do we need bug reports from real phones?</span><span class="why">If yes, that's a separate project.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="works">
+      <div class="section-head"><h2 style="font-size:18px">Everything else works as written</h2><span class="badge ok">Feasible</span></div>
+      <ul>
+        <li>In-page popup</li>
+        <li>Screenshot tools</li>
+        <li>Tab video</li>
+        <li>Console capture</li>
+        <li>fetch/XHR capture</li>
+        <li>Actions timeline</li>
+        <li>Shopify theme and cart</li>
+        <li>Picked element</li>
+        <li>page.html</li>
+        <li>HAR file</li>
+        <li>Notion page layout</li>
+        <li>Duplicate checks</li>
+        <li>Agent flow via Notion MCP</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Chirp · Feasibility researched 15 November 2026. Platform limits (Notion, Cloudflare, Chrome Web Store) should be re-checked before build.</footer>
+
+</main>
+</body>
+</html>

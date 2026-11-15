@@ -1,0 +1,36 @@
+# Project docs
+
+This folder is the living record of the project. Start here.
+
+**New here?** Read [ONBOARDING.md](ONBOARDING.md). **Picking up work?** Read [HANDOFF.md](HANDOFF.md).
+**AI agent, or one of several people working at once?** Read [../AGENTS.md](../AGENTS.md).
+
+| File | What it holds | Update when |
+|---|---|---|
+| [CONTEXT.md](CONTEXT.md) | What the project is, who's involved, where things live, current state | The project's direction, owners, or status changes |
+| [HANDOFF.md](HANDOFF.md) | Where things stand *now*, who's working on what, next steps, gotchas | Every time work starts, stops, or changes hands (rewrite, don't append) |
+| [ONBOARDING.md](ONBOARDING.md) | New-developer guide: what to read, access, setup, first change | Setup steps or access change |
+| [STRUCTURE.md](STRUCTURE.md) | Repo layout, what each file does, data flow, where to put things | Files are added, moved, or change role |
+| [AXEL_REQUIREMENTS.md](AXEL_REQUIREMENTS.md) | Axel's Chirp v2 asks, itemized (A1–A9) from his spec and Figma, with our feasibility notes and questions for him | Axel's spec changes, or he answers a question |
+| [REQUIREMENTS.md](REQUIREMENTS.md) | What the product must do: v1 (built) and Chirp v2 (planned), with status | A requirement is added, changed, cut, or met |
+| [FEATURES.md](FEATURES.md) | Every shipped or planned feature, with version and status | A feature ships, changes, or is planned |
+| [CHANGELOG.md](CHANGELOG.md) | User-facing release notes, one entry per version | Every version bump (bullets go under Unreleased first) |
+| [DEVLOG.md](DEVLOG.md) | Dated work log: what was done, found, or decided in each session | At the end of every work session |
+| [DECISIONS.md](DECISIONS.md) | Decision records: what was decided, why, and what was rejected | A real decision is made (or reversed) |
+| [RESEARCH.md](RESEARCH.md) | Research questions, findings, and sources | Research is done (add a dated section) |
+| [WORKFLOW.md](WORKFLOW.md) | How work gets done: dev loop, testing, releases, Claude sessions, v2 process | The process changes |
+| [PREFERENCES.md](PREFERENCES.md) | Standing preferences and conventions (working style, product, code, writing) | Someone states a preference, or a convention settles |
+
+Other docs at the repo root:
+- `AGENTS.md`: coordination rules for several agents or developers working in parallel.
+- `CLAUDE.md`: architecture and implementation rules for whoever is coding.
+- `plan.md`: the original MVP build plan. It's the historical starting scope, not the current ceiling.
+- `README.md`: install and usage for teammates.
+- `worker/README.md`: Cloudflare Worker setup.
+
+## Rules for keeping these current
+
+1. **One fact, one home.** Link to another doc instead of copying from it.
+2. **Change the doc in the same commit as the code.**
+3. **Use absolute dates** (2026-11-15), never "last week".
+4. **Status words are fixed:** `Done`, `In progress`, `Planned`, `Open question`, `Cut`.

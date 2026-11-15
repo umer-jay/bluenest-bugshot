@@ -1,4 +1,4 @@
-# Bluenest Bugshot
+# Chirp
 
 A Chrome extension for QA testers: select a region of any web page, annotate it, and send it to a Notion
 database as a new card — screenshot included, with metadata (page URL, browser, OS, viewport, timestamp)
@@ -16,7 +16,7 @@ notes if you're developing on it.
 3. Turn on **Developer mode** (toggle, top-right).
 4. Click **Load unpacked** and select the `bluenest-bugshot/` folder (the one containing `manifest.json`,
    not the repo root).
-5. A "Bluenest Bugshot" card should appear, with its icon in your toolbar (pin it via the puzzle-piece
+5. A "Chirp" card should appear, with its icon in your toolbar (pin it via the puzzle-piece
    icon if you don't see it).
 
 ## 2. Connect to Notion
@@ -34,7 +34,7 @@ This is all most people need to do.
 
 **No QA database yet?** Under the Database dropdown, open **"Don't have a QA database yet? Create
 one"**, pick a Notion page to create it in, and click **Create database**. It comes with every column
-Bugshot needs (plus an Assignee column) and is selected and saved automatically. The page list only
+Chirp needs (plus an Assignee column) and is selected and saved automatically. The page list only
 shows pages you shared during the Notion consent screen. If it's empty, click **Reconnect** and share a
 page too.
 
@@ -118,39 +118,5 @@ card) for errors. See `CLAUDE.md` for architecture and implementation notes.
 
 ## Changelog
 
-- **v1.6.0** — Create the QA database straight from Settings: open "Don't have a QA database yet?
-  Create one", pick a Notion page to put it in, and Bugshot creates a database with every column it
-  needs and selects it. No more building the schema by hand in Notion. Databases created this way also
-  get an **Assignee** (Person) column, assigned in Notion. It's optional, so existing databases without
-  it keep working.
-- **v1.5.0** — Team OAuth: Settings now has a "Connect to Notion" button backed by a Cloudflare Worker
-  (`worker/`), replacing the need for each teammate to create their own Notion integration and copy a
-  token by hand. Also added a database picker (dropdown, built on Notion's search API) so the database ID
-  doesn't need to be copied manually either — pick it from a list of whatever your connection can see.
-  The old manual-token path still works as an Advanced fallback. See `plan.md` section 14 for the full
-  architecture and the tradeoffs accepted (this is the project's first backend, and OAuth tokens expire
-  and need periodic refresh, unlike the internal token this replaces for most people).
-- **v1.4.0** — Added a Blur tool: drag over something sensitive (an email, account ID, etc.) to pixelate
-  it. Implemented as real pixelation, not a soft blur — a well-known weak form of redaction that can
-  sometimes be partially reversed — so it actually destroys the underlying detail. Works with Move,
-  Undo, and Crop like any other annotation.
-- **v1.3.0** — Added a Crop tool to the editor: drag to select what to keep, then Apply Crop or Cancel.
-  Fully undoable (Ctrl/Cmd+Z reverts a crop like any other change). Mainly closes a gap from v1.2.0 —
-  Capture Visible Area and Capture Full Page both skip region selection, so there was previously no way
-  to trim them down before sending.
-- **v1.2.0** — Two new capture modes, via right-click on the toolbar icon or a keyboard shortcut:
-  **Capture visible area** (no selection needed) and **Capture full page** (scrolls and stitches the
-  whole page into one image; very long pages are capped, and fixed headers/banners duplicate at each
-  stitch seam — a known limitation, not a bug).
-- **v1.1.1** — Hardening from a Chrome extension best-practices audit: explicit CSP in the manifest,
-  a 20s timeout on Notion API calls (so a hung connection can't leave Send stuck forever), and some
-  defense-in-depth message validation in the background script. No user-visible behavior change.
-- **v1.1.0** — Added a Move tool: click and drag an existing annotation to reposition it (Esc cancels
-  an in-progress move). Rebuilt Undo as a proper history of snapshots instead of "remove the last
-  annotation," so it now correctly reverts a move (or a Clear) instead of deleting an unrelated shape.
-  Added a text size stepper (10–48px) instead of a fixed 16px.
-- **v1.0.1** — Real app icon (was a placeholder red square). Fixed the text annotation tool: its
-  committed size/position on the image could drift noticeably from what you saw while typing, and white
-  text was invisible while typing (input box background is now dark for light colors).
-- **v1.0.0** — Initial release. All 6 steps of `plan.md` built: region capture, annotation editor
-  (text/arrow/rectangle), and Notion integration.
+See [`docs/CHANGELOG.md`](docs/CHANGELOG.md). Requirements, features, decisions and the dev log are in
+[`docs/`](docs/README.md).
