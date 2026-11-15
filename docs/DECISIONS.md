@@ -7,7 +7,7 @@ decision; add a new one that replaces it, and mark the old one `Superseded by Dn
 
 - **Why:** fastest path to a working internal MVP, and easy to debug unpacked.
 - **Rejected:** a bundler or framework at that stage.
-- **Status:** expected to be superseded by D7 for v2.
+- **Status:** applies to v1 only. Superseded for v2 by D7 and D21.
 
 ## D2: Pixelation, not Gaussian blur, for redaction (2026-11-01)
 
@@ -46,6 +46,39 @@ decision; add a new one that replaces it, and mark the old one `Superseded by Dn
   - Rename the Notion public integration (in Notion's developer portal) so the consent screen says
     Chirp.
   - Redeploy the Worker so its `/privacy` page shows the new name.
+
+## D21: v2 is a new codebase; the proven MVP parts are carried over (2026-11-16)
+
+- **Decision (Umer):** build Chirp v2 in a new structure (WXT + TypeScript monorepo: `apps/extension`,
+  `apps/worker`, `packages/shared`; D7). Don't extend the v1 code in place.
+- **Why:** almost every core piece changes:
+  - The editor moves from a new tab to an in-page popup.
+  - Notion calls move from the extension to the Worker.
+  - Capture grows from a screenshot to console, requests, actions, Shopify, element and video.
+  - The schema becomes Axel's Bugs schema.
+  - The code moves from plain JS with no tests to TypeScript with tests.
+  - Reshaping v1 would rewrite most files anyway, while keeping the old structure in the way.
+- **Carried over** (rewritten in TypeScript, each with tests):
+  - Screenshot crop math (DPI and zoom) and full-page scroll-and-stitch.
+  - The annotation engine: shapes as data, snapshot undo covering moves and crops, and crop that
+    never mutates the original.
+  - Pixelation blur.
+  - Notion know-how: two-step file upload, live-schema property building, data-source resolution,
+    retries and timeouts, and inline database creation.
+  - The Worker and per-user OAuth (extended for sending, Slack and the shared site mapping).
+  - **The extension identity:** the manifest `"key"`, so v2 ships as an update to the same extension
+    and OAuth redirects keep working.
+  - Every trap in CLAUDE.md, turned into an automated test.
+- **Dropped:**
+  - The new-tab editor and Settings page layouts (replaced by the Figma design).
+  - The v1 QA Pipeline schema (old databases stay as an archive, D19).
+  - Extension-side `notion.js` calls.
+- **Transition:**
+  - v1.6 stays live for the team (fixes only) while v2 is built alongside it.
+  - Beta testers use v2 from week 2.
+  - When v2 passes SPEC.md, it's released as an update to the same extension, and the v1 code is
+    removed from the repo (git history keeps it).
+- **Doesn't change the spikes,** which test things neither version does yet.
 
 ## D20: "Reported by" is a People column that Chirp fills (2026-11-15)
 
