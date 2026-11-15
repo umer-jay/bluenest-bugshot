@@ -78,7 +78,7 @@ Everything Jam shows in its Info, Console, Network and Actions tabs, plus four t
 | A4.3 | Priority | Select | Reporter | Defaults to Medium | ✅ |
 | A4.4 | Deadline | Date | Reporter | Optional | ✅ |
 | A4.5 | Assignee | People | Reporter | Was "For" in the Figma | ✅ needs a Notion user list in the composer |
-| A4.6 | Reported by | Created by | Notion, automatically | Replaces the editable Owner field | ⚠️ **Q1** |
+| A4.6 | Reported by | Created by | Notion, automatically | Replaces the editable Owner field | **Changed (D20):** a People property filled by Chirp with the signed-in person, not Notion's Created by |
 | A4.7 | Status | Status | Chirp sets Triage | The team moves it afterwards | ✅ |
 | A4.8 | Page URL | URL | Chirp | Capped at 2,000 characters by Notion | ✅ |
 | A4.9 | Environment | Text | Chirp | e.g. "Chrome 142 · macOS 15.2 · 1780×1296" | ✅ |

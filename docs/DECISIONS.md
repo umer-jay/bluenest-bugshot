@@ -47,6 +47,18 @@ decision; add a new one that replaces it, and mark the old one `Superseded by Dn
     Chirp.
   - Redeploy the Worker so its `/privacy` page shows the new name.
 
+## D20: "Reported by" is a People column that Chirp fills (2026-11-15)
+
+- **Decision (Umer):** "Reported by" is our own **People** property, filled by Chirp with the
+  signed-in person's Notion user (from the OAuth token's owner ID). It is **not** Notion's built-in
+  Created by.
+- **Why:** this is always correct, whatever Notion records as Created by for API-created pages.
+- **Trade-off accepted:** anyone can edit the column, which matters little for an internal tool.
+- **No separate "Created by" test.** We'll note what Created by shows on the first real card in week
+  2, for information only.
+- **Changes Axel's A4.6** ("Reported by: Created by, Notion automatically"): it becomes a People
+  property, set by Chirp.
+
 ## D19: v1→v2 switch, shared site mapping, beta testers (2026-11-15)
 
 Umer: "defaults are fine".

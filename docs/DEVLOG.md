@@ -3,6 +3,25 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-11-15 (late): all decisions made, SPEC.md drafted
+
+- **Decided D13–D20:**
+  - D13: Slack channel dropdown, posting on by default.
+  - D14: private store listing.
+  - D15: masking and bodies only for failed requests.
+  - D16: shared skills repo.
+  - D17: picker for both database and project, plus create or connect.
+  - D18: start fresh with a new Bugs database.
+  - D19: defaults for the v1→v2 switch, the shared site mapping and the beta.
+  - D20: "Reported by" is a People column Chirp fills.
+- **Dropped the separate "Created by" test** (D20).
+- **Wrote `docs/SPEC.md` v0.1:** every requirement with acceptance checks, the schema, the page
+  layout, the build order, and six assumptions to confirm.
+- **New idea in the spec (S-5.5):** use the browser's Resource Timing list to show requests from
+  before Chirp was opened, without bodies and without extra permissions. To verify in the network
+  spike.
+- **Next:** Axel signs off on the spec, then the spikes.
+
 ## 2026-11-15 (evening): Axel's answers
 
 - **Sent Axel the feasibility doc** (Notion) via Slack DM.

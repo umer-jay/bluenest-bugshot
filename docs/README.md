@@ -11,6 +11,7 @@ This folder is the living record of the project. Start here.
 | [HANDOFF.md](HANDOFF.md) | Where things stand *now*, who's working on what, next steps, gotchas | Every time work starts, stops, or changes hands (rewrite, don't append) |
 | [ONBOARDING.md](ONBOARDING.md) | New-developer guide: what to read, access, setup, first change | Setup steps or access change |
 | [STRUCTURE.md](STRUCTURE.md) | Repo layout, what each file does, data flow, where to put things | Files are added, moved, or change role |
+| [SPEC.md](SPEC.md) | **The Chirp v2 build contract:** every requirement with acceptance checks, schema, page layout, build order. Frozen after Axel signs off. | Only through its change log, with Axel's OK |
 | [AXEL_REQUIREMENTS.md](AXEL_REQUIREMENTS.md) | Axel's Chirp v2 asks, itemized (A1–A9) from his spec and Figma, with our feasibility notes and questions for him | Axel's spec changes, or he answers a question |
 | [REQUIREMENTS.md](REQUIREMENTS.md) | What the product must do: v1 (built) and Chirp v2 (planned), with status | A requirement is added, changed, cut, or met |
 | [FEATURES.md](FEATURES.md) | Every shipped or planned feature, with version and status | A feature ships, changes, or is planned |

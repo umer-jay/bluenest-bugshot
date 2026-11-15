@@ -27,11 +27,10 @@ See [AGENTS.md](../AGENTS.md).
 
 1. **Verify OAuth end to end:** send a real capture using an OAuth token, then update CLAUDE.md
    "Project status".
-2. **Run the 1-hour "Created by" test.** When a page is created with a person's OAuth token, does
-   Notion's Created by show that person or the integration? This decides whether Axel's "Reported by =
-   Created by" works as is, or whether Chirp fills a People property instead. Token ownership itself
-   is decided (D11).
-3. **Write `SPEC.md` for Chirp** from Axel's spec, the Figma and D10. Axel signs off.
+2. **All product decisions are made** (D9–D20). "Reported by" is a People column Chirp fills (D20),
+   so no "Created by" test is needed.
+3. **Get Axel's sign-off on [SPEC.md](SPEC.md)** (draft 0.1 written 2026-11-15), including the six
+   assumptions in its §7.
 4. **Spikes:** video recording plus multi-part upload via the Worker, and network capture on a heavy
    Shopify theme.
 5. **Phase 0 foundation:** WXT monorepo, CI, tests, staging Worker ([DECISIONS.md](DECISIONS.md)

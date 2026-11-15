@@ -100,4 +100,4 @@ New questions for SPEC.md:
 - **For Umer:** 5–7 decided with the defaults (D19): v1 databases kept as an archive; one shared
   site mapping on the Worker; beta with Umer plus one or two QA people from week 2.
 
-**All open questions are closed as of 2026-11-15.** Next: the "Created by" test, then `SPEC.md`.
+**All open questions are closed as of 2026-11-15.** Next: `SPEC.md`.
