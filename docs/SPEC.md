@@ -1,6 +1,6 @@
 # Chirp v2 spec
 
-_Status: **Draft for Axel's sign-off**. Version 0.1, 2026-11-15. Owner: Umer._
+_Status: **Signed off** by Axel, 2026-11-16. Version 1.0. Owner: Umer._
 
 This is the build contract for Chirp v2: what it does, and how we'll know each part is done. It turns
 Axel's spec ("Chirp → Notion: data and agent spec", 2026-11-08) and the Figma file "BlueNest Bug
@@ -329,10 +329,10 @@ are recorded only from the moment Chirp is opened (D10).
 |---|---|---|---|
 | Name | Title | Reporter | Required |
 | Project | Select | Reporter, defaulted from the site mapping | Required |
-| Priority | Select | Reporter | Low, Medium, High, Critical. Default Medium. *(Options: assumption, confirm.)* |
+| Priority | Select | Reporter | Low, Medium, High, Critical. Default Medium.  |
 | Deadline | Date | Reporter | Optional |
 | Assignee | People | Reporter | Optional |
-| Status | Select (created by Chirp) | Chirp sets **Triage** | Triage, To do, In progress, In review, Done. *(Middle options: assumption, confirm.)* |
+| Status | Select (created by Chirp) | Chirp sets **Triage** | Triage, To do, In progress, In review, Done.  |
 | Reported by | People | Chirp | The signed-in person (D20) |
 | Page URL | URL | Chirp | Max 2,000 characters |
 | Environment | Text | Chirp | e.g. "Chrome 142 · macOS 15.2 · 1780×1296" |
@@ -393,7 +393,7 @@ rather than extend.
 
 ---
 
-## 7. Assumptions to confirm at sign-off
+## 7. Assumptions (confirmed by Axel at sign-off, 2026-11-16)
 
 1. **Priority options:** Low, Medium, High, Critical (same as v1 Severity).
 2. **Status options:** Triage, To do, In progress, In review, Done.
@@ -407,11 +407,12 @@ rather than extend.
 
 ## 8. Sign-off
 
-- [ ] Axel: scope and acceptance checks agreed (date: ____ )
-- [ ] Umer: buildable as written (date: ____ )
+- [x] Axel: scope and acceptance checks agreed (date: 2026-11-16)
+- [x] Umer: buildable as written (date: 2026-11-16)
 
 ## Change log
 
 | Date | Version | Change | Agreed by |
 |---|---|---|---|
 | 2026-11-15 | 0.1 | First draft from Axel's spec, the Figma file and D9–D20 | — |
+| 2026-11-16 | 1.0 | Signed off; the six assumptions in §7 confirmed as written | Axel, Umer |

@@ -29,8 +29,8 @@ See [AGENTS.md](../AGENTS.md).
    "Project status".
 2. **All product decisions are made** (D9–D20). "Reported by" is a People column Chirp fills (D20),
    so no "Created by" test is needed.
-3. **Get Axel's sign-off on [SPEC.md](SPEC.md)** (draft 0.1 written 2026-11-15), including the six
-   assumptions in its §7.
+3. **[SPEC.md](SPEC.md) v1.0 is signed off** (Axel, 2026-11-16). It's frozen; changes go through its
+   change log.
 4. **Spikes:** video recording plus multi-part upload via the Worker, and network capture on a heavy
    Shopify theme.
 5. **Phase 0 foundation:** WXT monorepo, CI, tests, staging Worker ([DECISIONS.md](DECISIONS.md)

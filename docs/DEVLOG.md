@@ -3,6 +3,11 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-11-16: spec signed off
+
+- **Axel accepted the spec summary** and the six assumptions. SPEC.md is now v1.0 and frozen.
+- **Next:** the spikes (capture, then video plus upload), then Phase 0.
+
 ## 2026-11-15 (late): all decisions made, SPEC.md drafted
 
 - **Decided D13–D20:**
