@@ -80,7 +80,7 @@ async function populateDatabaseDropdown(selectedId) {
     }
   } catch (err) {
     databaseSelect.innerHTML = `<option value="">Could not load databases</option>`;
-    console.error("[bluenest-bugshot] could not list databases:", err.message);
+    console.error("[chirp] could not list databases:", err.message);
   } finally {
     databaseSelect.disabled = false;
     refreshDatabasesButton.disabled = false;

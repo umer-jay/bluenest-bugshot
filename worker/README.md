@@ -1,4 +1,4 @@
-# Bluenest Bugshot — OAuth Worker
+# Chirp — OAuth Worker
 
 Cloudflare Worker that holds the Notion OAuth client secret and the per-install token pairs, so the
 Chrome extension itself never has to. See `plan.md` section 14 in the repo root for the full

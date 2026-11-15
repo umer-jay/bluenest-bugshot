@@ -16,7 +16,7 @@ function notify(title, message) {
   chrome.notifications
     .create({ type: "basic", iconUrl: "icons/128.png", title, message })
     .catch((err) => {
-      console.error("[bluenest-bugshot] failed to show notification:", err.message);
+      console.error("[chirp] failed to show notification:", err.message);
     });
 }
 
@@ -57,7 +57,7 @@ async function handleRegionSelected(message, tab, precomputedDataUrl) {
   if (!tab || !tab.id) return;
 
   if (!isValidRect(message.rect)) {
-    console.error("[bluenest-bugshot] ignoring malformed capture message:", message);
+    console.error("[chirp] ignoring malformed capture message:", message);
     return;
   }
 
@@ -66,7 +66,7 @@ async function handleRegionSelected(message, tab, precomputedDataUrl) {
     try {
       dataUrl = await chrome.tabs.captureVisibleTab(tab.windowId, { format: "png" });
     } catch (err) {
-      console.error("[bluenest-bugshot] captureVisibleTab failed:", err.message);
+      console.error("[chirp] captureVisibleTab failed:", err.message);
       notify("Capture failed", "Could not take a screenshot of this tab. Please try again.");
       return;
     }
@@ -88,7 +88,7 @@ async function handleRegionSelected(message, tab, precomputedDataUrl) {
   try {
     await chrome.storage.session.set({ pendingCapture: capture });
   } catch (err) {
-    console.error("[bluenest-bugshot] could not store capture:", err.message);
+    console.error("[chirp] could not store capture:", err.message);
     notify("Capture too large", "This screenshot was too large to process. Try a smaller selection.");
     return;
   }
@@ -110,7 +110,7 @@ async function startCapture(tab) {
     await chrome.scripting.insertCSS({ target: { tabId: tab.id }, files: ["content.css"] });
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content.js"] });
   } catch (err) {
-    console.error("[bluenest-bugshot] could not start capture on this tab:", err.message);
+    console.error("[chirp] could not start capture on this tab:", err.message);
     notifyCannotCapture();
   }
 }
@@ -137,7 +137,7 @@ async function captureVisibleOnly(tab) {
     });
     viewport = result;
   } catch (err) {
-    console.error("[bluenest-bugshot] could not measure viewport:", err.message);
+    console.error("[chirp] could not measure viewport:", err.message);
     notifyCannotCapture();
     return;
   }
@@ -240,7 +240,7 @@ async function captureFullPage(tab) {
   try {
     page = await measurePage(tab.id);
   } catch (err) {
-    console.error("[bluenest-bugshot] could not measure page:", err.message);
+    console.error("[chirp] could not measure page:", err.message);
     notifyCannotCapture();
     return;
   }
@@ -282,7 +282,7 @@ async function captureFullPage(tab) {
       shots.push({ dataUrl, yPx: Math.round(y * devicePixelRatio) });
     }
   } catch (err) {
-    console.error("[bluenest-bugshot] full-page capture failed:", err.message);
+    console.error("[chirp] full-page capture failed:", err.message);
     notify("Capture failed", "Could not capture the full page. Please try again.");
     await scrollTabTo(tab.id, originalScrollY).catch(() => {});
     return;
@@ -296,7 +296,7 @@ async function captureFullPage(tab) {
     const totalHeightPx = Math.round(cappedHeight * devicePixelRatio);
     stitchedDataUrl = await stitchShots(shots, totalWidthPx, totalHeightPx);
   } catch (err) {
-    console.error("[bluenest-bugshot] stitching failed:", err.message);
+    console.error("[chirp] stitching failed:", err.message);
     notify("Capture failed", "Could not combine the page into one image. Please try again.");
     return;
   }
@@ -312,12 +312,12 @@ async function captureFullPage(tab) {
 // --- Triggers: toolbar icon, keyboard shortcuts, right-click menu ----------
 
 chrome.action.onClicked.addListener((tab) => {
-  console.log("[bluenest-bugshot] action clicked on tab", tab.id, tab.url);
+  console.log("[chirp] action clicked on tab", tab.id, tab.url);
   startCapture(tab);
 });
 
 chrome.commands.onCommand.addListener(async (command) => {
-  console.log("[bluenest-bugshot] command received:", command);
+  console.log("[chirp] command received:", command);
   const tab = await getActiveTab();
   if (command === "capture-region") startCapture(tab);
   else if (command === "capture-visible") captureVisibleOnly(tab);
@@ -350,6 +350,6 @@ chrome.runtime.onMessage.addListener((message, sender) => {
   // extension's own content script rather than trusting message.type alone.
   if (sender.id !== chrome.runtime.id) return;
   if (message?.type !== "qa-capture-region-selected") return;
-  console.log("[bluenest-bugshot] region selected on tab", sender.tab?.id, message.rect);
+  console.log("[chirp] region selected on tab", sender.tab?.id, message.rect);
   handleRegionSelected(message, sender.tab);
 });

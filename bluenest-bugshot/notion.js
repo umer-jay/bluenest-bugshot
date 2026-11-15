@@ -274,7 +274,7 @@ export async function searchAccessiblePages(token) {
     .map((page) => ({ pageId: page.id, title: extractPageTitle(page) }));
 }
 
-// Creates a database with the full schema Bugshot expects (see
+// Creates a database with the full schema Chirp expects (see
 // buildQaDatabaseSchema) inside `parentPageId`. It's created as an inline
 // table inside a page, not as a top-level database. Top-level databases have
 // come back from the API with an empty data_sources array (see the

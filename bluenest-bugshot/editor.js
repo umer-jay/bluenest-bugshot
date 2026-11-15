@@ -781,7 +781,7 @@ copyButton.addEventListener("click", async () => {
     copyButton.textContent = "Copied!";
   } catch (err) {
     copyButton.textContent = "Copy failed";
-    console.error("[bluenest-bugshot] clipboard copy failed:", err.message);
+    console.error("[chirp] clipboard copy failed:", err.message);
   } finally {
     setTimeout(() => {
       copyButton.textContent = previousLabel;

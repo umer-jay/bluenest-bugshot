@@ -25,7 +25,7 @@ const PRIVACY_POLICY_HTML = `<!doctype html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Bluenest Bugshot — Privacy Policy</title>
+    <title>Chirp — Privacy Policy</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -44,11 +44,11 @@ const PRIVACY_POLICY_HTML = `<!doctype html>
     </style>
   </head>
   <body>
-    <h1>Bluenest Bugshot — Privacy Policy</h1>
+    <h1>Chirp — Privacy Policy</h1>
     <p class="updated">Last updated: November 2026</p>
 
     <p>
-      Bluenest Bugshot is an internal tool for Bluenest's own QA team. It lets a tester select a region
+      Chirp is an internal tool for Bluenest's own QA team. It lets a tester select a region
       of a web page, annotate it, and send it as a card to a Notion database the tester controls. This
       page explains exactly what data the extension touches and where it goes.
     </p>
