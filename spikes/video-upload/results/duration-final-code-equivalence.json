@@ -1,0 +1,16 @@
+{
+  "sourceBytes": 353240,
+  "outputBytes": 353412,
+  "durationMs": 6667.5,
+  "timestampScale": 1000000,
+  "lastTimestampMs": 6616,
+  "codec": "V_VP9",
+  "cues": 2,
+  "clusters": 2,
+  "readBytes": 706480,
+  "peakReadBytes": 65536,
+  "peakWriteBytes": 65536,
+  "metadataLimit": 1048576,
+  "encodedPayloadsCopied": true,
+  "matchesBrowserOutput": true
+}

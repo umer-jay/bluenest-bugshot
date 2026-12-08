@@ -1,0 +1,128 @@
+{
+  "recordedUTC": "2026-12-08T11:32:35.773196+00:00",
+  "baseCommit": "37ee839",
+  "browser": "Chrome/158.0.8127.108",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabCapture",
+    "offscreen"
+  ],
+  "productionChanged": false,
+  "durationMethod": "Browser/offscreen bounded metadata remux with Duration, SeekHead and keyframe Cues; no ffmpeg",
+  "unitTests": {
+    "duration": 5,
+    "relay": 3,
+    "exitCode": 0
+  },
+  "sourceSHA256": {
+    "client.js": "fd357d9262639fea2626baf9182829a165f6b8c54a0058d38470d7a985eea88e",
+    "run-upload.mjs": "443c3937422203d1b910c5a4ed44f1c8ec0c9f6af8a95336a352ec8985d3f03f",
+    "index.html": "180874da8536d1365f0b6641cfea0268b8cc4a771c034629e4bad5683e0c2e46",
+    "webm-duration.before-range-guard.mjs": "0460e1dc4ab5172d44a3f7261ae1c823e119cab12e685f9796e006e92d2f7bab",
+    "run-extension.mjs": "4eb5f7fddffdc510a02ea31fc72d3cd058487e870bf5880ed5329faebe0f8628",
+    "EXTENSION-RESULTS.md": "86bd70273278db2658bbbb9c64e881d480fe05abcf6299fe37ed1e704fc4ccf4",
+    "worker.test.mjs": "c909d7ab200ced6c7bdaa1cd228030c5a29406a16f8dc9145a0c32283c526274",
+    "DURATION-RESULTS.md": "5ef3096d6d6dda75e0184ecc97d512ab30ca244354229d8da95ffadc651311c8",
+    "run-extension.before-observer-session.mjs": "27debabf6de1b16eb7ef84cee598618344f85b3b17f36e985b194aef69b2b041",
+    "webm-duration.test.mjs": "e1044fccef6fd9d34151370e26afe409d9921cc9434fd26155840d7fe909108b",
+    "README.md": "0074ff19149b953dd85314dccba3343e60e9a250436e0becf15d541f6ff1beff",
+    "scene.html": "5dfbb6325ec976fea4a0128ce41c287d785a9fca142d64f0dc4a19109a52ff8d",
+    "webm-duration.mjs": "f346ea5ab8e28cb05af5ab83b7abd4a2ea6d7392f4693147b92274ddf573623a",
+    "build-extension.mjs": "6f0f4ba01953b707499c85e76318b1de38415417fe1e0d9e65e8f40b07e0e526",
+    "mock-notion.mjs": "8ce91474f3820991efe9b26a4b095d889d295e87b66eff77c4d3d4fafcb8398a",
+    "run-extension.before-target-refresh.mjs": "fab4c406d39a46f7da0db1d42c6e9abf6d1df5ce14773671ea4b5c62e2ea283f",
+    "run-recording.mjs": "2e6a17775b3215e8a22f0f53d82015cce3459555bfa44e76fcb1df780a401bbe",
+    "server.mjs": "84c7897469b8dbd01eee31662a78703c7227375d6db69fafdc2acf14786e7475",
+    "PLAN.md": "83154bbefc1eedd759678dcc207908e61bad23f37fc76942210f8ee177c1a313",
+    "EXTENSION-PLAN.md": "de1fd6986621b2c7a59a124acac8585beb0ed1a699eb4d90bcd6d88830ee7e58",
+    "run-notion-playback.mjs": "b0cd7589b317f01b3b3f7e958c282ed2bb001faedf344d234d03067ca28187b6",
+    "client.upload-tested.js": "6d8fcf63308f355ca8f219542de87e887bacaebed678840a1f69fed6112e7d37",
+    "run-playback.mjs": "b6b6a47cc5a45e763024c700cc860de2dfb37266996b050b760e67a8ce2d11e8",
+    "extension/offscreen.before-duration.js": "4846c4883bfe0f3ad42ebb643546d3af4694093cdb7015e01ba3b252e619d613",
+    "extension/offscreen.before-stop-clock.js": "1b496881912f1b30cfe26d5a86142683abbee1295c6acba5916600a1398cd9e4",
+    "extension/control.html": "3feb60fe43cda382f323c7f29cb3939c4286cbbfd488cdc3ba8b7d8e4906bc9c",
+    "extension/offscreen.html": "1b3df4dbc5533e9f3e33e7336017130e00cb47f6a384e773490a896896fbe747",
+    "extension/worker.js": "6af52e52ed59472b8487cf55b509a818f4d3ae00c42a17a966cc86fcfa7a9b25",
+    "extension/worker.before-lifecycle.js": "6efb0921af4a83aa663506d14537c9c2ae5679ba979386ea0bc946cf8419876c",
+    "extension/offscreen.js": "211cccf3ebf028247eaf11675e79612866f688890cb2008363c6d7c388e6dd92",
+    "worker/wrangler.jsonc": "2268d2ecfe563a212eee523d6fb97c5721c8b1672ef581de0ddd2ca4b414bde7",
+    "worker/index.mjs": "12116190a6527b9b2d0f69cea24cfd8dbe1a096a08df14cdea295e3dbf9af4fe"
+  },
+  "builtSHA256": {
+    "control.html": "3feb60fe43cda382f323c7f29cb3939c4286cbbfd488cdc3ba8b7d8e4906bc9c",
+    "manifest.json": "a14f59167fc67f19d4d4a0acf5cfc5beeaf42b116d2e4ddd4d93d654d384f919",
+    "offscreen.html": "1b3df4dbc5533e9f3e33e7336017130e00cb47f6a384e773490a896896fbe747",
+    "offscreen.js": "211cccf3ebf028247eaf11675e79612866f688890cb2008363c6d7c388e6dd92",
+    "webm-duration.mjs": "f346ea5ab8e28cb05af5ab83b7abd4a2ea6d7392f4693147b92274ddf573623a",
+    "worker.js": "6af52e52ed59472b8487cf55b509a818f4d3ae00c42a17a966cc86fcfa7a9b25"
+  },
+  "artifactSHA256": {
+    "duration-browser-playback-initial.json": "8b926ffcd1b98869be3f25970a190f4110515a4b004ce488f971b11fdf01013e",
+    "duration-browser-playback.json": "a67fcc2b88e39db8d49e005d99f4cb6ebc89564a4528ce658bc3311ebd6ad050",
+    "duration-final-code-equivalence.json": "191371978ebcf6b989f148b50464c472179653f08ca614492219ab2a72e5133c",
+    "duration-lifecycle-initial.json": "9ae7476860c900a1193b8619359bd55adbb8dfa19eb8de558a6916416a948b69",
+    "duration-lifecycle.json": "30958bedc75627747119e32530a821ac71cd99112e02898497b86b4a8be40641",
+    "duration-node-probe.json": "4464c9191b4f1523f9a0af9ad3cb7edd59ca2798e123188e769be305d0afd632",
+    "duration-probe-playback.json": "6a950cd5ea783955a7e0fdb5aced44bc1002ee0d058938bbb099de643a4e4824",
+    "duration-source-lifecycle.json": "fa364e39af8ca263b03d52ee5a00f0e97b9682487160c6b5c8079e6554c6c209",
+    "duration-stop-clock-session-failure.json": "4a4dda9e8bacb05e3aa9f027c995585bb26fca7bc049949bf2a6388802e982d6",
+    "notion-hosted-playback-initial.json": "7312fb479178462dd52ac8ad6fe906dacfd869a46dd8973c2b3344ab2d709315",
+    "notion-hosted-playback.json": "8bfd1a15b050a3579ef53f81c33309c598119dba2d484ad533fbf64004eef3c2",
+    "notion-live-upload.json": "bfa849eb6f01f14c1b5830403a07a3c9769c18f8270553a86fb8d107a368c100",
+    "notion-video-integrity-initial.json": "6fe76cc3b405fc7b5672d2b024d336ea22caaab68c1c389f28b1b5dd32a19559",
+    "notion-video-integrity.json": "fb631c836db685bd050b24bd1fdd331f1dcdc0f10f62e673eba861102a2ae9b2"
+  },
+  "media": {
+    "raw.webm": {
+      "bytes": 353240,
+      "sha256": "59db5bdacf5d4d88b1b7159790545b3b9da878b6876e515450773244ded92765"
+    },
+    "fixed.webm": {
+      "bytes": 353412,
+      "sha256": "7bcc9de6e827bcf20097d76fdd58b2b40d305f6d6ea029914d62849aca770a92"
+    },
+    "notion.webm": {
+      "bytes": 353412,
+      "sha256": "7bcc9de6e827bcf20097d76fdd58b2b40d305f6d6ea029914d62849aca770a92"
+    }
+  },
+  "notion": {
+    "status": "uploaded",
+    "uploadId": "430d8c3b-a715-81ff-b42d-00b24b91ab79",
+    "bytes": 353412,
+    "nativeVideoReference": "notion-file-block://430d8c3b-a715-81d0-8824-db7b825d1c04/20f57043-3536-404a-b91d-52c4c5fe49b7?space_id=d6caf3b2-2c7d-453e-a7b3-091050cda9ac&name=chirp-synthetic-repaired-final-2026-12-08.webm",
+    "pageId": "42fd8c3b-a715-8162-8867-c2ca6449e8a8",
+    "route": "Connected Notion single-part file upload; exactly one multipart POST per prepared upload",
+    "routeLimitMiB": 20,
+    "notionEditorControlsAutomated": false,
+    "largeMultipartVerified": false,
+    "signedURLsPersisted": false
+  },
+  "provenance": {
+    "initialProbe": "Pure JS module first tested against newly recorded WebM, no external remux. Historical extension-lifecycle.json restored unchanged; new data uses duration-source-lifecycle.json.",
+    "initialLive": "Initial working repaired clip uploaded/attached/played, then replaced by final stop-clock clip in the same native video block. Initial integrity/playback artifacts retained.",
+    "stopClockCorrection": "Recording duration captured at onstop before awaiting IndexedDB flush, not after storage completion. Earlier variant archived.",
+    "driverSessionFailure": "A stale CDP session occurred during restart follow-up. Result/source retained; driver refreshes the current offscreen target before snapshots. Final run16/16 passed; no universal offscreen lifetime claim.",
+    "finalRun": "Final module and stop-clock offscreen source in actual approved extension; repaired output exported directly from IndexedDB, no ffmpeg.",
+    "finalEquivalence": "Final pure JS module reproduces browser output byte-for-byte on the same raw input and duration.",
+    "virtual200MiB": "Unit test uses generated WebM Void padding and a discarding sink to exercise large offsets and bounded copying; not a real200-MB recording or live multipart upload."
+  },
+  "limits": {
+    "readWriteBytes": 65536,
+    "metadataPayloadBytes": 1048576,
+    "metadataChildren": 10000,
+    "cueCount": 10000,
+    "parsedElements": 1000000,
+    "trackProfile": "One video track, VP8/VP9, SimpleBlock; rejects audio/BlockGroup/multisegment/unsupported metadata",
+    "durationSource": "Monotonic recorder-stop elapsed time, not exact encoded packet-end calculation",
+    "connectedUploadMaxMiB": 20
+  },
+  "remaining": [
+    "Real200-MB authenticated multipart Worker -> Notion upload/attachment/playback, not supported by the connected single-part upload route.",
+    "Notion editor-specific controls were not driven; native video block and signed hosted asset playback/seek verified.",
+    "Audio/microphone, trim/timeline integration, cancellation/error recovery, full restart/update/concurrency and production memory limits remain outside this proof.",
+    "No deployment, new permission, production manifest/key/version, or frozen SPEC change."
+  ],
+  "signedURLsOrUploadHeadersPersisted": false
+}

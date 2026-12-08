@@ -1,0 +1,12 @@
+{
+  "status": "uploaded",
+  "uploadId": "430d8c3b-a715-81ff-b42d-00b24b91ab79",
+  "bytes": 353412,
+  "nativeVideoReference": "notion-file-block://430d8c3b-a715-81d0-8824-db7b825d1c04/20f57043-3536-404a-b91d-52c4c5fe49b7?space_id=d6caf3b2-2c7d-453e-a7b3-091050cda9ac&name=chirp-synthetic-repaired-final-2026-12-08.webm",
+  "pageId": "42fd8c3b-a715-8162-8867-c2ca6449e8a8",
+  "route": "Connected Notion single-part file upload; exactly one multipart POST per prepared upload",
+  "routeLimitMiB": 20,
+  "notionEditorControlsAutomated": false,
+  "largeMultipartVerified": false,
+  "signedURLsPersisted": false
+}

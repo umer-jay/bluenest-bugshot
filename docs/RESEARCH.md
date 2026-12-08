@@ -7,6 +7,16 @@ research as a new dated section; don't rewrite old findings, mark them outdated 
 
 ---
 
+## R20: Bounded browser WebM repair and small live Notion clip (2026-12-08)
+
+Pure JS remux writes duration/SeekHead/keyframe Cues, copies encoded clusters in 64-KiB ranges and
+writes repaired chunks to offscreen IndexedDB. Stop timing precedes storage flush. Final extension
+16/16 and 8 focused tests pass, including virtual 200-MiB bounded-offset/copy control. A real 353,412-
+byte Notion native video block round-trips exact hash and hosted asset plays/seeks without ffmpeg.
+Notion editor controls not automated; connected single-part upload limit 20 MiB leaves the full
+200-MB authenticated Worker→Notion multipart requirement open. No new production/grant/SPEC change.
+[Implementation, retained failures, sources and evidence](../spikes/video-upload/DURATION-RESULTS.md).
+
 ## R19: Approved real offscreen recorder lifecycle (2026-12-08)
 
 User explicitly approved research-only tabCapture/offscreen. Distinct disposable extension and

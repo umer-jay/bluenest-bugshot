@@ -40,7 +40,8 @@ Other docs at the repo root:
 - `plan.md`: the original MVP build plan. It's the historical starting scope, not the current ceiling.
 - `README.md`: install and usage for teammates.
 - `worker/README.md`: Cloudflare Worker setup.
-- [spikes/video-upload/EXTENSION-RESULTS.md](../spikes/video-upload/EXTENSION-RESULTS.md): approved real extension recording/lifecycle evidence and remaining gates;
+- [spikes/video-upload/DURATION-RESULTS.md](../spikes/video-upload/DURATION-RESULTS.md): browser duration repair, real Notion clip proof and remaining large-upload gate;
+  [spikes/video-upload/EXTENSION-RESULTS.md](../spikes/video-upload/EXTENSION-RESULTS.md): approved real extension recording/lifecycle evidence and remaining gates;
   [spikes/video-upload/README.md](../spikes/video-upload/README.md): local recording/multipart feasibility, evidence and permission boundary;
 - [spikes/capture/REDESIGN-RESULTS.md](../spikes/capture/REDESIGN-RESULTS.md): implemented measurement redesign, fixed run and Inconclusive decision;
   [spikes/capture/MEASUREMENT-REVIEW.md](../spikes/capture/MEASUREMENT-REVIEW.md): latest metric review, stronger control and proposed acceptance protocol;

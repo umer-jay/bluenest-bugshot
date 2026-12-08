@@ -1,0 +1,251 @@
+{
+  "complete": false,
+  "browser": "Chrome/158.0.8127.108",
+  "approval": "User explicitly approved research-only tabCapture/offscreen on2026-12-08; production unchanged",
+  "checks": [
+    {
+      "name": "distinct_research_extension_identity",
+      "passed": true
+    },
+    {
+      "name": "only_approved_permission_set",
+      "passed": true
+    },
+    {
+      "name": "no_offscreen_recording_before_action",
+      "passed": true
+    },
+    {
+      "name": "real_tab_capture_offscreen_recording",
+      "passed": true
+    },
+    {
+      "name": "worker_stays_stopped_while_recording",
+      "passed": true
+    },
+    {
+      "name": "offscreen_chunks_increase_without_worker",
+      "passed": true
+    },
+    {
+      "name": "recording_continues_after_navigation",
+      "passed": true
+    },
+    {
+      "name": "replacement_worker_restores_session_and_stops",
+      "passed": true
+    },
+    {
+      "name": "stop_ends_tracks_and_drains_chunks",
+      "passed": true
+    },
+    {
+      "name": "stopped_draft_summary_persisted",
+      "passed": true
+    },
+    {
+      "name": "chunked_export_matches_recording",
+      "passed": true
+    },
+    {
+      "name": "browser_metadata_repair_completed",
+      "passed": true
+    },
+    {
+      "name": "repaired_export_size_matches",
+      "passed": true
+    },
+    {
+      "name": "uninstall_removes_offscreen_owner",
+      "passed": true
+    }
+  ],
+  "runs": [],
+  "workerErrors": [],
+  "consoleErrors": [],
+  "exceptions": [],
+  "extensionId": "dnhbdndobnaodncdjfpankigmfedojci",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabCapture",
+    "offscreen"
+  ],
+  "hostPermissions": [],
+  "beforeTermination": {
+    "chunks": 2,
+    "chunkSizes": [
+      48611,
+      42965
+    ],
+    "bytes": 91576,
+    "queuedBytes": 0,
+    "peakQueuedBytes": 48611,
+    "status": "recording",
+    "started": 1796729196949,
+    "recorderState": "recording",
+    "tracks": [
+      {
+        "kind": "video",
+        "readyState": "live",
+        "muted": false
+      }
+    ]
+  },
+  "bootBefore": "5f267b0d-91d4-4492-8dc6-850051a69cbe",
+  "whileStopped": {
+    "chunks": 5,
+    "chunkSizes": [
+      48611,
+      42965,
+      20707,
+      18742,
+      17306
+    ],
+    "bytes": 148331,
+    "queuedBytes": 0,
+    "peakQueuedBytes": 48611,
+    "status": "recording",
+    "started": 1796729196949,
+    "recorderState": "recording",
+    "tracks": [
+      {
+        "kind": "video",
+        "readyState": "live",
+        "muted": false
+      }
+    ]
+  },
+  "afterNavigation": {
+    "chunks": 12,
+    "chunkSizes": [
+      48611,
+      42965,
+      20707,
+      18742,
+      17306,
+      36293,
+      37873,
+      34253,
+      17482,
+      13755,
+      14294,
+      14420
+    ],
+    "bytes": 316701,
+    "queuedBytes": 0,
+    "peakQueuedBytes": 48611,
+    "status": "recording",
+    "started": 1796729196949,
+    "recorderState": "recording",
+    "tracks": [
+      {
+        "kind": "video",
+        "readyState": "live",
+        "muted": false
+      }
+    ]
+  },
+  "stopped": {
+    "chunks": 13,
+    "chunkSizes": [
+      48611,
+      42965,
+      20707,
+      18742,
+      17306,
+      36293,
+      37873,
+      34253,
+      17482,
+      13755,
+      14294,
+      14420,
+      12638
+    ],
+    "bytes": 329339,
+    "queuedBytes": 0,
+    "peakQueuedBytes": 48611,
+    "status": "stopped",
+    "started": 1796729196949,
+    "durationMs": 6756.299999998882,
+    "repair": {
+      "sourceBytes": 329339,
+      "outputBytes": 329511,
+      "durationMs": 6756.299999998882,
+      "timestampScale": 1000000,
+      "lastTimestampMs": 6582,
+      "codec": "V_VP9",
+      "cues": 2,
+      "clusters": 2,
+      "readBytes": 658678,
+      "peakReadBytes": 65536,
+      "peakWriteBytes": 65536,
+      "metadataLimit": 1048576,
+      "encodedPayloadsCopied": true,
+      "chunks": 9,
+      "complete": true
+    },
+    "recorderState": "inactive",
+    "tracks": [
+      {
+        "kind": "video",
+        "readyState": "ended",
+        "muted": false
+      }
+    ]
+  },
+  "bootAfter": "2caa7406-f620-4cbd-b8a5-3252d9eaf46c",
+  "persisted": {
+    "chunks": 13,
+    "chunkSizes": [
+      48611,
+      42965,
+      20707,
+      18742,
+      17306,
+      36293,
+      37873,
+      34253,
+      17482,
+      13755,
+      14294,
+      14420,
+      12638
+    ],
+    "bytes": 329339,
+    "queuedBytes": 0,
+    "peakQueuedBytes": 48611,
+    "status": "stopped",
+    "started": 1796729196949,
+    "durationMs": 6756.299999998882,
+    "repair": {
+      "sourceBytes": 329339,
+      "outputBytes": 329511,
+      "durationMs": 6756.299999998882,
+      "timestampScale": 1000000,
+      "lastTimestampMs": 6582,
+      "codec": "V_VP9",
+      "cues": 2,
+      "clusters": 2,
+      "readBytes": 658678,
+      "peakReadBytes": 65536,
+      "peakWriteBytes": 65536,
+      "metadataLimit": 1048576,
+      "encodedPayloadsCopied": true,
+      "chunks": 9,
+      "complete": true
+    }
+  },
+  "export": {
+    "bytes": 329339,
+    "maxChunk": 48611
+  },
+  "repairedExport": {
+    "bytes": 329511
+  },
+  "error": {
+    "name": "Error",
+    "message": "{\"code\":-32001,\"message\":\"Session with given id not found.\"}"
+  }
+}

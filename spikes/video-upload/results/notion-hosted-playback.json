@@ -1,0 +1,29 @@
+{
+  "complete": true,
+  "source": "Notion signed hosted asset for persisted native video block; URL deliberately not exported",
+  "notionEditorControlsAutomated": false,
+  "metadata": {
+    "finite": true,
+    "duration": 6.6675,
+    "width": 2940,
+    "height": 1912
+  },
+  "seeks": [
+    {
+      "requested": 1,
+      "actual": 1,
+      "readyState": 4,
+      "seekable": true
+    },
+    {
+      "requested": 5,
+      "actual": 5,
+      "readyState": 4,
+      "seekable": true
+    }
+  ],
+  "playback": {
+    "advancedSeconds": 0.6010999999999997,
+    "decodedFrames": 108
+  }
+}

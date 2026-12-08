@@ -3,6 +3,23 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-08: browser-only duration repair and live Notion clip verified
+
+- Existing checkpoint 37ee839 was clean. Added bounded WebM metadata remux and IndexedDB repaired
+  output: duration/seek indexes, raw-draft retention on failure, stop-clock before spool flush.
+- Five duration tests and three relay tests pass; final real extension 16/16 and browser playback
+  verify repaired file without ffmpeg. Large virtual fixture tests offsets/copy bounds, not real
+  large-video acceptance. Preserved initial repair proof and transient CDP session failure; driver
+  now refreshes its offscreen target. No uniform lifetime/recovery claim.
+- Real connected Notion small-video upload and native attachment pass; hosted asset seeks/plays,
+  downloaded bytes match SHA256. Final clip 353,412 bytes/6.6675 seconds. Replaced initial test clip
+  in the same video block; no extra page/database. Signed URL/headers never enter git/log artifacts.
+- Full200-MB authenticated Worker→Notion multipart remains open: connected upload helper capped at
+  20 MiB single-part. Prior local binary fake-upstream proof is not substituted. No production
+  permission/deploy/key/version/SPEC change. Continue requested local commits; no push/main change.
+- Owned browser/server/build/profile/media/signed-URL config cleaned up. Docs/Notion updated.
+  Next: direct authenticated multipart test route and full recording upload/playback verification.
+
 ## 2026-12-08: approved tabCapture/offscreen recording verified
 
 - Applied explicit research-only permission approval in a distinct disposable extension/profile.

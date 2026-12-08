@@ -1,0 +1,290 @@
+{
+  "complete": true,
+  "browser": "Chrome/158.0.8127.108",
+  "approval": "User explicitly approved research-only tabCapture/offscreen on2026-12-08; production unchanged",
+  "checks": [
+    {
+      "name": "distinct_research_extension_identity",
+      "passed": true
+    },
+    {
+      "name": "only_approved_permission_set",
+      "passed": true
+    },
+    {
+      "name": "no_offscreen_recording_before_action",
+      "passed": true
+    },
+    {
+      "name": "real_tab_capture_offscreen_recording",
+      "passed": true
+    },
+    {
+      "name": "worker_stays_stopped_while_recording",
+      "passed": true
+    },
+    {
+      "name": "offscreen_chunks_increase_without_worker",
+      "passed": true
+    },
+    {
+      "name": "recording_continues_after_navigation",
+      "passed": true
+    },
+    {
+      "name": "replacement_worker_restores_session_and_stops",
+      "passed": true
+    },
+    {
+      "name": "stop_ends_tracks_and_drains_chunks",
+      "passed": true
+    },
+    {
+      "name": "stopped_draft_summary_persisted",
+      "passed": true
+    },
+    {
+      "name": "chunked_export_matches_recording",
+      "passed": true
+    },
+    {
+      "name": "browser_metadata_repair_completed",
+      "passed": true
+    },
+    {
+      "name": "repaired_export_size_matches",
+      "passed": true
+    },
+    {
+      "name": "stop_then_new_recording_works",
+      "passed": true
+    },
+    {
+      "name": "worker_errors_and_final_console_clean",
+      "passed": true
+    },
+    {
+      "name": "uninstall_removes_offscreen_owner",
+      "passed": true
+    }
+  ],
+  "runs": [
+    {
+      "secondRecording": {
+        "chunks": 3,
+        "chunkSizes": [
+          46474,
+          31042,
+          11297
+        ],
+        "bytes": 88813,
+        "queuedBytes": 0,
+        "peakQueuedBytes": 46474,
+        "status": "stopped",
+        "started": 1796728906231,
+        "durationMs": 1065.0999999996275,
+        "repair": {
+          "sourceBytes": 88813,
+          "outputBytes": 88941,
+          "durationMs": 1065.0999999996275,
+          "timestampScale": 1000000,
+          "lastTimestampMs": 1033,
+          "codec": "V_VP9",
+          "cues": 1,
+          "clusters": 1,
+          "readBytes": 177626,
+          "peakReadBytes": 65536,
+          "peakWriteBytes": 65536,
+          "metadataLimit": 1048576,
+          "encodedPayloadsCopied": true,
+          "chunks": 5,
+          "complete": true
+        },
+        "workerBootId": "b75d696b-78d4-4a7b-a12f-eeadfd80ec99"
+      }
+    }
+  ],
+  "workerErrors": [],
+  "consoleErrors": [],
+  "exceptions": [],
+  "extensionId": "dnhbdndobnaodncdjfpankigmfedojci",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabCapture",
+    "offscreen"
+  ],
+  "hostPermissions": [],
+  "beforeTermination": {
+    "chunks": 2,
+    "chunkSizes": [
+      29451,
+      45663
+    ],
+    "bytes": 75114,
+    "queuedBytes": 0,
+    "peakQueuedBytes": 45663,
+    "status": "recording",
+    "started": 1796728899472,
+    "recorderState": "recording",
+    "tracks": [
+      {
+        "kind": "video",
+        "readyState": "live",
+        "muted": false
+      }
+    ]
+  },
+  "bootBefore": "54f44afc-ca89-4e3f-a8c1-e7ad1f4d5594",
+  "whileStopped": {
+    "chunks": 5,
+    "chunkSizes": [
+      29451,
+      45663,
+      36762,
+      17735,
+      17065
+    ],
+    "bytes": 146676,
+    "queuedBytes": 0,
+    "peakQueuedBytes": 45663,
+    "status": "recording",
+    "started": 1796728899472,
+    "recorderState": "recording",
+    "tracks": [
+      {
+        "kind": "video",
+        "readyState": "live",
+        "muted": false
+      }
+    ]
+  },
+  "afterNavigation": {
+    "chunks": 12,
+    "chunkSizes": [
+      29451,
+      45663,
+      36762,
+      17735,
+      17065,
+      37041,
+      37128,
+      35838,
+      16531,
+      17156,
+      14725,
+      17660
+    ],
+    "bytes": 322755,
+    "queuedBytes": 0,
+    "peakQueuedBytes": 45663,
+    "status": "recording",
+    "started": 1796728899472,
+    "recorderState": "recording",
+    "tracks": [
+      {
+        "kind": "video",
+        "readyState": "live",
+        "muted": false
+      }
+    ]
+  },
+  "stopped": {
+    "chunks": 13,
+    "chunkSizes": [
+      29451,
+      45663,
+      36762,
+      17735,
+      17065,
+      37041,
+      37128,
+      35838,
+      16531,
+      17156,
+      14725,
+      17660,
+      13862
+    ],
+    "bytes": 336617,
+    "queuedBytes": 0,
+    "peakQueuedBytes": 45663,
+    "status": "stopped",
+    "started": 1796728899472,
+    "durationMs": 6639.299999998882,
+    "repair": {
+      "sourceBytes": 336617,
+      "outputBytes": 336789,
+      "durationMs": 6639.299999998882,
+      "timestampScale": 1000000,
+      "lastTimestampMs": 6581,
+      "codec": "V_VP9",
+      "cues": 2,
+      "clusters": 2,
+      "readBytes": 673234,
+      "peakReadBytes": 65536,
+      "peakWriteBytes": 65536,
+      "metadataLimit": 1048576,
+      "encodedPayloadsCopied": true,
+      "chunks": 9,
+      "complete": true
+    },
+    "recorderState": "inactive",
+    "tracks": [
+      {
+        "kind": "video",
+        "readyState": "ended",
+        "muted": false
+      }
+    ]
+  },
+  "bootAfter": "b75d696b-78d4-4a7b-a12f-eeadfd80ec99",
+  "persisted": {
+    "chunks": 13,
+    "chunkSizes": [
+      29451,
+      45663,
+      36762,
+      17735,
+      17065,
+      37041,
+      37128,
+      35838,
+      16531,
+      17156,
+      14725,
+      17660,
+      13862
+    ],
+    "bytes": 336617,
+    "queuedBytes": 0,
+    "peakQueuedBytes": 45663,
+    "status": "stopped",
+    "started": 1796728899472,
+    "durationMs": 6639.299999998882,
+    "repair": {
+      "sourceBytes": 336617,
+      "outputBytes": 336789,
+      "durationMs": 6639.299999998882,
+      "timestampScale": 1000000,
+      "lastTimestampMs": 6581,
+      "codec": "V_VP9",
+      "cues": 2,
+      "clusters": 2,
+      "readBytes": 673234,
+      "peakReadBytes": 65536,
+      "peakWriteBytes": 65536,
+      "metadataLimit": 1048576,
+      "encodedPayloadsCopied": true,
+      "chunks": 9,
+      "complete": true
+    }
+  },
+  "export": {
+    "bytes": 336617,
+    "maxChunk": 45663
+  },
+  "repairedExport": {
+    "bytes": 336789
+  }
+}

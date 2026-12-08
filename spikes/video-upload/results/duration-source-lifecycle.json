@@ -1,0 +1,168 @@
+{
+  "complete": true,
+  "browser": "Chrome/158.0.8127.108",
+  "approval": "User explicitly approved research-only tabCapture/offscreen on2026-12-08; production unchanged",
+  "checks": [
+    {
+      "name": "distinct_research_extension_identity",
+      "passed": true
+    },
+    {
+      "name": "only_approved_permission_set",
+      "passed": true
+    },
+    {
+      "name": "no_offscreen_recording_before_action",
+      "passed": true
+    },
+    {
+      "name": "real_tab_capture_offscreen_recording",
+      "passed": true
+    },
+    {
+      "name": "worker_stays_stopped_while_recording",
+      "passed": true
+    },
+    {
+      "name": "offscreen_chunks_increase_without_worker",
+      "passed": true
+    },
+    {
+      "name": "recording_continues_after_navigation",
+      "passed": true
+    },
+    {
+      "name": "replacement_worker_restores_session_and_stops",
+      "passed": true
+    },
+    {
+      "name": "stop_ends_tracks_and_drains_chunks",
+      "passed": true
+    },
+    {
+      "name": "stopped_draft_summary_persisted",
+      "passed": true
+    },
+    {
+      "name": "chunked_export_matches_recording",
+      "passed": true
+    },
+    {
+      "name": "stop_then_new_recording_works",
+      "passed": true
+    },
+    {
+      "name": "worker_errors_and_final_console_clean",
+      "passed": true
+    },
+    {
+      "name": "uninstall_removes_offscreen_owner",
+      "passed": true
+    }
+  ],
+  "runs": [
+    {
+      "secondRecording": {
+        "chunks": 3,
+        "bytes": 85751,
+        "queuedBytes": 0,
+        "peakQueuedBytes": 46640,
+        "status": "stopped",
+        "started": 1796728686703,
+        "durationMs": 1035,
+        "workerBootId": "d5720328-6551-4d37-bf8c-9e77343c5c10"
+      }
+    }
+  ],
+  "workerErrors": [],
+  "consoleErrors": [],
+  "exceptions": [],
+  "extensionId": "dnhbdndobnaodncdjfpankigmfedojci",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabCapture",
+    "offscreen"
+  ],
+  "hostPermissions": [],
+  "beforeTermination": {
+    "chunks": 2,
+    "bytes": 87673,
+    "queuedBytes": 0,
+    "peakQueuedBytes": 49222,
+    "status": "recording",
+    "started": 1796728679900,
+    "recorderState": "recording",
+    "tracks": [
+      {
+        "kind": "video",
+        "readyState": "live",
+        "muted": false
+      }
+    ]
+  },
+  "bootBefore": "e1286f4c-84e0-464e-a883-eed9767216dd",
+  "whileStopped": {
+    "chunks": 5,
+    "bytes": 144210,
+    "queuedBytes": 0,
+    "peakQueuedBytes": 49222,
+    "status": "recording",
+    "started": 1796728679900,
+    "recorderState": "recording",
+    "tracks": [
+      {
+        "kind": "video",
+        "readyState": "live",
+        "muted": false
+      }
+    ]
+  },
+  "afterNavigation": {
+    "chunks": 12,
+    "bytes": 317954,
+    "queuedBytes": 0,
+    "peakQueuedBytes": 49222,
+    "status": "recording",
+    "started": 1796728679900,
+    "recorderState": "recording",
+    "tracks": [
+      {
+        "kind": "video",
+        "readyState": "live",
+        "muted": false
+      }
+    ]
+  },
+  "stopped": {
+    "chunks": 14,
+    "bytes": 334261,
+    "queuedBytes": 0,
+    "peakQueuedBytes": 49222,
+    "status": "stopped",
+    "started": 1796728679900,
+    "durationMs": 6710,
+    "recorderState": "inactive",
+    "tracks": [
+      {
+        "kind": "video",
+        "readyState": "ended",
+        "muted": false
+      }
+    ]
+  },
+  "bootAfter": "d5720328-6551-4d37-bf8c-9e77343c5c10",
+  "persisted": {
+    "chunks": 14,
+    "bytes": 334261,
+    "queuedBytes": 0,
+    "peakQueuedBytes": 49222,
+    "status": "stopped",
+    "started": 1796728679900,
+    "durationMs": 6710
+  },
+  "export": {
+    "bytes": 334261,
+    "maxChunk": 49222
+  }
+}

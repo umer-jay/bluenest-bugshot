@@ -1,5 +1,11 @@
 # Video and multipart-upload local spike
 
+**Current:** [DURATION-RESULTS.md](DURATION-RESULTS.md) verifies browser duration/cue repair without
+ffmpeg and a small real Notion upload/native attachment/hosted playback. Final extension 16/16 and
+8 focused tests pass. Remaining: real 200-MB authenticated Worker→Notion multipart verification.
+The local-only and earlier permission statements below preserve prior phases.
+
+
 **Latest follow-up:** [EXTENSION-RESULTS.md](EXTENSION-RESULTS.md) verifies the explicitly approved
 research tabCapture/offscreen path with 14/14 lifecycle checks and local remux/playback. The report
 below preserves the earlier Web API/local-upload phase and its then-pending permission boundary.

@@ -1,0 +1,37 @@
+{
+  "complete": true,
+  "raw": {
+    "finiteDuration": false,
+    "duration": null
+  },
+  "fixed": {
+    "finiteDuration": true,
+    "duration": 6.639299,
+    "width": 2940,
+    "height": 1912
+  },
+  "frames": [
+    {
+      "requestedTime": 1,
+      "actualTime": 1,
+      "seekable": true,
+      "pixel": [
+        56,
+        39,
+        93,
+        255
+      ]
+    },
+    {
+      "requestedTime": 5,
+      "actualTime": 5,
+      "seekable": true,
+      "pixel": [
+        36,
+        75,
+        73,
+        255
+      ]
+    }
+  ]
+}
