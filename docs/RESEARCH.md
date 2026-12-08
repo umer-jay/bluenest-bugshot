@@ -7,6 +7,16 @@ research as a new dated section; don't rewrite old findings, mark them outdated 
 
 ---
 
+## R19: Approved real offscreen recorder lifecycle (2026-12-08)
+
+User explicitly approved research-only tabCapture/offscreen. Distinct disposable extension and
+owned synthetic tab pass 14/14 assertions: offscreen chunks continue during measured worker-stop
+interval, source navigation succeeds, replacement worker reads session state and stops tracks,
+draft persists, another recording works, console/errors clean, uninstall removes owner. Exported
+video seeks after disk remux with verified scene change. No production permission/SPEC/deployment
+change. [Evidence, source hashes, adverse driver setup and limits](../spikes/video-upload/EXTENSION-RESULTS.md).
+Live Notion and browser/Worker duration repair remain unverified; overall spike stays open.
+
 ## R18: Local video and streamed multipart feasibility (2026-12-08)
 
 Owned synthetic Web API recording survives source navigation. Raw WebM lacks duration; ffmpeg remux

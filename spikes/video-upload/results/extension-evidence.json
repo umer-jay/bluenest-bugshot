@@ -1,0 +1,301 @@
+{
+  "metadata": {
+    "recordedUTC": "2026-12-08T11:12:01.352761+00:00",
+    "baseCommit": "861f880",
+    "approval": "Explicit user response: Approve research-only permissions; tabCapture and offscreen only in disposable research extension.",
+    "permissions": [
+      "activeTab",
+      "storage",
+      "tabCapture",
+      "offscreen"
+    ],
+    "hostPermissions": [],
+    "researchExtensionId": "dnhbdndobnaodncdjfpankigmfedojci",
+    "browser": "Chrome/158.0.8127.108",
+    "sourceSHA256": {
+      "build-extension.mjs": "c41a0020085693f3944bd81a1388ee95e9baad9f236b9a0aa6193b5b310edfc7",
+      "run-extension.mjs": "14d0d8ac46c6387935ce49d7afd7cd64eb6ddee4044389b236341d1785a06b93",
+      "run-extension.before-observer-session.mjs": "27debabf6de1b16eb7ef84cee598618344f85b3b17f36e985b194aef69b2b041",
+      "run-playback.mjs": "b6b6a47cc5a45e763024c700cc860de2dfb37266996b050b760e67a8ce2d11e8",
+      "extension/worker.js": "6af52e52ed59472b8487cf55b509a818f4d3ae00c42a17a966cc86fcfa7a9b25",
+      "extension/worker.before-lifecycle.js": "6efb0921af4a83aa663506d14537c9c2ae5679ba979386ea0bc946cf8419876c",
+      "extension/offscreen.js": "4846c4883bfe0f3ad42ebb643546d3af4694093cdb7015e01ba3b252e619d613",
+      "extension/offscreen.html": "1b3df4dbc5533e9f3e33e7336017130e00cb47f6a384e773490a896896fbe747",
+      "extension/control.html": "3feb60fe43cda382f323c7f29cb3939c4286cbbfd488cdc3ba8b7d8e4906bc9c",
+      "server.mjs": "84c7897469b8dbd01eee31662a78703c7227375d6db69fafdc2acf14786e7475"
+    },
+    "builtSHA256": {
+      "control.html": "3feb60fe43cda382f323c7f29cb3939c4286cbbfd488cdc3ba8b7d8e4906bc9c",
+      "manifest.json": "a14f59167fc67f19d4d4a0acf5cfc5beeaf42b116d2e4ddd4d93d654d384f919",
+      "offscreen.html": "1b3df4dbc5533e9f3e33e7336017130e00cb47f6a384e773490a896896fbe747",
+      "offscreen.js": "4846c4883bfe0f3ad42ebb643546d3af4694093cdb7015e01ba3b252e619d613",
+      "worker.js": "6af52e52ed59472b8487cf55b509a818f4d3ae00c42a17a966cc86fcfa7a9b25"
+    },
+    "artifactSHA256": {
+      "extension-before-observer-session.json": "a9675859cefed8b34e53811e374a34442e4815269840fb6f2c4cba6af9cd1908",
+      "extension-lifecycle.json": "42228ce7d0c45b031941f82a10c7727c83b4d68e223ae969309494606797ef85",
+      "extension-playback.json": "ac38689c3ed1b4377b0094890a2701ee559395857930c4f672c44e9b30140d12"
+    },
+    "media": {
+      "raw.webm": {
+        "bytes": 350375,
+        "sha256": "f5a1db8fd06fffe93431908c096cedb373baeb4a18c0ece34f89048766fb3c03"
+      },
+      "fixed.webm": {
+        "bytes": 350740,
+        "sha256": "1ea8aa4a25f56fffb930ab1a074b1fc5143d2cd51b5b75e41c72d9ff7c6ae055"
+      }
+    },
+    "provenance": {
+      "firstAttempt": "Browser-target ServiceWorker.enable unavailable; no recording assertions reached. Preserved source and result.",
+      "finalLifecycle": "Control-page ServiceWorker domain; worker inspector attached only after death/navigation/stop checks. Offscreen inspector attached throughout observation.14/14 passes.",
+      "playback": "First exported recording from final extension run, remuxed on local disk. Distinct output file avoids overwriting old Web API evidence."
+    },
+    "limitations": [
+      "No production grant, version/key change, deployment or push.",
+      "Offscreen debugger attached; idle owner reused after stop then uninstalled.",
+      "No full browser restart/update/offscreen crash, concurrent actions or overflow recovery coverage.",
+      "No microphone, trim, timeline integration, live Notion or browser/Worker remux solution."
+    ]
+  },
+  "lifecycle": {
+    "complete": true,
+    "browser": "Chrome/158.0.8127.108",
+    "approval": "User explicitly approved research-only tabCapture/offscreen on2026-12-08; production unchanged",
+    "checks": [
+      {
+        "name": "distinct_research_extension_identity",
+        "passed": true
+      },
+      {
+        "name": "only_approved_permission_set",
+        "passed": true
+      },
+      {
+        "name": "no_offscreen_recording_before_action",
+        "passed": true
+      },
+      {
+        "name": "real_tab_capture_offscreen_recording",
+        "passed": true
+      },
+      {
+        "name": "worker_stays_stopped_while_recording",
+        "passed": true
+      },
+      {
+        "name": "offscreen_chunks_increase_without_worker",
+        "passed": true
+      },
+      {
+        "name": "recording_continues_after_navigation",
+        "passed": true
+      },
+      {
+        "name": "replacement_worker_restores_session_and_stops",
+        "passed": true
+      },
+      {
+        "name": "stop_ends_tracks_and_drains_chunks",
+        "passed": true
+      },
+      {
+        "name": "stopped_draft_summary_persisted",
+        "passed": true
+      },
+      {
+        "name": "chunked_export_matches_recording",
+        "passed": true
+      },
+      {
+        "name": "stop_then_new_recording_works",
+        "passed": true
+      },
+      {
+        "name": "worker_errors_and_final_console_clean",
+        "passed": true
+      },
+      {
+        "name": "uninstall_removes_offscreen_owner",
+        "passed": true
+      }
+    ],
+    "runs": [
+      {
+        "secondRecording": {
+          "chunks": 3,
+          "bytes": 87885,
+          "queuedBytes": 0,
+          "peakQueuedBytes": 46906,
+          "status": "stopped",
+          "started": 1796728168478,
+          "durationMs": 1010,
+          "workerBootId": "050bb1a6-a136-477c-83d7-57359ef23e91"
+        }
+      }
+    ],
+    "workerErrors": [],
+    "consoleErrors": [],
+    "exceptions": [],
+    "extensionId": "dnhbdndobnaodncdjfpankigmfedojci",
+    "permissions": [
+      "activeTab",
+      "storage",
+      "tabCapture",
+      "offscreen"
+    ],
+    "hostPermissions": [],
+    "beforeTermination": {
+      "chunks": 2,
+      "bytes": 76812,
+      "queuedBytes": 0,
+      "peakQueuedBytes": 42196,
+      "status": "recording",
+      "started": 1796728161684,
+      "recorderState": "recording",
+      "tracks": [
+        {
+          "kind": "video",
+          "readyState": "live",
+          "muted": false
+        }
+      ]
+    },
+    "bootBefore": "eccf4eb2-4d8f-46af-b4c2-55f589456d98",
+    "whileStopped": {
+      "chunks": 5,
+      "bytes": 144771,
+      "queuedBytes": 0,
+      "peakQueuedBytes": 42196,
+      "status": "recording",
+      "started": 1796728161684,
+      "recorderState": "recording",
+      "tracks": [
+        {
+          "kind": "video",
+          "readyState": "live",
+          "muted": false
+        }
+      ]
+    },
+    "afterNavigation": {
+      "chunks": 12,
+      "bytes": 312083,
+      "queuedBytes": 0,
+      "peakQueuedBytes": 48619,
+      "status": "recording",
+      "started": 1796728161684,
+      "recorderState": "recording",
+      "tracks": [
+        {
+          "kind": "video",
+          "readyState": "live",
+          "muted": false
+        }
+      ]
+    },
+    "stopped": {
+      "chunks": 13,
+      "bytes": 350375,
+      "queuedBytes": 0,
+      "peakQueuedBytes": 48619,
+      "status": "stopped",
+      "started": 1796728161684,
+      "durationMs": 6674,
+      "recorderState": "inactive",
+      "tracks": [
+        {
+          "kind": "video",
+          "readyState": "ended",
+          "muted": false
+        }
+      ]
+    },
+    "bootAfter": "050bb1a6-a136-477c-83d7-57359ef23e91",
+    "persisted": {
+      "chunks": 13,
+      "bytes": 350375,
+      "queuedBytes": 0,
+      "peakQueuedBytes": 48619,
+      "status": "stopped",
+      "started": 1796728161684,
+      "durationMs": 6674
+    },
+    "export": {
+      "bytes": 350375,
+      "maxChunk": 48619
+    }
+  },
+  "playback": {
+    "complete": true,
+    "raw": {
+      "finiteDuration": false,
+      "duration": null
+    },
+    "fixed": {
+      "finiteDuration": true,
+      "duration": 6.654,
+      "width": 2940,
+      "height": 1912
+    },
+    "frames": [
+      {
+        "requestedTime": 1,
+        "actualTime": 1,
+        "seekable": true,
+        "pixel": [
+          56,
+          39,
+          93,
+          255
+        ]
+      },
+      {
+        "requestedTime": 5,
+        "actualTime": 5,
+        "seekable": true,
+        "pixel": [
+          36,
+          75,
+          73,
+          255
+        ]
+      }
+    ]
+  },
+  "initialSetup": {
+    "complete": false,
+    "browser": "Chrome/158.0.8127.108",
+    "approval": "User explicitly approved research-only tabCapture/offscreen on2026-12-08; production unchanged",
+    "checks": [
+      {
+        "name": "distinct_research_extension_identity",
+        "passed": true
+      },
+      {
+        "name": "only_approved_permission_set",
+        "passed": true
+      },
+      {
+        "name": "uninstall_removes_offscreen_owner",
+        "passed": true
+      }
+    ],
+    "runs": [],
+    "workerErrors": [],
+    "consoleErrors": [],
+    "exceptions": [],
+    "extensionId": "dnhbdndobnaodncdjfpankigmfedojci",
+    "permissions": [
+      "activeTab",
+      "storage",
+      "tabCapture",
+      "offscreen"
+    ],
+    "hostPermissions": [],
+    "error": {
+      "name": "Error",
+      "message": "{\"code\":-32601,\"message\":\"'ServiceWorker.enable' wasn't found\"}"
+    }
+  }
+}

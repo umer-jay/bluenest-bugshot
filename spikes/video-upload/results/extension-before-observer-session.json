@@ -1,0 +1,35 @@
+{
+  "complete": false,
+  "browser": "Chrome/158.0.8127.108",
+  "approval": "User explicitly approved research-only tabCapture/offscreen on2026-12-08; production unchanged",
+  "checks": [
+    {
+      "name": "distinct_research_extension_identity",
+      "passed": true
+    },
+    {
+      "name": "only_approved_permission_set",
+      "passed": true
+    },
+    {
+      "name": "uninstall_removes_offscreen_owner",
+      "passed": true
+    }
+  ],
+  "runs": [],
+  "workerErrors": [],
+  "consoleErrors": [],
+  "exceptions": [],
+  "extensionId": "dnhbdndobnaodncdjfpankigmfedojci",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabCapture",
+    "offscreen"
+  ],
+  "hostPermissions": [],
+  "error": {
+    "name": "Error",
+    "message": "{\"code\":-32601,\"message\":\"'ServiceWorker.enable' wasn't found\"}"
+  }
+}

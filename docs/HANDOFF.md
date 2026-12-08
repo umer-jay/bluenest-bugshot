@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-08 by Codex (capture work committed; video local feasibility verified, permission step pending)_
+_Last updated: 2026-12-08 by Codex (approved tabCapture/offscreen lifecycle verified)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -33,8 +33,9 @@ belongs in [DEVLOG.md](DEVLOG.md).
 - **Video/upload local phase:** owned Web API recording survives source navigation; duration/seeking
   verified after local ffmpeg remux. 200-MiB fixture uploads through actual local Wrangler Worker
   in 10-MiB parts with matching hash, 503 retry and worker-restart/controller-reload resume. 3 relay
-  tests pass. [Evidence/limits](../spikes/video-upload/README.md). No live Notion or real extension
-  path claimed. Overall spike remains open; tabCapture/offscreen approval is the next boundary.
+  tests pass. [Evidence/limits](../spikes/video-upload/README.md). Live Notion remains unverified. User approved research-only tabCapture/offscreen;
+  real extension passes 14/14 lifecycle assertions and playback after local remux.
+  [Extension evidence](../spikes/video-upload/EXTENSION-RESULTS.md). Overall spike remains open.
 
 ## In flight (active work claims)
 
@@ -43,17 +44,15 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Video/upload local feasibility | Codex | docs/notion-project-context | 2026-12-08 | Local phase complete; awaiting explicit tabCapture/offscreen grants for disposable extension; live Notion still unverified |
 
 ## Next steps
 
-Capture/measurement research is committed; its acceptance remains Inconclusive. Video/upload local
-feasibility is verified and the extension source/permission proposal is ready. Obtain explicit
-approval under AGENTS before generating/loading the disposable extension's tabCapture/offscreen
-manifest, then test real offscreen recording and worker death. Live Notion upload/attachment/playback
-and a browser/Worker duration solution remain unverified. [Scope/evidence](../spikes/video-upload/README.md).
-No production deployment or push is authorized by the commit request. Broader capture acceptance
-and original QA-database/OAuth follow-ups remain open.
+Research-only tabCapture/offscreen approval has been applied and tested. Real recording survives
+forced worker death/navigation; replacement worker stops it, tracks drain and another recording
+works. 14/14 assertions plus local remux/seek pass. [Evidence](../spikes/video-upload/EXTENSION-RESULTS.md).
+Next: browser/Worker WebM duration repair and live Notion upload/attachment/playback. Overall
+video/upload and separate capture acceptance remain open. No production permission, deployment,
+push or main change is authorized by the research approval. Other QA-database/OAuth follow-ups remain.
 
 [SPEC.md](SPEC.md) v1.0 is signed off (2026-11-16) and frozen. D9–D21 settle the product and
 codebase decisions; D22 consolidates the process. No Created by test or new spec sign-off is pending.

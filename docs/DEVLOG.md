@@ -3,6 +3,21 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-08: approved tabCapture/offscreen recording verified
+
+- Applied explicit research-only permission approval in a distinct disposable extension/profile.
+  Production manifest/key/version, Worker and frozen SPEC unchanged. Added control page and worker
+  boot diagnostic; flow state remains in storage.session, recorder/chunks in offscreen DOM/IndexedDB.
+- Real lifecycle 14/14 passes: forced worker stopped while chunks grow, source navigation, new worker
+  stops saved session, ended tracks/empty queue, persisted draft, second recording, clean final
+  worker console/errors, uninstall cleanup. Retained initial CDP observer-scope setup error.
+- First recording 350,375 bytes/13 chunks; chunk export bounded. Disk remux yields 6.654-second finite
+  duration; browser seeks 1/5 seconds with expected scenes. No browser/Worker duration fix, live
+  Notion upload/playback, microphone/trim/timeline or full restart/update claim.
+- Owned extension/browser/server/build/profile/media cleaned up; docs/Notion updated. Continue the
+  authorized commit sequence, no push/main/deploy. Next: bounded duration repair and live Notion
+  verification. Overall video/upload and independent capture acceptance remain open.
+
 ## 2026-12-08: commit capture research; verify local video/upload feasibility
 
 - Committed accumulated coverage/profiling/measurement work as 6106856 on docs/notion-project-context;

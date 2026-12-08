@@ -1,5 +1,11 @@
 # Video and multipart-upload local spike
 
+**Latest follow-up:** [EXTENSION-RESULTS.md](EXTENSION-RESULTS.md) verifies the explicitly approved
+research tabCapture/offscreen path with 14/14 lifecycle checks and local remux/playback. The report
+below preserves the earlier Web API/local-upload phase and its then-pending permission boundary.
+Overall video/upload gate remains open.
+
+
 Recorded 2026-12-08. **Local feasibility passed; overall video/upload gate remains open.**
 Capture/measurement work was committed as 6106856. This prototype is separate from production.
 [Plan](PLAN.md),[extension follow-up](EXTENSION-PLAN.md),[evidence](results/evidence.json).

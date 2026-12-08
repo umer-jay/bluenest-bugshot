@@ -1,5 +1,10 @@
 # Review-ready extension follow-up
 
+Status 2026-12-08: user explicitly approved the two research-only grants. The disposable build/test
+is now complete; see [EXTENSION-RESULTS.md](EXTENSION-RESULTS.md). The proposal below is retained as
+the approval record, not a new request. Production permissions remain unchanged.
+
+
 The local Web API recorder is a separate controller document, not the target tab, so the source
 can navigate without destroying its recorder. The extension implementation should make that owner
 an offscreen document. Worker state belongs in chrome.storage.session, not globals.

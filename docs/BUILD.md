@@ -17,11 +17,11 @@ Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF
   finished: 9 tests, 6 browser controls, 168 blocks and 96 reporting probes pass. Pilot 16 attempts,
   10 complete; invalid baselines/incomplete pairs and unresolved original-target scope yield
   Inconclusive. No integration pass. [Result](../spikes/capture/REDESIGN-RESULTS.md).
-- [ ] **3. Run the video/upload spike.** Local Web API recording/navigation and seekable remux
-  pass; 200-MiB binary relay through actual local Wrangler passes with retry/restart-resume/hash.
-  Overall gate open: real tabCapture/offscreen path awaits explicit permission approval; live Notion
-  upload/playback and browser/Worker duration repair unverified. [Evidence](../spikes/video-upload/README.md).
-  No production deploy. Original spike budget and SPEC requirements unchanged.
+- [ ] **3. Run the video/upload spike.** Approved research extension tabCapture/offscreen path
+  passes 14/14 lifecycle checks, navigation/worker death and stop/restart; exported video seeks
+  after local disk remux. Prior local 200-MiB relay/retry/resume/hash passes. Still open: browser/
+  Worker duration repair and live Notion upload/attachment/playback. [Latest evidence](../spikes/video-upload/EXTENSION-RESULTS.md).
+  Production permissions/deployment and SPEC unchanged.
 - [ ] **4. Phase 0 — foundation (1 week).** Create the WXT + TypeScript monorepo from D21, shared
   contracts, CI, Vitest/Playwright and Worker tests, a staging Worker and test database. Establish the
   real end-to-end chirp test required by SPEC §6. Infrastructure is not already set up.
