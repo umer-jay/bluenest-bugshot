@@ -1,0 +1,227 @@
+{
+  "complete": true,
+  "browser": "Chrome/158.0.8127.108",
+  "runs": [
+    {
+      "mode": "warm",
+      "index": 0,
+      "firstScript": {
+        "hookAtFirstScript": false,
+        "markerAtFirstScript": false,
+        "complete": true
+      },
+      "intercepted": 0,
+      "failedBodies": 0,
+      "earlyConsole": false,
+      "fallbackEntries": 2,
+      "fallbackStatuses": 2,
+      "beforeAttachEntries": 2,
+      "pending": 0
+    },
+    {
+      "mode": "warm",
+      "index": 1,
+      "firstScript": {
+        "hookAtFirstScript": false,
+        "markerAtFirstScript": false,
+        "complete": true
+      },
+      "intercepted": 0,
+      "failedBodies": 0,
+      "earlyConsole": false,
+      "fallbackEntries": 2,
+      "fallbackStatuses": 2,
+      "beforeAttachEntries": 2,
+      "pending": 0
+    },
+    {
+      "mode": "warm",
+      "index": 2,
+      "firstScript": {
+        "hookAtFirstScript": false,
+        "markerAtFirstScript": false,
+        "complete": true
+      },
+      "intercepted": 0,
+      "failedBodies": 0,
+      "earlyConsole": false,
+      "fallbackEntries": 2,
+      "fallbackStatuses": 2,
+      "beforeAttachEntries": 2,
+      "pending": 0
+    },
+    {
+      "mode": "warm",
+      "index": 3,
+      "firstScript": {
+        "hookAtFirstScript": false,
+        "markerAtFirstScript": false,
+        "complete": true
+      },
+      "intercepted": 0,
+      "failedBodies": 0,
+      "earlyConsole": false,
+      "fallbackEntries": 2,
+      "fallbackStatuses": 2,
+      "beforeAttachEntries": 2,
+      "pending": 0
+    },
+    {
+      "mode": "warm",
+      "index": 4,
+      "firstScript": {
+        "hookAtFirstScript": false,
+        "markerAtFirstScript": false,
+        "complete": true
+      },
+      "intercepted": 0,
+      "failedBodies": 0,
+      "earlyConsole": false,
+      "fallbackEntries": 2,
+      "fallbackStatuses": 2,
+      "beforeAttachEntries": 2,
+      "pending": 0
+    },
+    {
+      "mode": "terminated",
+      "index": 0,
+      "firstScript": {
+        "hookAtFirstScript": false,
+        "markerAtFirstScript": false,
+        "complete": true
+      },
+      "intercepted": 0,
+      "failedBodies": 0,
+      "earlyConsole": false,
+      "fallbackEntries": 2,
+      "fallbackStatuses": 2,
+      "beforeAttachEntries": 2,
+      "pending": 0
+    },
+    {
+      "mode": "terminated",
+      "index": 1,
+      "firstScript": {
+        "hookAtFirstScript": false,
+        "markerAtFirstScript": false,
+        "complete": true
+      },
+      "intercepted": 0,
+      "failedBodies": 0,
+      "earlyConsole": false,
+      "fallbackEntries": 2,
+      "fallbackStatuses": 2,
+      "beforeAttachEntries": 2,
+      "pending": 0
+    },
+    {
+      "mode": "terminated",
+      "index": 2,
+      "firstScript": {
+        "hookAtFirstScript": false,
+        "markerAtFirstScript": false,
+        "complete": true
+      },
+      "intercepted": 0,
+      "failedBodies": 0,
+      "earlyConsole": false,
+      "fallbackEntries": 2,
+      "fallbackStatuses": 2,
+      "beforeAttachEntries": 2,
+      "pending": 0
+    },
+    {
+      "mode": "terminated",
+      "index": 3,
+      "firstScript": {
+        "hookAtFirstScript": false,
+        "markerAtFirstScript": false,
+        "complete": true
+      },
+      "intercepted": 0,
+      "failedBodies": 0,
+      "earlyConsole": false,
+      "fallbackEntries": 2,
+      "fallbackStatuses": 2,
+      "beforeAttachEntries": 2,
+      "pending": 0
+    },
+    {
+      "mode": "terminated",
+      "index": 4,
+      "firstScript": {
+        "hookAtFirstScript": false,
+        "markerAtFirstScript": false,
+        "complete": true
+      },
+      "intercepted": 0,
+      "failedBodies": 0,
+      "earlyConsole": false,
+      "fallbackEntries": 2,
+      "fallbackStatuses": 2,
+      "beforeAttachEntries": 2,
+      "pending": 0
+    }
+  ],
+  "registrations": [
+    {
+      "accepted": true
+    },
+    {
+      "index": 0,
+      "firstScript": {
+        "hookAtFirstScript": false,
+        "markerAtFirstScript": true,
+        "complete": true
+      },
+      "intercepted": 0,
+      "failedBodies": 0,
+      "earlyConsole": false,
+      "fallbackEntries": 2,
+      "fallbackStatuses": 2,
+      "beforeAttachEntries": 2,
+      "pending": 0
+    },
+    {
+      "index": 1,
+      "firstScript": {
+        "hookAtFirstScript": false,
+        "markerAtFirstScript": true,
+        "complete": true
+      },
+      "intercepted": 0,
+      "failedBodies": 0,
+      "earlyConsole": false,
+      "fallbackEntries": 2,
+      "fallbackStatuses": 2,
+      "beforeAttachEntries": 2,
+      "pending": 0
+    },
+    {
+      "index": 2,
+      "firstScript": {
+        "hookAtFirstScript": false,
+        "markerAtFirstScript": true,
+        "complete": true
+      },
+      "intercepted": 0,
+      "failedBodies": 0,
+      "earlyConsole": false,
+      "fallbackEntries": 2,
+      "fallbackStatuses": 2,
+      "beforeAttachEntries": 2,
+      "pending": 0
+    },
+    {
+      "unconsentedTab": true,
+      "hookAtFirstScript": false,
+      "markerAtFirstScript": false,
+      "complete": true
+    }
+  ],
+  "limitations": [
+    "Ten controlled first-script navigation samples; not a universal timing guarantee.",
+    "Resource Timing recovers metadata only, not missed console text or bodies.",
+    "Marker registration does not install the collector or change permissions."
+  ]
+}

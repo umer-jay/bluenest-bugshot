@@ -1,9 +1,20 @@
 // Research worker. Build embeds capture.js as a static function, not eval.
 const PREFIX = 'chirpResearchSession:';
 const bootId = crypto.randomUUID(); // Diagnostic identity, never capture flow state.
+const approvedStoreOrigins = /* CHIRP_APPROVED_ORIGINS */ [];
 const key = tabId => PREFIX + tabId;
 const read = async tabId => (await chrome.storage.session.get(key(tabId)))[key(tabId)];
 const same = (a, b) => a?.epoch === b?.epoch && a?.origin === b?.origin;
+const scriptIds = tabId => [`chirp-main-${tabId}`, `chirp-bridge-${tabId}`];
+async function register(tabId, origin) {
+  const ids = scriptIds(tabId);
+  await chrome.scripting.unregisterContentScripts({ ids }).catch(() => {});
+  const u = new URL(origin), matches = [`${u.protocol}//${u.hostname}/*`];
+  await chrome.scripting.registerContentScripts([
+    { id: ids[0], matches, js: ['entry.js'], world: 'MAIN', runAt: 'document_start', persistAcrossSessions: false },
+    { id: ids[1], matches, js: ['entry-bridge.js'], world: 'ISOLATED', runAt: 'document_start', persistAcrossSessions: false },
+  ]);
+}
 
 function install(epoch) {
   if (window.__chirpResearchEpoch !== epoch) {
@@ -33,6 +44,7 @@ async function stop(tabId) {
   // Remove consent first; cached pages will be rejected on pageshow too.
   await chrome.storage.session.remove(key(tabId));
   try { await chrome.scripting.executeScript({ target: { tabId }, world: 'MAIN', func: stopInPage }); } catch { /* revoked origin or closed tab */ }
+  await chrome.scripting.unregisterContentScripts({ ids: scriptIds(tabId) }).catch(() => {});
 }
 async function reconcile(tabId, documentId) {
   const session = await read(tabId);
@@ -52,8 +64,9 @@ async function reconcile(tabId, documentId) {
   await chrome.scripting.executeScript({ target, world: 'ISOLATED', func: installBridge, args: [session.epoch] });
 }
 async function start(tab) {
-  if (!tab.url || !['http://127.0.0.1:18743', 'http://localhost:18743'].includes(new URL(tab.url).origin)) throw new Error('Research build only accepts the owned local fixture');
+  if (!tab.url || !['http://127.0.0.1:18743', 'http://localhost:18743', ...approvedStoreOrigins].includes(new URL(tab.url).origin)) throw new Error('Origin is not approved for this research build');
   await chrome.storage.session.set({ [key(tab.id)]: { epoch: crypto.randomUUID(), origin: new URL(tab.url).origin } });
+  try { await register(tab.id, new URL(tab.url).origin); } catch (error) { await stop(tab.id); throw error; }
   await reconcile(tab.id);
 }
 
@@ -64,7 +77,7 @@ chrome.tabs.onUpdated.addListener((tabId, change) => {
     void read(tabId).then(session => session && reconcile(tabId)).catch(() => {});
   }
 });
-chrome.tabs.onRemoved.addListener(tabId => { void chrome.storage.session.remove(key(tabId)); });
+chrome.tabs.onRemoved.addListener(tabId => { void stop(tabId); });
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
   if (sender.id !== chrome.runtime.id) return false;
   if (message?.type === 'chirpResearch:pageshow' && sender.frameId === 0 && sender.tab && sender.documentId) {

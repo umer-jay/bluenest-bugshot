@@ -1,0 +1,6 @@
+{
+  "complete": false,
+  "stage": "Generated benchmark expression before any measured calls",
+  "error": "SyntaxError: Unexpected token {",
+  "resolution": "Corrected nested template interpolation and absolute Request URL construction. No measured blocks had run."
+}

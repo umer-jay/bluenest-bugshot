@@ -4,7 +4,7 @@ This folder is the living record of the project. Start here.
 
 A [Notion project context hub](https://app.notion.com/p/42fd8c3ba71581dd818ac4828602d80b)
 was created on 2026-12-08. Its pages are manual copies; this repository remains the engineering
-record. Latest capture evidence is in [LIFECYCLE.md](../spikes/capture/LIFECYCLE.md), with the original
+record. Latest capture evidence is in [COVERAGE.md](../spikes/capture/COVERAGE.md), with the original
 no-go run preserved in [RESULTS.md](../spikes/capture/RESULTS.md). Refresh affected Notion pages
 deliberately when the repository record changes; there is no automatic synchronization.
 
@@ -22,6 +22,7 @@ Read the relevant [SPEC.md](SPEC.md) checks when implementing a slice.
 | [ONBOARDING.md](ONBOARDING.md) | New-developer guide: what to read, access, setup, first change | Setup steps or access change |
 | [STRUCTURE.md](STRUCTURE.md) | Repo layout, what each file does, data flow, where to put things | Files are added, moved, or change role |
 | [BUILD.md](BUILD.md) | Short ordered implementation checklist linking to the frozen spec | Work order/status changes, without changing requirements |
+| [CAPTURE-MEASUREMENT-PLAN.md](CAPTURE-MEASUREMENT-PLAN.md) | Current measurement redesign plan, proposed criteria, fixed execution budget and decision rules | Measurement implementation or acceptance planning changes |
 | [SPEC.md](SPEC.md) | **The Chirp v2 build contract:** every requirement with acceptance checks, schema, page layout, build order. Frozen after Axel signs off. | Only through its change log, with Axel's OK |
 | [AXEL_REQUIREMENTS.md](AXEL_REQUIREMENTS.md) | Axel's Chirp v2 asks, itemized (A1–A9) from his spec and Figma, with our feasibility notes and questions for him | Axel's spec changes, or he answers a question |
 | [REQUIREMENTS.md](REQUIREMENTS.md) | v1 status and an index to the authoritative v2 SPEC checks | Status or traceability changes; v2 requirements change only through SPEC |
@@ -39,7 +40,13 @@ Other docs at the repo root:
 - `plan.md`: the original MVP build plan. It's the historical starting scope, not the current ceiling.
 - `README.md`: install and usage for teammates.
 - `worker/README.md`: Cloudflare Worker setup.
-- [spikes/capture/LIFECYCLE.md](../spikes/capture/LIFECYCLE.md): persistent worker/BFCache checks and latest limits;
+- [spikes/capture/REDESIGN-RESULTS.md](../spikes/capture/REDESIGN-RESULTS.md): implemented measurement redesign, fixed run and Inconclusive decision;
+  [spikes/capture/MEASUREMENT-REVIEW.md](../spikes/capture/MEASUREMENT-REVIEW.md): latest metric review, stronger control and proposed acceptance protocol;
+  [spikes/capture/REQUEST-COST.md](../spikes/capture/REQUEST-COST.md): latest request-cost fix, fixed verification and no-go;
+  [spikes/capture/BOUNDED-RESULTS.md](../spikes/capture/BOUNDED-RESULTS.md): latest bounded checks and capture readiness no-go;
+  [spikes/capture/PROFILE-FOLLOWUP.md](../spikes/capture/PROFILE-FOLLOWUP.md): latest URL optimization, reference comparison and open gates;
+  [COVERAGE.md](../spikes/capture/COVERAGE.md) preserves document-start/current-performance research;
+  [LIFECYCLE.md](../spikes/capture/LIFECYCLE.md) preserves the first persistent worker/BFCache run;
   [URL-FOLLOWUP.md](../spikes/capture/URL-FOLLOWUP.md) preserves the preceding profile/client results;
   [PERFORMANCE.md](../spikes/capture/PERFORMANCE.md) preserves the first cost follow-up;
   [FIXES.md](../spikes/capture/FIXES.md) preserves the earlier correctness-repair run;

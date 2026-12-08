@@ -1,0 +1,1711 @@
+{
+  "earliest-coverage-before": {
+    "complete": true,
+    "browser": "Chrome/158.0.8127.108",
+    "runs": [
+      {
+        "mode": "warm",
+        "index": 0,
+        "firstScript": {
+          "hookAtFirstScript": false,
+          "markerAtFirstScript": false,
+          "complete": true
+        },
+        "intercepted": 0,
+        "failedBodies": 0,
+        "earlyConsole": false,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 2,
+        "pending": 0
+      },
+      {
+        "mode": "warm",
+        "index": 1,
+        "firstScript": {
+          "hookAtFirstScript": false,
+          "markerAtFirstScript": false,
+          "complete": true
+        },
+        "intercepted": 0,
+        "failedBodies": 0,
+        "earlyConsole": false,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 2,
+        "pending": 0
+      },
+      {
+        "mode": "warm",
+        "index": 2,
+        "firstScript": {
+          "hookAtFirstScript": false,
+          "markerAtFirstScript": false,
+          "complete": true
+        },
+        "intercepted": 0,
+        "failedBodies": 0,
+        "earlyConsole": false,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 2,
+        "pending": 0
+      },
+      {
+        "mode": "warm",
+        "index": 3,
+        "firstScript": {
+          "hookAtFirstScript": false,
+          "markerAtFirstScript": false,
+          "complete": true
+        },
+        "intercepted": 0,
+        "failedBodies": 0,
+        "earlyConsole": false,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 2,
+        "pending": 0
+      },
+      {
+        "mode": "warm",
+        "index": 4,
+        "firstScript": {
+          "hookAtFirstScript": false,
+          "markerAtFirstScript": false,
+          "complete": true
+        },
+        "intercepted": 0,
+        "failedBodies": 0,
+        "earlyConsole": false,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 2,
+        "pending": 0
+      },
+      {
+        "mode": "terminated",
+        "index": 0,
+        "firstScript": {
+          "hookAtFirstScript": false,
+          "markerAtFirstScript": false,
+          "complete": true
+        },
+        "intercepted": 0,
+        "failedBodies": 0,
+        "earlyConsole": false,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 2,
+        "pending": 0
+      },
+      {
+        "mode": "terminated",
+        "index": 1,
+        "firstScript": {
+          "hookAtFirstScript": false,
+          "markerAtFirstScript": false,
+          "complete": true
+        },
+        "intercepted": 0,
+        "failedBodies": 0,
+        "earlyConsole": false,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 2,
+        "pending": 0
+      },
+      {
+        "mode": "terminated",
+        "index": 2,
+        "firstScript": {
+          "hookAtFirstScript": false,
+          "markerAtFirstScript": false,
+          "complete": true
+        },
+        "intercepted": 0,
+        "failedBodies": 0,
+        "earlyConsole": false,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 2,
+        "pending": 0
+      },
+      {
+        "mode": "terminated",
+        "index": 3,
+        "firstScript": {
+          "hookAtFirstScript": false,
+          "markerAtFirstScript": false,
+          "complete": true
+        },
+        "intercepted": 0,
+        "failedBodies": 0,
+        "earlyConsole": false,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 2,
+        "pending": 0
+      },
+      {
+        "mode": "terminated",
+        "index": 4,
+        "firstScript": {
+          "hookAtFirstScript": false,
+          "markerAtFirstScript": false,
+          "complete": true
+        },
+        "intercepted": 0,
+        "failedBodies": 0,
+        "earlyConsole": false,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 2,
+        "pending": 0
+      }
+    ],
+    "registrations": [
+      {
+        "accepted": true
+      },
+      {
+        "index": 0,
+        "firstScript": {
+          "hookAtFirstScript": false,
+          "markerAtFirstScript": true,
+          "complete": true
+        },
+        "intercepted": 0,
+        "failedBodies": 0,
+        "earlyConsole": false,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 2,
+        "pending": 0
+      },
+      {
+        "index": 1,
+        "firstScript": {
+          "hookAtFirstScript": false,
+          "markerAtFirstScript": true,
+          "complete": true
+        },
+        "intercepted": 0,
+        "failedBodies": 0,
+        "earlyConsole": false,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 2,
+        "pending": 0
+      },
+      {
+        "index": 2,
+        "firstScript": {
+          "hookAtFirstScript": false,
+          "markerAtFirstScript": true,
+          "complete": true
+        },
+        "intercepted": 0,
+        "failedBodies": 0,
+        "earlyConsole": false,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 2,
+        "pending": 0
+      },
+      {
+        "unconsentedTab": true,
+        "hookAtFirstScript": false,
+        "markerAtFirstScript": false,
+        "complete": true
+      }
+    ],
+    "limitations": [
+      "Ten controlled first-script navigation samples; not a universal timing guarantee.",
+      "Resource Timing recovers metadata only, not missed console text or bodies.",
+      "Marker registration does not install the collector or change permissions."
+    ]
+  },
+  "earliest-coverage": {
+    "complete": true,
+    "assertions": {
+      "allTwentyRequestsIntercepted": true,
+      "allFailedBodiesSanitized": true,
+      "allFirstConsoleMessagesCaptured": true,
+      "noCaptureInUnconsentedTab": true,
+      "registrationsRemovedOnStop": true,
+      "noFirstScriptCaptureAfterStop": true
+    },
+    "stopped": {
+      "hookAtFirstScript": false,
+      "markerAtFirstScript": true,
+      "entry": null,
+      "epochPresent": false,
+      "complete": true
+    },
+    "browser": "Chrome/158.0.8127.108",
+    "runs": [
+      {
+        "mode": "warm",
+        "index": 0,
+        "firstScript": {
+          "hookAtFirstScript": true,
+          "markerAtFirstScript": true,
+          "entry": {
+            "epochFound": true
+          },
+          "epochPresent": true,
+          "complete": true
+        },
+        "intercepted": 2,
+        "failedBodies": 2,
+        "bodiesSanitized": true,
+        "earlyConsole": true,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 0,
+        "pending": 0,
+        "registeredCount": 3
+      },
+      {
+        "mode": "warm",
+        "index": 1,
+        "firstScript": {
+          "hookAtFirstScript": true,
+          "markerAtFirstScript": true,
+          "entry": {
+            "epochFound": true
+          },
+          "epochPresent": true,
+          "complete": true
+        },
+        "intercepted": 2,
+        "failedBodies": 2,
+        "bodiesSanitized": true,
+        "earlyConsole": true,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 0,
+        "pending": 0,
+        "registeredCount": 3
+      },
+      {
+        "mode": "warm",
+        "index": 2,
+        "firstScript": {
+          "hookAtFirstScript": true,
+          "markerAtFirstScript": true,
+          "entry": {
+            "epochFound": true
+          },
+          "epochPresent": true,
+          "complete": true
+        },
+        "intercepted": 2,
+        "failedBodies": 2,
+        "bodiesSanitized": true,
+        "earlyConsole": true,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 0,
+        "pending": 0,
+        "registeredCount": 3
+      },
+      {
+        "mode": "warm",
+        "index": 3,
+        "firstScript": {
+          "hookAtFirstScript": true,
+          "markerAtFirstScript": true,
+          "entry": {
+            "epochFound": true
+          },
+          "epochPresent": true,
+          "complete": true
+        },
+        "intercepted": 2,
+        "failedBodies": 2,
+        "bodiesSanitized": true,
+        "earlyConsole": true,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 0,
+        "pending": 0,
+        "registeredCount": 3
+      },
+      {
+        "mode": "warm",
+        "index": 4,
+        "firstScript": {
+          "hookAtFirstScript": true,
+          "markerAtFirstScript": true,
+          "entry": {
+            "epochFound": true
+          },
+          "epochPresent": true,
+          "complete": true
+        },
+        "intercepted": 2,
+        "failedBodies": 2,
+        "bodiesSanitized": true,
+        "earlyConsole": true,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 0,
+        "pending": 0,
+        "registeredCount": 3
+      },
+      {
+        "mode": "terminated",
+        "index": 0,
+        "firstScript": {
+          "hookAtFirstScript": true,
+          "markerAtFirstScript": true,
+          "entry": {
+            "epochFound": true
+          },
+          "epochPresent": true,
+          "complete": true
+        },
+        "intercepted": 2,
+        "failedBodies": 2,
+        "bodiesSanitized": true,
+        "earlyConsole": true,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 0,
+        "pending": 0,
+        "registeredCount": 3
+      },
+      {
+        "mode": "terminated",
+        "index": 1,
+        "firstScript": {
+          "hookAtFirstScript": true,
+          "markerAtFirstScript": true,
+          "entry": {
+            "epochFound": true
+          },
+          "epochPresent": true,
+          "complete": true
+        },
+        "intercepted": 2,
+        "failedBodies": 2,
+        "bodiesSanitized": true,
+        "earlyConsole": true,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 0,
+        "pending": 0,
+        "registeredCount": 3
+      },
+      {
+        "mode": "terminated",
+        "index": 2,
+        "firstScript": {
+          "hookAtFirstScript": true,
+          "markerAtFirstScript": true,
+          "entry": {
+            "epochFound": true
+          },
+          "epochPresent": true,
+          "complete": true
+        },
+        "intercepted": 2,
+        "failedBodies": 2,
+        "bodiesSanitized": true,
+        "earlyConsole": true,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 0,
+        "pending": 0,
+        "registeredCount": 3
+      },
+      {
+        "mode": "terminated",
+        "index": 3,
+        "firstScript": {
+          "hookAtFirstScript": true,
+          "markerAtFirstScript": true,
+          "entry": {
+            "epochFound": true
+          },
+          "epochPresent": true,
+          "complete": true
+        },
+        "intercepted": 2,
+        "failedBodies": 2,
+        "bodiesSanitized": true,
+        "earlyConsole": true,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 0,
+        "pending": 0,
+        "registeredCount": 3
+      },
+      {
+        "mode": "terminated",
+        "index": 4,
+        "firstScript": {
+          "hookAtFirstScript": true,
+          "markerAtFirstScript": true,
+          "entry": {
+            "epochFound": true
+          },
+          "epochPresent": true,
+          "complete": true
+        },
+        "intercepted": 2,
+        "failedBodies": 2,
+        "bodiesSanitized": true,
+        "earlyConsole": true,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 0,
+        "pending": 0,
+        "registeredCount": 3
+      }
+    ],
+    "registrations": [
+      {
+        "accepted": true
+      },
+      {
+        "index": 0,
+        "firstScript": {
+          "hookAtFirstScript": true,
+          "markerAtFirstScript": true,
+          "entry": {
+            "epochFound": true
+          },
+          "epochPresent": true,
+          "complete": true
+        },
+        "intercepted": 2,
+        "failedBodies": 2,
+        "bodiesSanitized": true,
+        "earlyConsole": true,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 0,
+        "pending": 0
+      },
+      {
+        "index": 1,
+        "firstScript": {
+          "hookAtFirstScript": true,
+          "markerAtFirstScript": true,
+          "entry": {
+            "epochFound": true
+          },
+          "epochPresent": true,
+          "complete": true
+        },
+        "intercepted": 2,
+        "failedBodies": 2,
+        "bodiesSanitized": true,
+        "earlyConsole": true,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 0,
+        "pending": 0
+      },
+      {
+        "index": 2,
+        "firstScript": {
+          "hookAtFirstScript": true,
+          "markerAtFirstScript": true,
+          "entry": {
+            "epochFound": true
+          },
+          "epochPresent": true,
+          "complete": true
+        },
+        "intercepted": 2,
+        "failedBodies": 2,
+        "bodiesSanitized": true,
+        "earlyConsole": true,
+        "fallbackEntries": 2,
+        "fallbackStatuses": 2,
+        "beforeAttachEntries": 0,
+        "pending": 0
+      },
+      {
+        "unconsentedTab": true,
+        "hookAtFirstScript": false,
+        "markerAtFirstScript": false,
+        "entry": null,
+        "epochPresent": false,
+        "complete": true
+      }
+    ],
+    "limitations": [
+      "Ten controlled first-script navigation samples; not a universal timing guarantee.",
+      "Resource Timing recovers metadata only, not missed console text or bodies.",
+      "Marker registration does not install the collector or change permissions."
+    ]
+  },
+  "current-local-cost": {
+    "complete": true,
+    "browser": "Chrome/158.0.8127.108",
+    "runs": [
+      {
+        "round": 0,
+        "kind": "success-string",
+        "crossOriginIsolated": true,
+        "visibility": "visible",
+        "payloadBytes": 869,
+        "clockStepUs": 5,
+        "overhead": {
+          "calls": 300,
+          "avgUs": 14,
+          "p95Us": 20,
+          "maxUs": 595
+        },
+        "nativeWall": {
+          "calls": 300,
+          "medianMs": 0.235,
+          "p95Ms": 0.295
+        },
+        "capturedWallIncludingFlush": {
+          "calls": 300,
+          "medianMs": 0.255,
+          "p95Ms": 0.32
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 0,
+        "kind": "failure-string",
+        "crossOriginIsolated": true,
+        "visibility": "visible",
+        "payloadBytes": 869,
+        "clockStepUs": 5,
+        "overhead": {
+          "calls": 300,
+          "avgUs": 80.8,
+          "p95Us": 105,
+          "maxUs": 1195
+        },
+        "nativeWall": {
+          "calls": 300,
+          "medianMs": 0.24,
+          "p95Ms": 0.31
+        },
+        "capturedWallIncludingFlush": {
+          "calls": 300,
+          "medianMs": 0.315,
+          "p95Ms": 0.42
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 0,
+        "kind": "failure-request",
+        "crossOriginIsolated": true,
+        "visibility": "visible",
+        "payloadBytes": 869,
+        "clockStepUs": 5,
+        "overhead": {
+          "calls": 300,
+          "avgUs": 98.3,
+          "p95Us": 130,
+          "maxUs": 1265
+        },
+        "nativeWall": {
+          "calls": 300,
+          "medianMs": 0.225,
+          "p95Ms": 0.29
+        },
+        "capturedWallIncludingFlush": {
+          "calls": 300,
+          "medianMs": 0.37,
+          "p95Ms": 0.49
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 0,
+        "kind": "failure-get",
+        "crossOriginIsolated": true,
+        "visibility": "visible",
+        "payloadBytes": 869,
+        "clockStepUs": 5,
+        "overhead": {
+          "calls": 300,
+          "avgUs": 43.4,
+          "p95Us": 75,
+          "maxUs": 1185
+        },
+        "nativeWall": {
+          "calls": 300,
+          "medianMs": 0.23,
+          "p95Ms": 0.405
+        },
+        "capturedWallIncludingFlush": {
+          "calls": 300,
+          "medianMs": 0.265,
+          "p95Ms": 0.455
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 1,
+        "kind": "success-string",
+        "crossOriginIsolated": true,
+        "visibility": "visible",
+        "payloadBytes": 869,
+        "clockStepUs": 5,
+        "overhead": {
+          "calls": 300,
+          "avgUs": 13.4,
+          "p95Us": 20,
+          "maxUs": 620
+        },
+        "nativeWall": {
+          "calls": 300,
+          "medianMs": 0.2,
+          "p95Ms": 0.25
+        },
+        "capturedWallIncludingFlush": {
+          "calls": 300,
+          "medianMs": 0.22,
+          "p95Ms": 0.275
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 1,
+        "kind": "failure-string",
+        "crossOriginIsolated": true,
+        "visibility": "visible",
+        "payloadBytes": 869,
+        "clockStepUs": 5,
+        "overhead": {
+          "calls": 300,
+          "avgUs": 77.1,
+          "p95Us": 95,
+          "maxUs": 1135
+        },
+        "nativeWall": {
+          "calls": 300,
+          "medianMs": 0.23,
+          "p95Ms": 0.275
+        },
+        "capturedWallIncludingFlush": {
+          "calls": 300,
+          "medianMs": 0.305,
+          "p95Ms": 0.37
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 1,
+        "kind": "failure-request",
+        "crossOriginIsolated": true,
+        "visibility": "visible",
+        "payloadBytes": 869,
+        "clockStepUs": 5,
+        "overhead": {
+          "calls": 300,
+          "avgUs": 97.1,
+          "p95Us": 120,
+          "maxUs": 1125
+        },
+        "nativeWall": {
+          "calls": 300,
+          "medianMs": 0.23,
+          "p95Ms": 0.27
+        },
+        "capturedWallIncludingFlush": {
+          "calls": 300,
+          "medianMs": 0.375,
+          "p95Ms": 0.455
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 1,
+        "kind": "failure-get",
+        "crossOriginIsolated": true,
+        "visibility": "visible",
+        "payloadBytes": 869,
+        "clockStepUs": 5,
+        "overhead": {
+          "calls": 300,
+          "avgUs": 43.4,
+          "p95Us": 85,
+          "maxUs": 1090
+        },
+        "nativeWall": {
+          "calls": 300,
+          "medianMs": 0.215,
+          "p95Ms": 0.35
+        },
+        "capturedWallIncludingFlush": {
+          "calls": 300,
+          "medianMs": 0.26,
+          "p95Ms": 0.43
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      }
+    ],
+    "limitations": [
+      "Fixed two rounds of 300 captured and 300 native calls per class; no selective repetition.",
+      "Instrumented synchronous elapsed CPU proxy excludes native waits; preemption and timer bookkeeping affect precision.",
+      "Captured wall time includes flush, including failed-body observation; native wall time does not.",
+      "Isolated loopback fixture, not a client-theme performance pass."
+    ]
+  },
+  "current-client-cost": {
+    "complete": false,
+    "browser": "Chrome/158.0.8127.108",
+    "results": [
+      {
+        "name": "pastael",
+        "page": "https://pastael.co.uk/products/compressible-packing-cubes",
+        "cartUnchanged": true,
+        "phases": [
+          {
+            "mode": "baseline",
+            "visibility": "visible",
+            "trustedClicks": 6,
+            "selections": 6,
+            "twoFrames": {
+              "samples": 6,
+              "medianMs": 27.9,
+              "maxMs": 31.8
+            },
+            "cartWall": {
+              "samples": 3,
+              "medianMs": 305,
+              "maxMs": 314.7
+            },
+            "cartReadsOK": true,
+            "siteErrors": {
+              "errors": 0,
+              "rejections": 4
+            },
+            "capture": null
+          },
+          {
+            "mode": "captured",
+            "visibility": "visible",
+            "trustedClicks": 6,
+            "selections": 6,
+            "twoFrames": {
+              "samples": 6,
+              "medianMs": 26.6,
+              "maxMs": 29.7
+            },
+            "cartWall": {
+              "samples": 3,
+              "medianMs": 300.5,
+              "maxMs": 312.3
+            },
+            "cartReadsOK": true,
+            "siteErrors": {
+              "errors": 0,
+              "rejections": 6
+            },
+            "capture": {
+              "counts": {
+                "console:info": 1,
+                "click": 12,
+                "input": 6,
+                "console:log": 6,
+                "console:error": 6,
+                "request": 12
+              },
+              "overhead": {
+                "fetch": {
+                  "calls": 12,
+                  "avgUs": 116.7,
+                  "p95Us": 400,
+                  "maxUs": 400
+                },
+                "xhr": {
+                  "calls": 0
+                },
+                "console": {
+                  "calls": 7,
+                  "avgUs": 28.6,
+                  "p95Us": 200,
+                  "maxUs": 200
+                }
+              },
+              "captureFailures": 0
+            }
+          },
+          {
+            "mode": "captured",
+            "visibility": "visible",
+            "trustedClicks": 6,
+            "selections": 6,
+            "twoFrames": {
+              "samples": 6,
+              "medianMs": 25,
+              "maxMs": 28
+            },
+            "cartWall": {
+              "samples": 3,
+              "medianMs": 416.3,
+              "maxMs": 5802.7
+            },
+            "cartReadsOK": true,
+            "siteErrors": {
+              "errors": 0,
+              "rejections": 4
+            },
+            "capture": {
+              "counts": {
+                "console:info": 1,
+                "click": 12,
+                "input": 8,
+                "console:log": 4,
+                "console:error": 4,
+                "request": 18
+              },
+              "overhead": {
+                "fetch": {
+                  "calls": 18,
+                  "avgUs": 200,
+                  "p95Us": 1300,
+                  "maxUs": 1300
+                },
+                "xhr": {
+                  "calls": 0
+                },
+                "console": {
+                  "calls": 5,
+                  "avgUs": 60,
+                  "p95Us": 200,
+                  "maxUs": 200
+                }
+              },
+              "captureFailures": 0
+            }
+          },
+          {
+            "mode": "baseline",
+            "visibility": "visible",
+            "trustedClicks": 6,
+            "selections": 6,
+            "twoFrames": {
+              "samples": 6,
+              "medianMs": 27.7,
+              "maxMs": 30.2
+            },
+            "cartWall": {
+              "samples": 3,
+              "medianMs": 340.6,
+              "maxMs": 438.6
+            },
+            "cartReadsOK": true,
+            "siteErrors": {
+              "errors": 0,
+              "rejections": 6
+            },
+            "capture": null
+          }
+        ],
+        "theme": "Pastael/bfcm-2026-staging",
+        "complete": true
+      }
+    ],
+    "limitations": [
+      "Six trusted variant clicks and three read-only cart calls per phase; not field INP or a general p95 estimate.",
+      "Separate baseline/capture/capture/baseline phases include cache, network and scheduling effects.",
+      "Current research extension and existing temporary grants; no new host permissions or cart mutations."
+    ],
+    "referenceStoreAttempt": {
+      "name": "allbirds",
+      "complete": false,
+      "reason": "Country-selection overlay initially occluded controls; after native default-US confirmation, Runtime.evaluate timed out before any full phase was exported. No current Allbirds timing claim."
+    }
+  },
+  "lifecycle-coverage": {
+    "browser": "Chrome/158.0.8127.108",
+    "complete": true,
+    "passed": 24,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "only_existing_permission_subset_no_hosts",
+        "passed": true
+      },
+      {
+        "name": "capture_absent_before_user_action",
+        "passed": true
+      },
+      {
+        "name": "consent_saved_in_session_storage",
+        "passed": true
+      },
+      {
+        "name": "worker_forcibly_terminated",
+        "passed": true
+      },
+      {
+        "name": "page_capture_continues_while_worker_stopped",
+        "passed": true
+      },
+      {
+        "name": "navigation_wakes_new_worker_without_reconsent",
+        "passed": true
+      },
+      {
+        "name": "history_survives_new_document",
+        "passed": true,
+        "detail": {
+          "installed": true,
+          "status": {
+            "active": true,
+            "stopped": false,
+            "capturePageId": "7b2a6e98-caa7-42bb-bb1b-5b81191358be"
+          },
+          "pages": 2,
+          "pageIds": [
+            "13e71bdf-6f37-4a87-9a65-ab9701a41420",
+            "7b2a6e98-caa7-42bb-bb1b-5b81191358be"
+          ],
+          "counts": {
+            "console:info": 2,
+            "request": 1
+          },
+          "fixture": {
+            "id": "8fc64248-6317-407c-a2fd-91a50298303e",
+            "shown": [
+              false
+            ]
+          }
+        }
+      },
+      {
+        "name": "bfcache_restore_wakes_replacement_worker",
+        "passed": true
+      },
+      {
+        "name": "actual_bfcache_restore_observed",
+        "passed": true,
+        "detail": {
+          "id": "5c4e95cd-a660-40ef-b7f1-ba7e79a9d620",
+          "shown": [
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "name": "restored_history_has_no_duplicate_documents",
+        "passed": true,
+        "detail": {
+          "installed": true,
+          "status": {
+            "active": true,
+            "stopped": false,
+            "capturePageId": "13e71bdf-6f37-4a87-9a65-ab9701a41420"
+          },
+          "pages": 2,
+          "pageIds": [
+            "7b2a6e98-caa7-42bb-bb1b-5b81191358be",
+            "13e71bdf-6f37-4a87-9a65-ab9701a41420"
+          ],
+          "counts": {
+            "console:info": 2,
+            "request": 1
+          },
+          "fixture": {
+            "id": "5c4e95cd-a660-40ef-b7f1-ba7e79a9d620",
+            "shown": [
+              false,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "name": "stop_removes_current_capture_and_consent",
+        "passed": true
+      },
+      {
+        "name": "stop_removes_registered_document_start_scripts",
+        "passed": true
+      },
+      {
+        "name": "stopped_capture_does_not_resume_from_bfcache",
+        "passed": true
+      },
+      {
+        "name": "cached_stop_restores_native_fetch",
+        "passed": true
+      },
+      {
+        "name": "stop_test_returned_same_cached_document",
+        "passed": true
+      },
+      {
+        "name": "new_action_gets_new_consent_epoch",
+        "passed": true
+      },
+      {
+        "name": "stale_stop_signal_cannot_end_new_session",
+        "passed": true
+      },
+      {
+        "name": "cross_origin_navigation_ends_capture",
+        "passed": true
+      },
+      {
+        "name": "return_to_old_origin_requires_new_action",
+        "passed": true
+      },
+      {
+        "name": "revoked_cached_collector_removes_itself",
+        "passed": true
+      },
+      {
+        "name": "tab_close_clears_consent_after_worker_death",
+        "passed": true
+      },
+      {
+        "name": "closed_tab_removes_document_start_scripts",
+        "passed": true
+      },
+      {
+        "name": "worker_error_reports_absent",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "final_worker_console_has_no_errors",
+        "passed": true,
+        "detail": []
+      }
+    ],
+    "workerErrors": [],
+    "bfcacheNotRestored": []
+  },
+  "fixture-coverage-normal": {
+    "crossOriginIsolated": false,
+    "complete": true,
+    "results": [
+      {
+        "name": "failed_json_request_keys_masked",
+        "passed": true
+      },
+      {
+        "name": "failed_json_response_remains_valid_json",
+        "passed": true
+      },
+      {
+        "name": "failed_json_response_keys_masked",
+        "passed": true
+      },
+      {
+        "name": "free_text_phone_card_masked",
+        "passed": true
+      },
+      {
+        "name": "successful_bodies_omitted",
+        "passed": true
+      },
+      {
+        "name": "malformed_form_key_preserves_fetch_response",
+        "passed": true,
+        "detail": "HTTP 422 should resolve even if a form key contains malformed percent escapes."
+      },
+      {
+        "name": "request_object_failed_body_captured",
+        "passed": true
+      },
+      {
+        "name": "reused_xhr_records_once_per_send",
+        "passed": true,
+        "detail": {
+          "first": 1,
+          "second": 1
+        }
+      },
+      {
+        "name": "network_failure_records_event",
+        "passed": true
+      },
+      {
+        "name": "network_failure_keeps_masked_request_body",
+        "passed": true
+      },
+      {
+        "name": "console_sensitive_fields_masked",
+        "passed": true
+      },
+      {
+        "name": "typed_value_masked",
+        "passed": true
+      },
+      {
+        "name": "spa_account_navigation_omits_bodies",
+        "passed": true
+      },
+      {
+        "name": "caller_response_body_unchanged",
+        "passed": true
+      },
+      {
+        "name": "original_rejection_identity_preserved",
+        "passed": true
+      },
+      {
+        "name": "URL_query_secrets_masked",
+        "passed": true
+      },
+      {
+        "name": "nested_URL_query_secrets_masked",
+        "passed": true
+      },
+      {
+        "name": "URL_duplicate_query_values_preserved",
+        "passed": true
+      },
+      {
+        "name": "URL_query_names_and_values_redacted",
+        "passed": true
+      },
+      {
+        "name": "JSON_console_string_redacted",
+        "passed": true
+      },
+      {
+        "name": "console_getters_not_invoked",
+        "passed": true
+      },
+      {
+        "name": "circular_console_is_safe",
+        "passed": true
+      },
+      {
+        "name": "error_message_and_source_masked",
+        "passed": true
+      },
+      {
+        "name": "binary_XHR_response_preserved",
+        "passed": true
+      },
+      {
+        "name": "large_response_caller_can_read_all_bytes",
+        "passed": true
+      },
+      {
+        "name": "large_capture_is_bounded_and_omitted",
+        "passed": true
+      },
+      {
+        "name": "body_timeout_preserves_caller_stream",
+        "passed": true
+      },
+      {
+        "name": "body_timeout_is_bounded",
+        "passed": true
+      },
+      {
+        "name": "chunked_body_preserves_caller",
+        "passed": true
+      },
+      {
+        "name": "chunked_capture_redacts_across_chunks",
+        "passed": true
+      },
+      {
+        "name": "open_aborts_old_XHR_without_stale_metadata",
+        "passed": true
+      },
+      {
+        "name": "synchronous_XHR_preserved",
+        "passed": true
+      },
+      {
+        "name": "checkout_bodies_omitted",
+        "passed": true
+      },
+      {
+        "name": "invalid_XHR_send_preserves_native_error",
+        "passed": true
+      },
+      {
+        "name": "second_XHR_send_keeps_first_observer",
+        "passed": true
+      },
+      {
+        "name": "reinjection_does_not_stack_wrappers",
+        "passed": true
+      },
+      {
+        "name": "paused_capture_preserves_caller_without_new_events",
+        "passed": true
+      },
+      {
+        "name": "paused_clock_excludes_time_away",
+        "passed": true
+      },
+      {
+        "name": "resume_reuses_existing_wrapper",
+        "passed": true
+      },
+      {
+        "name": "persisted_pagehide_pauses_capture",
+        "passed": true
+      },
+      {
+        "name": "repeated_snapshot_upserts_current_document",
+        "passed": true
+      },
+      {
+        "name": "persisted_snapshot_redacted",
+        "passed": true
+      },
+      {
+        "name": "legacy_unredacted_snapshot_ignored",
+        "passed": true
+      },
+      {
+        "name": "one_timing_sample_per_fetch_invocation",
+        "passed": true
+      },
+      {
+        "name": "one_XHR_sample_per_observed_attempt",
+        "passed": true
+      },
+      {
+        "name": "timing_has_no_pending_body_work",
+        "passed": true
+      },
+      {
+        "name": "all_exported_fixture_secrets_absent",
+        "passed": true
+      },
+      {
+        "name": "persisted_snapshot_cap_counts_UTF8_bytes",
+        "passed": true
+      },
+      {
+        "name": "stopped_capture_cannot_be_resumed",
+        "passed": true
+      },
+      {
+        "name": "stop_preserves_in_flight_caller_stream",
+        "passed": true
+      },
+      {
+        "name": "stop_drains_capture_readers",
+        "passed": true
+      },
+      {
+        "name": "stop_restores_original_functions",
+        "passed": true
+      },
+      {
+        "name": "stop_removes_action_listeners",
+        "passed": true
+      },
+      {
+        "name": "cached_wrappers_bypass_capture_after_stop",
+        "passed": true
+      }
+    ],
+    "passed": 54,
+    "failed": 0,
+    "summary": {
+      "pagesCaptured": 1,
+      "pages": [
+        "http://127.0.0.1:18743/"
+      ],
+      "shopify": null,
+      "capturedForMs": 1673,
+      "counts": {
+        "console:info": 1,
+        "request": 222,
+        "console:warn": 4,
+        "input": 1,
+        "console:error": 1
+      },
+      "failedRequests": 16,
+      "overhead": {
+        "fetch": {
+          "calls": 115,
+          "avgUs": 42.6,
+          "worstPageP95Us": 200,
+          "maxUs": 1100
+        },
+        "xhr": {
+          "calls": 108,
+          "avgUs": 13.9,
+          "worstPageP95Us": 100,
+          "maxUs": 300
+        },
+        "console": {
+          "calls": 5,
+          "avgUs": 40,
+          "worstPageP95Us": 200,
+          "maxUs": 200
+        }
+      },
+      "timingMethod": "One finalized instrumented CPU sample per invocation, including bounded async body processing and scheduling; native I/O wait excluded. Timer/sampling bookkeeping and report/storage work are separate.",
+      "pendingTimingSamples": 0,
+      "activeReaders": 0,
+      "resourceTimingOnFirstPage": {
+        "total": 250,
+        "beforeChirpOpened": 41,
+        "beforeWithStatus": 41,
+        "beforeFetchXhr": 40,
+        "beforeFetchXhrWithStatus": 40,
+        "beforeFailed": [],
+        "bufferCapacity": "unknown",
+        "bufferFullRisk": "unknown; resource count does not reveal configured capacity"
+      }
+    },
+    "instrumentationLimits": [
+      "CPU samples cover instrumented capture work, including bounded async body processing; native network wait is excluded.",
+      "Report/storage work, cross-site lifecycle and client responsiveness remain separate validation gates."
+    ]
+  },
+  "fixture-coverage-isolated": {
+    "crossOriginIsolated": true,
+    "complete": true,
+    "results": [
+      {
+        "name": "failed_json_request_keys_masked",
+        "passed": true
+      },
+      {
+        "name": "failed_json_response_remains_valid_json",
+        "passed": true
+      },
+      {
+        "name": "failed_json_response_keys_masked",
+        "passed": true
+      },
+      {
+        "name": "free_text_phone_card_masked",
+        "passed": true
+      },
+      {
+        "name": "successful_bodies_omitted",
+        "passed": true
+      },
+      {
+        "name": "malformed_form_key_preserves_fetch_response",
+        "passed": true,
+        "detail": "HTTP 422 should resolve even if a form key contains malformed percent escapes."
+      },
+      {
+        "name": "request_object_failed_body_captured",
+        "passed": true
+      },
+      {
+        "name": "reused_xhr_records_once_per_send",
+        "passed": true,
+        "detail": {
+          "first": 1,
+          "second": 1
+        }
+      },
+      {
+        "name": "network_failure_records_event",
+        "passed": true
+      },
+      {
+        "name": "network_failure_keeps_masked_request_body",
+        "passed": true
+      },
+      {
+        "name": "console_sensitive_fields_masked",
+        "passed": true
+      },
+      {
+        "name": "typed_value_masked",
+        "passed": true
+      },
+      {
+        "name": "spa_account_navigation_omits_bodies",
+        "passed": true
+      },
+      {
+        "name": "caller_response_body_unchanged",
+        "passed": true
+      },
+      {
+        "name": "original_rejection_identity_preserved",
+        "passed": true
+      },
+      {
+        "name": "URL_query_secrets_masked",
+        "passed": true
+      },
+      {
+        "name": "nested_URL_query_secrets_masked",
+        "passed": true
+      },
+      {
+        "name": "URL_duplicate_query_values_preserved",
+        "passed": true
+      },
+      {
+        "name": "URL_query_names_and_values_redacted",
+        "passed": true
+      },
+      {
+        "name": "JSON_console_string_redacted",
+        "passed": true
+      },
+      {
+        "name": "console_getters_not_invoked",
+        "passed": true
+      },
+      {
+        "name": "circular_console_is_safe",
+        "passed": true
+      },
+      {
+        "name": "error_message_and_source_masked",
+        "passed": true
+      },
+      {
+        "name": "binary_XHR_response_preserved",
+        "passed": true
+      },
+      {
+        "name": "large_response_caller_can_read_all_bytes",
+        "passed": true
+      },
+      {
+        "name": "large_capture_is_bounded_and_omitted",
+        "passed": true
+      },
+      {
+        "name": "body_timeout_preserves_caller_stream",
+        "passed": true
+      },
+      {
+        "name": "body_timeout_is_bounded",
+        "passed": true
+      },
+      {
+        "name": "chunked_body_preserves_caller",
+        "passed": true
+      },
+      {
+        "name": "chunked_capture_redacts_across_chunks",
+        "passed": true
+      },
+      {
+        "name": "open_aborts_old_XHR_without_stale_metadata",
+        "passed": true
+      },
+      {
+        "name": "synchronous_XHR_preserved",
+        "passed": true
+      },
+      {
+        "name": "checkout_bodies_omitted",
+        "passed": true
+      },
+      {
+        "name": "invalid_XHR_send_preserves_native_error",
+        "passed": true
+      },
+      {
+        "name": "second_XHR_send_keeps_first_observer",
+        "passed": true
+      },
+      {
+        "name": "reinjection_does_not_stack_wrappers",
+        "passed": true
+      },
+      {
+        "name": "paused_capture_preserves_caller_without_new_events",
+        "passed": true
+      },
+      {
+        "name": "paused_clock_excludes_time_away",
+        "passed": true
+      },
+      {
+        "name": "resume_reuses_existing_wrapper",
+        "passed": true
+      },
+      {
+        "name": "persisted_pagehide_pauses_capture",
+        "passed": true
+      },
+      {
+        "name": "repeated_snapshot_upserts_current_document",
+        "passed": true
+      },
+      {
+        "name": "persisted_snapshot_redacted",
+        "passed": true
+      },
+      {
+        "name": "legacy_unredacted_snapshot_ignored",
+        "passed": true
+      },
+      {
+        "name": "one_timing_sample_per_fetch_invocation",
+        "passed": true
+      },
+      {
+        "name": "one_XHR_sample_per_observed_attempt",
+        "passed": true
+      },
+      {
+        "name": "timing_has_no_pending_body_work",
+        "passed": true
+      },
+      {
+        "name": "all_exported_fixture_secrets_absent",
+        "passed": true
+      },
+      {
+        "name": "persisted_snapshot_cap_counts_UTF8_bytes",
+        "passed": true
+      },
+      {
+        "name": "stopped_capture_cannot_be_resumed",
+        "passed": true
+      },
+      {
+        "name": "stop_preserves_in_flight_caller_stream",
+        "passed": true
+      },
+      {
+        "name": "stop_drains_capture_readers",
+        "passed": true
+      },
+      {
+        "name": "stop_restores_original_functions",
+        "passed": true
+      },
+      {
+        "name": "stop_removes_action_listeners",
+        "passed": true
+      },
+      {
+        "name": "cached_wrappers_bypass_capture_after_stop",
+        "passed": true
+      }
+    ],
+    "passed": 54,
+    "failed": 0,
+    "summary": {
+      "pagesCaptured": 1,
+      "pages": [
+        "http://127.0.0.1:18743/"
+      ],
+      "shopify": null,
+      "capturedForMs": 1664,
+      "counts": {
+        "console:info": 1,
+        "request": 222,
+        "console:warn": 4,
+        "input": 1,
+        "console:error": 1
+      },
+      "failedRequests": 16,
+      "overhead": {
+        "fetch": {
+          "calls": 115,
+          "avgUs": 35.3,
+          "worstPageP95Us": 110,
+          "maxUs": 940
+        },
+        "xhr": {
+          "calls": 108,
+          "avgUs": 19.5,
+          "worstPageP95Us": 55,
+          "maxUs": 320
+        },
+        "console": {
+          "calls": 5,
+          "avgUs": 57,
+          "worstPageP95Us": 245,
+          "maxUs": 245
+        }
+      },
+      "timingMethod": "One finalized instrumented CPU sample per invocation, including bounded async body processing and scheduling; native I/O wait excluded. Timer/sampling bookkeeping and report/storage work are separate.",
+      "pendingTimingSamples": 0,
+      "activeReaders": 0,
+      "resourceTimingOnFirstPage": {
+        "total": 250,
+        "beforeChirpOpened": 41,
+        "beforeWithStatus": 41,
+        "beforeFetchXhr": 40,
+        "beforeFetchXhrWithStatus": 40,
+        "beforeFailed": [],
+        "bufferCapacity": "unknown",
+        "bufferFullRisk": "unknown; resource count does not reveal configured capacity"
+      }
+    },
+    "instrumentationLimits": [
+      "CPU samples cover instrumented capture work, including bounded async body processing; native network wait is excluded.",
+      "Report/storage work, cross-site lifecycle and client responsiveness remain separate validation gates."
+    ]
+  },
+  "coverage-run-metadata": {
+    "recordedUTC": "2026-12-08T09:39:01.412497+00:00",
+    "baseCommit": "d02a9c3e59b70164cc873d29bd434198f777b2a6",
+    "browser": "Chrome/158.0.8127.108",
+    "sourceSHA256": {
+      "capture.js": "35fc50563fd37b51cdd065d587f7959ffe90cef174040c3a94a6680c4453f35a",
+      "fixture-checks.js": "27be022bc436301037105f13069a83993e0eabeacd1bba57b1a46ab2fed3facc",
+      "fixture-server.mjs": "54510bed49a662203314196b0b70ea379ef997faaa748423464074a0c5e79c4d",
+      "durable/worker.js": "d4e5c879cdfdc6aeb9febe0846bbe456045c1b1cfe1a4d64d3bd56aaabcc33ca",
+      "durable/bridge.js": "bf3f29c4c888ca83ebb9389906181e34c2a89cb0ef1cb8adf9ef397d5d051878",
+      "durable/build.mjs": "2e9a8da35926681766371310816b823c0cbc192e02062359c73f85ee13e077b7",
+      "durable/coverage.mjs": "ebe8a2c7e1858562f1ea8ffa830995385b7ff993564168421f8e2fa74175bfe5",
+      "durable/session.mjs": "ecba1a595f04de9b0b819038c303bad91d2c6478bcf9ea4d256f8c9e82b37b00",
+      "durable/local-cost.mjs": "63f940c2866c7025302be94e1452c9412d3f133dacb1dea7b947af7944674003",
+      "durable/client-cost.mjs": "2f6b8efed72d5b713bc2c34f9112fde0f3f90849462063ce609998ef9da655a2",
+      "durable/check.mjs": "4a3fb8558e2e034747484849d6929b40c92dee953e7b29be57e6ca8bcdf785d8",
+      "durable/regression.mjs": "4d9c2312f00e80c8db2de4ac9fea62e39aa6432155c826d83ad3deb6a7cf081f",
+      "durable/early-marker.js": "8e75a992a55d00f8c5e58a0be290a845a208a7f1c1b13a15bf31e004dedfd813"
+    },
+    "permissions": [
+      "activeTab",
+      "storage",
+      "scripting"
+    ],
+    "hostPermissions": [],
+    "provenance": {
+      "earliest-coverage-before": "Prior onUpdated worker plus harmless document-start marker test.",
+      "earliest-coverage-dynamic-initial": "Dynamic entry scripts before bounded transport retries.",
+      "earliest-coverage-transport-race": "Diagnostic epoch-presence trace before transport retry fix.",
+      "earliest-coverage": "Final document-start/retry build; six assertions pass.",
+      "current-local-cost": "Final collector code (unchanged d02a9c3); worker before approved-store allowlist argument; no live store work. Session helper subsequently gained an about:blank readiness check; every measured block confirms correct isolated visible page.",
+      "current-client-cost": "Pastael completed with visible-label/live-node driver; remaining Allbirds sequence incomplete. Driver later gained explicit reference country-confirmation logic without rerunning Pastael. Final bookkeeping-only change prevents the initial cart-signature assignment from returning through CDP; published result files contain no cart contents.",
+      "lifecycle-coverage": "Final build: 24/24 checks.",
+      "fixture-coverage-normal/isolated": "Final collector: 54/54 each."
+    },
+    "limitations": [
+      "No current Allbirds benchmark claim; overall client driver incomplete.",
+      "Small real-site samples and coarse clocks do not clear under-200-us p95.",
+      "Controlled first-script coverage is not universal browser/frame/concurrency proof.",
+      "No raw client logs, bodies or cart contents exported."
+    ]
+  }
+}

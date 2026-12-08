@@ -1,0 +1,16 @@
+{
+  "complete": false,
+  "browser": "Chrome/158.0.8127.108",
+  "results": [
+    {
+      "name": "allbirds",
+      "page": "https://www.allbirds.com/products/mens-tree-runner-nz-medium-grey",
+      "cartUnchanged": null,
+      "phases": []
+    }
+  ],
+  "error": {
+    "name": "Error",
+    "message": "CDP timeout: Runtime.evaluate"
+  }
+}

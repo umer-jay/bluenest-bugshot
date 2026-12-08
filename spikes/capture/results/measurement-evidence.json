@@ -1,0 +1,2253 @@
+{
+  "results": {
+    "complete": true,
+    "browser": "Chrome/158.0.8127.108",
+    "calibration": [
+      {
+        "round": 0,
+        "kind": "success-get",
+        "calls": 200,
+        "clockStepUs": 5,
+        "visible": "visible",
+        "errors": 0,
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0,
+        "fine": {
+          "n": 200,
+          "meanUs": 29.75,
+          "p95Us": 35,
+          "minUs": 15,
+          "maxUs": 705
+        },
+        "segments": {
+          "n": 200,
+          "min": 4,
+          "max": 4,
+          "mean": 4
+        },
+        "coarse": [
+          {
+            "offsetUs": 0,
+            "n": 200,
+            "meanUs": 28.5,
+            "p95Us": 100,
+            "minUs": 0,
+            "maxUs": 700,
+            "fineBelow200CoarseAtLeast200": 0,
+            "fineAtLeast200CoarseBelow200": 0
+          },
+          {
+            "offsetUs": 25,
+            "n": 200,
+            "meanUs": 29.5,
+            "p95Us": 100,
+            "minUs": 0,
+            "maxUs": 700,
+            "fineBelow200CoarseAtLeast200": 0,
+            "fineAtLeast200CoarseBelow200": 0
+          },
+          {
+            "offsetUs": 50,
+            "n": 200,
+            "meanUs": 29.5,
+            "p95Us": 100,
+            "minUs": 0,
+            "maxUs": 700,
+            "fineBelow200CoarseAtLeast200": 0,
+            "fineAtLeast200CoarseBelow200": 0
+          },
+          {
+            "offsetUs": 75,
+            "n": 200,
+            "meanUs": 29.5,
+            "p95Us": 100,
+            "minUs": 0,
+            "maxUs": 700,
+            "fineBelow200CoarseAtLeast200": 0,
+            "fineAtLeast200CoarseBelow200": 0
+          }
+        ]
+      },
+      {
+        "round": 0,
+        "kind": "failure-string",
+        "calls": 200,
+        "clockStepUs": 5,
+        "visible": "visible",
+        "errors": 0,
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0,
+        "fine": {
+          "n": 200,
+          "meanUs": 90.6,
+          "p95Us": 125,
+          "minUs": 65,
+          "maxUs": 1090
+        },
+        "segments": {
+          "n": 200,
+          "min": 12,
+          "max": 12,
+          "mean": 12
+        },
+        "coarse": [
+          {
+            "offsetUs": 0,
+            "n": 200,
+            "meanUs": 91.5,
+            "p95Us": 200,
+            "minUs": 0,
+            "maxUs": 1100,
+            "fineBelow200CoarseAtLeast200": 40,
+            "fineAtLeast200CoarseBelow200": 0
+          },
+          {
+            "offsetUs": 25,
+            "n": 200,
+            "meanUs": 91,
+            "p95Us": 200,
+            "minUs": 0,
+            "maxUs": 1100,
+            "fineBelow200CoarseAtLeast200": 39,
+            "fineAtLeast200CoarseBelow200": 0
+          },
+          {
+            "offsetUs": 50,
+            "n": 200,
+            "meanUs": 88,
+            "p95Us": 200,
+            "minUs": 0,
+            "maxUs": 1100,
+            "fineBelow200CoarseAtLeast200": 37,
+            "fineAtLeast200CoarseBelow200": 0
+          },
+          {
+            "offsetUs": 75,
+            "n": 200,
+            "meanUs": 92,
+            "p95Us": 200,
+            "minUs": 0,
+            "maxUs": 1100,
+            "fineBelow200CoarseAtLeast200": 41,
+            "fineAtLeast200CoarseBelow200": 0
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "kind": "success-get",
+        "calls": 200,
+        "clockStepUs": 5,
+        "visible": "visible",
+        "errors": 0,
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0,
+        "fine": {
+          "n": 200,
+          "meanUs": 30.15,
+          "p95Us": 35,
+          "minUs": 15,
+          "maxUs": 675
+        },
+        "segments": {
+          "n": 200,
+          "min": 4,
+          "max": 4,
+          "mean": 4
+        },
+        "coarse": [
+          {
+            "offsetUs": 0,
+            "n": 200,
+            "meanUs": 32,
+            "p95Us": 100,
+            "minUs": 0,
+            "maxUs": 700,
+            "fineBelow200CoarseAtLeast200": 0,
+            "fineAtLeast200CoarseBelow200": 0
+          },
+          {
+            "offsetUs": 25,
+            "n": 200,
+            "meanUs": 29,
+            "p95Us": 100,
+            "minUs": 0,
+            "maxUs": 700,
+            "fineBelow200CoarseAtLeast200": 0,
+            "fineAtLeast200CoarseBelow200": 0
+          },
+          {
+            "offsetUs": 50,
+            "n": 200,
+            "meanUs": 31.5,
+            "p95Us": 100,
+            "minUs": 0,
+            "maxUs": 700,
+            "fineBelow200CoarseAtLeast200": 0,
+            "fineAtLeast200CoarseBelow200": 0
+          },
+          {
+            "offsetUs": 75,
+            "n": 200,
+            "meanUs": 31.5,
+            "p95Us": 100,
+            "minUs": 0,
+            "maxUs": 700,
+            "fineBelow200CoarseAtLeast200": 0,
+            "fineAtLeast200CoarseBelow200": 0
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "kind": "failure-string",
+        "calls": 200,
+        "clockStepUs": 5,
+        "visible": "visible",
+        "errors": 0,
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0,
+        "fine": {
+          "n": 200,
+          "meanUs": 89.82,
+          "p95Us": 130,
+          "minUs": 55,
+          "maxUs": 1125
+        },
+        "segments": {
+          "n": 200,
+          "min": 12,
+          "max": 12,
+          "mean": 12
+        },
+        "coarse": [
+          {
+            "offsetUs": 0,
+            "n": 200,
+            "meanUs": 95.5,
+            "p95Us": 200,
+            "minUs": 0,
+            "maxUs": 1100,
+            "fineBelow200CoarseAtLeast200": 40,
+            "fineAtLeast200CoarseBelow200": 0
+          },
+          {
+            "offsetUs": 25,
+            "n": 200,
+            "meanUs": 88.5,
+            "p95Us": 200,
+            "minUs": 0,
+            "maxUs": 1100,
+            "fineBelow200CoarseAtLeast200": 40,
+            "fineAtLeast200CoarseBelow200": 0
+          },
+          {
+            "offsetUs": 50,
+            "n": 200,
+            "meanUs": 83.5,
+            "p95Us": 200,
+            "minUs": 0,
+            "maxUs": 1100,
+            "fineBelow200CoarseAtLeast200": 30,
+            "fineAtLeast200CoarseBelow200": 0
+          },
+          {
+            "offsetUs": 75,
+            "n": 200,
+            "meanUs": 92,
+            "p95Us": 200,
+            "minUs": 0,
+            "maxUs": 1100,
+            "fineBelow200CoarseAtLeast200": 46,
+            "fineAtLeast200CoarseBelow200": 0
+          }
+        ]
+      }
+    ],
+    "wholeWork": [
+      {
+        "kind": "success-get",
+        "blocks": [
+          {
+            "pair": 0,
+            "mode": "native",
+            "elapsedUs": 1109.9999994039536,
+            "meanElapsedUs": 11.099999994039536,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 4.899999974295497,
+              "p95Us": 9.999999776482582,
+              "minUs": 0,
+              "maxUs": 144.99999955296516
+            }
+          },
+          {
+            "pair": 0,
+            "mode": "captured",
+            "elapsedUs": 4190.000000409782,
+            "meanElapsedUs": 41.90000000409782,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 33.49999997764826,
+              "p95Us": 44.999999925494194,
+              "minUs": 19.999999552965164,
+              "maxUs": 235.00000033527613
+            }
+          },
+          {
+            "pair": 1,
+            "mode": "captured",
+            "elapsedUs": 3530.0000002607703,
+            "meanElapsedUs": 35.3000000026077,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 28.749999972060323,
+              "p95Us": 35.00000014901161,
+              "minUs": 19.999999552965164,
+              "maxUs": 155.00000026077032
+            }
+          },
+          {
+            "pair": 1,
+            "mode": "native",
+            "elapsedUs": 695.0000002980232,
+            "meanElapsedUs": 6.950000002980232,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.4499999918043613,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 2,
+            "mode": "native",
+            "elapsedUs": 665.0000000372529,
+            "meanElapsedUs": 6.650000000372529,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.950000012293458,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 2,
+            "mode": "captured",
+            "elapsedUs": 3470.0000006705523,
+            "meanElapsedUs": 34.70000000670552,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 27.849999982863665,
+              "p95Us": 35.00000014901161,
+              "minUs": 14.999999664723873,
+              "maxUs": 190.00000040978193
+            }
+          },
+          {
+            "pair": 3,
+            "mode": "captured",
+            "elapsedUs": 3115.0000002235174,
+            "meanElapsedUs": 31.150000002235174,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 24.549999982118607,
+              "p95Us": 29.999999329447746,
+              "minUs": 19.999999552965164,
+              "maxUs": 125
+            }
+          },
+          {
+            "pair": 3,
+            "mode": "native",
+            "elapsedUs": 609.9999994039536,
+            "meanElapsedUs": 6.0999999940395355,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.650000037625432,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 10.000000707805157
+            }
+          },
+          {
+            "pair": 4,
+            "mode": "native",
+            "elapsedUs": 750,
+            "meanElapsedUs": 7.5,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.5,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 4,
+            "mode": "captured",
+            "elapsedUs": 3169.999999925494,
+            "meanElapsedUs": 31.699999999254942,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 24.350000051781535,
+              "p95Us": 35.00000014901161,
+              "minUs": 19.999999552965164,
+              "maxUs": 70.00000029802322
+            }
+          },
+          {
+            "pair": 5,
+            "mode": "captured",
+            "elapsedUs": 3115.0000002235174,
+            "meanElapsedUs": 31.150000002235174,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 24.750000005587935,
+              "p95Us": 30.00000026077032,
+              "minUs": 14.999999664723873,
+              "maxUs": 44.999999925494194
+            }
+          },
+          {
+            "pair": 5,
+            "mode": "native",
+            "elapsedUs": 620.0000001117587,
+            "meanElapsedUs": 6.200000001117587,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.100000027567148,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 10.000000707805157
+            }
+          },
+          {
+            "pair": 6,
+            "mode": "native",
+            "elapsedUs": 629.9999998882413,
+            "meanElapsedUs": 6.299999998882413,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.9000000227242708,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 10.000000707805157
+            }
+          },
+          {
+            "pair": 6,
+            "mode": "captured",
+            "elapsedUs": 3080.000000074506,
+            "meanElapsedUs": 30.800000000745058,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 24.649999979883432,
+              "p95Us": 30.00000026077032,
+              "minUs": 19.999999552965164,
+              "maxUs": 35.00000014901161
+            }
+          },
+          {
+            "pair": 7,
+            "mode": "captured",
+            "elapsedUs": 3059.999999590218,
+            "meanElapsedUs": 30.59999999590218,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 24.549999991431832,
+              "p95Us": 30.00000026077032,
+              "minUs": 19.999999552965164,
+              "maxUs": 35.00000014901161
+            }
+          },
+          {
+            "pair": 7,
+            "mode": "native",
+            "elapsedUs": 665.0000000372529,
+            "meanElapsedUs": 6.650000000372529,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.049999972805381,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 15.000000596046448
+            }
+          },
+          {
+            "pair": 8,
+            "mode": "native",
+            "elapsedUs": 709.9999999627471,
+            "meanElapsedUs": 7.099999999627471,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.400000002235174,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 14.999999664723873
+            }
+          },
+          {
+            "pair": 8,
+            "mode": "captured",
+            "elapsedUs": 2900.000000372529,
+            "meanElapsedUs": 29.00000000372529,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 23.55000000447035,
+              "p95Us": 30.00000026077032,
+              "minUs": 14.999999664723873,
+              "maxUs": 35.00000014901161
+            }
+          },
+          {
+            "pair": 9,
+            "mode": "captured",
+            "elapsedUs": 3195.000000298023,
+            "meanElapsedUs": 31.950000002980232,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 25.200000004842877,
+              "p95Us": 30.00000026077032,
+              "minUs": 14.999999664723873,
+              "maxUs": 55.00000063329935
+            }
+          },
+          {
+            "pair": 9,
+            "mode": "native",
+            "elapsedUs": 609.9999994039536,
+            "meanElapsedUs": 6.0999999940395355,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.000000001862645,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 10,
+            "mode": "native",
+            "elapsedUs": 674.9999998137355,
+            "meanElapsedUs": 6.749999998137355,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.4000000115484,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 10,
+            "mode": "captured",
+            "elapsedUs": 2894.999999552965,
+            "meanElapsedUs": 28.94999999552965,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 23.34999999962747,
+              "p95Us": 25.00000037252903,
+              "minUs": 19.999999552965164,
+              "maxUs": 35.00000014901161
+            }
+          },
+          {
+            "pair": 11,
+            "mode": "captured",
+            "elapsedUs": 2870.0000001117587,
+            "meanElapsedUs": 28.700000001117587,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 23.24999999254942,
+              "p95Us": 30.00000026077032,
+              "minUs": 15.000000596046448,
+              "maxUs": 40.0000000372529
+            }
+          },
+          {
+            "pair": 11,
+            "mode": "native",
+            "elapsedUs": 660.0000001490116,
+            "meanElapsedUs": 6.600000001490116,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.4499999918043613,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 10.000000707805157
+            }
+          }
+        ],
+        "pairedMeanDelta": {
+          "n": 12,
+          "meanUs": 25.16,
+          "p95Us": 30.8,
+          "minUs": 21.9,
+          "maxUs": 30.8
+        },
+        "synchronous": {
+          "native": {
+            "n": 1200,
+            "meanUs": 2.4,
+            "p95Us": 5,
+            "minUs": 0,
+            "maxUs": 145
+          },
+          "captured": {
+            "n": 1200,
+            "meanUs": 25.69,
+            "p95Us": 30,
+            "minUs": 15,
+            "maxUs": 235
+          }
+        }
+      },
+      {
+        "kind": "failure-string",
+        "blocks": [
+          {
+            "pair": 0,
+            "mode": "native",
+            "elapsedUs": 1035.0000001490116,
+            "meanElapsedUs": 10.350000001490116,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 3.650000002235174,
+              "p95Us": 9.999999776482582,
+              "minUs": 0,
+              "maxUs": 100.00000055879354
+            }
+          },
+          {
+            "pair": 0,
+            "mode": "captured",
+            "elapsedUs": 16469.99999973923,
+            "meanElapsedUs": 164.6999999973923,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 34.799999967217445,
+              "p95Us": 40.0000000372529,
+              "minUs": 24.999999441206455,
+              "maxUs": 294.9999999254942
+            }
+          },
+          {
+            "pair": 1,
+            "mode": "captured",
+            "elapsedUs": 14764.999999664724,
+            "meanElapsedUs": 147.64999999664724,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 35.05000002682209,
+              "p95Us": 40.0000000372529,
+              "minUs": 24.999999441206455,
+              "maxUs": 214.9999998509884
+            }
+          },
+          {
+            "pair": 1,
+            "mode": "native",
+            "elapsedUs": 649.9999994412065,
+            "meanElapsedUs": 6.4999999944120646,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.199999997392297,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 2,
+            "mode": "native",
+            "elapsedUs": 679.9999997019768,
+            "meanElapsedUs": 6.799999997019768,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.8999999910593033,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 5.000000819563866
+            }
+          },
+          {
+            "pair": 2,
+            "mode": "captured",
+            "elapsedUs": 13790.000000037253,
+            "meanElapsedUs": 137.90000000037253,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 31.50000000372529,
+              "p95Us": 35.00000014901161,
+              "minUs": 24.999999441206455,
+              "maxUs": 65.00000040978193
+            }
+          },
+          {
+            "pair": 3,
+            "mode": "captured",
+            "elapsedUs": 14184.999999590218,
+            "meanElapsedUs": 141.84999999590218,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 30.500000016763806,
+              "p95Us": 35.00000014901161,
+              "minUs": 19.999999552965164,
+              "maxUs": 40.0000000372529
+            }
+          },
+          {
+            "pair": 3,
+            "mode": "native",
+            "elapsedUs": 645.0000004842877,
+            "meanElapsedUs": 6.450000004842877,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.3999999929219484,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 10.000000707805157
+            }
+          },
+          {
+            "pair": 4,
+            "mode": "native",
+            "elapsedUs": 724.999999627471,
+            "meanElapsedUs": 7.24999999627471,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.8499999828636646,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 4,
+            "mode": "captured",
+            "elapsedUs": 13814.99999947846,
+            "meanElapsedUs": 138.1499999947846,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 31.14999996498227,
+              "p95Us": 35.00000014901161,
+              "minUs": 24.999999441206455,
+              "maxUs": 64.99999947845936
+            }
+          },
+          {
+            "pair": 5,
+            "mode": "captured",
+            "elapsedUs": 13740.000000223517,
+            "meanElapsedUs": 137.40000000223517,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 30.90000007301569,
+              "p95Us": 40.0000000372529,
+              "minUs": 24.999999441206455,
+              "maxUs": 50.00000074505806
+            }
+          },
+          {
+            "pair": 5,
+            "mode": "native",
+            "elapsedUs": 639.9999996647239,
+            "meanElapsedUs": 6.399999996647239,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.5,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 10.000000707805157
+            }
+          },
+          {
+            "pair": 6,
+            "mode": "native",
+            "elapsedUs": 644.9999995529652,
+            "meanElapsedUs": 6.449999995529652,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.5,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 6,
+            "mode": "captured",
+            "elapsedUs": 15889.999999664724,
+            "meanElapsedUs": 158.89999999664724,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 29.55000003799796,
+              "p95Us": 35.00000014901161,
+              "minUs": 24.999999441206455,
+              "maxUs": 40.0000000372529
+            }
+          },
+          {
+            "pair": 7,
+            "mode": "captured",
+            "elapsedUs": 20035.00000014901,
+            "meanElapsedUs": 200.35000000149012,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 31.100000012665987,
+              "p95Us": 40.0000000372529,
+              "minUs": 19.999999552965164,
+              "maxUs": 60.00000052154064
+            }
+          },
+          {
+            "pair": 7,
+            "mode": "native",
+            "elapsedUs": 690.0000004097819,
+            "meanElapsedUs": 6.900000004097819,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.2000000067055225,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 15.000000596046448
+            }
+          },
+          {
+            "pair": 8,
+            "mode": "native",
+            "elapsedUs": 719.9999997392297,
+            "meanElapsedUs": 7.199999997392297,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.4499999918043613,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 30.00000026077032
+            }
+          },
+          {
+            "pair": 8,
+            "mode": "captured",
+            "elapsedUs": 13024.999999441206,
+            "meanElapsedUs": 130.24999999441206,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 28.449999997392297,
+              "p95Us": 35.00000014901161,
+              "minUs": 24.999999441206455,
+              "maxUs": 35.00000014901161
+            }
+          },
+          {
+            "pair": 9,
+            "mode": "captured",
+            "elapsedUs": 12370.000000111759,
+            "meanElapsedUs": 123.70000000111759,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 27.049999963492155,
+              "p95Us": 30.00000026077032,
+              "minUs": 19.999999552965164,
+              "maxUs": 35.00000014901161
+            }
+          },
+          {
+            "pair": 9,
+            "mode": "native",
+            "elapsedUs": 695.0000002980232,
+            "meanElapsedUs": 6.950000002980232,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.8499999549239874,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 10,
+            "mode": "native",
+            "elapsedUs": 754.9999998882413,
+            "meanElapsedUs": 7.549999998882413,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.700000023469329,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 10.000000707805157
+            }
+          },
+          {
+            "pair": 10,
+            "mode": "captured",
+            "elapsedUs": 12334.999999962747,
+            "meanElapsedUs": 123.34999999962747,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 27.649999940767884,
+              "p95Us": 34.99999921768904,
+              "minUs": 19.999999552965164,
+              "maxUs": 49.999999813735485
+            }
+          },
+          {
+            "pair": 11,
+            "mode": "captured",
+            "elapsedUs": 12879.999999888241,
+            "meanElapsedUs": 128.7999999988824,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 27.000000001862645,
+              "p95Us": 34.99999921768904,
+              "minUs": 19.999999552965164,
+              "maxUs": 40.0000000372529
+            }
+          },
+          {
+            "pair": 11,
+            "mode": "native",
+            "elapsedUs": 720.0000006705523,
+            "meanElapsedUs": 7.2000000067055225,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.549999998882413,
+              "p95Us": 9.999999776482582,
+              "minUs": 0,
+              "maxUs": 20.00000048428774
+            }
+          }
+        ],
+        "pairedMeanDelta": {
+          "n": 12,
+          "meanUs": 137.25,
+          "p95Us": 193.45,
+          "minUs": 115.8,
+          "maxUs": 193.45
+        },
+        "synchronous": {
+          "native": {
+            "n": 1200,
+            "meanUs": 2.65,
+            "p95Us": 5,
+            "minUs": 0,
+            "maxUs": 100
+          },
+          "captured": {
+            "n": 1200,
+            "meanUs": 30.39,
+            "p95Us": 35,
+            "minUs": 20,
+            "maxUs": 295
+          }
+        }
+      },
+      {
+        "kind": "failure-request",
+        "blocks": [
+          {
+            "pair": 0,
+            "mode": "native",
+            "elapsedUs": 1605.0000004470348,
+            "meanElapsedUs": 16.05000000447035,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.5999999828636646,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 40.0000000372529
+            }
+          },
+          {
+            "pair": 0,
+            "mode": "captured",
+            "elapsedUs": 26424.999999813735,
+            "meanElapsedUs": 264.24999999813735,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 59.999999944120646,
+              "p95Us": 70.00000029802322,
+              "minUs": 44.999999925494194,
+              "maxUs": 359.99999940395355
+            }
+          },
+          {
+            "pair": 1,
+            "mode": "captured",
+            "elapsedUs": 23100.000000558794,
+            "meanElapsedUs": 231.00000000558794,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 53.949999967589974,
+              "p95Us": 60.00000052154064,
+              "minUs": 44.999999925494194,
+              "maxUs": 69.99999936670065
+            }
+          },
+          {
+            "pair": 1,
+            "mode": "native",
+            "elapsedUs": 1314.9999994784594,
+            "meanElapsedUs": 13.149999994784594,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.8999999668449163,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 2,
+            "mode": "native",
+            "elapsedUs": 1334.999999962747,
+            "meanElapsedUs": 13.349999999627471,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.8999999854713678,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 10.000000707805157
+            }
+          },
+          {
+            "pair": 2,
+            "mode": "captured",
+            "elapsedUs": 23714.99999985099,
+            "meanElapsedUs": 237.14999999850988,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 54.34999997727573,
+              "p95Us": 60.00000052154064,
+              "minUs": 44.999999925494194,
+              "maxUs": 89.99999985098839
+            }
+          },
+          {
+            "pair": 3,
+            "mode": "captured",
+            "elapsedUs": 23165.000000037253,
+            "meanElapsedUs": 231.65000000037253,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 52.25000004284084,
+              "p95Us": 59.99999959021807,
+              "minUs": 44.999999925494194,
+              "maxUs": 69.99999936670065
+            }
+          },
+          {
+            "pair": 3,
+            "mode": "native",
+            "elapsedUs": 1285.0000001490116,
+            "meanElapsedUs": 12.850000001490116,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.6000000014901161,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 5.000000819563866
+            }
+          },
+          {
+            "pair": 4,
+            "mode": "native",
+            "elapsedUs": 1330.0000000745058,
+            "meanElapsedUs": 13.300000000745058,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.699999999254942,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 5.000000819563866
+            }
+          },
+          {
+            "pair": 4,
+            "mode": "captured",
+            "elapsedUs": 22410.00000014901,
+            "meanElapsedUs": 224.10000000149012,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 52.399999937042594,
+              "p95Us": 59.99999959021807,
+              "minUs": 44.999999925494194,
+              "maxUs": 99.99999962747097
+            }
+          },
+          {
+            "pair": 5,
+            "mode": "captured",
+            "elapsedUs": 22059.999999590218,
+            "meanElapsedUs": 220.59999999590218,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 52.34999996609986,
+              "p95Us": 60.00000052154064,
+              "minUs": 40.0000000372529,
+              "maxUs": 80.0000000745058
+            }
+          },
+          {
+            "pair": 5,
+            "mode": "native",
+            "elapsedUs": 1324.999999254942,
+            "meanElapsedUs": 13.24999999254942,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.8000000063329935,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 10.000000707805157
+            }
+          },
+          {
+            "pair": 6,
+            "mode": "native",
+            "elapsedUs": 1429.9999997019768,
+            "meanElapsedUs": 14.299999997019768,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.6499999910593033,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 5.000000819563866
+            }
+          },
+          {
+            "pair": 6,
+            "mode": "captured",
+            "elapsedUs": 23910.00000014901,
+            "meanElapsedUs": 239.10000000149012,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 54.15000009350479,
+              "p95Us": 65.00000040978193,
+              "minUs": 44.999999925494194,
+              "maxUs": 120.00000011175871
+            }
+          },
+          {
+            "pair": 7,
+            "mode": "captured",
+            "elapsedUs": 22909.99999921769,
+            "meanElapsedUs": 229.0999999921769,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 53.650000002235174,
+              "p95Us": 60.00000052154064,
+              "minUs": 44.999999925494194,
+              "maxUs": 74.99999925494194
+            }
+          },
+          {
+            "pair": 7,
+            "mode": "native",
+            "elapsedUs": 1344.9999997392297,
+            "meanElapsedUs": 13.449999997392297,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.5000000037252903,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 8,
+            "mode": "native",
+            "elapsedUs": 1325.0000001862645,
+            "meanElapsedUs": 13.250000001862645,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.0000000204890966,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 8,
+            "mode": "captured",
+            "elapsedUs": 22730.000000447035,
+            "meanElapsedUs": 227.30000000447035,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 53.25000002980232,
+              "p95Us": 60.00000052154064,
+              "minUs": 44.999999925494194,
+              "maxUs": 100.00000055879354
+            }
+          },
+          {
+            "pair": 9,
+            "mode": "captured",
+            "elapsedUs": 21570.000000298023,
+            "meanElapsedUs": 215.70000000298023,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 50.84999998100102,
+              "p95Us": 55.00000063329935,
+              "minUs": 40.0000000372529,
+              "maxUs": 65.00000040978193
+            }
+          },
+          {
+            "pair": 9,
+            "mode": "native",
+            "elapsedUs": 1339.9999998509884,
+            "meanElapsedUs": 13.399999998509884,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.8999999947845936,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 10,
+            "mode": "native",
+            "elapsedUs": 1294.9999999254942,
+            "meanElapsedUs": 12.949999999254942,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.6499999817460775,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 5.000000819563866
+            }
+          },
+          {
+            "pair": 10,
+            "mode": "captured",
+            "elapsedUs": 22775.00000037253,
+            "meanElapsedUs": 227.7500000037253,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 53.39999997057021,
+              "p95Us": 60.00000052154064,
+              "minUs": 44.999999925494194,
+              "maxUs": 94.99999973922968
+            }
+          },
+          {
+            "pair": 11,
+            "mode": "captured",
+            "elapsedUs": 21110.000000335276,
+            "meanElapsedUs": 211.10000000335276,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 51.19999997317791,
+              "p95Us": 55.00000063329935,
+              "minUs": 40.0000000372529,
+              "maxUs": 150.00000037252903
+            }
+          },
+          {
+            "pair": 11,
+            "mode": "native",
+            "elapsedUs": 1275.000000372529,
+            "meanElapsedUs": 12.75000000372529,
+            "errors": 0,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.7000000085681677,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 10.000000707805157
+            }
+          }
+        ],
+        "pairedMeanDelta": {
+          "n": 12,
+          "meanUs": 216.4,
+          "p95Us": 248.2,
+          "minUs": 198.35,
+          "maxUs": 248.2
+        },
+        "synchronous": {
+          "native": {
+            "n": 1200,
+            "meanUs": 1.74,
+            "p95Us": 5,
+            "minUs": 0,
+            "maxUs": 40
+          },
+          "captured": {
+            "n": 1200,
+            "meanUs": 53.48,
+            "p95Us": 60,
+            "minUs": 40,
+            "maxUs": 360
+          }
+        }
+      },
+      {
+        "kind": "rejected-string",
+        "blocks": [
+          {
+            "pair": 0,
+            "mode": "native",
+            "elapsedUs": 580.0000000745058,
+            "meanElapsedUs": 5.800000000745058,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 2.050000000745058,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 40.0000000372529
+            }
+          },
+          {
+            "pair": 0,
+            "mode": "captured",
+            "elapsedUs": 6015.000000596046,
+            "meanElapsedUs": 60.150000005960464,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 29.549999963492155,
+              "p95Us": 35.00000014901161,
+              "minUs": 19.999999552965164,
+              "maxUs": 224.99999962747097
+            }
+          },
+          {
+            "pair": 1,
+            "mode": "captured",
+            "elapsedUs": 4945.000000298023,
+            "meanElapsedUs": 49.45000000298023,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 27.249999921768904,
+              "p95Us": 35.00000014901161,
+              "minUs": 19.999999552965164,
+              "maxUs": 125
+            }
+          },
+          {
+            "pair": 1,
+            "mode": "native",
+            "elapsedUs": 314.99999947845936,
+            "meanElapsedUs": 3.1499999947845936,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 0.999999986961484,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 5.000000819563866
+            }
+          },
+          {
+            "pair": 2,
+            "mode": "native",
+            "elapsedUs": 364.99999929219484,
+            "meanElapsedUs": 3.6499999929219484,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 0.8499999810010195,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 4.999999888241291
+            }
+          },
+          {
+            "pair": 2,
+            "mode": "captured",
+            "elapsedUs": 4780.00000026077,
+            "meanElapsedUs": 47.8000000026077,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 27.05000001937151,
+              "p95Us": 34.99999921768904,
+              "minUs": 19.999999552965164,
+              "maxUs": 115.00000022351742
+            }
+          },
+          {
+            "pair": 3,
+            "mode": "captured",
+            "elapsedUs": 4639.999999664724,
+            "meanElapsedUs": 46.39999999664724,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 24.649999998509884,
+              "p95Us": 30.00000026077032,
+              "minUs": 19.999999552965164,
+              "maxUs": 35.00000014901161
+            }
+          },
+          {
+            "pair": 3,
+            "mode": "native",
+            "elapsedUs": 339.9999998509884,
+            "meanElapsedUs": 3.399999998509884,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 0.9999999962747097,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 4,
+            "mode": "native",
+            "elapsedUs": 320.0000002980232,
+            "meanElapsedUs": 3.2000000029802322,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 0.9999999962747097,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 5.000000819563866
+            }
+          },
+          {
+            "pair": 4,
+            "mode": "captured",
+            "elapsedUs": 4495.000000111759,
+            "meanElapsedUs": 44.95000000111759,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 25.399999991059303,
+              "p95Us": 34.99999921768904,
+              "minUs": 15.000000596046448,
+              "maxUs": 44.999999925494194
+            }
+          },
+          {
+            "pair": 5,
+            "mode": "captured",
+            "elapsedUs": 4450.0000001862645,
+            "meanElapsedUs": 44.500000001862645,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 25.399999991059303,
+              "p95Us": 34.99999921768904,
+              "minUs": 14.999999664723873,
+              "maxUs": 59.99999959021807
+            }
+          },
+          {
+            "pair": 5,
+            "mode": "native",
+            "elapsedUs": 370.0000001117587,
+            "meanElapsedUs": 3.700000001117587,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.6000000201165676,
+              "p95Us": 5.000000819563866,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 6,
+            "mode": "native",
+            "elapsedUs": 304.9999997019768,
+            "meanElapsedUs": 3.0499999970197678,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 0.9499999973922968,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 5.000000819563866
+            }
+          },
+          {
+            "pair": 6,
+            "mode": "captured",
+            "elapsedUs": 4254.999999888241,
+            "meanElapsedUs": 42.54999999888241,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 24.10000003874302,
+              "p95Us": 30.00000026077032,
+              "minUs": 15.000000596046448,
+              "maxUs": 35.00000014901161
+            }
+          },
+          {
+            "pair": 7,
+            "mode": "captured",
+            "elapsedUs": 4140.000000596046,
+            "meanElapsedUs": 41.400000005960464,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 23.39999978430569,
+              "p95Us": 25.00000037252903,
+              "minUs": 19.999999552965164,
+              "maxUs": 30.00000026077032
+            }
+          },
+          {
+            "pair": 7,
+            "mode": "native",
+            "elapsedUs": 344.9999997392297,
+            "meanElapsedUs": 3.449999997392297,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.449999986216426,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 9.999999776482582
+            }
+          },
+          {
+            "pair": 8,
+            "mode": "native",
+            "elapsedUs": 330.0000000745058,
+            "meanElapsedUs": 3.300000000745058,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.0500000044703484,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 5.000000819563866
+            }
+          },
+          {
+            "pair": 8,
+            "mode": "captured",
+            "elapsedUs": 4334.999999962747,
+            "meanElapsedUs": 43.34999999962747,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 24.649999998509884,
+              "p95Us": 30.00000026077032,
+              "minUs": 15.000000596046448,
+              "maxUs": 35.00000014901161
+            }
+          },
+          {
+            "pair": 9,
+            "mode": "captured",
+            "elapsedUs": 4209.999999962747,
+            "meanElapsedUs": 42.09999999962747,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 23.849999979138374,
+              "p95Us": 30.00000026077032,
+              "minUs": 19.999999552965164,
+              "maxUs": 35.00000014901161
+            }
+          },
+          {
+            "pair": 9,
+            "mode": "native",
+            "elapsedUs": 334.9999999627471,
+            "meanElapsedUs": 3.349999999627471,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 1.0499999951571226,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 5.000000819563866
+            }
+          },
+          {
+            "pair": 10,
+            "mode": "native",
+            "elapsedUs": 350.00000055879354,
+            "meanElapsedUs": 3.5000000055879354,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 0.6500000040978193,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 5.000000819563866
+            }
+          },
+          {
+            "pair": 10,
+            "mode": "captured",
+            "elapsedUs": 4184.999999590218,
+            "meanElapsedUs": 41.84999999590218,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 24.14999986998737,
+              "p95Us": 30.00000026077032,
+              "minUs": 14.999999664723873,
+              "maxUs": 44.999999925494194
+            }
+          },
+          {
+            "pair": 11,
+            "mode": "captured",
+            "elapsedUs": 4025.000000372529,
+            "meanElapsedUs": 40.25000000372529,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 22.999999979510903,
+              "p95Us": 30.00000026077032,
+              "minUs": 19.999999552965164,
+              "maxUs": 30.00000026077032
+            }
+          },
+          {
+            "pair": 11,
+            "mode": "native",
+            "elapsedUs": 339.9999998509884,
+            "meanElapsedUs": 3.399999998509884,
+            "errors": 100,
+            "visibility": "visible",
+            "clockStepUs": 5,
+            "captureFailures": 0,
+            "pending": 0,
+            "readers": 0,
+            "synchronousSummary": {
+              "n": 100,
+              "meanUs": 0.8000000100582838,
+              "p95Us": 4.999999888241291,
+              "minUs": 0,
+              "maxUs": 5.000000819563866
+            }
+          }
+        ],
+        "pairedMeanDelta": {
+          "n": 12,
+          "meanUs": 41.82,
+          "p95Us": 54.35,
+          "minUs": 36.85,
+          "maxUs": 54.35
+        },
+        "synchronous": {
+          "native": {
+            "n": 1200,
+            "meanUs": 1.12,
+            "p95Us": 5,
+            "minUs": 0,
+            "maxUs": 40
+          },
+          "captured": {
+            "n": 1200,
+            "meanUs": 25.2,
+            "p95Us": 30,
+            "minUs": 15,
+            "maxUs": 225
+          }
+        }
+      }
+    ],
+    "limitations": [
+      "Synthetic native-fetch stub, no network/theme/extension-worker claim.",
+      "Fine elapsed reference is not CPU time; diagnostic adds bookkeeping.",
+      "Floor quantization models sensitivity, not actual browser coarsening/jitter.",
+      "Batch means and synchronous return p95 are not total per-request overhead p95."
+    ]
+  },
+  "metadata": {
+    "recordedUTC": "2026-12-08T10:29:40.965647+00:00",
+    "baseCommit": "d02a9c3e59b70164cc873d29bd434198f777b2a6",
+    "browser": "Chrome/158.0.8127.108",
+    "sourceSHA256": {
+      "capture.js": "7db3ed2a9e8622a3123abef92b1dd7eff1982c76f80936e3a76aaa1d75f71edf",
+      "durable/worker.js": "d4e5c879cdfdc6aeb9febe0846bbe456045c1b1cfe1a4d64d3bd56aaabcc33ca",
+      "durable/bridge.js": "bf3f29c4c888ca83ebb9389906181e34c2a89cb0ef1cb8adf9ef397d5d051878",
+      "durable/measurement-review.mjs": "67ce5071977808bb0ca136db1b974725ea29592da4e7b0f52db5e898c73982a8",
+      "durable/cdp.mjs": "52df9d0ded3b5be86b6316c8fad4212ba7477f851c455dd9ff252d19510eecfd",
+      "fixture-server.mjs": "54510bed49a662203314196b0b70ea379ef997faaa748423464074a0c5e79c4d",
+      "MEASUREMENT-PLAN.md": "bb9e2e88e9001b35be29ccd988ca97c3c726437e86b88b33754a1bf161b90762"
+    },
+    "rawResultSHA256": "43f7738cf481a373312bcc2b5b0418ce6035ee094a8fa91bc94b58e8c5fcd693",
+    "sourceChanges": "Measurement harness only; collector/worker/bridge match preceding verified sources.",
+    "extensionInstalled": false,
+    "provenance": {
+      "calibration": "Generated diagnostic source, two rounds200calls/class, successGET/failurestringPOST, four simultaneous floor-quantization offsets. Aggregate calibration samples only.",
+      "wholeWork": "Unmodified collector injected on fixture with synthetic fetch stub; four classes,12 pairs/class,100calls/block=9600calls; all96blocks and9600synchronous samples retained locally.",
+      "schemaCorrection": "After run, renamed segment count statistic keys to remove inherited Us suffix; no numeric change or rerun. Harness updated to emit those count keys directly.",
+      "aggregateEvidence": "Every block retained with synchronous sample summary; raw per-call sync intervals remain in measurement-review.json."
+    },
+    "recommendation": "Redesign acceptance measurement, hold capture integration; proceed independent video/upload spike. No target/spec change.",
+    "sources": [
+      "https://www.w3.org/TR/hr-time/",
+      "https://chromedevtools.github.io/devtools-protocol/tot/Profiler/"
+    ],
+    "limitations": [
+      "Synthetic native-fetch stub, no network/theme/extension-worker claim.",
+      "Fine elapsed reference is not CPU time; diagnostic adds bookkeeping.",
+      "Floor quantization models sensitivity, not actual browser coarsening/jitter.",
+      "Batch means and synchronous return p95 are not total per-request overhead p95.",
+      "No new live-store acceptance, production deployment or correctness-suite claims.",
+      "Deterministic balanced order, not randomized; synthetic/hardware specific.",
+      "No full-restart/update/concurrency/hostile-page guarantee."
+    ]
+  }
+}

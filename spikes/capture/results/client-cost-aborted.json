@@ -1,0 +1,18 @@
+{
+  "complete": false,
+  "site": "pastael",
+  "completedPhases": [
+    "baseline",
+    "captured",
+    "captured"
+  ],
+  "reason": "Timed/native overlay occluded target in final baseline phase; runner correctly refused to click through it. Timing lines exist in session output; no successful full-run claim.",
+  "captureP95UsObserved": [
+    600,
+    300
+  ],
+  "limitations": [
+    "Incomplete sequence; not a full paired responsiveness result.",
+    "Corrected runner saves incremental evidence and dismisses only an accessible visible Close control when target is occluded."
+  ]
+}

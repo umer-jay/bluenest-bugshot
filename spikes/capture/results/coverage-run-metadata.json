@@ -1,0 +1,42 @@
+{
+  "recordedUTC": "2026-12-08T09:39:01.412497+00:00",
+  "baseCommit": "d02a9c3e59b70164cc873d29bd434198f777b2a6",
+  "browser": "Chrome/158.0.8127.108",
+  "sourceSHA256": {
+    "capture.js": "35fc50563fd37b51cdd065d587f7959ffe90cef174040c3a94a6680c4453f35a",
+    "fixture-checks.js": "27be022bc436301037105f13069a83993e0eabeacd1bba57b1a46ab2fed3facc",
+    "fixture-server.mjs": "54510bed49a662203314196b0b70ea379ef997faaa748423464074a0c5e79c4d",
+    "durable/worker.js": "d4e5c879cdfdc6aeb9febe0846bbe456045c1b1cfe1a4d64d3bd56aaabcc33ca",
+    "durable/bridge.js": "bf3f29c4c888ca83ebb9389906181e34c2a89cb0ef1cb8adf9ef397d5d051878",
+    "durable/build.mjs": "2e9a8da35926681766371310816b823c0cbc192e02062359c73f85ee13e077b7",
+    "durable/coverage.mjs": "ebe8a2c7e1858562f1ea8ffa830995385b7ff993564168421f8e2fa74175bfe5",
+    "durable/session.mjs": "ecba1a595f04de9b0b819038c303bad91d2c6478bcf9ea4d256f8c9e82b37b00",
+    "durable/local-cost.mjs": "63f940c2866c7025302be94e1452c9412d3f133dacb1dea7b947af7944674003",
+    "durable/client-cost.mjs": "2f6b8efed72d5b713bc2c34f9112fde0f3f90849462063ce609998ef9da655a2",
+    "durable/check.mjs": "4a3fb8558e2e034747484849d6929b40c92dee953e7b29be57e6ca8bcdf785d8",
+    "durable/regression.mjs": "4d9c2312f00e80c8db2de4ac9fea62e39aa6432155c826d83ad3deb6a7cf081f",
+    "durable/early-marker.js": "8e75a992a55d00f8c5e58a0be290a845a208a7f1c1b13a15bf31e004dedfd813"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "hostPermissions": [],
+  "provenance": {
+    "earliest-coverage-before": "Prior onUpdated worker plus harmless document-start marker test.",
+    "earliest-coverage-dynamic-initial": "Dynamic entry scripts before bounded transport retries.",
+    "earliest-coverage-transport-race": "Diagnostic epoch-presence trace before transport retry fix.",
+    "earliest-coverage": "Final document-start/retry build; six assertions pass.",
+    "current-local-cost": "Final collector code (unchanged d02a9c3); worker before approved-store allowlist argument; no live store work. Session helper subsequently gained an about:blank readiness check; every measured block confirms correct isolated visible page.",
+    "current-client-cost": "Pastael completed with visible-label/live-node driver; remaining Allbirds sequence incomplete. Driver later gained explicit reference country-confirmation logic without rerunning Pastael. Final bookkeeping-only change prevents the initial cart-signature assignment from returning through CDP; published result files contain no cart contents.",
+    "lifecycle-coverage": "Final build: 24/24 checks.",
+    "fixture-coverage-normal/isolated": "Final collector: 54/54 each."
+  },
+  "limitations": [
+    "No current Allbirds benchmark claim; overall client driver incomplete.",
+    "Small real-site samples and coarse clocks do not clear under-200-us p95.",
+    "Controlled first-script coverage is not universal browser/frame/concurrency proof.",
+    "No raw client logs, bodies or cart contents exported."
+  ]
+}

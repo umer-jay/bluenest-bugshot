@@ -1,0 +1,162 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "complete": true,
+  "passed": 24,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "only_existing_permission_subset_no_hosts",
+      "passed": true
+    },
+    {
+      "name": "capture_absent_before_user_action",
+      "passed": true
+    },
+    {
+      "name": "consent_saved_in_session_storage",
+      "passed": true
+    },
+    {
+      "name": "worker_forcibly_terminated",
+      "passed": true
+    },
+    {
+      "name": "page_capture_continues_while_worker_stopped",
+      "passed": true
+    },
+    {
+      "name": "navigation_wakes_new_worker_without_reconsent",
+      "passed": true
+    },
+    {
+      "name": "history_survives_new_document",
+      "passed": true,
+      "detail": {
+        "installed": true,
+        "status": {
+          "active": true,
+          "stopped": false,
+          "capturePageId": "7b2a6e98-caa7-42bb-bb1b-5b81191358be"
+        },
+        "pages": 2,
+        "pageIds": [
+          "13e71bdf-6f37-4a87-9a65-ab9701a41420",
+          "7b2a6e98-caa7-42bb-bb1b-5b81191358be"
+        ],
+        "counts": {
+          "console:info": 2,
+          "request": 1
+        },
+        "fixture": {
+          "id": "8fc64248-6317-407c-a2fd-91a50298303e",
+          "shown": [
+            false
+          ]
+        }
+      }
+    },
+    {
+      "name": "bfcache_restore_wakes_replacement_worker",
+      "passed": true
+    },
+    {
+      "name": "actual_bfcache_restore_observed",
+      "passed": true,
+      "detail": {
+        "id": "5c4e95cd-a660-40ef-b7f1-ba7e79a9d620",
+        "shown": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "name": "restored_history_has_no_duplicate_documents",
+      "passed": true,
+      "detail": {
+        "installed": true,
+        "status": {
+          "active": true,
+          "stopped": false,
+          "capturePageId": "13e71bdf-6f37-4a87-9a65-ab9701a41420"
+        },
+        "pages": 2,
+        "pageIds": [
+          "7b2a6e98-caa7-42bb-bb1b-5b81191358be",
+          "13e71bdf-6f37-4a87-9a65-ab9701a41420"
+        ],
+        "counts": {
+          "console:info": 2,
+          "request": 1
+        },
+        "fixture": {
+          "id": "5c4e95cd-a660-40ef-b7f1-ba7e79a9d620",
+          "shown": [
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "name": "stop_removes_current_capture_and_consent",
+      "passed": true
+    },
+    {
+      "name": "stop_removes_registered_document_start_scripts",
+      "passed": true
+    },
+    {
+      "name": "stopped_capture_does_not_resume_from_bfcache",
+      "passed": true
+    },
+    {
+      "name": "cached_stop_restores_native_fetch",
+      "passed": true
+    },
+    {
+      "name": "stop_test_returned_same_cached_document",
+      "passed": true
+    },
+    {
+      "name": "new_action_gets_new_consent_epoch",
+      "passed": true
+    },
+    {
+      "name": "stale_stop_signal_cannot_end_new_session",
+      "passed": true
+    },
+    {
+      "name": "cross_origin_navigation_ends_capture",
+      "passed": true
+    },
+    {
+      "name": "return_to_old_origin_requires_new_action",
+      "passed": true
+    },
+    {
+      "name": "revoked_cached_collector_removes_itself",
+      "passed": true
+    },
+    {
+      "name": "tab_close_clears_consent_after_worker_death",
+      "passed": true
+    },
+    {
+      "name": "closed_tab_removes_document_start_scripts",
+      "passed": true
+    },
+    {
+      "name": "worker_error_reports_absent",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "final_worker_console_has_no_errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "workerErrors": [],
+  "bfcacheNotRestored": []
+}

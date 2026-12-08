@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "units": {"synchronous": "us", "completedBlock": "us/call", "deferredFlush": "us", "report": "us", "persistence": "us", "pageUpdate": "ms"},
+  "legacyTarget": {"operator": "<", "valueUs": 200, "mapping": "unresolved", "canBeCertifiedByBatchMean": false},
+  "boundaries": {
+    "synchronous": "Immediately before invocation through return/throw; includes native invocation, excludes deferred work.",
+    "completedBlock": "Before workload through caller consumption and observer flush; two endpoints; elapsed, not CPU or request p95.",
+    "deferredFlush": "From caller block completion through observer drain; overlaps observation already run during caller work; not total async CPU.",
+    "report": "Explicit report serialization, separate from request blocks.",
+    "persistence": "Explicit snapshot persistence, separate from request blocks.",
+    "pageUpdate": "Trusted input through verified selection and two animation frames; limited responsiveness proxy, not field INP."
+  },
+  "matrix": {"cases": ["success-get", "failure-string", "failure-request", "rejected-string", "over-cap", "concurrent-eight", "reader-saturation"], "pairsPerCase": 12, "callsPerBlock": 100, "readerCap": 16},
+  "reporting": {"buffers": ["empty", "full"], "operations": ["report", "persistence"], "samplesPerCell": 24},
+  "pilot": {"stores": ["pastael", "allbirds"], "pairsPerStore": 4, "actionsPerSession": 24, "initialReadAttempts": 3, "readTimeoutMs": 15000, "bootstrapSeed": 20261208, "bootstrapSamples": 2000, "screenMarginMs": 8, "screenIsProductRequirement": false},
+  "controls": ["delayed-observer", "delayed-report", "rejection-identity", "failed-read", "missing-block", "timeout-block"],
+  "guardrails": ["No collector or product threshold change", "No cart writes", "Retain failures and all blocks", "No replacement of failed sessions", "No incomplete pass"]
+}

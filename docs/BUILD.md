@@ -13,10 +13,10 @@ Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF
   [Evidence card](https://app.notion.com/p/42fd8c3ba7158122952bc0dc0fd56331). Retry after one "Failed to fetch" kept the draft and created one card.
   The intended saved database remains inaccessible; tests used a dedicated database, then restored
   the original setting. Follow-ups and complete evidence are in [DEVLOG.md](DEVLOG.md).
-- [ ] **2. Complete the capture spike.** 54/54 collector checks pass in normal/isolated Chrome;
-  22/22 lifecycle checks pass in a persistent isolated extension, including worker termination and
-  real BFCache restoration. Performance and earliest-request coverage remain open. Prior real-site
-  observations predate this collector change. [Latest evidence](../spikes/capture/LIFECYCLE.md).
+- [ ] **2. Complete the capture spike.** Measurement redesign is implemented and its fixed round
+  finished: 9 tests, 6 browser controls, 168 blocks and 96 reporting probes pass. Pilot 16 attempts,
+  10 complete; invalid baselines/incomplete pairs and unresolved original-target scope yield
+  Inconclusive. No integration pass. [Result](../spikes/capture/REDESIGN-RESULTS.md).
 - [ ] **3. Run the video/upload spike.** Prove tab recording and large-file multi-part upload through
   a local or approved staging Worker without buffering a whole video in memory. Record the limits,
   result and decision before production implementation. Spikes together have a 2–3 day budget.

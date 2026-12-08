@@ -1,0 +1,82 @@
+{
+  "recordedUTC": "2026-12-08T10:49:06.661870+00:00",
+  "baseCommit": "d02a9c3e59b70164cc873d29bd434198f777b2a6",
+  "browser": "Chrome/158.0.8127.108",
+  "sourceSHA256": {
+    "capture.js": "7db3ed2a9e8622a3123abef92b1dd7eff1982c76f80936e3a76aaa1d75f71edf",
+    "durable/worker.js": "d4e5c879cdfdc6aeb9febe0846bbe456045c1b1cfe1a4d64d3bd56aaabcc33ca",
+    "durable/bridge.js": "bf3f29c4c888ca83ebb9389906181e34c2a89cb0ef1cb8adf9ef397d5d051878",
+    "durable/measurement-contract.json": "f6415202ecc1f29ad618ce8ae2dece80f8a2fa3f39181fa7985e8d7630198c64",
+    "durable/measurement-result.schema.json": "881a31ad541e87759ed972383601b4198f0c85bab0e75e1fc010897f3177abeb",
+    "durable/measurement-decision.mjs": "1229aee38897945ecc8b708f111dd1f1d64a32eb7cbeb2dee881f5f021b8f7a1",
+    "durable/measurement-decision.before-schema.mjs": "286e8bf0c2ea533b0a9f703ddb37a2b9ba3d467164ce22ba9aef96eeaf512421",
+    "durable/measurement-decision.test.mjs": "a51e5cc0fb2f2340c1dcdb037fb0bee95e0c96592749d7e33c9b65fb8836105d",
+    "durable/redesign-browser.mjs": "af12bde5f4f47cb4f6d6d29c2916a3adfc2c3ddf36806cce21e81aa7af34fae9",
+    "durable/redesign-matrix.mjs": "2db684f75ac22af697e14032561dc24cbf69a26b31bf4e525b0c98c9f2d5f8a3",
+    "durable/redesign-matrix.before-control-syntax.mjs": "4799a37f89ac1cf0073e436e49c1f31221f6ad75d056ff8c0decfb9a72e9e2e7",
+    "durable/redesign-pilot.mjs": "065b68402243df4fd4848e272057209ca39c0080394d5db895f7d9479bfed2c7",
+    "durable/measurement-report.mjs": "fe089526c271bab1ce37480c2a5ea5eb59216f804ade35ce502c3e75fa72e3ca",
+    "durable/cdp.mjs": "52df9d0ded3b5be86b6316c8fad4212ba7477f851c455dd9ff252d19510eecfd",
+    "fixture-server.mjs": "54510bed49a662203314196b0b70ea379ef997faaa748423464074a0c5e79c4d"
+  },
+  "artifactSHA256": {
+    "redesign-matrix-setup-error": "d60cd884d26b8032f5b759068aa02b5cac27c4d099080e63d8ebf8993a7482f4",
+    "redesign-matrix": "d607934badcf23f0498b4bcc91ae49de60b6a767ac9b11fbf91a318a25c241db",
+    "redesign-result": "8beb98fd069e51453876d0c21c101df8314ac63fa128130f9b9c6f80e9009deb",
+    "redesign-assessment": "a071588c3d0271bec4fd0658ed21981bd725d981125a84b7fc5d30847b505dab"
+  },
+  "extensionInstalled": false,
+  "collectorWorkerBridgeUnchanged": true,
+  "finalDecision": {
+    "decision": "Inconclusive",
+    "reproducedBehaviorFailures": [],
+    "gaps": [
+      "run incomplete",
+      "pilot:pastael:2:native",
+      "pilot-screen:pastael",
+      "page-error-baseline:pastael",
+      "pilot:allbirds:0:native",
+      "pilot:allbirds:0:captured",
+      "pilot:allbirds:1:native",
+      "pilot:allbirds:1:captured",
+      "pilot:allbirds:2:native",
+      "pilot:allbirds:2:captured",
+      "pilot:allbirds:3:native",
+      "pilot:allbirds:3:captured",
+      "pilot-screen:allbirds",
+      "legacy 200-us scope unresolved"
+    ],
+    "integrationAllowed": false,
+    "reason": "No product acceptance or release approval is implied by this research runner."
+  },
+  "fixedAttemptBudget": {
+    "matrixBlocks": 168,
+    "calls": 16800,
+    "reportingProbes": 96,
+    "pilotSessionsAttempted": 16,
+    "pilotSessionsComplete": 10,
+    "pilotSessionsValid": 7,
+    "verifiedSelections": 240
+  },
+  "provenance": {
+    "redesign-matrix-setup-error": "Initial fault-control template syntax error before measured matrix blocks; preserved. Archived source before-control-syntax.",
+    "redesign-matrix": "Corrected fixed collection:6 controls,168 blocks,96 reporting probes. No measured block replacement.",
+    "redesign-result": "Combined raw artifact with every planned pilot attempt. Fresh CDP browser context per session; direct collector injection, not extension-worker lifecycle. Cached assessment uses collection-time helper.",
+    "redesign-assessment": "Canonical final report, generated after collection using schema/semantic validator strengthened during collection. No target/contract numeric changes. Collection-time helper archived before-schema.",
+    "newAllbirdsDrift": "Items unchanged in all3 completed sessions. Note differs in all3; attributes differ in both native sessions, match captured. No values exported; no inferred site-internal/historical cause.",
+    "pilotPreflight": "Two currently available Allbirds sizes8.5/9 frozen before pilot. Earlier9/10 results are a different workload.",
+    "legacySegmentedMetric": "Historical diagnostics preserved; not newly exported by these runners.",
+    "compactEvidence": "All matrix blocks retained with synchronous stats replacing raw interval arrays; raw numeric intervals retained in local artifacts."
+  },
+  "limitations": [
+    "Original200-us scope unresolved; no product target/SPEC change.",
+    "Four-pair pilot screens not computed from partial/invalid pairs.",
+    "Pastael setup/rejection baseline and Allbirds occlusion/cart drift block acceptance.",
+    "Requested viewport1280x900 applied through CDP; declared configuration, not independently exported physical dimensions.",
+    "Native report probe is explicitly no-report baseline; pagehide bracket can include store listeners.",
+    "Synthetic reader peak probe adds overhead; elapsed metrics are not CPU or request-level total p95.",
+    "No raw client bodies/logs/cart values exported.",
+    "No full restart/update/hostile-page/concurrency lifecycle or service-worker-console claim.",
+    "Local uncommitted research; no deployment or production integration."
+  ]
+}

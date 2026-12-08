@@ -82,6 +82,7 @@ try {
   await until(async () => { try { return (await evaluate(`location.pathname`)) === '/lifecycle/b' && await hook(); } catch { return false; } }, 'forward navigation');
   await stop(tabId);
   record('stop_removes_current_capture_and_consent', !(await hook()) && !Object.keys((await report()).sessions).length);
+  record('stop_removes_registered_document_start_scripts', await evalAt(csid, 'chrome.scripting.getRegisteredContentScripts().then(x=>x.length===0)'));
   await client.send('Page.navigateToHistoryEntry', { entryId: history.entries[history.currentIndex - 1].id }, sid);
   await until(async () => { try { return (await evaluate(`location.pathname`)) === '/lifecycle/a' && !(await hook()); } catch { return false; } }, 'stopped cached document remains stopped');
   record('stopped_capture_does_not_resume_from_bfcache', !(await hook()));
@@ -108,6 +109,8 @@ try {
   await client.send('Target.closeTarget', { targetId: page.targetId });
   await until(async () => !Object.keys((await report()).sessions).length, 'closed tab consent removed');
   record('tab_close_clears_consent_after_worker_death', true);
+  await until(()=>evalAt(csid,'chrome.scripting.getRegisteredContentScripts().then(x=>x.length===0)'), 'closed tab scripts removed');
+  record('closed_tab_removes_document_start_scripts', true);
   record('worker_error_reports_absent', workerErrors.length === 0, workerErrors);
   const worker = (await client.send('Target.getTargets')).targetInfos.find(t => t.type === 'service_worker' && t.url === `chrome-extension://${extension.id}/worker.js`);
   const workerSession = (await client.send('Target.attachToTarget', { targetId: worker.targetId, flatten: true })).sessionId;

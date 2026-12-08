@@ -1,0 +1,33 @@
+{
+  "recordedFrom": "Exact tool command output, Chrome158 blank tab. Seven ordered batches of 1000 iterations over 23 synthetic pairs. Not reversed version order.",
+  "units": "microseconds per iteration",
+  "append": [
+    5.5,
+    4.1000000005587935,
+    3.5,
+    3.5,
+    3.5,
+    3.5,
+    3.3999999994412065
+  ],
+  "arrayConstructor": [
+    5.7999999998137355,
+    5.2999999998137355,
+    5.2999999998137355,
+    5.1000000005587935,
+    5.099999999627471,
+    5.400000000372529,
+    5.099999999627471
+  ],
+  "manualEncoding": [
+    7,
+    6.5,
+    6.6000000005587935,
+    6.599999999627471,
+    6.6000000005587935,
+    6.599999999627471,
+    6.7000000001862645
+  ],
+  "parity": "All three serializers matched the append result for duplicates and punctuation.",
+  "decision": "Both alternatives rejected as slower; collector query rebuild unchanged."
+}

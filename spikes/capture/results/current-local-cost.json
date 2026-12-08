@@ -1,0 +1,228 @@
+{
+  "complete": true,
+  "browser": "Chrome/158.0.8127.108",
+  "runs": [
+    {
+      "round": 0,
+      "kind": "success-string",
+      "crossOriginIsolated": true,
+      "visibility": "visible",
+      "payloadBytes": 869,
+      "clockStepUs": 5,
+      "overhead": {
+        "calls": 300,
+        "avgUs": 14,
+        "p95Us": 20,
+        "maxUs": 595
+      },
+      "nativeWall": {
+        "calls": 300,
+        "medianMs": 0.235,
+        "p95Ms": 0.295
+      },
+      "capturedWallIncludingFlush": {
+        "calls": 300,
+        "medianMs": 0.255,
+        "p95Ms": 0.32
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 0,
+      "kind": "failure-string",
+      "crossOriginIsolated": true,
+      "visibility": "visible",
+      "payloadBytes": 869,
+      "clockStepUs": 5,
+      "overhead": {
+        "calls": 300,
+        "avgUs": 80.8,
+        "p95Us": 105,
+        "maxUs": 1195
+      },
+      "nativeWall": {
+        "calls": 300,
+        "medianMs": 0.24,
+        "p95Ms": 0.31
+      },
+      "capturedWallIncludingFlush": {
+        "calls": 300,
+        "medianMs": 0.315,
+        "p95Ms": 0.42
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 0,
+      "kind": "failure-request",
+      "crossOriginIsolated": true,
+      "visibility": "visible",
+      "payloadBytes": 869,
+      "clockStepUs": 5,
+      "overhead": {
+        "calls": 300,
+        "avgUs": 98.3,
+        "p95Us": 130,
+        "maxUs": 1265
+      },
+      "nativeWall": {
+        "calls": 300,
+        "medianMs": 0.225,
+        "p95Ms": 0.29
+      },
+      "capturedWallIncludingFlush": {
+        "calls": 300,
+        "medianMs": 0.37,
+        "p95Ms": 0.49
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 0,
+      "kind": "failure-get",
+      "crossOriginIsolated": true,
+      "visibility": "visible",
+      "payloadBytes": 869,
+      "clockStepUs": 5,
+      "overhead": {
+        "calls": 300,
+        "avgUs": 43.4,
+        "p95Us": 75,
+        "maxUs": 1185
+      },
+      "nativeWall": {
+        "calls": 300,
+        "medianMs": 0.23,
+        "p95Ms": 0.405
+      },
+      "capturedWallIncludingFlush": {
+        "calls": 300,
+        "medianMs": 0.265,
+        "p95Ms": 0.455
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 1,
+      "kind": "success-string",
+      "crossOriginIsolated": true,
+      "visibility": "visible",
+      "payloadBytes": 869,
+      "clockStepUs": 5,
+      "overhead": {
+        "calls": 300,
+        "avgUs": 13.4,
+        "p95Us": 20,
+        "maxUs": 620
+      },
+      "nativeWall": {
+        "calls": 300,
+        "medianMs": 0.2,
+        "p95Ms": 0.25
+      },
+      "capturedWallIncludingFlush": {
+        "calls": 300,
+        "medianMs": 0.22,
+        "p95Ms": 0.275
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 1,
+      "kind": "failure-string",
+      "crossOriginIsolated": true,
+      "visibility": "visible",
+      "payloadBytes": 869,
+      "clockStepUs": 5,
+      "overhead": {
+        "calls": 300,
+        "avgUs": 77.1,
+        "p95Us": 95,
+        "maxUs": 1135
+      },
+      "nativeWall": {
+        "calls": 300,
+        "medianMs": 0.23,
+        "p95Ms": 0.275
+      },
+      "capturedWallIncludingFlush": {
+        "calls": 300,
+        "medianMs": 0.305,
+        "p95Ms": 0.37
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 1,
+      "kind": "failure-request",
+      "crossOriginIsolated": true,
+      "visibility": "visible",
+      "payloadBytes": 869,
+      "clockStepUs": 5,
+      "overhead": {
+        "calls": 300,
+        "avgUs": 97.1,
+        "p95Us": 120,
+        "maxUs": 1125
+      },
+      "nativeWall": {
+        "calls": 300,
+        "medianMs": 0.23,
+        "p95Ms": 0.27
+      },
+      "capturedWallIncludingFlush": {
+        "calls": 300,
+        "medianMs": 0.375,
+        "p95Ms": 0.455
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 1,
+      "kind": "failure-get",
+      "crossOriginIsolated": true,
+      "visibility": "visible",
+      "payloadBytes": 869,
+      "clockStepUs": 5,
+      "overhead": {
+        "calls": 300,
+        "avgUs": 43.4,
+        "p95Us": 85,
+        "maxUs": 1090
+      },
+      "nativeWall": {
+        "calls": 300,
+        "medianMs": 0.215,
+        "p95Ms": 0.35
+      },
+      "capturedWallIncludingFlush": {
+        "calls": 300,
+        "medianMs": 0.26,
+        "p95Ms": 0.43
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    }
+  ],
+  "limitations": [
+    "Fixed two rounds of 300 captured and 300 native calls per class; no selective repetition.",
+    "Instrumented synchronous elapsed CPU proxy excludes native waits; preemption and timer bookkeeping affect precision.",
+    "Captured wall time includes flush, including failed-body observation; native wall time does not.",
+    "Isolated loopback fixture, not a client-theme performance pass."
+  ]
+}

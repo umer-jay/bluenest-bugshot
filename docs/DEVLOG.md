@@ -3,6 +3,116 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-08: measurement redesign implemented; acceptance remains inconclusive
+
+- Added versioned metric contract/result schema, failure-aware validator, isolated browser helper,
+  matrix/pilot collectors and separate report CLI. Nine automated tests and six fault controls pass.
+- All 168 matrix blocks/16,800 calls and 96 report/persistence probes retained. Caller/error identity,
+  masking/drain checks pass; saturation reaches 16 readers with bounded omissions. Initial control
+  expression syntax error preserved; fixed before measured matrix blocks, no sample chasing.
+- All 16 pilot attempts executed;10 complete, 240 trusted verified selections. Pastael one setup
+  failure and variable rejection baseline; Allbirds five occlusion failures. Completed item state
+  unchanged, native note/attribute drift demonstrates unstable baseline without attributing cause.
+- Final validator Inconclusive: incomplete/invalid store pairs plus unresolved original-target scope.
+  No collector/worker/bridge, production, permission, version, deployment or SPEC change. Prior
+  correctness evidence retained by source hash; no new worker-console claim. See REDESIGN-RESULTS.md.
+- Owned browser/server/profile cleaned up; docs/Notion updated. Local/uncommitted; no commit/push
+  requested. Redesign slice finished. Next independent work: video/upload; capture integration held.
+
+## 2026-12-08: measurement redesign planned before video/upload
+
+- Umer requested planning the redesign first. Added CAPTURE-MEASUREMENT-PLAN.md: metric boundaries,
+  runner controls, bounded synthetic matrix, balanced client pilot and explicit decision rules.
+- Kept the original 200-µs target mapping visible as unresolved; proposed pilot screen is not an
+  approved requirement. No threshold/SPEC change or acceptance claim. Six-hour execution cap is a
+  planning estimate with partial-evidence stop rule, not a revision to the original spike budget.
+- Updated BUILD/HANDOFF/Notion to prioritize redesign before video/upload. Docs-only verification;
+  implementation and runtime tests were not run. Production/collector unchanged. Local/uncommitted;
+  no commit/push requested. Next: implement metric contract and validate the measurement runner.
+
+## 2026-12-08: measurement review finished; redesign measurement before more tuning
+
+- Audited segmented metric coverage and W3C clock coarsening. Same-interval calibration shows fine
+  failed p95 125/130 µs becoming coarse 200 µs; not a correction of old live data or target waiver.
+- Ran balanced whole-work synthetic control: 9,600 calls, 24 blocks/class, all retained. Separate
+  synchronous distributions and paired block-mean elapsed deltas expose substantial failed Request
+  completion work. Expected rejection counts match; observer failures/pending/readers zero.
+- Recommend redesigning acceptance measurement and holding capture integration. Proposed protocol
+  separates cost boundaries and requires a predeclared client latency margin. No collector change,
+  no client acceptance claim; prior correctness evidence retained by matching source hashes.
+- Browser closed, fixture server stopped and temporary profile removed. Docs/Notion refreshed with
+  source hashes, raw local samples and aggregate block evidence. No production/permission/version/
+  Worker deployment/SPEC change. Local/uncommitted; no commit/push requested.
+- Next independent work: video/upload spike. Further capture acceptance needs the measurement
+  contract settled; historical cart uncertainty and broader lifecycle stress remain open.
+
+## 2026-12-08: one request-cost optimization verified; timing gate still not cleared
+
+- Profiled unchanged Allbirds collector with nested stages; URL largest measured exclusive helper,
+  with report work/instrumentation caveats. Rejected slower query serializers. Removed redundant
+  page-base reading/parsing for absolute HTTP URLs, preserving full masking/duplicates.
+- 59/59 normal/isolated,24/24 lifecycle, six earliest assertions and finite URL parser parity pass.
+  Worker errors/final console clean. Fixed local absolute20-query workload has mixed p95 results;
+  constructor-only benefit is small. No broad speedup claim. Kept initial benchmark setup error.
+- Final Pastael 48 trusted selections/cart unchanged; fetch p95 600/400 µs still misses target.
+  Final Allbirds timed out before a phase completed. No selective rerun or no-harm claim.
+- Closed owned Chrome, stopped fixture server, removed temporary profile/builds. Updated docs/Notion
+  with exact source/build hashes and all adverse results. No production, permission, version,
+  Worker deployment or SPEC changes. Local/uncommitted; no commit/push requested.
+- Targeted attempt is finished, readiness no-go. Further capture work needs a materially different
+  hypothesis or explicit target decision preserving S-11.2. Video/upload remains independent.
+
+## 2026-12-08: bounded cart/performance checks finished; capture readiness no-go
+
+- Declared fixed plan before running. Allbirds field comparisons (native/current fetch) show equal
+  cart items, attributes and note in all four phases; initial timeout retained, allowed retry worked.
+  Historical mismatch did not reproduce and remains unexplained; no universal no-harm claim.
+- Fixed Allbirds performance run completed 48 trusted selections; cart unchanged, zero observed
+  page errors/rejections and capture failures. Fetch p95 300/300 µs, 66/62 samples, 100-µs clock.
+  Last baseline interaction timing drifts upward too. Strict target not cleared; readiness no-go.
+- Pastael setup timed out before phases. Retained failure; no repeated workload to get a pass.
+  No collector/worker/bridge changes or new correctness-suite claims. See BOUNDED-RESULTS.md.
+- Closed owned browser, removed disposable profile/build. Docs/Notion updated. No production,
+  deployment, permission, version or SPEC changes. Local/uncommitted; no commit/push requested.
+- Further capture work needs a specific cost/measurement hypothesis or explicit target decision,
+  preserving S-11.2. Video/upload and broader lifecycle stress remain separate pending work.
+
+## 2026-12-08: narrow URL optimization; reference run complete, gates still open
+
+- Profiled Pastael; measured URL/error stages, no body/clone work. Added a restricted plain-root-path
+  shortcut and three masking/normalization regressions. Local successful string POST p95 15/15 to
+  10/10 µs; mixed other classes, no universal speedup claim.
+- Fixed reference country confirmation/navigation readiness and lowered read-only cart traffic.
+  Final four-phase comparisons completed on both stores. Pastael cart retained; live request p95
+  still misses target. Allbirds captured interaction medians are higher and cart signature drifts.
+  Separate field diagnostic timed out before any phase; no cause/no-harm claim.
+- Collector 57/57 normal and isolated; lifecycle 24/24; earliest-request six assertions pass.
+  All adverse runs retained. See PROFILE-FOLLOWUP.md for measurements, hashes and remaining work.
+- Closed owned Chrome, stopped fixture server and removed owned temporary profile/builds. Updated
+  docs/Notion. No production, permission, version, Worker deployment or frozen SPEC changes.
+  Changes remain local/uncommitted; no commit or push requested this turn.
+- Next: bounded no-write cart classification and timer-aware performance plan. Overall capture
+  stays open; video/upload remains separate before Phase 0.
+
+## 2026-12-08: earliest-request gap fixed; current performance still no-go
+
+- Measured zero interception of 20 first-script requests using onUpdated; Resource Timing retained
+  all metadata but no bodies/console. Verified activeTab-scoped registerContentScripts/document_start
+  natively, including a marker absent from an unconsented tab. No new permissions/hosts.
+- Added session-scoped packaged MAIN/isolated entries, removed on stop/origin/tab cleanup. A worker
+  termination cancelled a pending pageshow message and falsely revoked the page lease; bounded
+  retries fixed it. Retained adverse/diagnostic runs. Final coverage asserts all 20 masked failed
+  responses and ten console messages, unconsented/stop boundaries and registration cleanup.
+- Current lifecycle suite 24/24; normal and isolated collector suites 54/54 each. Fixed two-round
+  native/captured local workload: 20–130 µs p95 per request class; no selective repeat to pass.
+- Current Pastael four trusted-input phases retained cart state. Tiny/coarse request p95 samples
+  are 400/1300 µs; target not cleared. Rejections occur in both modes. Popup/country UI and a browser
+  timeout prevented a full Allbirds comparison; no old results substituted. See COVERAGE.md.
+- Owned browser/profile/generated build and fixture server cleaned up. No production, Worker,
+  permission, version or signed-off SPEC change. Updated docs/Notion; this follow-up is uncommitted.
+- Overall capture spike stays open. Next: bounded real-site performance/measurement work and finish
+  reference checks; video/upload remains separate before Phase 0. No commit/push requested this turn.
+
 ## 2026-12-08: persistent lifecycle verified; publish accumulated research
 
 - Built a disposable MV3 research extension in a fresh owned Chrome profile. Kept the existing key

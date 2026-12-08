@@ -1,0 +1,82 @@
+{
+  "recordedUTC": "2026-12-08T10:19:22.890380+00:00",
+  "baseCommit": "d02a9c3e59b70164cc873d29bd434198f777b2a6",
+  "browser": "Chrome/158.0.8127.108",
+  "sourceSHA256": {
+    "capture.js": "7db3ed2a9e8622a3123abef92b1dd7eff1982c76f80936e3a76aaa1d75f71edf",
+    "capture.before-request-cost.js": "8a21f9a8c7d01a147bf64e32e0b33c662d0e5d6a6760e5c6181fe46d53eddd5f",
+    "fixture-checks.js": "5439ad417408a4152f1e01f50e7cd4d0a7bdbcdbb0994593b7ced7218b16b6c1",
+    "fixture-checks.before-request-cost.js": "ba34492986a9c18bf8d42a3730878f23701495d498346aa895283a5f324987aa",
+    "profile-source.py": "1aaa944b3f221ed44f85b7442872ef4ab873f577f55eee9b3613d5db6c0e9d2d",
+    "profile-source.before-nested.py": "d269618ead8f1f0e9f0666457f06d5630a1d9820bdd047e41cf76cd860e628fe",
+    "durable/build.mjs": "2d27fda4c532f812bc7d6d109485cb17f295192375fb7b129423b63f434c27ed",
+    "durable/cdp.mjs": "52df9d0ded3b5be86b6316c8fad4212ba7477f851c455dd9ff252d19510eecfd",
+    "durable/session.mjs": "1e7f5c90f0be127c55ca4296964055d86cfb9a27ed4a9363a06beb2ef01fdc57",
+    "durable/worker.js": "d4e5c879cdfdc6aeb9febe0846bbe456045c1b1cfe1a4d64d3bd56aaabcc33ca",
+    "durable/bridge.js": "bf3f29c4c888ca83ebb9389906181e34c2a89cb0ef1cb8adf9ef397d5d051878",
+    "durable/local-cost.mjs": "e23c120ded94d45e71ab40aa3b7c648872fe49b4616062fce93d4641113a4deb",
+    "durable/local-cost.before-absolute.mjs": "dd68a9df824400956c164b8f66c4c7d99faefb2980df1a38c205b94ab5ca3d49",
+    "durable/bounded-cost.mjs": "4f3de58e00a1504cbf70a9a3c595b17837f33289c9462f934b57ebe8a47db743",
+    "durable/url-parity.mjs": "3f0ec8220c4a1ecc7d2e5f14d9d682ae7d64ee25d518570729e479e4ad9a2762",
+    "durable/check.mjs": "4a3fb8558e2e034747484849d6929b40c92dee953e7b29be57e6ca8bcdf785d8",
+    "durable/coverage.mjs": "4a5a98a3cc1efcac7ccc2b84c46b032c9078ab1eb13bd3b163df5f4c9128cedd",
+    "durable/regression.mjs": "4d9c2312f00e80c8db2de4ac9fea62e39aa6432155c826d83ad3deb6a7cf081f",
+    "REQUEST-COST-PLAN.md": "110148127f7b3fe70043eaf86b1411a029f194d7c5f8441d5125bd3bad2b3fcf"
+  },
+  "generatedBuildSHA256": {
+    "diagnostic": {
+      "bridge.js": "bf3f29c4c888ca83ebb9389906181e34c2a89cb0ef1cb8adf9ef397d5d051878",
+      "control.html": "c0029853805fbeffaa54be6ffa6e27103710d056364151a588425b0d2c8dcd57",
+      "early-marker.js": "8e75a992a55d00f8c5e58a0be290a845a208a7f1c1b13a15bf31e004dedfd813",
+      "entry-bridge.js": "2d590b04a0bcd24bec346e536b1e7b67dc318ed36337c10f0a56d9fe6c4aebd3",
+      "entry.js": "daf8bece5d1c305740c076afba406abd7fef499f289e2c35a55f2e931737a817",
+      "manifest.json": "cdadca3307ffb29bd733e3a8536fe8b9797e3f3118eb0d7b37f9d7b2f6c3e447",
+      "worker.js": "b4923a68c1dcd97e1f711cd5ce6b6800fe0659e8779b1951f5a1fcaa39eaf4e1"
+    },
+    "before": {
+      "bridge.js": "bf3f29c4c888ca83ebb9389906181e34c2a89cb0ef1cb8adf9ef397d5d051878",
+      "control.html": "c0029853805fbeffaa54be6ffa6e27103710d056364151a588425b0d2c8dcd57",
+      "early-marker.js": "8e75a992a55d00f8c5e58a0be290a845a208a7f1c1b13a15bf31e004dedfd813",
+      "entry-bridge.js": "2d590b04a0bcd24bec346e536b1e7b67dc318ed36337c10f0a56d9fe6c4aebd3",
+      "entry.js": "c6fea36e48ab0265ea718903594f3744b6d6e2e0652e1e04f344188b6a1dcd5e",
+      "manifest.json": "cdadca3307ffb29bd733e3a8536fe8b9797e3f3118eb0d7b37f9d7b2f6c3e447",
+      "worker.js": "f0496bec5a84497722b5750ec9013b12b6f7a354e6d0a35be23970a63c2918ff"
+    },
+    "after": {
+      "bridge.js": "bf3f29c4c888ca83ebb9389906181e34c2a89cb0ef1cb8adf9ef397d5d051878",
+      "control.html": "c0029853805fbeffaa54be6ffa6e27103710d056364151a588425b0d2c8dcd57",
+      "early-marker.js": "8e75a992a55d00f8c5e58a0be290a845a208a7f1c1b13a15bf31e004dedfd813",
+      "entry-bridge.js": "2d590b04a0bcd24bec346e536b1e7b67dc318ed36337c10f0a56d9fe6c4aebd3",
+      "entry.js": "f61cd04e55a5523c1b23dd29fe16bd24017f7f3d0d93a7809fdf107deaabdaf4",
+      "manifest.json": "cdadca3307ffb29bd733e3a8536fe8b9797e3f3118eb0d7b37f9d7b2f6c3e447",
+      "worker.js": "08160a4200e57a9f07782b04fe8646588e0fedc7746e7ce522cb41224fc5936d"
+    }
+  },
+  "diagnosticSourceSHA256": "7d4f02400aba6ee468a1ac3d3109e12b391f6df06358384cc63ed9abaaefb283",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "hostPermissions": [],
+  "provenance": {
+    "request-profile-allbirds": "Unchanged collector with expanded nested helper profiler; diagnostic run only. Includes report work and possibly cumulative counters.",
+    "query-rebuild-experiment": "Exact numeric output transcribed from seven batches1000iterations; alternatives rejected.",
+    "url-construction-experiment": "Seven ordered batches5000iterations each in HTTP loopback page; URL constructor only, not full classifier/sanitizer.",
+    "request-local-before/after": "Archived/current collectors, same final local driver, two rounds300native+captured/class, absoluteURLs=true,queryCount=20. Before then after; no reversal.",
+    "request-local-setup-error": "Generated expression error before any measured calls; fixed driver and preserved failure.",
+    "fixture-request-cost-normal/isolated": "Current collector/harness59/59 each.",
+    "request-lifecycle": "Current build24/24; final console/errors empty.",
+    "request-earliest": "Current build,six assertions pass.",
+    "request-url-parity": "Finite synthetic185case corpus,120selected,two bases each,mismatch0.",
+    "request-live-pastael": "Current optimized collector,final normal12-click four-phase run completed; p95 does not clear target.",
+    "request-live-allbirds": "Current optimized collector,final attempt incomplete with no completed phase. Not replaced by diagnostic."
+  },
+  "decision": "Readiness no-go; narrow construction benefit, mixed full-request effect, real-site target not cleared.",
+  "limitations": [
+    "No raw client bodies/logs/cart values exported.",
+    "Coarse live clocks and sequential versions prevent broad causal speedup claims.",
+    "Controlled tests do not establish full restart/update/hostile-page/concurrency behavior.",
+    "Local uncommitted research; no production integration."
+  ]
+}

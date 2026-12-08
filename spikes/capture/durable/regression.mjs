@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { connect, until } from './cdp.mjs';
 const client = await connect(Number(process.argv[2] || 18744));
+const prefix = process.argv[3] || 'fixture-durable';
 try {
   for (const [name, suffix] of [['normal', ''], ['isolated', '?isolate=1']]) {
     const target = await client.send('Target.createTarget', { url: 'http://127.0.0.1:18743/' + suffix });
@@ -18,7 +19,7 @@ try {
       }
       await until(() => evaluate('window.__chirpHarness?.complete !== undefined'), 'regression result');
       const result = await evaluate('window.__chirpHarness');
-      await writeFile(`spikes/capture/results/fixture-durable-${name}.json`, JSON.stringify(result, null, 2) + '\n');
+      await writeFile(`spikes/capture/results/${prefix}-${name}.json`, JSON.stringify(result, null, 2) + '\n');
       console.log(JSON.stringify({ name, complete: result.complete, passed: result.passed, failed: result.failed, errors: result.results?.filter(r => !r.passed) }));
       if (!result.complete || result.failed) process.exitCode = 1;
     } finally { await client.send('Target.closeTarget', { targetId: target.targetId }); }

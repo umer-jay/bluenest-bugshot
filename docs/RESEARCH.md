@@ -7,6 +7,76 @@ research as a new dated section; don't rewrite old findings, mark them outdated 
 
 ---
 
+## R17: Measurement redesign execution (2026-12-08)
+
+Implemented contract/schema and strict separate collection/reporting. 9 automated tests, 6 browser
+controls, 168 balanced matrix blocks/16,800 calls and 96 reporting probes pass. Reader saturation
+peaks at 16 with bounded omissions and unchanged caller data. Pilot 16 attempts, 10 completed:
+Pastael 7/8 unchanged cart but variable rejections and one setup timeout; Allbirds 3/8 completed,
+five occlusions. All completed Allbirds item state matches; note/attribute drift occurs without
+capture too. No raw cart values exported; historical cause still unknown. No complete valid store
+pairing or resolved 200-µs scope; final decision Inconclusive, integration held. Collector unchanged.
+[Evidence/provenance/limits](../spikes/capture/REDESIGN-RESULTS.md). Next independent work: video/upload.
+
+## R16: Measurement review and stronger control (2026-12-08)
+
+Segmented performance.now sums exclude some wrapper/reporting work and are elapsed, not CPU.
+W3C permits coarse/jittered clocks. Synthetic calibration changes failed-request fine p95 125/130 µs
+into coarse 200 µs using the same intervals; this does not correct historical live results. A fixed
+9,600-call balanced control separates synchronous return p95 from completed block-mean cost.
+Failed Request observation adds mean paired 216.4 µs/call elapsed, while synchronous p95 is 60 µs.
+Those metrics cannot certify total per-request p95 or S-11.2. Collector unchanged.
+[Evidence, primary sources and proposed acceptance protocol](../spikes/capture/MEASUREMENT-REVIEW.md).
+Recommendation: redesign measurement, hold integration, proceed independent video/upload spike;
+no threshold or frozen SPEC change approved.
+
+## R15: Request-cost profile and redundant URL-base removal (2026-12-08)
+
+Nested diagnostic Allbirds profile points to URL processing; counters also include report work.
+Rejected slower query rebuild alternatives. Absolute HTTP URLs now skip redundant location.href
+base parsing; all sanitization remains. 59/59 regressions per page type, 24 lifecycle, six earliest
+assertions and finite parser parity pass. Constructor-only benefit; local full-workload p95 mixed.
+Current Pastael completed with unchanged cart but p95 600/400 µs fails target; final Allbirds attempt
+has no completed phase after CDP timeout. Overall readiness remains no-go, no SPEC/production change.
+[Plan, evidence, adverse attempts and limitations](../spikes/capture/REQUEST-COST.md).
+
+## R14: Bounded cart reproduction and timing no-go (2026-12-08)
+
+A new Allbirds diagnostic completed four phases, two trusted size changes each, with saved native
+and current fetch reads. After one initial timeout/retry, all eight phase reads matched items,
+attributes and note; canonical/raw ordering also matched. Prior drift did not reproduce; cause
+remains unknown. Fixed performance run: fetch p95 300/300 µs, n=66/62, clock step100 µs. Final
+baseline interaction timing drifts toward captured phases, so no causal slowdown conclusion.
+Pastael timed out before phases. No collector change; target not cleared, capture readiness no-go.
+[Plan, retained failures, evidence and next decision](../spikes/capture/BOUNDED-RESULTS.md).
+Do not repeat unchanged tests to seek a pass. Video/upload remains separate before Phase 0.
+
+## R13: Root-path cost and completed reference comparison (2026-12-08)
+
+Pastael diagnostics showed URL/error handling, with no measured body/clone work. Added a narrow
+plain-root-path shortcut preserving masking/normalization fallbacks. Fixed local successful string
+POST p95 moved 15/15 to 10/10 µs; other classes are mixed. 57/57 regressions per page type, 24/24
+lifecycle and six earliest-request assertions pass. No production or permission changes.
+
+Both-store trusted-input comparison completed. Pastael cart retained; real-site p95 does not clear
+the target. Allbirds captured interaction medians are higher and cart signature drift persists into
+the final baseline. A field diagnostic timed out before its first phase; cause remains unknown.
+[Method, adverse runs, provenance and next bounded task](../spikes/capture/PROFILE-FOLLOWUP.md).
+Overall capture gate stays open. This supersedes R12's incomplete-reference status only.
+
+## R12: Document-start capability and current-build performance (2026-12-08)
+
+Native registerContentScripts worked with activeTab and no declared hosts in owned Chrome 158.
+Session-scoped packaged MAIN/isolated entries captured 20/20 first-script fetch/XHR failures with
+masked bodies and 10/10 console messages, versus zero interception before. Unconsented and stopped
+pages stayed uncaptured. Worker-message cancellation exposed a false-revocation race; bounded
+transport retries fixed it. All 24 lifecycle checks and 54 regressions per page type pass.
+
+Fixed local classes record 20–130 µs p95, but current Pastael samples are 400/1300 µs with small n
+and coarse timing. Trusted input/cart checks completed without cart changes. The Allbirds reference
+sequence is incomplete. [Method, retained adverse runs and no-go finding](../spikes/capture/COVERAGE.md).
+The overall capture gate remains open; no SPEC/production/permission change.
+
 ## R11: Persistent worker and BFCache feasibility (2026-12-08)
 
 A separate Chrome profile loaded a persistent research build with only existing activeTab/storage/

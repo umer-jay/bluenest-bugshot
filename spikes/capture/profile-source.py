@@ -18,7 +18,7 @@ helpers = r'''
   }
   window.__chirpProfile = { snapshot: () => JSON.parse(JSON.stringify(profileStages)) };
 '''
-for name in ['url', 'body', 'requestInfo', 'safeMessage']:
+for name in ['url', 'body', 'requestInfo', 'safeMessage', 'text', 'queryValue', 'value']:
     source = source.replace(f'function {name}(', f'function {name}Unprofiled(', 1)
     helpers += f'\n  function {name}(...args) {{ return profileStage("{name}", () => {name}Unprofiled(...args)); }}\n'
 source = source.replace('  const native =', helpers + '\n  const native =', 1)

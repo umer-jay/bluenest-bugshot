@@ -1,0 +1,11 @@
+{
+  "complete": false,
+  "phases": [],
+  "failedStage": "Initial read-only cart snapshot before any diagnostic phase",
+  "error": "TimeoutError: signal timed out",
+  "limitations": [
+    "Separate field diagnostic failed; no items/attributes/note classification is available.",
+    "Cannot reconstruct the earlier private cart snapshot. Main comparison cart drift remains unexplained.",
+    "No diagnostic cart writes, checkout or purchase."
+  ]
+}

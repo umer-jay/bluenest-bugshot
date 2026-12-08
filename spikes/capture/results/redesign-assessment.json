@@ -1,0 +1,883 @@
+{
+  "schemaVersion": 1,
+  "sourceSHA256": "7db3ed2a9e8622a3123abef92b1dd7eff1982c76f80936e3a76aaa1d75f71edf",
+  "collectionComplete": false,
+  "structuralIssues": [],
+  "assessment": {
+    "decision": "Inconclusive",
+    "reproducedBehaviorFailures": [],
+    "gaps": [
+      "run incomplete",
+      "pilot:pastael:2:native",
+      "pilot-screen:pastael",
+      "page-error-baseline:pastael",
+      "pilot:allbirds:0:native",
+      "pilot:allbirds:0:captured",
+      "pilot:allbirds:1:native",
+      "pilot:allbirds:1:captured",
+      "pilot:allbirds:2:native",
+      "pilot:allbirds:2:captured",
+      "pilot:allbirds:3:native",
+      "pilot:allbirds:3:captured",
+      "pilot-screen:allbirds",
+      "legacy 200-us scope unresolved"
+    ],
+    "integrationAllowed": false,
+    "reason": "No product acceptance or release approval is implied by this research runner."
+  },
+  "controls": [
+    {
+      "name": "delayed-observer",
+      "passed": true,
+      "detail": {
+        "syncUs": 740.0000002235174,
+        "flushUs": 27209.999999962747,
+        "callerBodyUnchanged": true,
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0,
+        "readerLimitOmissions": 0,
+        "masking": true,
+        "bodyLimitOmission": false,
+        "readerLimitOmission": false,
+        "unreadableOmission": false
+      }
+    },
+    {
+      "name": "delayed-report",
+      "passed": true,
+      "detail": {
+        "elapsedUs": 20730.000000447035
+      }
+    },
+    {
+      "name": "rejection-identity",
+      "passed": true,
+      "detail": {
+        "same": true
+      }
+    },
+    {
+      "name": "failed-read",
+      "passed": true,
+      "detail": {
+        "syncUs": 804.9999997019768,
+        "flushUs": 9.999999776482582,
+        "callerBodyUnchanged": true,
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0,
+        "readerLimitOmissions": 0,
+        "masking": true,
+        "bodyLimitOmission": false,
+        "readerLimitOmission": false,
+        "unreadableOmission": true
+      }
+    },
+    {
+      "name": "missing-block",
+      "passed": true
+    },
+    {
+      "name": "timeout-block",
+      "passed": true
+    }
+  ],
+  "matrix": [
+    {
+      "name": "success-get",
+      "blocks": 24,
+      "completeBlocks": 24,
+      "peakReaders": 0,
+      "readerLimitBlocks": 0,
+      "bodyLimitBlocks": 0,
+      "pairedCompletedMeanDeltaUs": {
+        "n": 12,
+        "p50": 26.14999999292195,
+        "p95": 28.599999994039536,
+        "mean": 25.654166666790843,
+        "min": 22.400000002235174,
+        "max": 28.599999994039536
+      }
+    },
+    {
+      "name": "failure-string",
+      "blocks": 24,
+      "completeBlocks": 24,
+      "peakReaders": 1,
+      "readerLimitBlocks": 0,
+      "bodyLimitBlocks": 0,
+      "pairedCompletedMeanDeltaUs": {
+        "n": 12,
+        "p50": 125.80000001005828,
+        "p95": 162.5499999895692,
+        "mean": 129.44166666750485,
+        "min": 117.20000000670552,
+        "max": 162.5499999895692
+      }
+    },
+    {
+      "name": "failure-request",
+      "blocks": 24,
+      "completeBlocks": 24,
+      "peakReaders": 2,
+      "readerLimitBlocks": 0,
+      "bodyLimitBlocks": 0,
+      "pairedCompletedMeanDeltaUs": {
+        "n": 12,
+        "p50": 192.35000000335276,
+        "p95": 231.49999999441206,
+        "mean": 197.73750000090027,
+        "min": 179.90000000223517,
+        "max": 231.49999999441206
+      }
+    },
+    {
+      "name": "rejected-string",
+      "blocks": 24,
+      "completeBlocks": 24,
+      "peakReaders": 0,
+      "readerLimitBlocks": 0,
+      "bodyLimitBlocks": 0,
+      "pairedCompletedMeanDeltaUs": {
+        "n": 12,
+        "p50": 40.55000000633299,
+        "p95": 50.84999999962747,
+        "mean": 40.96249999944121,
+        "min": 36.99999999254942,
+        "max": 50.84999999962747
+      }
+    },
+    {
+      "name": "over-cap",
+      "blocks": 24,
+      "completeBlocks": 24,
+      "peakReaders": 1,
+      "readerLimitBlocks": 0,
+      "bodyLimitBlocks": 12,
+      "pairedCompletedMeanDeltaUs": {
+        "n": 12,
+        "p50": 93.59999999403954,
+        "p95": 118.94999999552965,
+        "mean": 93.88750000080715,
+        "min": 83.050000006333,
+        "max": 118.94999999552965
+      }
+    },
+    {
+      "name": "concurrent-eight",
+      "blocks": 24,
+      "completeBlocks": 24,
+      "peakReaders": 13,
+      "readerLimitBlocks": 0,
+      "bodyLimitBlocks": 0,
+      "pairedCompletedMeanDeltaUs": {
+        "n": 12,
+        "p50": 172.2499999962747,
+        "p95": 193.39999999850988,
+        "mean": 173.8208333356306,
+        "min": 165.84999999962747,
+        "max": 193.39999999850988
+      }
+    },
+    {
+      "name": "reader-saturation",
+      "blocks": 24,
+      "completeBlocks": 24,
+      "peakReaders": 16,
+      "readerLimitBlocks": 12,
+      "bodyLimitBlocks": 0,
+      "pairedCompletedMeanDeltaUs": {
+        "n": 12,
+        "p50": 113.65000000223517,
+        "p95": 208.15000000409782,
+        "mean": 122.64583333084981,
+        "min": 97.69999999552965,
+        "max": 208.15000000409782
+      }
+    }
+  ],
+  "reporting": [
+    {
+      "buffer": "empty",
+      "operation": "report",
+      "elapsedUs": {
+        "n": 24,
+        "p50": 150.00000037252903,
+        "p95": 759.9999997764826,
+        "mean": 311.6666667240982,
+        "min": 115.00000022351742,
+        "max": 3139.999999664724
+      },
+      "nextFrameMs": {
+        "n": 24,
+        "p50": 16.66000000014901,
+        "p95": 17.700000000186265,
+        "mean": 16.474166666700814,
+        "min": 12.360000000335276,
+        "max": 17.720000000670552
+      }
+    },
+    {
+      "buffer": "empty",
+      "operation": "persistence",
+      "elapsedUs": {
+        "n": 24,
+        "p50": 275.00000037252903,
+        "p95": 419.9999999254942,
+        "mean": 270.00000001862645,
+        "min": 134.99999977648258,
+        "max": 530.0000002607703
+      },
+      "nextFrameMs": {
+        "n": 24,
+        "p50": 16.68999999947846,
+        "p95": 17.610000000335276,
+        "mean": 16.77645833324641,
+        "min": 16.059999999590218,
+        "max": 17.634999999776483
+      }
+    },
+    {
+      "buffer": "full",
+      "operation": "report",
+      "elapsedUs": {
+        "n": 24,
+        "p50": 294.9999999254942,
+        "p95": 475.00000055879354,
+        "mean": 336.2499999348074,
+        "min": 159.99999921768904,
+        "max": 1084.999999962747
+      },
+      "nextFrameMs": {
+        "n": 24,
+        "p50": 16.65500000026077,
+        "p95": 17.610000000335276,
+        "mean": 16.659999999954987,
+        "min": 15.009999999776483,
+        "max": 17.87000000011176
+      }
+    },
+    {
+      "buffer": "full",
+      "operation": "persistence",
+      "elapsedUs": {
+        "n": 24,
+        "p50": 479.99999951571226,
+        "p95": 625,
+        "mean": 437.7083333286767,
+        "min": 169.9999999254942,
+        "max": 740.0000002235174
+      },
+      "nextFrameMs": {
+        "n": 24,
+        "p50": 16.68999999947846,
+        "p95": 17.304999999701977,
+        "mean": 16.55249999987427,
+        "min": 15.669999999925494,
+        "max": 17.544999999925494
+      }
+    }
+  ],
+  "pilotScreens": {
+    "pastael": {
+      "status": "Inconclusive",
+      "reason": "All independent pairs required"
+    },
+    "allbirds": {
+      "status": "Inconclusive",
+      "reason": "All independent pairs required"
+    }
+  },
+  "pilot": [
+    {
+      "store": "pastael",
+      "pair": 0,
+      "mode": "native",
+      "complete": true,
+      "valid": true,
+      "actions": 24,
+      "stage": "complete",
+      "initialReads": [
+        {
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "finalCart": {
+        "ok": true,
+        "itemsEqual": true,
+        "attributesEqual": true,
+        "attributesRawEqual": true,
+        "noteEqual": true
+      },
+      "errors": {
+        "errors": 0,
+        "rejections": 21
+      },
+      "updateMs": {
+        "n": 24,
+        "p50": 44.40000000037253,
+        "p95": 49.200000000186265,
+        "mean": 43.587500000100896,
+        "min": 16.299999999813735,
+        "max": 49.5
+      },
+      "reportProbe": {
+        "complete": true,
+        "elapsedUs": 0,
+        "nextFrameMs": 16.5,
+        "outputBytes": 2,
+        "kind": "native-no-report"
+      },
+      "persistenceProbe": {
+        "complete": true,
+        "elapsedUs": 0,
+        "captured": false,
+        "scope": "Pagehide bracket may include other store listeners; actual collector snapshot, not pure CPU."
+      }
+    },
+    {
+      "store": "pastael",
+      "pair": 0,
+      "mode": "captured",
+      "complete": true,
+      "valid": true,
+      "actions": 24,
+      "stage": "complete",
+      "initialReads": [
+        {
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "finalCart": {
+        "ok": true,
+        "itemsEqual": true,
+        "attributesEqual": true,
+        "attributesRawEqual": true,
+        "noteEqual": true
+      },
+      "errors": {
+        "errors": 0,
+        "rejections": 0
+      },
+      "updateMs": {
+        "n": 24,
+        "p50": 44.5,
+        "p95": 47,
+        "mean": 44.391666666798606,
+        "min": 27.100000000558794,
+        "max": 65.09999999962747
+      },
+      "reportProbe": {
+        "complete": true,
+        "elapsedUs": 1299.9999998137355,
+        "nextFrameMs": 16.299999999813735,
+        "outputBytes": 5700,
+        "kind": "actual-collector-report"
+      },
+      "persistenceProbe": {
+        "complete": true,
+        "elapsedUs": 399.99999944120646,
+        "captured": true,
+        "scope": "Pagehide bracket may include other store listeners; actual collector snapshot, not pure CPU."
+      }
+    },
+    {
+      "store": "pastael",
+      "pair": 1,
+      "mode": "captured",
+      "complete": true,
+      "valid": true,
+      "actions": 24,
+      "stage": "complete",
+      "initialReads": [
+        {
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "finalCart": {
+        "ok": true,
+        "itemsEqual": true,
+        "attributesEqual": true,
+        "attributesRawEqual": true,
+        "noteEqual": true
+      },
+      "errors": {
+        "errors": 0,
+        "rejections": 22
+      },
+      "updateMs": {
+        "n": 24,
+        "p50": 45,
+        "p95": 45.90000000037253,
+        "mean": 43.737500000046566,
+        "min": 24.200000000186265,
+        "max": 46
+      },
+      "reportProbe": {
+        "complete": true,
+        "elapsedUs": 1099.999999627471,
+        "nextFrameMs": 16.09999999962747,
+        "outputBytes": 9761,
+        "kind": "actual-collector-report"
+      },
+      "persistenceProbe": {
+        "complete": true,
+        "elapsedUs": 400.00000037252903,
+        "captured": true,
+        "scope": "Pagehide bracket may include other store listeners; actual collector snapshot, not pure CPU."
+      }
+    },
+    {
+      "store": "pastael",
+      "pair": 1,
+      "mode": "native",
+      "complete": true,
+      "valid": true,
+      "actions": 24,
+      "stage": "complete",
+      "initialReads": [
+        {
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "finalCart": {
+        "ok": true,
+        "itemsEqual": true,
+        "attributesEqual": true,
+        "attributesRawEqual": true,
+        "noteEqual": true
+      },
+      "errors": {
+        "errors": 0,
+        "rejections": 22
+      },
+      "updateMs": {
+        "n": 24,
+        "p50": 44.89999999944121,
+        "p95": 46.40000000037253,
+        "mean": 43.47500000001552,
+        "min": 19.299999999813735,
+        "max": 47.5
+      },
+      "reportProbe": {
+        "complete": true,
+        "elapsedUs": 0,
+        "nextFrameMs": 16.600000000558794,
+        "outputBytes": 2,
+        "kind": "native-no-report"
+      },
+      "persistenceProbe": {
+        "complete": true,
+        "elapsedUs": 99.99999962747097,
+        "captured": false,
+        "scope": "Pagehide bracket may include other store listeners; actual collector snapshot, not pure CPU."
+      }
+    },
+    {
+      "store": "pastael",
+      "pair": 2,
+      "mode": "native",
+      "complete": false,
+      "valid": false,
+      "actions": 0,
+      "stage": "setup",
+      "error": {
+        "name": "Error",
+        "message": "Timed out: DOM ready"
+      },
+      "initialReads": [],
+      "updateMs": null
+    },
+    {
+      "store": "pastael",
+      "pair": 2,
+      "mode": "captured",
+      "complete": true,
+      "valid": true,
+      "actions": 24,
+      "stage": "complete",
+      "initialReads": [
+        {
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "finalCart": {
+        "ok": true,
+        "itemsEqual": true,
+        "attributesEqual": true,
+        "attributesRawEqual": true,
+        "noteEqual": true
+      },
+      "errors": {
+        "errors": 0,
+        "rejections": 22
+      },
+      "updateMs": {
+        "n": 24,
+        "p50": 44.59999999962747,
+        "p95": 46.5,
+        "mean": 43.78333333328677,
+        "min": 28.09999999962747,
+        "max": 47.200000000186265
+      },
+      "reportProbe": {
+        "complete": true,
+        "elapsedUs": 900.000000372529,
+        "nextFrameMs": 16.600000000558794,
+        "outputBytes": 9932,
+        "kind": "actual-collector-report"
+      },
+      "persistenceProbe": {
+        "complete": true,
+        "elapsedUs": 400.00000037252903,
+        "captured": true,
+        "scope": "Pagehide bracket may include other store listeners; actual collector snapshot, not pure CPU."
+      }
+    },
+    {
+      "store": "pastael",
+      "pair": 3,
+      "mode": "captured",
+      "complete": true,
+      "valid": true,
+      "actions": 24,
+      "stage": "complete",
+      "initialReads": [
+        {
+          "ok": false,
+          "error": "TimeoutError"
+        },
+        {
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "finalCart": {
+        "ok": true,
+        "itemsEqual": true,
+        "attributesEqual": true,
+        "attributesRawEqual": true,
+        "noteEqual": true
+      },
+      "errors": {
+        "errors": 0,
+        "rejections": 22
+      },
+      "updateMs": {
+        "n": 24,
+        "p50": 45,
+        "p95": 46.39999999944121,
+        "mean": 43.82083333322468,
+        "min": 24.199999999254942,
+        "max": 48.59999999962747
+      },
+      "reportProbe": {
+        "complete": true,
+        "elapsedUs": 1000,
+        "nextFrameMs": 16.799999999813735,
+        "outputBytes": 9809,
+        "kind": "actual-collector-report"
+      },
+      "persistenceProbe": {
+        "complete": true,
+        "elapsedUs": 700.0000001862645,
+        "captured": true,
+        "scope": "Pagehide bracket may include other store listeners; actual collector snapshot, not pure CPU."
+      }
+    },
+    {
+      "store": "pastael",
+      "pair": 3,
+      "mode": "native",
+      "complete": true,
+      "valid": true,
+      "actions": 24,
+      "stage": "complete",
+      "initialReads": [
+        {
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "finalCart": {
+        "ok": true,
+        "itemsEqual": true,
+        "attributesEqual": true,
+        "attributesRawEqual": true,
+        "noteEqual": true
+      },
+      "errors": {
+        "errors": 0,
+        "rejections": 18
+      },
+      "updateMs": {
+        "n": 24,
+        "p50": 44.799999999813735,
+        "p95": 50.69999999925494,
+        "mean": 44.45833333325572,
+        "min": 32,
+        "max": 61.5
+      },
+      "reportProbe": {
+        "complete": true,
+        "elapsedUs": 0,
+        "nextFrameMs": 16.600000000558794,
+        "outputBytes": 2,
+        "kind": "native-no-report"
+      },
+      "persistenceProbe": {
+        "complete": true,
+        "elapsedUs": 0,
+        "captured": false,
+        "scope": "Pagehide bracket may include other store listeners; actual collector snapshot, not pure CPU."
+      }
+    },
+    {
+      "store": "allbirds",
+      "pair": 0,
+      "mode": "native",
+      "complete": true,
+      "valid": false,
+      "actions": 24,
+      "stage": "complete",
+      "initialReads": [
+        {
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "finalCart": {
+        "ok": true,
+        "itemsEqual": true,
+        "attributesEqual": false,
+        "attributesRawEqual": false,
+        "noteEqual": false
+      },
+      "errors": {
+        "errors": 0,
+        "rejections": 0
+      },
+      "updateMs": {
+        "n": 24,
+        "p50": 42.30000000074506,
+        "p95": 64.5,
+        "mean": 43.59583333332557,
+        "min": 30,
+        "max": 67.79999999981374
+      },
+      "reportProbe": {
+        "complete": true,
+        "elapsedUs": 0,
+        "nextFrameMs": 16.59999999962747,
+        "outputBytes": 2,
+        "kind": "native-no-report"
+      },
+      "persistenceProbe": {
+        "complete": true,
+        "elapsedUs": 99.99999962747097,
+        "captured": false,
+        "scope": "Pagehide bracket may include other store listeners; actual collector snapshot, not pure CPU."
+      }
+    },
+    {
+      "store": "allbirds",
+      "pair": 0,
+      "mode": "captured",
+      "complete": true,
+      "valid": false,
+      "actions": 24,
+      "stage": "complete",
+      "initialReads": [
+        {
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "finalCart": {
+        "ok": true,
+        "itemsEqual": true,
+        "attributesEqual": true,
+        "attributesRawEqual": true,
+        "noteEqual": false
+      },
+      "errors": {
+        "errors": 0,
+        "rejections": 0
+      },
+      "updateMs": {
+        "n": 24,
+        "p50": 42.5,
+        "p95": 55,
+        "mean": 42.66666666682189,
+        "min": 30.200000000186265,
+        "max": 55.90000000037253
+      },
+      "reportProbe": {
+        "complete": true,
+        "elapsedUs": 500,
+        "nextFrameMs": 31.799999999813735,
+        "outputBytes": 4166,
+        "kind": "actual-collector-report"
+      },
+      "persistenceProbe": {
+        "complete": true,
+        "elapsedUs": 599.999999627471,
+        "captured": true,
+        "scope": "Pagehide bracket may include other store listeners; actual collector snapshot, not pure CPU."
+      }
+    },
+    {
+      "store": "allbirds",
+      "pair": 1,
+      "mode": "captured",
+      "complete": false,
+      "valid": false,
+      "actions": 0,
+      "stage": "actions",
+      "error": {
+        "name": "Error",
+        "message": "Error: Control occluded\n    at <anonymous>:1:700\n    at <anonymous>:1:1382"
+      },
+      "initialReads": [
+        {
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "updateMs": null
+    },
+    {
+      "store": "allbirds",
+      "pair": 1,
+      "mode": "native",
+      "complete": false,
+      "valid": false,
+      "actions": 0,
+      "stage": "actions",
+      "error": {
+        "name": "Error",
+        "message": "Error: Control occluded\n    at <anonymous>:1:700\n    at <anonymous>:1:1382"
+      },
+      "initialReads": [
+        {
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "updateMs": null
+    },
+    {
+      "store": "allbirds",
+      "pair": 2,
+      "mode": "native",
+      "complete": false,
+      "valid": false,
+      "actions": 0,
+      "stage": "actions",
+      "error": {
+        "name": "Error",
+        "message": "Error: Control occluded\n    at <anonymous>:1:700\n    at <anonymous>:1:1382"
+      },
+      "initialReads": [
+        {
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "updateMs": null
+    },
+    {
+      "store": "allbirds",
+      "pair": 2,
+      "mode": "captured",
+      "complete": false,
+      "valid": false,
+      "actions": 0,
+      "stage": "actions",
+      "error": {
+        "name": "Error",
+        "message": "Error: Control occluded\n    at <anonymous>:1:700\n    at <anonymous>:1:1382"
+      },
+      "initialReads": [
+        {
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "updateMs": null
+    },
+    {
+      "store": "allbirds",
+      "pair": 3,
+      "mode": "captured",
+      "complete": false,
+      "valid": false,
+      "actions": 0,
+      "stage": "actions",
+      "error": {
+        "name": "Error",
+        "message": "Error: Control occluded\n    at <anonymous>:1:700\n    at <anonymous>:1:1382"
+      },
+      "initialReads": [
+        {
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "updateMs": null
+    },
+    {
+      "store": "allbirds",
+      "pair": 3,
+      "mode": "native",
+      "complete": true,
+      "valid": false,
+      "actions": 24,
+      "stage": "complete",
+      "initialReads": [
+        {
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "finalCart": {
+        "ok": true,
+        "itemsEqual": true,
+        "attributesEqual": false,
+        "attributesRawEqual": false,
+        "noteEqual": false
+      },
+      "errors": {
+        "errors": 0,
+        "rejections": 0
+      },
+      "updateMs": {
+        "n": 24,
+        "p50": 44.90000000037253,
+        "p95": 48.09999999962747,
+        "mean": 45.48333333335662,
+        "min": 39.799999999813735,
+        "max": 63.19999999925494
+      },
+      "reportProbe": {
+        "complete": true,
+        "elapsedUs": 0,
+        "nextFrameMs": 16.799999999813735,
+        "outputBytes": 2,
+        "kind": "native-no-report"
+      },
+      "persistenceProbe": {
+        "complete": true,
+        "elapsedUs": 99.99999962747097,
+        "captured": false,
+        "scope": "Pagehide bracket may include other store listeners; actual collector snapshot, not pure CPU."
+      }
+    }
+  ]
+}

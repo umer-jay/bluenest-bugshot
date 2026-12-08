@@ -1,0 +1,8 @@
+{
+  "complete": true,
+  "cases": 185,
+  "selected": 120,
+  "baseVariants": 2,
+  "mismatches": 0,
+  "limitation": "Finite synthetic parser corpus; fixture tests separately verify masking and duplicate query preservation."
+}

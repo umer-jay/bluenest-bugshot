@@ -16,6 +16,16 @@ const server = http.createServer(async (req, res) => {
     res.end(); return;
   }
   if (url.pathname === '/health') { res.end('ok'); return; }
+  if (url.pathname.startsWith('/early/')) {
+    res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' });
+    res.end(`<!doctype html><script>
+      window.__early={hookAtFirstScript:!!window.__chirpSpike,markerAtFirstScript:!!window.__chirpEarlyMarker,entry:window.__chirpEntryDiagnostic||null,epochPresent:!!sessionStorage.getItem('__chirpResearchEpoch'),complete:false};
+      console.info('SYNTHETIC_EARLY_CONSOLE');
+      const tag=location.pathname.split('/').at(-1);
+      Promise.all([fetch('/fail?case=early-fetch-'+tag).then(r=>r.text()),new Promise(resolve=>{const x=new XMLHttpRequest();x.open('GET','/fail?case=early-xhr-'+tag);x.onloadend=resolve;x.send();})]).then(()=>{window.__early.complete=true;});
+      </script><meta charset="utf-8"><title>Chirp earliest-request fixture</title><h1>First-script fetch, XHR and console</h1>`);
+    return;
+  }
   if (url.pathname.startsWith('/lifecycle/')) {
     res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'private, max-age=60' });
     res.end(`<!doctype html><meta charset="utf-8"><title>Chirp lifecycle fixture</title>

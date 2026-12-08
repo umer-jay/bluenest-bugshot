@@ -1,0 +1,195 @@
+{
+  "complete": true,
+  "browser": "Chrome/158.0.8127.108",
+  "results": [
+    {
+      "name": "pastael",
+      "page": "https://pastael.co.uk/products/compressible-packing-cubes",
+      "cartUnchanged": true,
+      "phases": [
+        {
+          "mode": "baseline",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 30.2,
+            "maxMs": 31.2
+          },
+          "cartWall": {
+            "samples": 3,
+            "medianMs": 305.3,
+            "maxMs": 528.4
+          },
+          "cartReadsOK": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 4
+          },
+          "capture": null
+        },
+        {
+          "mode": "captured",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 28.3,
+            "maxMs": 29.3
+          },
+          "cartWall": {
+            "samples": 3,
+            "medianMs": 324.3,
+            "maxMs": 435.5
+          },
+          "cartReadsOK": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 5
+          },
+          "capture": {
+            "counts": {
+              "console:info": 1,
+              "click": 12,
+              "input": 7,
+              "console:log": 5,
+              "console:error": 5,
+              "request": 8
+            },
+            "overhead": {
+              "fetch": {
+                "calls": 8,
+                "avgUs": 150,
+                "p95Us": 500,
+                "maxUs": 500
+              },
+              "xhr": {
+                "calls": 0
+              },
+              "console": {
+                "calls": 6,
+                "avgUs": 50,
+                "p95Us": 300,
+                "maxUs": 300
+              }
+            },
+            "captureFailures": 0,
+            "diagnosticStages": {
+              "safeMessage": {
+                "calls": 14,
+                "exclusiveUs": 700.0000001862645,
+                "inclusiveUs": 700.0000001862645
+              },
+              "url": {
+                "calls": 15,
+                "exclusiveUs": 1000.0000004656613,
+                "inclusiveUs": 1000.0000004656613
+              },
+              "requestInfo": {
+                "calls": 14,
+                "exclusiveUs": 199.99999972060323,
+                "inclusiveUs": 1100.0000005587935
+              }
+            }
+          }
+        },
+        {
+          "mode": "captured",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 28.4,
+            "maxMs": 31.5
+          },
+          "cartWall": {
+            "samples": 3,
+            "medianMs": 316.7,
+            "maxMs": 327.7
+          },
+          "cartReadsOK": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 5
+          },
+          "capture": {
+            "counts": {
+              "console:info": 1,
+              "click": 12,
+              "input": 7,
+              "console:log": 5,
+              "console:error": 5,
+              "request": 11
+            },
+            "overhead": {
+              "fetch": {
+                "calls": 11,
+                "avgUs": 81.8,
+                "p95Us": 200,
+                "maxUs": 200
+              },
+              "xhr": {
+                "calls": 0
+              },
+              "console": {
+                "calls": 6,
+                "avgUs": 50,
+                "p95Us": 200,
+                "maxUs": 200
+              }
+            },
+            "captureFailures": 0,
+            "diagnosticStages": {
+              "safeMessage": {
+                "calls": 14,
+                "exclusiveUs": 500,
+                "inclusiveUs": 500
+              },
+              "url": {
+                "calls": 17,
+                "exclusiveUs": 299.9999998137355,
+                "inclusiveUs": 299.9999998137355
+              },
+              "requestInfo": {
+                "calls": 16,
+                "exclusiveUs": 199.99999925494194,
+                "inclusiveUs": 499.9999990686774
+              }
+            }
+          }
+        },
+        {
+          "mode": "baseline",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 25.7,
+            "maxMs": 31.1
+          },
+          "cartWall": {
+            "samples": 3,
+            "medianMs": 305.5,
+            "maxMs": 337.7
+          },
+          "cartReadsOK": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 5
+          },
+          "capture": null
+        }
+      ],
+      "theme": "Pastael/bfcm-2026-staging"
+    }
+  ],
+  "limitations": [
+    "Six trusted variant clicks and three read-only cart calls per phase; not field INP or a general p95 estimate.",
+    "Separate baseline/capture/capture/baseline phases include cache, network and scheduling effects.",
+    "Current research extension and existing temporary grants; no new host permissions or cart mutations."
+  ]
+}

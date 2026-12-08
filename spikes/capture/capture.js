@@ -16,6 +16,9 @@
   // Reuse the redaction patterns; JSON bodies are plain data and need no descriptor copies.
   const TEXT_MARKER = /[\d@:=]/;
   const PREFIX = /\b(?:Bearer|eyJ)/i;
+  const PLAIN_ROOT_PATH = /^\/[A-Za-z/_.-]*$/;
+  const ABSOLUTE_HTTP = /^https?:\/\/[^/\\?#\s]+(?:[/?#]|$)/i;
+  const DOT_SEGMENT = /(?:^|\/)\.{1,2}(?:\/|$)/;
   const LINK = /https?:\/\/[^\s"'<>\)]+/gi;
   const BEARER = /\bBearer\s+[A-Za-z0-9._~+\/-]+=*/gi;
   const JWT = /\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g;
@@ -58,8 +61,14 @@
   }
   function url(raw, depth = 0) {
     if (typeof raw !== 'string' || raw.length > BODY_CAP || depth > 6) return omitted('URL limit');
+    // These paths cannot contain a supported PII pattern, URL credentials or query.
+    // Preserve native normalization and token masking by excluding //, dot segments
+    // and bearer/JWT prefixes. Every other input takes the full redaction path.
+    if (raw.length <= 256 && raw[1] !== '/' && PLAIN_ROOT_PATH.test(raw) && !DOT_SEGMENT.test(raw) && !PREFIX.test(raw) && (location.protocol === 'http:' || location.protocol === 'https:')) return location.origin + raw;
     try {
-      const u = new URL(raw, location.href);
+      // Absolute HTTP URLs already carry an authority. Avoid reading/parsing a
+      // redundant page base; ambiguous, relative and other schemes keep it.
+      const u = ABSOLUTE_HTTP.test(raw) ? new URL(raw) : new URL(raw, location.href);
       if (!['http:', 'https:', 'chrome-extension:'].includes(u.protocol)) return omitted('URL scheme');
       if (u.username || u.password) { u.username = ''; u.password = ''; }
       if (u.hash) u.hash = '';

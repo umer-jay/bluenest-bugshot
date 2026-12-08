@@ -1,13 +1,11 @@
 # Spike: capture (throwaway)
 
-**Latest result (2026-12-08): 54/54 collector checks pass in normal and isolated Chrome, and
-22/22 persistent worker/BFCache checks pass.** See [LIFECYCLE.md](LIFECYCLE.md) for reproduction,
-evidence and limits. The disposable build is generated outside the repository and uses only a
-subset of existing permissions in an isolated profile. Never load it over the installed team build.
-Performance and earliest-request gates remain open. Earlier [URL/client](URL-FOLLOWUP.md),
-[performance](PERFORMANCE.md), [correctness](FIXES.md) and [original no-go](RESULTS.md) records remain.
-The operator instructions below describe the untouched original prototype, not the new test build.
-
+**Latest result (2026-12-08): measurement redesign implemented; acceptance Inconclusive.**
+[REDESIGN-RESULTS.md](REDESIGN-RESULTS.md) records 9 automated tests, 6 browser controls, 168 matrix
+blocks and 96 report/persistence probes. Pilot 16 attempts/10 complete; invalid baselines and unresolved
+target scope prevent an integration pass. Collector unchanged. Video/upload is next independent
+work. Prior metric review is in [MEASUREMENT-REVIEW.md](MEASUREMENT-REVIEW.md). Never load research
+over the team extension. Instructions below describe the original prototype.
 
 **Answers, for [SPEC.md](../../docs/SPEC.md) S-5.4, S-5.5, S-5.6 and S-11.2:**
 1. Does patching console, fetch and XHR break or slow a heavy Shopify theme?

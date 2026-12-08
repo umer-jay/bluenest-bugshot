@@ -1,0 +1,171 @@
+{
+  "complete": true,
+  "cartEvery": 12,
+  "browser": "Chrome/158.0.8127.108",
+  "results": [
+    {
+      "name": "pastael",
+      "page": "https://pastael.co.uk/products/compressible-packing-cubes",
+      "cartUnchanged": true,
+      "phases": [
+        {
+          "mode": "baseline",
+          "clockStepUs": 100,
+          "visibility": "visible",
+          "trustedClicks": 12,
+          "selections": 12,
+          "twoFrames": {
+            "samples": 12,
+            "medianMs": 28.6,
+            "maxMs": 29.7
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 584.5,
+            "maxMs": 584.5
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 10
+          },
+          "capture": null
+        },
+        {
+          "mode": "captured",
+          "clockStepUs": 100,
+          "visibility": "visible",
+          "trustedClicks": 12,
+          "selections": 12,
+          "twoFrames": {
+            "samples": 12,
+            "medianMs": 28.8,
+            "maxMs": 29.6
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 301.5,
+            "maxMs": 301.5
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 12
+          },
+          "capture": {
+            "counts": {
+              "console:info": 1,
+              "click": 24,
+              "input": 12,
+              "console:log": 12,
+              "console:error": 12,
+              "request": 13
+            },
+            "overhead": {
+              "fetch": {
+                "calls": 13,
+                "avgUs": 138.5,
+                "p95Us": 600,
+                "maxUs": 600
+              },
+              "xhr": {
+                "calls": 0
+              },
+              "console": {
+                "calls": 13,
+                "avgUs": 30.8,
+                "p95Us": 200,
+                "maxUs": 200
+              }
+            },
+            "captureFailures": 0
+          }
+        },
+        {
+          "mode": "captured",
+          "clockStepUs": 100,
+          "visibility": "visible",
+          "trustedClicks": 12,
+          "selections": 12,
+          "twoFrames": {
+            "samples": 12,
+            "medianMs": 28.6,
+            "maxMs": 32
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 301.6,
+            "maxMs": 301.6
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 11
+          },
+          "capture": {
+            "counts": {
+              "console:info": 1,
+              "click": 24,
+              "input": 13,
+              "console:log": 11,
+              "console:error": 11,
+              "request": 16
+            },
+            "overhead": {
+              "fetch": {
+                "calls": 16,
+                "avgUs": 81.2,
+                "p95Us": 400,
+                "maxUs": 400
+              },
+              "xhr": {
+                "calls": 0
+              },
+              "console": {
+                "calls": 12,
+                "avgUs": 33.3,
+                "p95Us": 200,
+                "maxUs": 200
+              }
+            },
+            "captureFailures": 0
+          }
+        },
+        {
+          "mode": "baseline",
+          "clockStepUs": 100,
+          "visibility": "visible",
+          "trustedClicks": 12,
+          "selections": 12,
+          "twoFrames": {
+            "samples": 12,
+            "medianMs": 28.5,
+            "maxMs": 30.1
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 324.4,
+            "maxMs": 324.4
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 12
+          },
+          "capture": null
+        }
+      ],
+      "complete": true,
+      "theme": "Pastael/bfcm-2026-staging"
+    }
+  ],
+  "limitations": [
+    "Twelve trusted variant clicks per phase; read-only cart frequency is recorded in cartEvery; not field INP or a general p95 estimate.",
+    "Separate baseline/capture/capture/baseline phases include cache, network and scheduling effects.",
+    "Current research extension and existing temporary grants; no new host permissions or cart mutations."
+  ]
+}

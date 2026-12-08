@@ -1,0 +1,324 @@
+{
+  "complete": true,
+  "cartEvery": 6,
+  "browser": "Chrome/158.0.8127.108",
+  "results": [
+    {
+      "name": "pastael",
+      "page": "https://pastael.co.uk/products/compressible-packing-cubes",
+      "cartUnchanged": true,
+      "phases": [
+        {
+          "mode": "baseline",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 27.9,
+            "maxMs": 28.6
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 299.4,
+            "maxMs": 299.4
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 4
+          },
+          "capture": null
+        },
+        {
+          "mode": "captured",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 28.4,
+            "maxMs": 29.2
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 313.3,
+            "maxMs": 313.3
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 6
+          },
+          "capture": {
+            "counts": {
+              "console:info": 1,
+              "click": 12,
+              "input": 6,
+              "console:log": 6,
+              "console:error": 6,
+              "request": 9
+            },
+            "overhead": {
+              "fetch": {
+                "calls": 9,
+                "avgUs": 188.9,
+                "p95Us": 500,
+                "maxUs": 500
+              },
+              "xhr": {
+                "calls": 0
+              },
+              "console": {
+                "calls": 7,
+                "avgUs": 42.9,
+                "p95Us": 200,
+                "maxUs": 200
+              }
+            },
+            "captureFailures": 0
+          }
+        },
+        {
+          "mode": "captured",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 28.6,
+            "maxMs": 30.2
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 301.3,
+            "maxMs": 301.3
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 6
+          },
+          "capture": {
+            "counts": {
+              "console:info": 1,
+              "click": 12,
+              "input": 6,
+              "console:log": 6,
+              "console:error": 6,
+              "request": 6
+            },
+            "overhead": {
+              "fetch": {
+                "calls": 6,
+                "avgUs": 133.3,
+                "p95Us": 300,
+                "maxUs": 300
+              },
+              "xhr": {
+                "calls": 0
+              },
+              "console": {
+                "calls": 7,
+                "avgUs": 28.6,
+                "p95Us": 200,
+                "maxUs": 200
+              }
+            },
+            "captureFailures": 0
+          }
+        },
+        {
+          "mode": "baseline",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 28.1,
+            "maxMs": 28.7
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 452.9,
+            "maxMs": 452.9
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 6
+          },
+          "capture": null
+        }
+      ],
+      "complete": true,
+      "theme": "Pastael/bfcm-2026-staging"
+    },
+    {
+      "name": "allbirds",
+      "page": "https://www.allbirds.com/products/mens-tree-runner-nz-medium-grey",
+      "cartUnchanged": false,
+      "phases": [
+        {
+          "mode": "baseline",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 50.2,
+            "maxMs": 66.3
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 249.7,
+            "maxMs": 249.7
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 0
+          },
+          "capture": null
+        },
+        {
+          "mode": "captured",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 63.8,
+            "maxMs": 69.5
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 247.2,
+            "maxMs": 247.2
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": false,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 0
+          },
+          "capture": {
+            "counts": {
+              "console:info": 1,
+              "click": 6,
+              "console:warn": 18,
+              "request": 41
+            },
+            "overhead": {
+              "fetch": {
+                "calls": 22,
+                "avgUs": 150,
+                "p95Us": 200,
+                "maxUs": 300
+              },
+              "xhr": {
+                "calls": 19,
+                "avgUs": 57.9,
+                "p95Us": 400,
+                "maxUs": 400
+              },
+              "console": {
+                "calls": 19,
+                "avgUs": 21.1,
+                "p95Us": 200,
+                "maxUs": 200
+              }
+            },
+            "captureFailures": 0
+          }
+        },
+        {
+          "mode": "captured",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 58.2,
+            "maxMs": 66.8
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 406.9,
+            "maxMs": 406.9
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": false,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 0
+          },
+          "capture": {
+            "counts": {
+              "console:info": 1,
+              "click": 6,
+              "console:warn": 18,
+              "request": 27
+            },
+            "overhead": {
+              "fetch": {
+                "calls": 21,
+                "avgUs": 181,
+                "p95Us": 300,
+                "maxUs": 500
+              },
+              "xhr": {
+                "calls": 6,
+                "avgUs": 116.7,
+                "p95Us": 300,
+                "maxUs": 300
+              },
+              "console": {
+                "calls": 19,
+                "avgUs": 26.3,
+                "p95Us": 100,
+                "maxUs": 100
+              }
+            },
+            "captureFailures": 0
+          }
+        },
+        {
+          "mode": "baseline",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 53.8,
+            "maxMs": 63.6
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 145.4,
+            "maxMs": 145.4
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": false,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 0
+          },
+          "capture": null
+        }
+      ],
+      "complete": true,
+      "theme": "[DNAM Theme July 2026]"
+    }
+  ],
+  "limitations": [
+    "Six trusted variant clicks per phase; read-only cart frequency is recorded in cartEvery; not field INP or a general p95 estimate.",
+    "Separate baseline/capture/capture/baseline phases include cache, network and scheduling effects.",
+    "Current research extension and existing temporary grants; no new host permissions or cart mutations."
+  ]
+}

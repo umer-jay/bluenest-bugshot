@@ -1,0 +1,167 @@
+{
+  "complete": false,
+  "browser": "Chrome/158.0.8127.108",
+  "results": [
+    {
+      "name": "pastael",
+      "page": "https://pastael.co.uk/products/compressible-packing-cubes",
+      "cartUnchanged": true,
+      "phases": [
+        {
+          "mode": "baseline",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 27.9,
+            "maxMs": 31.8
+          },
+          "cartWall": {
+            "samples": 3,
+            "medianMs": 305,
+            "maxMs": 314.7
+          },
+          "cartReadsOK": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 4
+          },
+          "capture": null
+        },
+        {
+          "mode": "captured",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 26.6,
+            "maxMs": 29.7
+          },
+          "cartWall": {
+            "samples": 3,
+            "medianMs": 300.5,
+            "maxMs": 312.3
+          },
+          "cartReadsOK": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 6
+          },
+          "capture": {
+            "counts": {
+              "console:info": 1,
+              "click": 12,
+              "input": 6,
+              "console:log": 6,
+              "console:error": 6,
+              "request": 12
+            },
+            "overhead": {
+              "fetch": {
+                "calls": 12,
+                "avgUs": 116.7,
+                "p95Us": 400,
+                "maxUs": 400
+              },
+              "xhr": {
+                "calls": 0
+              },
+              "console": {
+                "calls": 7,
+                "avgUs": 28.6,
+                "p95Us": 200,
+                "maxUs": 200
+              }
+            },
+            "captureFailures": 0
+          }
+        },
+        {
+          "mode": "captured",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 25,
+            "maxMs": 28
+          },
+          "cartWall": {
+            "samples": 3,
+            "medianMs": 416.3,
+            "maxMs": 5802.7
+          },
+          "cartReadsOK": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 4
+          },
+          "capture": {
+            "counts": {
+              "console:info": 1,
+              "click": 12,
+              "input": 8,
+              "console:log": 4,
+              "console:error": 4,
+              "request": 18
+            },
+            "overhead": {
+              "fetch": {
+                "calls": 18,
+                "avgUs": 200,
+                "p95Us": 1300,
+                "maxUs": 1300
+              },
+              "xhr": {
+                "calls": 0
+              },
+              "console": {
+                "calls": 5,
+                "avgUs": 60,
+                "p95Us": 200,
+                "maxUs": 200
+              }
+            },
+            "captureFailures": 0
+          }
+        },
+        {
+          "mode": "baseline",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 27.7,
+            "maxMs": 30.2
+          },
+          "cartWall": {
+            "samples": 3,
+            "medianMs": 340.6,
+            "maxMs": 438.6
+          },
+          "cartReadsOK": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 6
+          },
+          "capture": null
+        }
+      ],
+      "theme": "Pastael/bfcm-2026-staging",
+      "complete": true
+    }
+  ],
+  "limitations": [
+    "Six trusted variant clicks and three read-only cart calls per phase; not field INP or a general p95 estimate.",
+    "Separate baseline/capture/capture/baseline phases include cache, network and scheduling effects.",
+    "Current research extension and existing temporary grants; no new host permissions or cart mutations."
+  ],
+  "referenceStoreAttempt": {
+    "name": "allbirds",
+    "complete": false,
+    "reason": "Country-selection overlay initially occluded controls; after native default-US confirmation, Runtime.evaluate timed out before any full phase was exported. No current Allbirds timing claim."
+  }
+}

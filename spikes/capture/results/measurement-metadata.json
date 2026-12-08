@@ -1,0 +1,37 @@
+{
+  "recordedUTC": "2026-12-08T10:29:40.965647+00:00",
+  "baseCommit": "d02a9c3e59b70164cc873d29bd434198f777b2a6",
+  "browser": "Chrome/158.0.8127.108",
+  "sourceSHA256": {
+    "capture.js": "7db3ed2a9e8622a3123abef92b1dd7eff1982c76f80936e3a76aaa1d75f71edf",
+    "durable/worker.js": "d4e5c879cdfdc6aeb9febe0846bbe456045c1b1cfe1a4d64d3bd56aaabcc33ca",
+    "durable/bridge.js": "bf3f29c4c888ca83ebb9389906181e34c2a89cb0ef1cb8adf9ef397d5d051878",
+    "durable/measurement-review.mjs": "67ce5071977808bb0ca136db1b974725ea29592da4e7b0f52db5e898c73982a8",
+    "durable/cdp.mjs": "52df9d0ded3b5be86b6316c8fad4212ba7477f851c455dd9ff252d19510eecfd",
+    "fixture-server.mjs": "54510bed49a662203314196b0b70ea379ef997faaa748423464074a0c5e79c4d",
+    "MEASUREMENT-PLAN.md": "bb9e2e88e9001b35be29ccd988ca97c3c726437e86b88b33754a1bf161b90762"
+  },
+  "rawResultSHA256": "43f7738cf481a373312bcc2b5b0418ce6035ee094a8fa91bc94b58e8c5fcd693",
+  "sourceChanges": "Measurement harness only; collector/worker/bridge match preceding verified sources.",
+  "extensionInstalled": false,
+  "provenance": {
+    "calibration": "Generated diagnostic source, two rounds200calls/class, successGET/failurestringPOST, four simultaneous floor-quantization offsets. Aggregate calibration samples only.",
+    "wholeWork": "Unmodified collector injected on fixture with synthetic fetch stub; four classes,12 pairs/class,100calls/block=9600calls; all96blocks and9600synchronous samples retained locally.",
+    "schemaCorrection": "After run, renamed segment count statistic keys to remove inherited Us suffix; no numeric change or rerun. Harness updated to emit those count keys directly.",
+    "aggregateEvidence": "Every block retained with synchronous sample summary; raw per-call sync intervals remain in measurement-review.json."
+  },
+  "recommendation": "Redesign acceptance measurement, hold capture integration; proceed independent video/upload spike. No target/spec change.",
+  "sources": [
+    "https://www.w3.org/TR/hr-time/",
+    "https://chromedevtools.github.io/devtools-protocol/tot/Profiler/"
+  ],
+  "limitations": [
+    "Synthetic native-fetch stub, no network/theme/extension-worker claim.",
+    "Fine elapsed reference is not CPU time; diagnostic adds bookkeeping.",
+    "Floor quantization models sensitivity, not actual browser coarsening/jitter.",
+    "Batch means and synchronous return p95 are not total per-request overhead p95.",
+    "No new live-store acceptance, production deployment or correctness-suite claims.",
+    "Deterministic balanced order, not randomized; synthetic/hardware specific.",
+    "No full-restart/update/concurrency/hostile-page guarantee."
+  ]
+}

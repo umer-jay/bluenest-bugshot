@@ -18,6 +18,7 @@ when someone states one.
 | Commit or push only when asked | Project practice |
 | Short, direct communication | Observed |
 | Keep one current workflow and a short build checklist; link to the signed-off spec for detail. | Umer, 2026-12-08 |
+| Plan the capture measurement redesign before proceeding to video/upload work. | Umer, 2026-12-08 |
 
 ## Product
 

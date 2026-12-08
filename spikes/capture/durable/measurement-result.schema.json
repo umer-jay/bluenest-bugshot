@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chirp measurement result, v1",
+  "type": "object",
+  "required": ["schemaVersion", "sourceSHA256", "browser", "controls", "matrix", "reporting", "pilot", "complete"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "sourceSHA256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "browser": {"type": "string"},
+    "complete": {"type": "boolean"},
+    "controls": {"type": "array", "items": {"type": "object", "required": ["name", "passed"], "properties": {"name": {"type": "string"}, "passed": {"type": "boolean"}}}},
+    "matrix": {"type": "array", "items": {"type": "object", "required": ["name", "blocks"], "properties": {"name": {"type": "string"}, "blocks": {"type": "array", "items": {"$ref": "#/$defs/block"}}}}},
+    "reporting": {"type": "array"},
+    "pilot": {"type": "array"}
+  },
+  "$defs": {
+    "block": {"type": "object", "required": ["pair", "mode", "complete"], "properties": {"pair": {"type": "integer", "minimum": 0}, "mode": {"enum": ["native", "captured"]}, "complete": {"type": "boolean"}}, "description": "Incomplete rows retain error information. Additional semantic acceptance checks are implemented in measurement-decision.mjs; structural conformance alone never certifies a pass."}
+  }
+}

@@ -1,5 +1,8 @@
 # Persistent worker and back/forward-cache checks — 2026-12-08
 
+**Latest:** [COVERAGE.md](COVERAGE.md) records the document-start registration follow-up, 24-check
+lifecycle run and current performance findings. This report preserves the earlier 22-check build.
+
 **The isolated research build passes 22/22 lifecycle checks. The collector passes 54/54 regression
 checks in both normal and isolated Chrome fixtures.** This closes the tested worker-restart and
 BFCache feasibility questions. It does not clear performance, earliest-request coverage or production

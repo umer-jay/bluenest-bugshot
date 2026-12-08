@@ -1,0 +1,257 @@
+{
+  "complete": true,
+  "cartEvery": 12,
+  "browser": "Chrome/158.0.8127.108",
+  "results": [
+    {
+      "name": "allbirds",
+      "page": "https://www.allbirds.com/products/mens-tree-runner-nz-medium-grey",
+      "cartUnchanged": true,
+      "phases": [
+        {
+          "mode": "baseline",
+          "clockStepUs": 100,
+          "visibility": "visible",
+          "trustedClicks": 12,
+          "selections": 12,
+          "twoFrames": {
+            "samples": 12,
+            "medianMs": 44.9,
+            "maxMs": 72.1
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 260.8,
+            "maxMs": 260.8
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 0
+          },
+          "capture": null
+        },
+        {
+          "mode": "captured",
+          "clockStepUs": 100,
+          "visibility": "visible",
+          "trustedClicks": 12,
+          "selections": 12,
+          "twoFrames": {
+            "samples": 12,
+            "medianMs": 99.5,
+            "maxMs": 153.8
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 241,
+            "maxMs": 241
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 0
+          },
+          "capture": {
+            "counts": {
+              "console:info": 1,
+              "click": 12,
+              "console:warn": 36,
+              "request": 36
+            },
+            "overhead": {
+              "fetch": {
+                "calls": 30,
+                "avgUs": 213.3,
+                "p95Us": 300,
+                "maxUs": 800
+              },
+              "xhr": {
+                "calls": 6,
+                "avgUs": 33.3,
+                "p95Us": 200,
+                "maxUs": 200
+              },
+              "console": {
+                "calls": 37,
+                "avgUs": 27,
+                "p95Us": 200,
+                "maxUs": 200
+              }
+            },
+            "captureFailures": 0,
+            "diagnosticStages": {
+              "text": {
+                "calls": 4570,
+                "exclusiveUs": 3300.0000016763806,
+                "inclusiveUs": 4000
+              },
+              "value": {
+                "calls": 253,
+                "exclusiveUs": 600.0000005587935,
+                "inclusiveUs": 700.0000011175871
+              },
+              "safeMessage": {
+                "calls": 43,
+                "exclusiveUs": 300.00000074505806,
+                "inclusiveUs": 1000.0000018626451
+              },
+              "queryValue": {
+                "calls": 2085,
+                "exclusiveUs": 900.0000013038516,
+                "inclusiveUs": 3400.000000372529
+              },
+              "url": {
+                "calls": 123,
+                "exclusiveUs": 5700.000001117587,
+                "inclusiveUs": 10400.000002235174
+              },
+              "requestInfo": {
+                "calls": 58,
+                "exclusiveUs": 0,
+                "inclusiveUs": 9500.000001862645
+              },
+              "clone": {
+                "calls": 22,
+                "exclusiveUs": 400.00000037252903,
+                "inclusiveUs": 400.00000037252903
+              },
+              "body": {
+                "calls": 4,
+                "exclusiveUs": 300.00000074505806,
+                "inclusiveUs": 300.00000074505806
+              }
+            }
+          }
+        },
+        {
+          "mode": "captured",
+          "clockStepUs": 100,
+          "visibility": "visible",
+          "trustedClicks": 12,
+          "selections": 12,
+          "twoFrames": {
+            "samples": 12,
+            "medianMs": 175.6,
+            "maxMs": 237.7
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 537.4,
+            "maxMs": 537.4
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 0
+          },
+          "capture": {
+            "counts": {
+              "console:info": 1,
+              "click": 12,
+              "console:warn": 36,
+              "request": 83
+            },
+            "overhead": {
+              "fetch": {
+                "calls": 67,
+                "avgUs": 91,
+                "p95Us": 300,
+                "maxUs": 400
+              },
+              "xhr": {
+                "calls": 16,
+                "avgUs": 68.7,
+                "p95Us": 200,
+                "maxUs": 200
+              },
+              "console": {
+                "calls": 37,
+                "avgUs": 16.2,
+                "p95Us": 100,
+                "maxUs": 100
+              }
+            },
+            "captureFailures": 0,
+            "diagnosticStages": {
+              "text": {
+                "calls": 7503,
+                "exclusiveUs": 6199.999995529652,
+                "inclusiveUs": 7299.9999942258
+              },
+              "value": {
+                "calls": 337,
+                "exclusiveUs": 699.9999992549419,
+                "inclusiveUs": 1400.0000013038516
+              },
+              "safeMessage": {
+                "calls": 79,
+                "exclusiveUs": 200.00000018626451,
+                "inclusiveUs": 699.9999992549419
+              },
+              "url": {
+                "calls": 218,
+                "exclusiveUs": 7999.999999068677,
+                "inclusiveUs": 16299.999993294477
+              },
+              "queryValue": {
+                "calls": 3397,
+                "exclusiveUs": 1400.0000013038516,
+                "inclusiveUs": 7199.999995529652
+              },
+              "requestInfo": {
+                "calls": 123,
+                "exclusiveUs": 700.0000020489097,
+                "inclusiveUs": 15799.99999795109
+              },
+              "clone": {
+                "calls": 23,
+                "exclusiveUs": 0,
+                "inclusiveUs": 0
+              },
+              "body": {
+                "calls": 5,
+                "exclusiveUs": 300.00000074505806,
+                "inclusiveUs": 500.0000009313226
+              }
+            }
+          }
+        },
+        {
+          "mode": "baseline",
+          "clockStepUs": 100,
+          "visibility": "visible",
+          "trustedClicks": 12,
+          "selections": 12,
+          "twoFrames": {
+            "samples": 12,
+            "medianMs": 297.8,
+            "maxMs": 327.8
+          },
+          "cartWall": {
+            "samples": 1,
+            "medianMs": 169.5,
+            "maxMs": 169.5
+          },
+          "cartReadsOK": true,
+          "cartMatchesDuringPhase": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 0
+          },
+          "capture": null
+        }
+      ],
+      "complete": true,
+      "theme": "[DNAM Theme July 2026]"
+    }
+  ],
+  "limitations": [
+    "Twelve trusted variant clicks per phase; read-only cart frequency is recorded in cartEvery; not field INP or a general p95 estimate.",
+    "Separate baseline/capture/capture/baseline phases include cache, network and scheduling effects.",
+    "Current research extension and existing temporary grants; no new host permissions or cart mutations."
+  ]
+}

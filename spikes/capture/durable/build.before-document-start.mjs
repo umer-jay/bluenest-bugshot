@@ -1,0 +1,15 @@
+import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url));
+const out = process.argv[2];
+if (!out || !path.isAbsolute(out)) throw new Error('Pass an absolute disposable output directory');
+await mkdir(out, { recursive: true });
+const production = JSON.parse(await readFile(path.join(here, '../../../bluenest-bugshot/manifest.json'), 'utf8'));
+const permissions = ['activeTab', 'storage', 'scripting'];
+if (permissions.some(p => !production.permissions.includes(p))) throw new Error('Research permissions must be a subset of existing permissions');
+await writeFile(path.join(out, 'manifest.json'), JSON.stringify({ manifest_version: 3, name: 'Chirp isolated lifecycle research', version: production.version, key: production.key, permissions, action: { default_title: 'Start synthetic capture' }, background: { service_worker: 'worker.js' } }, null, 2));
+const worker = (await readFile(path.join(here, 'worker.js'), 'utf8')).replace('/* CHIRP_CAPTURE_SOURCE */', await readFile(path.join(here, '../capture.js'), 'utf8')).replace('/* CHIRP_BRIDGE_SOURCE */', await readFile(path.join(here, 'bridge.js'), 'utf8'));
+await writeFile(path.join(out, 'worker.js'), worker);
+for (const name of ['bridge.js', 'control.html', 'early-marker.js']) await copyFile(path.join(here, name), path.join(out, name));
+console.log(JSON.stringify({ output: out, permissions, hostPermissions: [], productionKeyAndVersionPreserved: true }));

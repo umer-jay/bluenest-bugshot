@@ -1,0 +1,155 @@
+{
+  "complete": false,
+  "browser": "Chrome/158.0.8127.108",
+  "results": [
+    {
+      "name": "pastael",
+      "page": "https://pastael.co.uk/products/compressible-packing-cubes",
+      "cartUnchanged": null,
+      "phases": [
+        {
+          "mode": "baseline",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 27.2,
+            "maxMs": 29.4
+          },
+          "cartWall": {
+            "samples": 3,
+            "medianMs": 307,
+            "maxMs": 309.7
+          },
+          "cartReadsOK": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 4
+          },
+          "capture": null
+        },
+        {
+          "mode": "captured",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 24.8,
+            "maxMs": 27
+          },
+          "cartWall": {
+            "samples": 3,
+            "medianMs": 6698.8,
+            "maxMs": 14347.6
+          },
+          "cartReadsOK": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 5
+          },
+          "capture": {
+            "counts": {
+              "console:info": 1,
+              "click": 12,
+              "input": 7,
+              "console:log": 5,
+              "console:error": 5,
+              "request": 18
+            },
+            "overhead": {
+              "fetch": {
+                "calls": 18,
+                "avgUs": 127.8,
+                "p95Us": 500,
+                "maxUs": 500
+              },
+              "xhr": {
+                "calls": 0
+              },
+              "console": {
+                "calls": 6,
+                "avgUs": 33.3,
+                "p95Us": 200,
+                "maxUs": 200
+              }
+            },
+            "captureFailures": 0
+          }
+        },
+        {
+          "mode": "captured",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 23.4,
+            "maxMs": 29.4
+          },
+          "cartWall": {
+            "samples": 3,
+            "medianMs": 434.4,
+            "maxMs": 670.4
+          },
+          "cartReadsOK": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 4
+          },
+          "capture": {
+            "counts": {
+              "console:info": 1,
+              "click": 12,
+              "input": 8,
+              "console:log": 4,
+              "console:error": 4,
+              "request": 15
+            },
+            "overhead": {
+              "fetch": {
+                "calls": 15,
+                "avgUs": 100,
+                "p95Us": 500,
+                "maxUs": 500
+              },
+              "xhr": {
+                "calls": 0
+              },
+              "console": {
+                "calls": 5,
+                "avgUs": 40,
+                "p95Us": 200,
+                "maxUs": 200
+              }
+            },
+            "captureFailures": 0
+          }
+        },
+        {
+          "mode": "baseline",
+          "visibility": "visible",
+          "trustedClicks": 6,
+          "selections": 6,
+          "twoFrames": {
+            "samples": 6,
+            "medianMs": 21.6,
+            "maxMs": 31.2
+          },
+          "cartWall": {
+            "samples": 3,
+            "medianMs": 316.5,
+            "maxMs": 422.8
+          },
+          "cartReadsOK": true,
+          "siteErrors": {
+            "errors": 0,
+            "rejections": 4
+          },
+          "capture": null
+        }
+      ]
+    }
+  ]
+}

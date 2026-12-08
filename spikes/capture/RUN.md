@@ -1,5 +1,10 @@
 # Reproduce the capture spike
 
+Latest document-start/measurement runners and evidence are in [COVERAGE.md](COVERAGE.md). Run
+Chrome tests sequentially in their owned isolated profile. To enable the previously approved store
+origins explicitly, pass `https://pastael.co.uk https://www.allbirds.com` after the builder output
+directory. This changes the research allowlist, not Chrome permissions.
+
 For the persistent worker, isolated extension build and BFCache runner, start with
 [LIFECYCLE.md](LIFECYCLE.md). The manual/runtime probe instructions below remain useful for
 reproducing earlier research but do not themselves test worker persistence.

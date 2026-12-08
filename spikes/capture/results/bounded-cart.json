@@ -1,0 +1,247 @@
+{
+  "complete": true,
+  "browser": "Chrome/158.0.8127.108",
+  "initialAttempts": [
+    {
+      "ok": false,
+      "error": "TimeoutError",
+      "wallMs": 15001
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "wallMs": 1692
+    }
+  ],
+  "phases": [
+    {
+      "mode": "baseline",
+      "trustedClicks": 2,
+      "reads": [
+        {
+          "via": "native",
+          "attempt": 0,
+          "ok": true,
+          "status": 200,
+          "wallMs": 256,
+          "vsInitial": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          },
+          "vsPrevious": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          }
+        },
+        {
+          "via": "current",
+          "attempt": 0,
+          "ok": true,
+          "status": 200,
+          "wallMs": 134,
+          "vsInitial": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          },
+          "vsPrevious": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          }
+        }
+      ]
+    },
+    {
+      "mode": "captured",
+      "trustedClicks": 2,
+      "reads": [
+        {
+          "via": "native",
+          "attempt": 0,
+          "ok": true,
+          "status": 200,
+          "wallMs": 139,
+          "vsInitial": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          },
+          "vsPrevious": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          }
+        },
+        {
+          "via": "current",
+          "attempt": 0,
+          "ok": true,
+          "status": 200,
+          "wallMs": 128,
+          "vsInitial": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          },
+          "vsPrevious": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          }
+        }
+      ]
+    },
+    {
+      "mode": "captured",
+      "trustedClicks": 2,
+      "reads": [
+        {
+          "via": "native",
+          "attempt": 0,
+          "ok": true,
+          "status": 200,
+          "wallMs": 251,
+          "vsInitial": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          },
+          "vsPrevious": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          }
+        },
+        {
+          "via": "current",
+          "attempt": 0,
+          "ok": true,
+          "status": 200,
+          "wallMs": 259,
+          "vsInitial": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          },
+          "vsPrevious": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          }
+        }
+      ]
+    },
+    {
+      "mode": "baseline",
+      "trustedClicks": 2,
+      "reads": [
+        {
+          "via": "native",
+          "attempt": 0,
+          "ok": true,
+          "status": 200,
+          "wallMs": 247,
+          "vsInitial": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          },
+          "vsPrevious": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          }
+        },
+        {
+          "via": "current",
+          "attempt": 0,
+          "ok": true,
+          "status": 200,
+          "wallMs": 125,
+          "vsInitial": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          },
+          "vsPrevious": {
+            "rawSignatureEqual": true,
+            "itemsEqual": true,
+            "attributesRawEqual": true,
+            "attributesCanonicalEqual": true,
+            "attributeKeyOrderEqual": true,
+            "noteEqual": true,
+            "noteTypeEqual": true
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Separate reproduction cannot reconstruct prior private snapshots.",
+    "Only equality/order/type booleans, HTTP status and durations exported; no cart values.",
+    "Fixed baseline/captured/captured/baseline; two size clicks per phase, saved native/current reads. No cart writes."
+  ]
+}

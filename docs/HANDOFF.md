@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-08 by Codex (persistent worker/BFCache research verified)_
+_Last updated: 2026-12-08 by Codex (measurement redesign implemented; pilot acceptance inconclusive)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -20,16 +20,15 @@ belongs in [DEVLOG.md](DEVLOG.md).
 - **Notion context:** a private [project hub](https://app.notion.com/p/42fd8c3ba71581dd818ac4828602d80b) now holds a 2026-12-08
   snapshot of the project record, signed-off spec, decisions, setup and history. The build checklist and workflow were refreshed on the same date. It is not
   automatically synchronized; repository docs remain the maintained engineering record.
-- **Capture lifecycle follow-up (2026-12-08):** isolated persistent research build passes 22/22
-  lifecycle checks, including forced worker termination, actual BFCache restoration, consent/stop,
-  origin revocation and cached-hook cleanup. Collector regression checks pass 54/54 in normal and
-  isolated Chrome. [Latest evidence](../spikes/capture/LIFECYCLE.md). No production files or
-  permissions changed; the research build uses a fresh profile and a subset of existing permissions.
-- **Performance/client status:** prior Pastael functional checks and Allbirds 300–400 µs fetch p95
-  observations are in [URL-FOLLOWUP.md](../spikes/capture/URL-FOLLOWUP.md). They precede the latest
-  collector changes. The under-200-µs target, earliest requests and production integration remain
-  open. Scripted Pastael rejection signals remain unclassified. Accumulated work is maintained
-  on `docs/notion-project-context`; publication was authorized by Umer's go-ahead.
+- **Measurement redesign implemented (2026-12-08):** contract/schema, failure-aware validator,
+  separate collector/report runners and isolated client pilot. Nine automated tests and six browser
+  controls pass. All 168 matrix blocks/16,800 calls and 96 reporting/persistence probes complete;
+  masking/caller/reader checks pass. Collector/worker/bridge unchanged.
+- **Acceptance Inconclusive:** all 16 client attempts ran, 10 completed. Pastael 7/8 retained cart;
+  one setup timeout and variable rejection baseline. Allbirds 3/8 completed; five occlusion failures.
+  Items unchanged, note/attribute drift also occurs natively. No valid full store pairing; target
+  scope unresolved. No capture integration pass. [Result](../spikes/capture/REDESIGN-RESULTS.md).
+  Video/upload is next independent research. Work local/uncommitted; d02a9c3 remains pushed.
 
 ## In flight (active work claims)
 
@@ -38,15 +37,15 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| _none_ | | | | |
+| Video/upload local feasibility | Codex | docs/notion-project-context | 2026-12-08 | New spikes/video-upload and docs/Notion; no production deployment or permission grants |
 
 ## Next steps
 
-OAuth and the tested capture/lifecycle research paths are verified. Keep the overall capture gate
-open. Next: a bounded performance/earliest-request validation slice for the changed collector, then
-real-client integration checks. Run the separate video/upload spike before Phase 0. Full browser
-restart, extension reload/update and concurrent lifecycle stress remain outside the verified scope.
-Original QA-database and OAuth fetch-failure follow-ups also remain.
+The measurement redesign and its fixed verification attempt are finished. Next independent work:
+video/upload spike. Capture integration remains held. Closing capture acceptance needs an explicit
+original-target mapping and reliable control/cart/error baselines under a new bounded setup-fix
+plan, not unchanged repeat-to-pass. [Current evidence](../spikes/capture/REDESIGN-RESULTS.md).
+Broader lifecycle checks and original QA-database/OAuth fetch-failure follow-ups remain recorded.
 
 [SPEC.md](SPEC.md) v1.0 is signed off (2026-11-16) and frozen. D9–D21 settle the product and
 codebase decisions; D22 consolidates the process. No Created by test or new spec sign-off is pending.
