@@ -8,6 +8,11 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Real v2 screenshot receipt verified (2026-12-09):** native OAuth/action/capture→company Worker→Notion,
+  independently checked properties/reporter and downloaded image hash; [live result](staging/LIVE-SUCCESS.md).
+  All83 local checks pass. IPv4 diagnostic required; native IPv6 and free-plan CPU (12/22 ms first,9/16 warm)
+  remain open. No paid upgrade. Next Phase1 Figma shell/composer; retain infra/recovery/CI gates for beta.
+
 - **Living case study:** [repository story and screenshot archive](CASE-STUDY.md) and
   [Notion edition](https://app.notion.com/p/430d8c3ba7158135bb89cc4bf905d3b0). Umer requests an update
   after every step. Follow WORKFLOW; include real screenshots for visual milestones and explicit limits.
@@ -64,37 +69,26 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Concrete isolated staging setup | Codex | docs/notion-project-context | 2026-12-08 | Approved activation: extension config/proof URL, e2e and scripts/manifest-policy.test.ts, company Worker deploy/auth/live proof and docs. Preparation committed50c5487. Review: docs/staging/COMPANY-DEPLOYMENT-REVIEW.md; Tracing native transport reset: scripts/live-proof.mjs, private net diagnostics, staging/worker fix only if evidence requires, docs/case-study. Staging deployed; See docs/staging/LIVE-RESULT.md. No push |
 
 ## Next steps
 
-The Phase0 screenshot proof now relays PNG bytes from Chrome through the Worker directly to
-Notion, with no R2 binding. D1 retains only immutable ownership/hash/file-ID/expiry and the send
-ledger; Chrome retains draft bytes. D27 supersedes D26’s temporary-R2 choice for this narrow proof.
-[Result and tradeoffs](DIRECT-UPLOAD.md). Full check passes82 tests/types/builds (10 root,20 extension,
-50 actual no-R2 workerd/D1 and2 native Chromium). Native capture/reload/exact-byte retry passes;
-Notion responses/session remain synthetic in those tests. No live v2 card or free-plan CPU proof.
+1. Start the Phase1 Figma shared in-page shell/composer visual slice. The narrow live screenshot
+   prerequisite is demonstrated: [real card, screenshots and byte verification](staging/LIVE-SUCCESS.md).
+2. Optimize/measure CPU before guaranteeing Workers Free. Upload/send used12/22 ms first and9/16 ms
+   warm against the documented10-ms budget. No upgrade authorized or made. Native IPv6 TLS remains
+   unresolved; the successful owned test browser had an IPv4-only diagnostic resolver override.
+3. Keep GitHub CI execution, full S-8 uncertain-create recovery, final capture/DPI/performance and beta
+   acceptance open. Capture collector integration remains held by its separate Inconclusive result.
 
-**Next:** concrete company-account staging D1/Workers hostname/callback and extension host review,
-then required deployment/host approval, followed by real OAuth/capture/send and independent receipt
-verification. Axel account5ece423fd08e9afa3c6641223740cd57 is accessible, Workers Free/R2 enabled.
-Company D1 f6a863d2-65ce-4968-9515-0a23e8b9fd77 now has all3 migrations; old D1 remains untouched.
-Company hostname/callback are verified. [Deployment review](staging/COMPANY-DEPLOYMENT-REVIEW.md)
-contains the proposed live config and unapplied new-host patch. Private default config has no R2,
-company Worker is now deployed with the approved host/secrets/proof gate (version726bb56e-4696-4566-9505-37537c3ced8e).
-HTTP/1.1 health/auth-start pass; native Chrome auth/start fails ERR_CONNECTION_RESET before consent.
-[Live attempt and screenshot](staging/LIVE-RESULT.md). No live session/card/CPU acceptance.
-Owned browser/profile/server cleanup complete; IPv4-only disposable-browser diagnostic unblocks the native path; general IPv6 compatibility remains open.
-Redirect compatibility flag fix4c0baa1 is deployed as0d04837d-c140-42da-aeca-f3c8673321c1 (83 checks pass).
-Umer signed in inside the current native test window; waiting for staging-only page consent, then capture/send. No production or push change.
-No bucket/lifecycle is needed for the screenshot gate. Unknown creates with no visible match stay
-pending; full S-8 recovery remains open. Preparation50c5487, host activationc09c9bb and deployment1e2dc81 are committed. The live diagnostic
-checkpoint is committedfa07868 under Umer’s new every-step preference. Last pushedd02a9c3; no push requested.
+Deployed company version0d04837d-c140-42da-aeca-f3c8673321c1 includes4c0baa1 redirect compatibility
+fix.83 tests/types/builds pass,2 native checks2.7s. All actual live provider responses were real;
+Umer completed native consent and no session was seeded. Local sent-state repeat kept one card;
+this does not claim live ambiguous-failure recovery. Provider login had6 console/network errors;
+no new capture/send errors. Owned profile/browser/fixture/tail cleanup completed.
 
-**Frontend redesign starts after the live P0-D screenshot gate.** The recovered Figma references
-map Phase1 to the shared in-page shell/composer, screenshot tools and send/error/restored states.
-Video is Phase3, and the context collector remains held by its separate Inconclusive result.
-[Design handoff](design/README.md#implementation-handoff-after-preview-review).
+Standing instruction: commit each completed step. Last pushed remainsd02a9c3; push only when asked.
+Use the linked live result and living case study for current evidence; earlier failed checks remain
+historical. No R2, paid-plan activation, production Worker edit, new permission or version change.
 
 [SPEC.md](SPEC.md) v1.0 is signed off (2026-11-16) and frozen. D9–D21 settle the product and
 codebase decisions; D22 consolidates the process. No Created by test or new spec sign-off is pending.

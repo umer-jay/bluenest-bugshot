@@ -2,6 +2,14 @@
 
 Status as of 2026-12-09: original staging resources remain in Umer’s account. Access to Axel’s company account (`5ece423fd08e9afa3c6641223740cd57`) is verified and R2 is already enabled there. Review direct-to-Notion upload without R2 before more provisioning. No migration, Worker deployment or push. The inventory below records the original setup.
 
+## Verified live receipt — 2026-12-09
+
+[Actual native screenshot-to-Notion result](staging/LIVE-SUCCESS.md) is verified, including downloaded
+image hash/properties/reporter. Current version0d04837d-c140-42da-aeca-f3c8673321c1 includes the
+required fetch_redirect_error flag.83 checks pass. General IPv6 compatibility and free-plan CPU
+remain open: successful sends needed an isolated IPv4 diagnostic and measured above10-ms CPU.
+No paid upgrade/R2. Earlier blocked statuses below are historical.
+
 ## Live status — 2026-12-09
 
 Umer approved deployment and the exact new host grant. Staging is deployed with its two secrets and

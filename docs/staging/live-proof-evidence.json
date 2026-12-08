@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-09",
+  "scope": "Real native extension OAuth/capture to deployed company Worker to Notion; owned fixture only",
+  "deployment": "0d04837d-c140-42da-aeca-f3c8673321c1",
+  "primaryPageId": "430d8c3b-a715-813d-9d86-dba2887fb316",
+  "chirpId": "734b498703b4468cb3ab59c0bf419d15",
+  "media": {
+    "bytes": 60139,
+    "width": 2200,
+    "height": 1560,
+    "sha256": "c94b388dd7310b76d1ecaa656045bc857784011b70d3deb81ab8a73d4a91b91f",
+    "downloadMatchesLocalDraft": true
+  },
+  "properties": {
+    "Project": "Chirp proof",
+    "Status": "Triage",
+    "Priority": "Medium",
+    "Page URL": "http://127.0.0.1:4173/fixture.html",
+    "reportedByMatchesOAuthOwner": true
+  },
+  "matchingCardsAfterRepeatClick": 1,
+  "repeatClickGuard": "Local sent-state guard; no second HTTP create attempt",
+  "warmRun": {
+    "pageId": "430d8c3b-a715-8133-ba9f-fb23b8df1e3c",
+    "chirpId": "d437b7d4b7354134853ea1a02d74e24d",
+    "sameImageHash": true
+  },
+  "cpuMs": [
+    {
+      "run": "first",
+      "upload": 12,
+      "send": 22
+    },
+    {
+      "run": "warm",
+      "upload": 9,
+      "send": 16
+    }
+  ],
+  "freePlanCpuBudgetMs": 10,
+  "freePlanCpuAcceptance": false,
+  "localChecks": 83,
+  "isolatedBrowserIPv4Override": true,
+  "nativeIPv6CompatibilityResolved": false,
+  "providerLoginConsoleErrors": 6,
+  "newCaptureSendConsoleErrors": 0,
+  "r2Used": false,
+  "paidPlanActivated": false
+}

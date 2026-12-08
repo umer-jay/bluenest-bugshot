@@ -2,6 +2,11 @@
 
 _2026-12-08. Approved isolated grants and native capture/storage/retry verified; live Notion consent and staging send remain unverified._
 
+**Live follow-up2026-12-09:** [real screenshot card and byte verification](staging/LIVE-SUCCESS.md)
+now pass with native user consent and no session/provider mocks.83 local checks pass. The controlled
+browser used IPv4; native IPv6 and the free-plan CPU budget remain open. Actual screenshots/limits
+are in the linked result. Earlier dated preparation statements are historical.
+
 **2026-12-09 update:** [direct Notion relay](DIRECT-UPLOAD.md) replaces R2. Full checks now pass82
 tests/types/builds, with no media bucket binding. Live v2 consent/card and free-plan CPU remain open.
 Earlier dated activation/resource statements below describe the2026-12-08 checkpoint.

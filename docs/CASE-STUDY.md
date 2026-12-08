@@ -4,10 +4,10 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** company staging is deployed. An isolated IPv4 diagnostic unblocks the
-browser path, and a real Worker redirect-compatibility bug is fixed. Umer has signed in inside the
-native extension test window; page consent and live card verification remain. All83 local checks pass.
-General IPv6 compatibility is still open; frontend redesign remains Phase1.
+**Current checkpoint:** a real native screenshot now reaches the deployed Worker and Notion;
+image bytes, fields and reporter are independently verified. All83 local checks pass. The controlled
+live run needed an IPv4 override; general IPv6 and free-plan CPU reliability remain open. The live
+screenshot prerequisite for the Phase1 Figma shell/composer is demonstrated.
 
 ## Turning a screenshot into a useful bug report
 
@@ -69,11 +69,10 @@ No staging bucket or one-day cleanup rule is required by the current screenshot 
 
 ## What happens next
 
-1. Prepare the verified direct-to-Notion screenshot design in Axel’s account, with D1 for session/send metadata.
-2. Review the real company-account hostname, OAuth callback and exact extension host permission.
-3. Review the exact staging deployment and obtain the required deployment approval.
-4. Run real extension sign-in, capture and send; independently check the resulting Notion card, image, properties and report ID.
-5. Begin the Figma-based screenshot interface in Phase 1 after the foundation gate is met.
+1. Build the Phase1 shared Figma shell/composer and review its appearance before deeper interactions.
+2. Optimize and measure Worker CPU before promising the free plan; investigate the normal IPv6 path.
+3. Complete screenshot tools/send states, CI, broader recovery/performance and client-theme checks
+   before dependable beta. Preserve the current v1 team build throughout.
 
 ## Evidence and screenshot policy
 
@@ -250,3 +249,22 @@ Umer signed in there. Next select only the staging parent, then capture/send and
 verify the receipt. No session is seeded and no provider is mocked. Trace samples show3 ms CPU
 for start and8 ms for a successful callback, below10 ms for those requests only. Screenshot/video
 CPU acceptance is still open. [Detailed follow-up](staging/TRANSPORT-FOLLOWUP.md).
+
+### 2026-12-09 — First real v2 screenshot card independently verified
+
+Umer completed sign-in/page consent in the actual extension window. The extension captured the
+owned fixture, retained its draft and sent through the company Worker directly to Notion—without
+R2 or a seeded session/mock provider. [Real card](https://app.notion.com/p/430d8c3ba715813d9d86dba2887fb316).
+Independent read/query verifies reporter, ID, database, project/status/priority and URL. The60139-byte
+Notion PNG’s SHA256 exactly matches the original capture. Repeated Send kept one matching card.
+
+![Actual native developer screen confirming the live send, 2026-12-09; final Figma UI remains Phase1.](case-study/assets/2026-12-09-native-sent.png)
+
+![Exact screenshot downloaded from Notion and matched byte-for-byte to the captured draft.](case-study/assets/2026-12-09-notion-verified-screenshot.png)
+
+A second fresh send succeeded for CPU sampling. First upload/send used12/22 ms CPU; warm9/16 ms,
+so the documented10-ms free budget is not accepted despite200 responses. No paid upgrade. The
+successful browser run used an isolated IPv4 resolver override; normal IPv6 remains unresolved.
+No new capture/send console errors after provider login. Profiles/servers/tail cleaned up.
+[Full evidence and limits](staging/LIVE-SUCCESS.md). Next Figma shell/composer visual slice, while
+tracking CPU/IPv6/CI/recovery before dependable beta. All completed steps committed; no push.

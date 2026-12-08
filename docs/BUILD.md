@@ -29,12 +29,12 @@ Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF
   ([scope](BACKEND-FOUNDATION.md)). [P0-C CI/staging preparation](STAGING-PREP.md) is ready locally:
   workflow lint and staging dry-run pass; GitHub execution/deployment remain unverified.
   [Local OAuth/session lifecycle](AUTH-RESULTS.md) and [screenshot proof preparation](SCREENSHOT-PROOF.md)
-  now pass82 tests. Isolated test grants approved; native capture/storage/reload/retry verified.
+  now pass83 tests. Isolated test grants approved; native capture/storage/reload/retry verified.
   The [direct Notion relay](DIRECT-UPLOAD.md) removes the R2 gate. Axel account/R2 access is verified;
   company D1/schema/callback are prepared and the approved staging Worker/host are deployed.
-  The [real native attempt](staging/LIVE-RESULT.md) is blocked before consent by a connection reset;
-  diagnose direct browser transport next. Original D1 remains in Umer’s account. See [staging inventory](STAGING-SETUP.md). Live
-  consent and P0-D remain incomplete until the real deployed card is independently verified.
+  The [real screenshot card](staging/LIVE-SUCCESS.md) is independently verified under an isolated
+  IPv4 diagnostic condition; general IPv6 and free-plan CPU reliability remain open. Original D1 remains in Umer’s account. See [staging inventory](STAGING-SETUP.md). Live
+  P0-D narrow live receipt is verified; GitHub CI/free-plan CPU and broader acceptance remain open.
   Continue the WXT + TypeScript monorepo from D21, shared
   contracts, CI, Vitest/Playwright and Worker tests, a staging Worker and test database. Establish the
   real end-to-end chirp test required by SPEC §6. CI/staging/live-send infrastructure remains Planned.

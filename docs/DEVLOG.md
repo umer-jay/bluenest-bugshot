@@ -3,6 +3,19 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Real native screenshot card and image hash verified
+
+- Umer completed native Notion consent. Real extension action/capture/IndexedDB→deployed Worker→
+  Notion creates card430d8c3b-a715-813d-9d86-dba2887fb316; no seeded session/provider mock/R2.
+- Independent connector query/fetch confirms one primary-ID card and exact fields/reporter. Downloaded
+  PNG60139 bytes/2200×1560 matches local SHA256c94b388dd7310b76d1ecaa656045bc857784011b70d3deb81ab8a73d4a91b91f.
+  Context JSON verified. Repeat click uses local sent guard; no extra HTTP replay is claimed.
+- Second fresh send succeeds for CPU sample. First upload/send12/22 ms, warm9/16 ms: Free10-ms budget
+  not accepted/guaranteed; no upgrade. Native IPv6 remains open; successful test uses isolated IPv4.
+- Added actual sent-screen/Notion-image screenshots and live evidence/limits to case study.83 checks
+  remain passing; no new capture/send errors after6 provider-login errors. Owned browser/profile/
+  fixture/tail cleaned up. Next Figma shell/composer plus open CPU/IPv6/CI/recovery gates. Commit result.
+
 ## 2026-12-09: Fixed deployment reaches real OAuth; native page consent next
 
 - Deployed4c0baa1 as0d04837d-c140-42da-aeca-f3c8673321c1. Actual callback succeeds and issues a

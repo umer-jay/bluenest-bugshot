@@ -56,9 +56,10 @@ listing yet. The original MVP scope in `plan.md` is historical.
 manifest policy tests and isolated Chromium reload smoke pass locally. P0-B now adds local shared validation, mock-tested draft recovery and actual workerd/KV boundary tests.
 Credential-free CI and a closed staging dry-run template are prepared locally; GitHub execution,
 [local OAuth/session lifecycle](docs/AUTH-RESULTS.md) is verified with D1 and mocked provider responses;
-[extension auth/screenshot path](docs/SCREENSHOT-PROOF.md) passes75 tests with approved isolated-test
-grants and real Chromium capture/storage/reload/retry. Live Notion consent/send, deployed staging
-and a real v2 chirp remain unverified.
+[extension auth/screenshot path](docs/SCREENSHOT-PROOF.md) passes83 tests with approved isolated-test
+grants and real Chromium capture/storage/reload/retry. [Real native screenshot-to-Notion proof](docs/staging/LIVE-SUCCESS.md)
+is independently verified through deployed company staging. It requires an isolated IPv4 diagnostic;
+general IPv6 compatibility and the Free10-ms CPU budget remain open. No R2/paid upgrade.
 [Staging/auth preparation](docs/STAGING-PREP.md). Setup and evidence:
 [ONBOARDING](docs/ONBOARDING.md#v2-foundation-development), [workspace result](docs/FOUNDATION-RESULTS.md), [backend result](docs/BACKEND-FOUNDATION.md).
 The toolbar now opens the isolated Phase0 proof screen; the old readiness page remains at popup.html.
