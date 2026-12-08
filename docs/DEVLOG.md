@@ -3,6 +3,15 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Official Figma MCP configured and OAuth authenticated
+
+- Umer explicitly requested connecting Figma MCP. The prior plugin path still reported not installed;
+  configured the official remote MCP with codex mcp add and completed OAuth successfully.
+- CLI readback verifies figma enabled:true, auth_status:o_auth and https://mcp.figma.com/mcp.
+  No credentials stored in git. Current running tool registry still exposes no Figma methods, so
+  design-file access or a pixel-match pass is not claimed. Next runtime tool load, then project data.
+- Updated the pixel-parity plan and case study; docs-only diff check. Commit this completed setup step.
+
 ## 2026-12-09: Frontend requires strict Figma parity; MCP connection pending
 
 - Claimed the first editor shell/composer slice and reread SPEC/design references. Umer requires

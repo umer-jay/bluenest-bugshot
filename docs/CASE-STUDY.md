@@ -278,3 +278,11 @@ MCP connection, frontend implementation or pixel-match pass is claimed. Recorded
 comparison workflow and historical reference hashes in [PIXEL-PARITY](design/PIXEL-PARITY.md).
 Next obtain actual design context/fonts/assets/export through MCP, then build and measure the UI.
 No new screenshot: this step establishes the access/verification gate; existing Figma references remain.
+
+### 2026-12-09 — Official Figma MCP configured and signed in
+
+Registered Figma’s official remote MCP in Codex and completed OAuth. CLI readback verifies it is
+enabled and authenticated. The current running turn has not exposed its tools yet, so project-level
+design access remains unverified. This replaces the earlier incomplete plugin-connect attempt;
+credentials remain outside the repository. Next load those tools and pull the actual design context,
+assets and reference export before1:1 pixel comparisons. No frontend or pixel-match result is claimed.

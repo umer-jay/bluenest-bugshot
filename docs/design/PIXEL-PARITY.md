@@ -3,6 +3,20 @@
 Umer requires1:1 Figma matching with pixel diffs. This replaces the earlier provisional visual-only
 review criterion. No frontend component has been implemented or claimed pixel-matched yet.
 
+## MCP setup follow-up — 2026-12-09
+
+At Umer’s explicit request, registered the official remote Figma MCP server with
+`codex mcp add figma --url https://mcp.figma.com/mcp`. OAuth completed successfully. A subsequent
+CLI read verifies enabled:true and auth_status:o_auth at that URL. Credentials are managed by
+Codex outside this repository; no tokens/config secrets are committed.
+
+The current running turn still exposes zero Figma tool methods. Authentication/configuration is
+verified, but file-level design-context/screenshot access is not yet verified here. Do not claim
+MCP design data was fetched or proceed as though pixel parity is proved. Next load the configured
+MCP tools into the runtime and fetch the actual project node. The earlier plugin-install path below
+is historical and remained incomplete; the successful setup used the official MCP directly.
+Source: [Figma remote server guide](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/).
+
 ## Design access checkpoint
 
 No Figma tools are callable in this session, and `codex mcp list --json` returns an empty list.
