@@ -17,9 +17,9 @@ MCP tools into the runtime and fetch the actual project node. The earlier plugin
 is historical and remained incomplete; the successful setup used the official MCP directly.
 Source: [Figma remote server guide](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/).
 
-## Design access checkpoint
+## Earlier design access checkpoint (before official MCP setup)
 
-No Figma tools are callable in this session, and `codex mcp list --json` returns an empty list.
+At this earlier checkpoint, no Figma tools were callable and `codex mcp list --json` returned an empty list.
 The plugin directory reports the Figma plugin not installed. An install/connect request was opened;
 its result says user_confirmed:true but completed:false. Do not describe that as an authenticated
 MCP connection. The browser editor now loads the file, unlike the earlier stalled attempt; this
@@ -56,3 +56,31 @@ All three are1280×910 source-rendered previews. A fresh MCP baseline is still p
 | figma-screenshot.png | `d19e698733efe0726849368ca1059c36c074805987baab25d383712c0a8da209` |
 | figma-video-dropzone.png | `b02cb27dcbeb74ee7b835dd94a2ca0c95bcbe58f3acfd515b57f409a997b8133` |
 | figma-video-attachments.png | `25ebbe68bb705f75474405069cc9fd2a7958f270c7918e4883137ffe0b64ea80` |
+
+## Runtime check and strict comparison tooling — 2026-12-09
+
+CLI still confirms `figma` enabled with OAuth. The actual session resource probe returns
+`unknown MCP server 'figma' for the selected environment`, and its tool registry has zero Figma
+methods. There is no callable MCP reload operation here. Authentication succeeded; runtime loading
+and design-file access remain blocked. Reload the host MCP connection before the design pull.
+No frontend implementation or parity acceptance has happened.
+
+The comparison tool is ready:
+
+```sh
+pnpm pixel-diff reference.png actual.png /absolute/path/to/new-output-directory
+```
+
+It checks every decoded RGBA sample (including alpha), emits source copies/hashes, exact mismatch
+count/percentage and channel errors, magenta-on-black diff, 50% sample overlay, report.json and an
+HTML side-by-side at natural size. It refuses unequal dimensions, existing output directories,
+malformed images and 16-bit channels (rather than silently losing precision). Exit codes: 0 exact,
+1 different, 2 input/tool failure. No perceptual threshold, antialias exclusion or optional mask.
+PNG color-profile metadata is not a pixel sample; the check compares decoded samples without a
+display color-management transform. Pin the same export/render color space before acceptance.
+
+Five focused tests check encoding-independent equality, a one-level/single-pixel change, alpha,
+size mismatch and invalid input. The historical screenshot compared with itself produces zero
+differences; screenshot versus video reference produces differences and exit 1. These are tool
+controls, **not implementation-versus-Figma evidence**. Temporary control artifacts stay outside
+git and are not published as screenshots of the frontend.

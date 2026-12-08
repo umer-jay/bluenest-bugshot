@@ -286,3 +286,19 @@ enabled and authenticated. The current running turn has not exposed its tools ye
 design access remains unverified. This replaces the earlier incomplete plugin-connect attempt;
 credentials remain outside the repository. Next load those tools and pull the actual design context,
 assets and reference export before1:1 pixel comparisons. No frontend or pixel-match result is claimed.
+
+
+### 2026-12-09 — Strict pixel comparison prepared; MCP runtime still blocked
+
+The official Figma MCP remains enabled and OAuth-authenticated in the CLI, but this running session
+rejects it as an unknown server and exposes no Figma tools. No design-file access or UI completion
+is claimed. The remaining access step is loading the configured connection into the host runtime.
+
+Prepared the strict PNG comparator and five controls: exact decoded equality despite different
+encoding, a one-level single-pixel change, alpha, dimensions and invalid input. It reports exact
+mismatch counts/channel errors and emits source copies, hashes, diff, overlay and side-by-side
+artifacts. It never resizes, masks or applies a tolerance. Reference-versus-itself is only a tool
+control, not a Figma parity result. No new frontend screenshot exists for this tooling step.
+
+Next retrieve the current Figma node/fonts/assets through MCP, pin its export and implement the
+first shell/composer against real pixel differences. See [comparison instructions](design/PIXEL-PARITY.md).

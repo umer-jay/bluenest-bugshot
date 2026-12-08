@@ -3,6 +3,16 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Strict PNG comparison tool prepared; runtime MCP unavailable
+
+- CLI verifies enabled/OAuth Figma; native resource lookup rejects unknown server and current tools
+  contain no Figma methods. No exposed runtime reload tool. No new login, design access or UI claim.
+- Added exact RGBA comparator, source hashes/copies, report, diff/overlay and side-by-side artifacts;
+  no resizing/masking/tolerance. Rejects size mismatch, invalid data, 16-bit precision loss and output
+  overwrite. Five focused controls pass; all15 root tests and tool-script typecheck pass.
+- Self-comparison of historical reference is only a tooling control, never frontend acceptance.
+  Current Figma source/export and UI implementation remain pending host connection reload.
+
 ## 2026-12-09: Official Figma MCP configured and OAuth authenticated
 
 - Umer explicitly requested connecting Figma MCP. The prior plugin path still reported not installed;

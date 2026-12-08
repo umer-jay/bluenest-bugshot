@@ -13,12 +13,15 @@
     "build": "pnpm -r build",
     "test": "vitest run && pnpm --filter @chirp/extension test && pnpm --filter @chirp/worker test",
     "test:e2e": "playwright test",
-    "check": "pnpm typecheck && pnpm build && pnpm test && pnpm test:e2e"
+    "check": "pnpm typecheck && pnpm build && pnpm test && pnpm test:e2e",
+    "pixel-diff": "node --experimental-strip-types scripts/pixel-diff.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
     "@types/node": "26.0.0",
+    "@types/pngjs": "6.0.5",
     "esbuild": "0.27.0",
+    "pngjs": "7.0.0",
     "typescript": "5.9.3",
     "vite": "8.4.2",
     "vitest": "5.0.4"
