@@ -3,6 +3,16 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Browser reset narrowed to native IPv6 TLS path
+
+- Private Chrome netlog shows -101 reset during SSL handshake to the resolved IPv6 endpoint before
+  HTTP reaches the Worker. Curl succeeds using both address families; this is browser/path-specific.
+- A disposable browser resolver override to the current IPv4 edge returns200 for health and lets
+  actual extension sign-in open Notion. No token/session seeding or HTTP-response substitution.
+- Added optional private netlog/IP diagnostics and a bounded health probe to the live reproducer.
+  No app/network-system/DNS/billing/deployment change. IPv6 compatibility/root network cause remains
+  open; IP override is a diagnostic, not a production fix. Next real consent/capture/send over IPv4.
+
 ## 2026-12-09: Real native sign-in attempt blocked; diagnostic and screenshot saved
 
 - Actual isolated extension/action/background, no seeded session/provider mocks, fails auth/start

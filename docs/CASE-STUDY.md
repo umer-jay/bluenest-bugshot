@@ -222,3 +222,12 @@ Archived a safe real screenshot and the [detailed observed result](staging/LIVE-
 successful terminal checks and failed browser checks. Cleaned up all owned native profiles/servers.
 Next: diagnose direct Chromium transport, then complete real consent/capture/send. No billing
 upgrade or simulated success was substituted. Each completed checkpoint is committed as requested.
+
+### 2026-12-09 — Located the failing browser connection path
+
+Chrome’s private connection log shows the reset during TLS to the IPv6 edge, before any Worker
+request. Curl works on both address families. A disposable-browser-only IPv4 override makes health
+return200 and allows the real extension to open Notion sign-in. No system networking, DNS or
+production logic was changed. The override enables diagnosis; native IPv6 compatibility remains
+unresolved. Next complete real consent and send, with that transport condition disclosed. No new
+visual milestone screenshot yet; private network logs are not published.

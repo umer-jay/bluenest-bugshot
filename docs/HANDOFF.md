@@ -64,7 +64,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Concrete isolated staging setup | Codex | docs/notion-project-context | 2026-12-08 | Approved activation: extension config/proof URL, e2e and scripts/manifest-policy.test.ts, company Worker deploy/auth/live proof and docs. Preparation committed50c5487. Review: docs/staging/COMPANY-DEPLOYMENT-REVIEW.md; staging deployed; live attempt blocked at Chrome auth/start connection reset. See docs/staging/LIVE-RESULT.md. No push |
+| Concrete isolated staging setup | Codex | docs/notion-project-context | 2026-12-08 | Approved activation: extension config/proof URL, e2e and scripts/manifest-policy.test.ts, company Worker deploy/auth/live proof and docs. Preparation committed50c5487. Review: docs/staging/COMPANY-DEPLOYMENT-REVIEW.md; Tracing native transport reset: scripts/live-proof.mjs, private net diagnostics, staging/worker fix only if evidence requires, docs/case-study. Staging deployed; See docs/staging/LIVE-RESULT.md. No push |
 
 ## Next steps
 

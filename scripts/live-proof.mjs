@@ -12,6 +12,7 @@ const output = resolve('secrets/chirp-staging/live-proof');
 await mkdir(output, { recursive: true, mode: 0o700 });
 const html = await readFile('tests/fixtures/fixture.html');
 const server = createServer((req, res) => {
+  if (req.url === '/favicon.ico') { res.writeHead(204).end(); return; }
   if (req.url !== '/fixture.html') { res.writeHead(404).end(); return; }
   res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' }).end(html);
 });
@@ -49,7 +50,7 @@ async function openAction() {
 }
 try {
   await new Promise((ok, bad) => { server.once('error', bad); server.listen(4173, '127.0.0.1', ok); });
-  context = await chromium.launchPersistentContext(profile, { channel: 'chromium', headless: process.env.CHIRP_HEADED !== '1', viewport: { width: 1100, height: 780 }, ignoreDefaultArgs: ['--disable-extensions'], args: ['--enable-unsafe-extension-debugging', '--disable-quic', '--disable-http2'] });
+  context = await chromium.launchPersistentContext(profile, { channel: 'chromium', headless: process.env.CHIRP_HEADED !== '1', viewport: { width: 1100, height: 780 }, ignoreDefaultArgs: ['--disable-extensions'], args: ['--enable-unsafe-extension-debugging', '--disable-quic', '--disable-http2', ...(process.env.CHIRP_NETLOG ? ['--log-net-log=' + join(output, 'netlog.json')] : []), ...(process.env.CHIRP_FORCE_IP ? ['--host-resolver-rules=MAP chirp-v2-staging.axel-ece.workers.dev ' + process.env.CHIRP_FORCE_IP] : [])] });
   context.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text().slice(0, 200)); });
   context.on('weberror', error => errors.push(error.error().message.slice(0, 200)));
   context.on('requestfailed', req => errors.push(new URL(req.url()).origin + new URL(req.url()).pathname + ': ' + req.failure()?.errorText));
@@ -66,7 +67,13 @@ try {
     try {
       const cmd = JSON.parse(line); let result;
       if (cmd.action === 'connect') { await popup.getByRole('button', { name: 'connect', exact: true }).click(); result = { started: true }; }
-      else if (cmd.action === 'auth-url') result = { authorizationUrl: authUrl, pages: context.pages().filter(p => p !== fixture && p !== popup).map(p => ({ host: (() => { try { return new URL(p.url()).hostname; } catch { return ''; } })() })) };
+      else if (cmd.action === 'probe') result = await worker.evaluate(async () => { try { const r = await fetch('https://chirp-v2-staging.axel-ece.workers.dev/health', { signal: AbortSignal.timeout(15000) }); return { status: r.status, body: (await r.text()).slice(0,200) }; } catch(e) { return { error: e.message }; } });
+      else if (cmd.action === 'auth-url') {
+        if (!authUrl) {
+          const state = await worker.evaluate(async () => (await chrome.storage.session.get('chirp:login'))['chirp:login']?.state);
+          if (state) { const u = new URL('https://api.notion.com/v1/oauth/authorize'); u.search = new URLSearchParams({ client_id: '430d872b-594c-8180-8c19-0037b199361d', redirect_uri: 'https://chirp-v2-staging.axel-ece.workers.dev/v1/auth/notion/callback', response_type: 'code', owner: 'user', state }).toString(); authUrl = u.href; }
+        }
+        result = { authorizationUrl: authUrl, pages: context.pages().filter(p => p !== fixture && p !== popup).map(p => ({ host: (() => { try { return new URL(p.url()).hostname; } catch { return ''; } })() })) }; }
       else if (cmd.action === 'callback') {
         const u = new URL(cmd.url); if (u.origin !== `https://${id}.chromiumapp.org` || u.pathname !== '/chirp-auth') throw Error('Wrong callback');
         const auth = context.pages().find(p => /notion\.(com|so)/.test(p.url()) && p !== popup);
