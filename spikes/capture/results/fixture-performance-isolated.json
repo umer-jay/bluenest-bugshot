@@ -1,0 +1,250 @@
+{
+  "crossOriginIsolated": true,
+  "complete": true,
+  "results": [
+    {
+      "name": "failed_json_request_keys_masked",
+      "passed": true
+    },
+    {
+      "name": "failed_json_response_remains_valid_json",
+      "passed": true
+    },
+    {
+      "name": "failed_json_response_keys_masked",
+      "passed": true
+    },
+    {
+      "name": "free_text_phone_card_masked",
+      "passed": true
+    },
+    {
+      "name": "successful_bodies_omitted",
+      "passed": true
+    },
+    {
+      "name": "malformed_form_key_preserves_fetch_response",
+      "passed": true,
+      "detail": "HTTP 422 should resolve even if a form key contains malformed percent escapes."
+    },
+    {
+      "name": "request_object_failed_body_captured",
+      "passed": true
+    },
+    {
+      "name": "reused_xhr_records_once_per_send",
+      "passed": true,
+      "detail": {
+        "first": 1,
+        "second": 1
+      }
+    },
+    {
+      "name": "network_failure_records_event",
+      "passed": true
+    },
+    {
+      "name": "network_failure_keeps_masked_request_body",
+      "passed": true
+    },
+    {
+      "name": "console_sensitive_fields_masked",
+      "passed": true
+    },
+    {
+      "name": "typed_value_masked",
+      "passed": true
+    },
+    {
+      "name": "spa_account_navigation_omits_bodies",
+      "passed": true
+    },
+    {
+      "name": "caller_response_body_unchanged",
+      "passed": true
+    },
+    {
+      "name": "original_rejection_identity_preserved",
+      "passed": true
+    },
+    {
+      "name": "URL_query_secrets_masked",
+      "passed": true
+    },
+    {
+      "name": "nested_URL_query_secrets_masked",
+      "passed": true
+    },
+    {
+      "name": "JSON_console_string_redacted",
+      "passed": true
+    },
+    {
+      "name": "console_getters_not_invoked",
+      "passed": true
+    },
+    {
+      "name": "circular_console_is_safe",
+      "passed": true
+    },
+    {
+      "name": "error_message_and_source_masked",
+      "passed": true
+    },
+    {
+      "name": "binary_XHR_response_preserved",
+      "passed": true
+    },
+    {
+      "name": "large_response_caller_can_read_all_bytes",
+      "passed": true
+    },
+    {
+      "name": "large_capture_is_bounded_and_omitted",
+      "passed": true
+    },
+    {
+      "name": "body_timeout_preserves_caller_stream",
+      "passed": true
+    },
+    {
+      "name": "body_timeout_is_bounded",
+      "passed": true
+    },
+    {
+      "name": "chunked_body_preserves_caller",
+      "passed": true
+    },
+    {
+      "name": "chunked_capture_redacts_across_chunks",
+      "passed": true
+    },
+    {
+      "name": "open_aborts_old_XHR_without_stale_metadata",
+      "passed": true
+    },
+    {
+      "name": "synchronous_XHR_preserved",
+      "passed": true
+    },
+    {
+      "name": "checkout_bodies_omitted",
+      "passed": true
+    },
+    {
+      "name": "invalid_XHR_send_preserves_native_error",
+      "passed": true
+    },
+    {
+      "name": "second_XHR_send_keeps_first_observer",
+      "passed": true
+    },
+    {
+      "name": "reinjection_does_not_stack_wrappers",
+      "passed": true
+    },
+    {
+      "name": "persisted_snapshot_redacted",
+      "passed": true
+    },
+    {
+      "name": "legacy_unredacted_snapshot_ignored",
+      "passed": true
+    },
+    {
+      "name": "one_timing_sample_per_fetch_invocation",
+      "passed": true
+    },
+    {
+      "name": "one_XHR_sample_per_observed_attempt",
+      "passed": true
+    },
+    {
+      "name": "timing_has_no_pending_body_work",
+      "passed": true
+    },
+    {
+      "name": "all_exported_fixture_secrets_absent",
+      "passed": true
+    },
+    {
+      "name": "persisted_snapshot_cap_counts_UTF8_bytes",
+      "passed": true
+    },
+    {
+      "name": "stop_preserves_in_flight_caller_stream",
+      "passed": true
+    },
+    {
+      "name": "stop_drains_capture_readers",
+      "passed": true
+    },
+    {
+      "name": "stop_restores_original_functions",
+      "passed": true
+    },
+    {
+      "name": "stop_removes_action_listeners",
+      "passed": true
+    },
+    {
+      "name": "cached_wrappers_bypass_capture_after_stop",
+      "passed": true
+    }
+  ],
+  "passed": 46,
+  "failed": 0,
+  "summary": {
+    "pagesCaptured": 1,
+    "pages": [
+      "http://127.0.0.1:18743/"
+    ],
+    "shopify": null,
+    "capturedForMs": 1980,
+    "counts": {
+      "console:info": 1,
+      "request": 221,
+      "console:warn": 4,
+      "input": 1,
+      "console:error": 1
+    },
+    "failedRequests": 15,
+    "overhead": {
+      "fetch": {
+        "calls": 114,
+        "avgUs": 49.8,
+        "worstPageP95Us": 160,
+        "maxUs": 1240
+      },
+      "xhr": {
+        "calls": 108,
+        "avgUs": 24.7,
+        "worstPageP95Us": 70,
+        "maxUs": 165
+      },
+      "console": {
+        "calls": 5,
+        "avgUs": 57,
+        "worstPageP95Us": 240,
+        "maxUs": 240
+      }
+    },
+    "timingMethod": "One finalized instrumented CPU sample per invocation, including bounded async body processing and scheduling; native I/O wait excluded. Timer/sampling bookkeeping and report/storage work are separate.",
+    "pendingTimingSamples": 0,
+    "activeReaders": 0,
+    "resourceTimingOnFirstPage": {
+      "total": 250,
+      "beforeChirpOpened": 41,
+      "beforeWithStatus": 41,
+      "beforeFetchXhr": 40,
+      "beforeFetchXhrWithStatus": 40,
+      "beforeFailed": [],
+      "bufferCapacity": "unknown",
+      "bufferFullRisk": "unknown; resource count does not reveal configured capacity"
+    }
+  },
+  "instrumentationLimits": [
+    "CPU samples cover instrumented capture work, including bounded async body processing; native network wait is excluded.",
+    "Report/storage work, cross-site lifecycle and client responsiveness remain separate validation gates."
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "complete": true,
+  "visibilityAtStart": "visible",
+  "clientProvided": true,
+  "page": "https://pastael.co.uk/products/compressible-packing-cubes",
+  "theme": "Pastael/bfcm-2026-staging",
+  "resourceCounts": {
+    "total": 596,
+    "scripts": 120
+  },
+  "cartUnchanged": true,
+  "phases": [
+    {
+      "mode": "baseline",
+      "visibilityAtEnd": "visible",
+      "checkedSelections": 10,
+      "nativeControlDispatch": {
+        "samples": 10,
+        "medianMs": 1.7,
+        "p95Ms": 2.8,
+        "maxMs": 2.8
+      },
+      "throughTwoFrames": {
+        "samples": 10,
+        "medianMs": 30.8,
+        "p95Ms": 34.7,
+        "maxMs": 34.7
+      },
+      "cartReads": {
+        "samples": 5,
+        "medianMs": 514.1,
+        "p95Ms": 6388.2,
+        "maxMs": 6388.2
+      },
+      "cartReadsOK": true,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0
+      },
+      "capture": null
+    },
+    {
+      "mode": "captured",
+      "visibilityAtEnd": "visible",
+      "checkedSelections": 10,
+      "nativeControlDispatch": {
+        "samples": 10,
+        "medianMs": 1.9,
+        "p95Ms": 2.1,
+        "maxMs": 2.1
+      },
+      "throughTwoFrames": {
+        "samples": 10,
+        "medianMs": 29.4,
+        "p95Ms": 33.3,
+        "maxMs": 33.3
+      },
+      "cartReads": {
+        "samples": 5,
+        "medianMs": 772.9,
+        "p95Ms": 831.4,
+        "maxMs": 831.4
+      },
+      "cartReadsOK": true,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0
+      },
+      "capture": {
+        "counts": {
+          "console:info": 1,
+          "click": 10,
+          "input": 10,
+          "console:log": 10,
+          "console:error": 10,
+          "request": 14
+        },
+        "overhead": {
+          "fetch": {
+            "calls": 14,
+            "avgUs": 185.7,
+            "p95Us": 600,
+            "maxUs": 600
+          },
+          "xhr": {
+            "calls": 0
+          },
+          "console": {
+            "calls": 11,
+            "avgUs": 27.3,
+            "p95Us": 300,
+            "maxUs": 300
+          }
+        },
+        "captureFailures": 0,
+        "readerLimitOmissions": 0
+      }
+    },
+    {
+      "mode": "captured",
+      "visibilityAtEnd": "visible",
+      "checkedSelections": 10,
+      "nativeControlDispatch": {
+        "samples": 10,
+        "medianMs": 0.8,
+        "p95Ms": 1.6,
+        "maxMs": 1.6
+      },
+      "throughTwoFrames": {
+        "samples": 10,
+        "medianMs": 31.8,
+        "p95Ms": 33.4,
+        "maxMs": 33.4
+      },
+      "cartReads": {
+        "samples": 5,
+        "medianMs": 765.1,
+        "p95Ms": 783.9,
+        "maxMs": 783.9
+      },
+      "cartReadsOK": true,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0
+      },
+      "capture": {
+        "counts": {
+          "console:info": 1,
+          "click": 5,
+          "input": 7,
+          "console:log": 4,
+          "console:error": 3,
+          "request": 22
+        },
+        "overhead": {
+          "fetch": {
+            "calls": 22,
+            "avgUs": 100,
+            "p95Us": 200,
+            "maxUs": 200
+          },
+          "xhr": {
+            "calls": 0
+          },
+          "console": {
+            "calls": 5,
+            "avgUs": 20,
+            "p95Us": 100,
+            "maxUs": 100
+          }
+        },
+        "captureFailures": 0,
+        "readerLimitOmissions": 0
+      }
+    },
+    {
+      "mode": "baseline",
+      "visibilityAtEnd": "visible",
+      "checkedSelections": 10,
+      "nativeControlDispatch": {
+        "samples": 10,
+        "medianMs": 0.1,
+        "p95Ms": 0.1,
+        "maxMs": 0.1
+      },
+      "throughTwoFrames": {
+        "samples": 10,
+        "medianMs": 32.3,
+        "p95Ms": 34.1,
+        "maxMs": 34.1
+      },
+      "cartReads": {
+        "samples": 5,
+        "medianMs": 776.4,
+        "p95Ms": 29270.2,
+        "maxMs": 29270.2
+      },
+      "cartReadsOK": true,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0
+      },
+      "capture": null
+    }
+  ],
+  "limitations": [
+    "User-provided BlueNest client; this does not identify the heaviest theme across all clients.",
+    "Post-load manual MAIN-world injection; extension navigation is tested separately.",
+    "Ten scripted native-control clicks and five read-only cart requests per phase; no purchase or cart mutation.",
+    "Two animation frames and synchronous dispatch timings are descriptive, not INP; small samples and 100-us clock limit inference.",
+    "Single-page ABBA ordering does not eliminate cache, network or browser scheduling effects.",
+    "Exploratory: retained radio references could detach after theme markup replacement; this run does not establish control behavior. Corrected probe requeries live controls and clicks their visible labels."
+  ]
+}

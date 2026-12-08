@@ -7,6 +7,42 @@ research as a new dated section; don't rewrite old findings, mark them outdated 
 
 ---
 
+## R11: Persistent worker and BFCache feasibility (2026-12-08)
+
+A separate Chrome profile loaded a persistent research build with only existing activeTab/storage/
+scripting permissions and no host permissions. All 22 lifecycle assertions pass: forced worker
+termination, navigation and real BFCache wakeup, deduplicated history, stop/reconsent, origin
+revocation, cached hook cleanup and tab-close cleanup. The collector passes 54/54 regressions in
+normal and isolated pages. No live profile or production extension change was needed.
+
+[Evidence, reproduction, permission checks and limits](../spikes/capture/LIFECYCLE.md). This closes
+these synthetic lifecycle feasibility questions; performance, earliest requests, actual integration,
+browser restart/extension reload and video/upload remain outside the verified result.
+
+## R10: URL bottleneck and actual-client extension feasibility (2026-12-08)
+
+URL sanitization dominates the Allbirds profile. Building the sanitized query once, preserving
+repeated keys and masking query names reduces observed normal fetch p95 to 300–400 µs; the gate
+remains open. Final suites pass 48/48. Existing-extension MAIN injection and same-origin navigation
+work on synthetic fixtures and the user-provided Pastael client; cross-origin access is denied.
+Pastael paired controls/cart reads retained cart state; trusted mouse variant changes worked with
+capture off/on. Scripted rejection signals exist in both modes and are not confirmed human bugs.
+
+[Method, source provenance, client results and remaining gates](../spikes/capture/URL-FOLLOWUP.md).
+Worker restart/BFCache, earliest requests, field responsiveness and video/upload remain unverified.
+
+## R9: Capture cost and public-theme follow-up (2026-12-08)
+
+Deferred successful string-body work, reduced clone timer allocations and fixed the UTF-8 history
+cap. Final suites pass 46/46 in normal and isolated Chrome. Foreground isolated ABBA workloads put
+candidate fetch p95 at 20–140 µs, with history export/storage measured separately. Background and
+public-theme observations are worse; Allbirds records 800–900 µs. Scripted control/render probes
+are descriptive, not INP, and neither public store is the actual client. Real pagehide persistence
+works with manual reinjection; intended extension navigation is still unimplemented/unverified.
+
+[Evidence, hashes, retained unfavorable runs and next checks](../spikes/capture/PERFORMANCE.md).
+The capture gate remains open. R8 below preserves the earlier repair run.
+
 ## R8: Capture repairs and timing verification (2026-12-08)
 
 The repaired research copy passes 43/43 controlled Chrome checks in normal and isolated contexts.

@@ -3,6 +3,65 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-08: persistent lifecycle verified; publish accumulated research
+
+- Built a disposable MV3 research extension in a fresh owned Chrome profile. Kept the existing key
+  and version; permissions are an existing subset and host permissions empty. Team profile/OAuth
+  and production extension files were untouched. No deployment or version bump.
+- Worker listeners register at startup; per-tab origin/epoch consent is in storage.session. Added
+  collector pause/resume, final stop, paused clock and document snapshot upsert. A cached-page bridge
+  rechecks consent; a one-way epoch-checked stop signal cleans hooks even after host access revokes.
+- Chrome 158: 22/22 lifecycle checks pass, including forced termination before navigation and real
+  BFCache restoration, stop/reconsent and origin/tab cleanup. Worker error reports and final console
+  errors: zero. Collector suites pass 54/54 in each of normal and isolated fixtures. Prior source
+  hashes are preserved in explicit archives. See LIFECYCLE.md and saved JSON evidence.
+- Closed the owned browser and stopped the fixture server. Performance/earliest requests remain
+  open; older Pastael/Allbirds results are not relabeled as measurements of this changed collector.
+  Full browser restart, extension reload/update and concurrent stress remain unverified.
+- Umer's go-ahead covered the next steps including saving accumulated work: commit and push on
+  docs/notion-project-context. No main push or history rewrite. Notion is updated with the
+  evidence and publication provenance. Next: bounded performance/early-request checks and separate
+  video/upload spike before Phase 0.
+
+## 2026-12-08: URL bottleneck, Pastael client and real extension navigation
+
+- Profile identified URL sanitization as the dominant Allbirds stage. Constructing the query once
+  avoids repeated serialization; preserved duplicate parameters and masked query names. Scalar
+  values avoid unused object bookkeeping. Archived the before source. Final suites pass 48/48.
+- Normal Allbirds fetch p95 is 300–400 µs; still above the strict under-200-µs target. Diagnostic
+  stage sums improve but are approximate; separate normal-code measurements are retained.
+- Umer supplied Pastael's client product URL. Paired visible color/cart checks preserved cart lines,
+  attributes and note. Real mouse color changes worked with capture off/on and no rejection. The
+  scripted sequence had rejections in both modes; they are not attributed to capture or confirmed
+  human bugs. The first exploratory probe exposed detached controls, so current controls/labels
+  are requeried. No purchase or cart mutation was performed.
+- Temporary existing-worker probe used activeTab+scripting and static MAIN functions. Same-origin
+  reinjection/history worked on loopback and Pastael; cross-origin native access was denied. Stop
+  removed runtime listeners/session state; worker console had zero errors. Durable worker restart,
+  BFCache and earliest requests remain unverified. Evidence/source provenance: URL-FOLLOWUP.md.
+- Updated docs and Notion. Owned contexts closed and fixture server stopped. Production extension,
+  manifest, permissions, Worker, version and signed-off spec unchanged. No commit/push requested.
+- Next: bounded performance profiling/measurement and durable lifecycle checks; resolve scripted
+  Pastael signals, then the separate video/upload spike. Overall capture gate remains open.
+
+## 2026-12-08: capture cost, UTF-8 history cap and paired theme probes
+
+- Deferred string request-body sanitization until failure and reused one timer per bounded read.
+  Profiling also exposed the character-based history cap; it now enforces 192 KiB in UTF-8 bytes.
+- Final normal and isolated suites pass 46/46, including chunk-boundary masking/caller preservation
+  and multibyte storage. Foreground isolated ABBA classes put candidate fetch p95 at 20–140 µs;
+  ranges overlap on some paths. Retained exploratory/background evidence shows environmental noise.
+- Measured report/storage separately. Native theme controls and read-only carts completed in ABBA
+  probes on Allbirds and Dawn; both carts unchanged. Allbirds capture fetch p95 is 800–900 µs,
+  so no universal under-200-µs/client gate is cleared. Scripted clicks/two frames are not INP.
+- Real document navigation retained sanitized history; hooks required manual reinjection. Automatic
+  extension lifecycle remains unimplemented/unverified. Source hashes distinguish the storage-only
+  final fix from the earlier storefront/navigation source. See PERFORMANCE.md for evidence/limits.
+- Updated project docs and Notion. Closed owned browser tabs and stopped the fixture server. No
+  production extension/Worker/permission/SPEC/version changes, commit or push in this task.
+- Next: stage-level Allbirds profiling, actual-client trusted interactions and extension lifecycle;
+  video/upload remains separate. Work is uncommitted on docs/notion-project-context.
+
 ## 2026-12-08: prepared project work for requested GitHub push
 
 - Umer explicitly requested pushing the accumulated work. Prepared the project record, simplified

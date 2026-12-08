@@ -1,6 +1,6 @@
 # Build checklist
 
-_Last updated: 2026-12-08. OAuth send verified; v2 implementation and spike results remain Planned._
+_Last updated: 2026-12-08. OAuth verified; capture research measured, overall gate open; v2 implementation remains Planned._
 
 This is the short route through the work. [SPEC.md](SPEC.md) v1.0 is the frozen build contract;
 its acceptance checks, schema, limits and exclusions still apply. This checklist changes no requirement.
@@ -13,10 +13,10 @@ Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF
   [Evidence card](https://app.notion.com/p/42fd8c3ba7158122952bc0dc0fd56331). Retry after one "Failed to fetch" kept the draft and created one card.
   The intended saved database remains inaccessible; tests used a dedicated database, then restored
   the original setting. Follow-ups and complete evidence are in [DEVLOG.md](DEVLOG.md).
-- [ ] **2. Complete the capture spike.** Correctness repairs pass 43/43 checks on normal and isolated
-  Chrome fixtures. The isolated fetch p95 is 200 µs, so the under-200-µs target is not cleared.
-  Profile/reduce failed-body overhead, measure report/storage and actual client responsiveness,
-  then validate intended injection/navigation. [Evidence and remaining gates](../spikes/capture/FIXES.md).
+- [ ] **2. Complete the capture spike.** 54/54 collector checks pass in normal/isolated Chrome;
+  22/22 lifecycle checks pass in a persistent isolated extension, including worker termination and
+  real BFCache restoration. Performance and earliest-request coverage remain open. Prior real-site
+  observations predate this collector change. [Latest evidence](../spikes/capture/LIFECYCLE.md).
 - [ ] **3. Run the video/upload spike.** Prove tab recording and large-file multi-part upload through
   a local or approved staging Worker without buffering a whole video in memory. Record the limits,
   result and decision before production implementation. Spikes together have a 2–3 day budget.

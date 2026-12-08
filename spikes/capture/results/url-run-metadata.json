@@ -1,0 +1,32 @@
+{
+  "recordedUTC": "2026-12-08T08:25:00.190531+00:00",
+  "baseCommit": "baa8fb8b45fb57c9738262649dbeeb5bbe6dfd79",
+  "sourceSHA256": {
+    "capture.js": "9a7df9408ad46fc181eee2b85e54b83c32639a4589c44ddc8142a39c3806f0b1",
+    "capture.before-url.js": "9c2e173b986f3d8d06802f60cd279e7a44f9f02eb6dcd952bb4ed1c968ae1930",
+    "fixture-checks.js": "5fa12ed967d5238eef61ee3473d1f49bd65a0572cbaaff6a4d406f8193a89906",
+    "profile-source.py": "d269618ead8f1f0e9f0666457f06d5630a1d9820bdd047e41cf76cd860e628fe",
+    "lifecycle-probe.js": "8a37c3dab75a12b78d4f51c1a8589dd608be31006ee5cfee9f61726195db883d",
+    "build-lifecycle-probe.py": "f1a87813238e2bd2211b2ffa62762c0ef54d0552daec8ab932e8964b6e68f29d",
+    "storefront-benchmark.js": "50fe4d7cde5dcbfa0d4525b83b2f945975144aaa5492fc684cb3554bad77516c",
+    "storefront-benchmark.before-client.js": "5cd0cbb677856413f15c24ecb5849ff6461bfdf632c1f9e94578191f3c7619e1"
+  },
+  "singleSerializationIntermediateSHA256": "33574f13235b37f301ab80b7abc49d42adeabb8a8d3717cbb4e8901d4dc6cbb4",
+  "runProvenance": {
+    "allbirds-stages-before": "capture.before-url.js; diagnostic source generator; benchmark before client support and progress marker",
+    "allbirds-stages-after": "single-serialization intermediate; diagnostic generator",
+    "allbirds-url-single-serialization": "single-serialization intermediate; normal code",
+    "allbirds-url-fixed": "final capture.js; storefront-benchmark.before-client.js",
+    "fixture-url-normal/isolated": "final capture.js and fixture-checks.js, 48/48 each",
+    "extension-lifecycle": "final capture.js; loopback-only revision of controller before Pastael allowlist addition",
+    "pastael-lifecycle": "final capture.js and lifecycle-probe.js; approved client added to allowlist",
+    "pastael-url-fixed": "final capture.js; current benchmark, with live control requery and visible-label clicks",
+    "pastael-trusted-smoke": "final capture.js; one real mouse change per mode, aggregate observations only"
+  },
+  "limitations": [
+    "Synchronous elapsed-time samples approximate CPU and are sensitive to preemption and clock granularity.",
+    "No under-200-us real-site or field INP gate cleared.",
+    "Runtime worker probe is not durable production integration.",
+    "No raw client bodies, logs, cart contents or input values exported."
+  ]
+}

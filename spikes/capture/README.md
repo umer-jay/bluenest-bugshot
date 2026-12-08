@@ -1,10 +1,12 @@
 # Spike: capture (throwaway)
 
-**Latest working-copy result (2026-12-08): correctness repaired, 43/43 checks pass.**
-See [FIXES.md](FIXES.md) for changes, measured limits and remaining gates. The original no-go
-[RESULTS.md](RESULTS.md) and `capture.original.js` are preserved. This research working copy has no
-manifest; use [RUN.md](RUN.md), not Load unpacked. The extension operator instructions below are
-historical context for the untouched prototype in the original checkout.
+**Latest result (2026-12-08): 54/54 collector checks pass in normal and isolated Chrome, and
+22/22 persistent worker/BFCache checks pass.** See [LIFECYCLE.md](LIFECYCLE.md) for reproduction,
+evidence and limits. The disposable build is generated outside the repository and uses only a
+subset of existing permissions in an isolated profile. Never load it over the installed team build.
+Performance and earliest-request gates remain open. Earlier [URL/client](URL-FOLLOWUP.md),
+[performance](PERFORMANCE.md), [correctness](FIXES.md) and [original no-go](RESULTS.md) records remain.
+The operator instructions below describe the untouched original prototype, not the new test build.
 
 
 **Answers, for [SPEC.md](../../docs/SPEC.md) S-5.4, S-5.5, S-5.6 and S-11.2:**

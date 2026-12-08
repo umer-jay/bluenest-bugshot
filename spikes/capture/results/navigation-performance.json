@@ -1,0 +1,11 @@
+{
+  "hookPresentBeforeReinjection": false,
+  "pagesPersisted": 1,
+  "requestPersisted": true,
+  "syntheticSecretAbsent": true,
+  "pagesAfterManualReinjection": 2,
+  "limitations": [
+    "Real same-origin document navigation verifies pagehide persistence and history after manual reinjection only.",
+    "No automatic extension injection is implemented or validated."
+  ]
+}

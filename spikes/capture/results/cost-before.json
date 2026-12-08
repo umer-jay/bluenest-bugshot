@@ -1,0 +1,84 @@
+{
+  "complete": true,
+  "crossOriginIsolated": true,
+  "payloadBytes": 869,
+  "runs": [
+    {
+      "kind": "success-string",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 111,
+        "p95Us": 260,
+        "maxUs": 1885
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.66,
+        "p95Ms": 1.82,
+        "maxMs": 7.46
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "kind": "failure-string",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 241.4,
+        "p95Us": 415,
+        "maxUs": 2065
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.87,
+        "p95Ms": 1.7,
+        "maxMs": 10.57
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "kind": "failure-request",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 390,
+        "p95Us": 730,
+        "maxUs": 2550
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 1.08,
+        "p95Ms": 2.31,
+        "maxMs": 7.99
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "kind": "failure-get",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 187,
+        "p95Us": 375,
+        "maxUs": 1370
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.91,
+        "p95Ms": 1.69,
+        "maxMs": 2.77
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    }
+  ],
+  "limitations": [
+    "Synthetic loopback workload; 200 sequential calls per class, including initial warmup.",
+    "Instrumented capture CPU excludes native I/O waits and timer/sampling bookkeeping; wall time includes flush and I/O.",
+    "Not a client responsiveness or extension lifecycle test."
+  ]
+}

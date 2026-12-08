@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "hookAbsent": true,
+    "trustedClicks": 2,
+    "checked": true,
+    "variantChanged": true,
+    "errorSignals": [],
+    "addDisabled": false
+  },
+  "captured": {
+    "hookPresent": true,
+    "trustedClicks": 2,
+    "checked": true,
+    "variantChanged": true,
+    "errorSignals": [],
+    "addDisabled": false,
+    "captureFailures": 0,
+    "pending": 0
+  },
+  "limitations": [
+    "One real mouse variant change per mode, label and input click events both count; not an INP or no-regression proof.",
+    "No add-to-cart, checkout or purchase. Scripted-sequence rejection signals were not reproduced in these two trusted clicks."
+  ]
+}

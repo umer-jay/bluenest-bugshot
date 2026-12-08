@@ -1,0 +1,229 @@
+{
+  "complete": true,
+  "page": "https://www.allbirds.com/products/mens-tree-runner-nz-medium-grey",
+  "theme": "[DNAM Theme July 2026]",
+  "resourceCounts": {
+    "total": 1000,
+    "scripts": 177
+  },
+  "cartUnchanged": true,
+  "phases": [
+    {
+      "mode": "baseline",
+      "nativeControlDispatch": {
+        "samples": 10,
+        "medianMs": 21.5,
+        "p95Ms": 222,
+        "maxMs": 222
+      },
+      "throughTwoFrames": {
+        "samples": 10,
+        "medianMs": 98.2,
+        "p95Ms": 119354.9,
+        "maxMs": 119354.9
+      },
+      "cartReads": {
+        "samples": 5,
+        "medianMs": 181.6,
+        "p95Ms": 235.4,
+        "maxMs": 235.4
+      },
+      "cartReadsOK": true,
+      "longTasks": {
+        "count": 9,
+        "totalMs": 815
+      },
+      "capture": null
+    },
+    {
+      "mode": "captured",
+      "nativeControlDispatch": {
+        "samples": 10,
+        "medianMs": 20.1,
+        "p95Ms": 22.4,
+        "maxMs": 22.4
+      },
+      "throughTwoFrames": {
+        "samples": 10,
+        "medianMs": 103.7,
+        "p95Ms": 114.9,
+        "maxMs": 114.9
+      },
+      "cartReads": {
+        "samples": 5,
+        "medianMs": 215.2,
+        "p95Ms": 237.2,
+        "maxMs": 237.2
+      },
+      "cartReadsOK": true,
+      "longTasks": {
+        "count": 10,
+        "totalMs": 792
+      },
+      "capture": {
+        "counts": {
+          "console:info": 1,
+          "click": 10,
+          "console:warn": 30,
+          "request": 75
+        },
+        "overhead": {
+          "fetch": {
+            "calls": 63,
+            "avgUs": 188.9,
+            "p95Us": 400,
+            "maxUs": 900
+          },
+          "xhr": {
+            "calls": 12,
+            "avgUs": 158.3,
+            "p95Us": 500,
+            "maxUs": 500
+          },
+          "console": {
+            "calls": 31,
+            "avgUs": 32.3,
+            "p95Us": 100,
+            "maxUs": 300
+          }
+        },
+        "captureFailures": 0,
+        "readerLimitOmissions": 0,
+        "diagnosticStages": {
+          "safeMessage": {
+            "calls": 31,
+            "exclusiveUs": 699.9999284744263,
+            "inclusiveUs": 699.9999284744263
+          },
+          "url": {
+            "calls": 167,
+            "exclusiveUs": 14600.000083446503,
+            "inclusiveUs": 15700.00010728836
+          },
+          "requestInfo": {
+            "calls": 83,
+            "exclusiveUs": 700.0000476837158,
+            "inclusiveUs": 14000.00011920929
+          },
+          "clone": {
+            "calls": 28,
+            "exclusiveUs": 1100.000023841858,
+            "inclusiveUs": 1100.000023841858
+          }
+        }
+      }
+    },
+    {
+      "mode": "captured",
+      "nativeControlDispatch": {
+        "samples": 10,
+        "medianMs": 19.8,
+        "p95Ms": 24.7,
+        "maxMs": 24.7
+      },
+      "throughTwoFrames": {
+        "samples": 10,
+        "medianMs": 102.9,
+        "p95Ms": 142.6,
+        "maxMs": 142.6
+      },
+      "cartReads": {
+        "samples": 5,
+        "medianMs": 210.5,
+        "p95Ms": 253.5,
+        "maxMs": 253.5
+      },
+      "cartReadsOK": true,
+      "longTasks": {
+        "count": 10,
+        "totalMs": 825
+      },
+      "capture": {
+        "counts": {
+          "console:info": 1,
+          "click": 10,
+          "console:warn": 30,
+          "request": 74
+        },
+        "overhead": {
+          "fetch": {
+            "calls": 63,
+            "avgUs": 179.4,
+            "p95Us": 400,
+            "maxUs": 400
+          },
+          "xhr": {
+            "calls": 11,
+            "avgUs": 127.3,
+            "p95Us": 300,
+            "maxUs": 300
+          },
+          "console": {
+            "calls": 31,
+            "avgUs": 16.1,
+            "p95Us": 100,
+            "maxUs": 100
+          }
+        },
+        "captureFailures": 0,
+        "readerLimitOmissions": 0,
+        "diagnosticStages": {
+          "safeMessage": {
+            "calls": 31,
+            "exclusiveUs": 399.9999761581421,
+            "inclusiveUs": 399.9999761581421
+          },
+          "url": {
+            "calls": 167,
+            "exclusiveUs": 13900.00033378601,
+            "inclusiveUs": 14600.000262260437
+          },
+          "requestInfo": {
+            "calls": 81,
+            "exclusiveUs": 599.9999046325684,
+            "inclusiveUs": 13400.000214576721
+          },
+          "clone": {
+            "calls": 31,
+            "exclusiveUs": 800.0000715255737,
+            "inclusiveUs": 800.0000715255737
+          }
+        }
+      }
+    },
+    {
+      "mode": "baseline",
+      "nativeControlDispatch": {
+        "samples": 10,
+        "medianMs": 20.2,
+        "p95Ms": 21.8,
+        "maxMs": 21.8
+      },
+      "throughTwoFrames": {
+        "samples": 10,
+        "medianMs": 104.7,
+        "p95Ms": 122.5,
+        "maxMs": 122.5
+      },
+      "cartReads": {
+        "samples": 5,
+        "medianMs": 219.7,
+        "p95Ms": 222.2,
+        "maxMs": 222.2
+      },
+      "cartReadsOK": true,
+      "longTasks": {
+        "count": 10,
+        "totalMs": 808
+      },
+      "capture": null
+    }
+  ],
+  "limitations": [
+    "Public reference stores, not the actual heavy client theme.",
+    "Post-load manual MAIN-world injection, no extension or early-navigation validation.",
+    "Ten scripted native-control clicks and five read-only cart requests per phase; no purchase or cart mutation.",
+    "Two animation frames and synchronous dispatch timings are descriptive, not INP; small samples and 100-us clock limit inference.",
+    "Single-page ABBA ordering does not eliminate cache, network or browser scheduling effects."
+  ]
+}

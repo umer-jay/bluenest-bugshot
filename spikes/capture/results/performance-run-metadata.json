@@ -1,0 +1,23 @@
+{
+  "recordedAtUTC": "2026-12-08T08:03:13.779372+00:00",
+  "browser": "Google Chrome 158 on macOS; actual Chrome MAIN-world bridge",
+  "branch": "docs/notion-project-context",
+  "baseCommit": "baa8fb8b45fb57c9738262649dbeeb5bbe6dfd79",
+  "sourceSHA256": {
+    "capture.js": "9c2e173b986f3d8d06802f60cd279e7a44f9f02eb6dcd952bb4ed1c968ae1930",
+    "capture.before-performance.js": "0dffcb6b8d31cd50ff88d893e049e616a7c4af591630f69490fd3894dd28d553",
+    "cost-benchmark.js": "77c34a7834be9bec8bec613347626ced690d20aff4790266ed36c8267e14b430",
+    "fixture-checks.js": "2d192867704bbd7c34c199606eab786e5aa872fc560fb892b78552fa4e421cc4",
+    "fixture-server.mjs": "60ea64b81eb93320d0192cdf49e4305bd8f3d2b3e7e235409dca57dadcc2aa2f",
+    "storefront-benchmark.js": "68af72cea7781875f8edd1dce8a61b19a61419599786ea9e5b9821d86e268eb4",
+    "browser-bridge.py": "7c8ee927626ab32f160fa6016001ca45c0a7f872f1845add9016fd10ce57ad9d"
+  },
+  "storefrontAndNavigationSourceSHA256": "7199f202c7d0de54e6b85bc0d11f27fbedfe6c86a7157ac01039d9ed75c7938d",
+  "sourceDifference": "Storefront/navigation source preceded only the final UTF-8 serialization-cap fix. Final suites and cost-abba use final candidate.",
+  "limitations": [
+    "No production extension files, permissions, deployment or version changed.",
+    "Normal timers have coarse resolution; isolated workload and public themes are different environments.",
+    "No actual BlueNest heavy client theme or automatic extension injection was verified.",
+    "Earlier exploratory and background results are retained and identified in PERFORMANCE.md."
+  ]
+}

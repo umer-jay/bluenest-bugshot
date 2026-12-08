@@ -1,0 +1,431 @@
+{
+  "complete": true,
+  "crossOriginIsolated": true,
+  "order": [
+    "before",
+    "after",
+    "after",
+    "before"
+  ],
+  "payloadBytes": 869,
+  "runs": [
+    {
+      "round": 0,
+      "variant": "before",
+      "kind": "success-string",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 240.6,
+        "p95Us": 515,
+        "maxUs": 10880
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 1.02,
+        "p95Ms": 3.85,
+        "maxMs": 16.18
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 0,
+      "variant": "before",
+      "kind": "failure-string",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 461.2,
+        "p95Us": 735,
+        "maxUs": 3220
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 2.325,
+        "p95Ms": 4.36,
+        "maxMs": 7.91
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 0,
+      "variant": "before",
+      "kind": "failure-request",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 773.1,
+        "p95Us": 1420,
+        "maxUs": 2685
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 3.28,
+        "p95Ms": 4.69,
+        "maxMs": 10.19
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 0,
+      "variant": "before",
+      "kind": "failure-get",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 333,
+        "p95Us": 805,
+        "maxUs": 2105
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 1.615,
+        "p95Ms": 4.145,
+        "maxMs": 9.865
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0,
+      "exportCost": {
+        "current300Events": {
+          "calls": 50,
+          "medianMs": 1.89,
+          "p95Ms": 5.175,
+          "maxMs": 9.45
+        },
+        "storageGrowingTo20Pages": {
+          "calls": 20,
+          "medianMs": 2.595,
+          "p95Ms": 3.695,
+          "maxMs": 4.09
+        },
+        "reportWithHistory": {
+          "calls": 50,
+          "medianMs": 1.335,
+          "p95Ms": 2.455,
+          "maxMs": 7.95
+        },
+        "storedBytes": 214040,
+        "storedCodeUnits": 183800,
+        "storedPages": 7
+      }
+    },
+    {
+      "round": 1,
+      "variant": "after",
+      "kind": "success-string",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 73.9,
+        "p95Us": 145,
+        "maxUs": 905
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 1.03,
+        "p95Ms": 1.965,
+        "maxMs": 3.83
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 1,
+      "variant": "after",
+      "kind": "failure-string",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 271.8,
+        "p95Us": 510,
+        "maxUs": 4010
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.88,
+        "p95Ms": 1.97,
+        "maxMs": 5.55
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 1,
+      "variant": "after",
+      "kind": "failure-request",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 350.1,
+        "p95Us": 610,
+        "maxUs": 2290
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 1.01,
+        "p95Ms": 2.065,
+        "maxMs": 4.68
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 1,
+      "variant": "after",
+      "kind": "failure-get",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 265.9,
+        "p95Us": 855,
+        "maxUs": 3075
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.92,
+        "p95Ms": 2.525,
+        "maxMs": 5.37
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0,
+      "exportCost": {
+        "current300Events": {
+          "calls": 50,
+          "medianMs": 1.875,
+          "p95Ms": 4.27,
+          "maxMs": 5.115
+        },
+        "storageGrowingTo20Pages": {
+          "calls": 20,
+          "medianMs": 2.13,
+          "p95Ms": 2.625,
+          "maxMs": 2.625
+        },
+        "reportWithHistory": {
+          "calls": 50,
+          "medianMs": 1.27,
+          "p95Ms": 1.995,
+          "maxMs": 3.475
+        },
+        "storedBytes": 214054,
+        "storedCodeUnits": 183814,
+        "storedPages": 7
+      }
+    },
+    {
+      "round": 2,
+      "variant": "after",
+      "kind": "success-string",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 45.8,
+        "p95Us": 125,
+        "maxUs": 1170
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.715,
+        "p95Ms": 1.705,
+        "maxMs": 8.695
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 2,
+      "variant": "after",
+      "kind": "failure-string",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 201.8,
+        "p95Us": 405,
+        "maxUs": 1765
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.74,
+        "p95Ms": 1.57,
+        "maxMs": 2.725
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 2,
+      "variant": "after",
+      "kind": "failure-request",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 302.3,
+        "p95Us": 650,
+        "maxUs": 1450
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.84,
+        "p95Ms": 1.57,
+        "maxMs": 6.165
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 2,
+      "variant": "after",
+      "kind": "failure-get",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 241.6,
+        "p95Us": 600,
+        "maxUs": 1960
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.935,
+        "p95Ms": 1.88,
+        "maxMs": 6.99
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0,
+      "exportCost": {
+        "current300Events": {
+          "calls": 50,
+          "medianMs": 1.82,
+          "p95Ms": 3.905,
+          "maxMs": 9.525
+        },
+        "storageGrowingTo20Pages": {
+          "calls": 20,
+          "medianMs": 1.74,
+          "p95Ms": 2.225,
+          "maxMs": 2.315
+        },
+        "reportWithHistory": {
+          "calls": 50,
+          "medianMs": 1.53,
+          "p95Ms": 1.935,
+          "maxMs": 2.935
+        },
+        "storedBytes": 214054,
+        "storedCodeUnits": 183814,
+        "storedPages": 7
+      }
+    },
+    {
+      "round": 3,
+      "variant": "before",
+      "kind": "success-string",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 102.3,
+        "p95Us": 175,
+        "maxUs": 2330
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.73,
+        "p95Ms": 1.645,
+        "maxMs": 7.68
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 3,
+      "variant": "before",
+      "kind": "failure-string",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 282.6,
+        "p95Us": 420,
+        "maxUs": 6525
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.895,
+        "p95Ms": 1.835,
+        "maxMs": 9.195
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 3,
+      "variant": "before",
+      "kind": "failure-request",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 351.6,
+        "p95Us": 540,
+        "maxUs": 1625
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 1.065,
+        "p95Ms": 2.11,
+        "maxMs": 2.815
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 3,
+      "variant": "before",
+      "kind": "failure-get",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 162.2,
+        "p95Us": 315,
+        "maxUs": 900
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.82,
+        "p95Ms": 1.535,
+        "maxMs": 2.435
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0,
+      "exportCost": {
+        "current300Events": {
+          "calls": 50,
+          "medianMs": 1.655,
+          "p95Ms": 2.91,
+          "maxMs": 4.305
+        },
+        "storageGrowingTo20Pages": {
+          "calls": 20,
+          "medianMs": 1.685,
+          "p95Ms": 2.735,
+          "maxMs": 3.21
+        },
+        "reportWithHistory": {
+          "calls": 50,
+          "medianMs": 1.57,
+          "p95Ms": 1.92,
+          "maxMs": 2.315
+        },
+        "storedBytes": 214047,
+        "storedCodeUnits": 183807,
+        "storedPages": 7
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic loopback workload; 200 sequential calls per class per round, including initial warmup. ABBA order limits but does not eliminate JIT and scheduling effects.",
+    "Instrumented capture CPU excludes native I/O waits and timer/sampling bookkeeping; wall time includes flush and I/O.",
+    "Storage test dispatches synthetic pagehide events; it measures serialization/storage, not navigation wiring.",
+    "Not a client responsiveness or extension lifecycle test."
+  ]
+}

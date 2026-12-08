@@ -1,0 +1,1348 @@
+{
+  "fixture-performance-normal": {
+    "crossOriginIsolated": false,
+    "complete": true,
+    "results": [
+      {
+        "name": "failed_json_request_keys_masked",
+        "passed": true
+      },
+      {
+        "name": "failed_json_response_remains_valid_json",
+        "passed": true
+      },
+      {
+        "name": "failed_json_response_keys_masked",
+        "passed": true
+      },
+      {
+        "name": "free_text_phone_card_masked",
+        "passed": true
+      },
+      {
+        "name": "successful_bodies_omitted",
+        "passed": true
+      },
+      {
+        "name": "malformed_form_key_preserves_fetch_response",
+        "passed": true,
+        "detail": "HTTP 422 should resolve even if a form key contains malformed percent escapes."
+      },
+      {
+        "name": "request_object_failed_body_captured",
+        "passed": true
+      },
+      {
+        "name": "reused_xhr_records_once_per_send",
+        "passed": true,
+        "detail": {
+          "first": 1,
+          "second": 1
+        }
+      },
+      {
+        "name": "network_failure_records_event",
+        "passed": true
+      },
+      {
+        "name": "network_failure_keeps_masked_request_body",
+        "passed": true
+      },
+      {
+        "name": "console_sensitive_fields_masked",
+        "passed": true
+      },
+      {
+        "name": "typed_value_masked",
+        "passed": true
+      },
+      {
+        "name": "spa_account_navigation_omits_bodies",
+        "passed": true
+      },
+      {
+        "name": "caller_response_body_unchanged",
+        "passed": true
+      },
+      {
+        "name": "original_rejection_identity_preserved",
+        "passed": true
+      },
+      {
+        "name": "URL_query_secrets_masked",
+        "passed": true
+      },
+      {
+        "name": "nested_URL_query_secrets_masked",
+        "passed": true
+      },
+      {
+        "name": "JSON_console_string_redacted",
+        "passed": true
+      },
+      {
+        "name": "console_getters_not_invoked",
+        "passed": true
+      },
+      {
+        "name": "circular_console_is_safe",
+        "passed": true
+      },
+      {
+        "name": "error_message_and_source_masked",
+        "passed": true
+      },
+      {
+        "name": "binary_XHR_response_preserved",
+        "passed": true
+      },
+      {
+        "name": "large_response_caller_can_read_all_bytes",
+        "passed": true
+      },
+      {
+        "name": "large_capture_is_bounded_and_omitted",
+        "passed": true
+      },
+      {
+        "name": "body_timeout_preserves_caller_stream",
+        "passed": true
+      },
+      {
+        "name": "body_timeout_is_bounded",
+        "passed": true
+      },
+      {
+        "name": "chunked_body_preserves_caller",
+        "passed": true
+      },
+      {
+        "name": "chunked_capture_redacts_across_chunks",
+        "passed": true
+      },
+      {
+        "name": "open_aborts_old_XHR_without_stale_metadata",
+        "passed": true
+      },
+      {
+        "name": "synchronous_XHR_preserved",
+        "passed": true
+      },
+      {
+        "name": "checkout_bodies_omitted",
+        "passed": true
+      },
+      {
+        "name": "invalid_XHR_send_preserves_native_error",
+        "passed": true
+      },
+      {
+        "name": "second_XHR_send_keeps_first_observer",
+        "passed": true
+      },
+      {
+        "name": "reinjection_does_not_stack_wrappers",
+        "passed": true
+      },
+      {
+        "name": "persisted_snapshot_redacted",
+        "passed": true
+      },
+      {
+        "name": "legacy_unredacted_snapshot_ignored",
+        "passed": true
+      },
+      {
+        "name": "one_timing_sample_per_fetch_invocation",
+        "passed": true
+      },
+      {
+        "name": "one_XHR_sample_per_observed_attempt",
+        "passed": true
+      },
+      {
+        "name": "timing_has_no_pending_body_work",
+        "passed": true
+      },
+      {
+        "name": "all_exported_fixture_secrets_absent",
+        "passed": true
+      },
+      {
+        "name": "persisted_snapshot_cap_counts_UTF8_bytes",
+        "passed": true
+      },
+      {
+        "name": "stop_preserves_in_flight_caller_stream",
+        "passed": true
+      },
+      {
+        "name": "stop_drains_capture_readers",
+        "passed": true
+      },
+      {
+        "name": "stop_restores_original_functions",
+        "passed": true
+      },
+      {
+        "name": "stop_removes_action_listeners",
+        "passed": true
+      },
+      {
+        "name": "cached_wrappers_bypass_capture_after_stop",
+        "passed": true
+      }
+    ],
+    "passed": 46,
+    "failed": 0,
+    "summary": {
+      "pagesCaptured": 1,
+      "pages": [
+        "http://127.0.0.1:18743/"
+      ],
+      "shopify": null,
+      "capturedForMs": 1984,
+      "counts": {
+        "console:info": 1,
+        "request": 221,
+        "console:warn": 4,
+        "input": 1,
+        "console:error": 1
+      },
+      "failedRequests": 15,
+      "overhead": {
+        "fetch": {
+          "calls": 114,
+          "avgUs": 39.5,
+          "worstPageP95Us": 100,
+          "maxUs": 1200
+        },
+        "xhr": {
+          "calls": 108,
+          "avgUs": 25,
+          "worstPageP95Us": 100,
+          "maxUs": 300
+        },
+        "console": {
+          "calls": 5,
+          "avgUs": 40,
+          "worstPageP95Us": 200,
+          "maxUs": 200
+        }
+      },
+      "timingMethod": "One finalized instrumented CPU sample per invocation, including bounded async body processing and scheduling; native I/O wait excluded. Timer/sampling bookkeeping and report/storage work are separate.",
+      "pendingTimingSamples": 0,
+      "activeReaders": 0,
+      "resourceTimingOnFirstPage": {
+        "total": 250,
+        "beforeChirpOpened": 41,
+        "beforeWithStatus": 41,
+        "beforeFetchXhr": 40,
+        "beforeFetchXhrWithStatus": 40,
+        "beforeFailed": [],
+        "bufferCapacity": "unknown",
+        "bufferFullRisk": "unknown; resource count does not reveal configured capacity"
+      }
+    },
+    "instrumentationLimits": [
+      "CPU samples cover instrumented capture work, including bounded async body processing; native network wait is excluded.",
+      "Report/storage work, cross-site lifecycle and client responsiveness remain separate validation gates."
+    ]
+  },
+  "fixture-performance-isolated": {
+    "crossOriginIsolated": true,
+    "complete": true,
+    "results": [
+      {
+        "name": "failed_json_request_keys_masked",
+        "passed": true
+      },
+      {
+        "name": "failed_json_response_remains_valid_json",
+        "passed": true
+      },
+      {
+        "name": "failed_json_response_keys_masked",
+        "passed": true
+      },
+      {
+        "name": "free_text_phone_card_masked",
+        "passed": true
+      },
+      {
+        "name": "successful_bodies_omitted",
+        "passed": true
+      },
+      {
+        "name": "malformed_form_key_preserves_fetch_response",
+        "passed": true,
+        "detail": "HTTP 422 should resolve even if a form key contains malformed percent escapes."
+      },
+      {
+        "name": "request_object_failed_body_captured",
+        "passed": true
+      },
+      {
+        "name": "reused_xhr_records_once_per_send",
+        "passed": true,
+        "detail": {
+          "first": 1,
+          "second": 1
+        }
+      },
+      {
+        "name": "network_failure_records_event",
+        "passed": true
+      },
+      {
+        "name": "network_failure_keeps_masked_request_body",
+        "passed": true
+      },
+      {
+        "name": "console_sensitive_fields_masked",
+        "passed": true
+      },
+      {
+        "name": "typed_value_masked",
+        "passed": true
+      },
+      {
+        "name": "spa_account_navigation_omits_bodies",
+        "passed": true
+      },
+      {
+        "name": "caller_response_body_unchanged",
+        "passed": true
+      },
+      {
+        "name": "original_rejection_identity_preserved",
+        "passed": true
+      },
+      {
+        "name": "URL_query_secrets_masked",
+        "passed": true
+      },
+      {
+        "name": "nested_URL_query_secrets_masked",
+        "passed": true
+      },
+      {
+        "name": "JSON_console_string_redacted",
+        "passed": true
+      },
+      {
+        "name": "console_getters_not_invoked",
+        "passed": true
+      },
+      {
+        "name": "circular_console_is_safe",
+        "passed": true
+      },
+      {
+        "name": "error_message_and_source_masked",
+        "passed": true
+      },
+      {
+        "name": "binary_XHR_response_preserved",
+        "passed": true
+      },
+      {
+        "name": "large_response_caller_can_read_all_bytes",
+        "passed": true
+      },
+      {
+        "name": "large_capture_is_bounded_and_omitted",
+        "passed": true
+      },
+      {
+        "name": "body_timeout_preserves_caller_stream",
+        "passed": true
+      },
+      {
+        "name": "body_timeout_is_bounded",
+        "passed": true
+      },
+      {
+        "name": "chunked_body_preserves_caller",
+        "passed": true
+      },
+      {
+        "name": "chunked_capture_redacts_across_chunks",
+        "passed": true
+      },
+      {
+        "name": "open_aborts_old_XHR_without_stale_metadata",
+        "passed": true
+      },
+      {
+        "name": "synchronous_XHR_preserved",
+        "passed": true
+      },
+      {
+        "name": "checkout_bodies_omitted",
+        "passed": true
+      },
+      {
+        "name": "invalid_XHR_send_preserves_native_error",
+        "passed": true
+      },
+      {
+        "name": "second_XHR_send_keeps_first_observer",
+        "passed": true
+      },
+      {
+        "name": "reinjection_does_not_stack_wrappers",
+        "passed": true
+      },
+      {
+        "name": "persisted_snapshot_redacted",
+        "passed": true
+      },
+      {
+        "name": "legacy_unredacted_snapshot_ignored",
+        "passed": true
+      },
+      {
+        "name": "one_timing_sample_per_fetch_invocation",
+        "passed": true
+      },
+      {
+        "name": "one_XHR_sample_per_observed_attempt",
+        "passed": true
+      },
+      {
+        "name": "timing_has_no_pending_body_work",
+        "passed": true
+      },
+      {
+        "name": "all_exported_fixture_secrets_absent",
+        "passed": true
+      },
+      {
+        "name": "persisted_snapshot_cap_counts_UTF8_bytes",
+        "passed": true
+      },
+      {
+        "name": "stop_preserves_in_flight_caller_stream",
+        "passed": true
+      },
+      {
+        "name": "stop_drains_capture_readers",
+        "passed": true
+      },
+      {
+        "name": "stop_restores_original_functions",
+        "passed": true
+      },
+      {
+        "name": "stop_removes_action_listeners",
+        "passed": true
+      },
+      {
+        "name": "cached_wrappers_bypass_capture_after_stop",
+        "passed": true
+      }
+    ],
+    "passed": 46,
+    "failed": 0,
+    "summary": {
+      "pagesCaptured": 1,
+      "pages": [
+        "http://127.0.0.1:18743/"
+      ],
+      "shopify": null,
+      "capturedForMs": 1980,
+      "counts": {
+        "console:info": 1,
+        "request": 221,
+        "console:warn": 4,
+        "input": 1,
+        "console:error": 1
+      },
+      "failedRequests": 15,
+      "overhead": {
+        "fetch": {
+          "calls": 114,
+          "avgUs": 49.8,
+          "worstPageP95Us": 160,
+          "maxUs": 1240
+        },
+        "xhr": {
+          "calls": 108,
+          "avgUs": 24.7,
+          "worstPageP95Us": 70,
+          "maxUs": 165
+        },
+        "console": {
+          "calls": 5,
+          "avgUs": 57,
+          "worstPageP95Us": 240,
+          "maxUs": 240
+        }
+      },
+      "timingMethod": "One finalized instrumented CPU sample per invocation, including bounded async body processing and scheduling; native I/O wait excluded. Timer/sampling bookkeeping and report/storage work are separate.",
+      "pendingTimingSamples": 0,
+      "activeReaders": 0,
+      "resourceTimingOnFirstPage": {
+        "total": 250,
+        "beforeChirpOpened": 41,
+        "beforeWithStatus": 41,
+        "beforeFetchXhr": 40,
+        "beforeFetchXhrWithStatus": 40,
+        "beforeFailed": [],
+        "bufferCapacity": "unknown",
+        "bufferFullRisk": "unknown; resource count does not reveal configured capacity"
+      }
+    },
+    "instrumentationLimits": [
+      "CPU samples cover instrumented capture work, including bounded async body processing; native network wait is excluded.",
+      "Report/storage work, cross-site lifecycle and client responsiveness remain separate validation gates."
+    ]
+  },
+  "cost-abba": {
+    "complete": true,
+    "crossOriginIsolated": true,
+    "visibilityAtStart": "visible",
+    "order": [
+      "before",
+      "after",
+      "after",
+      "before"
+    ],
+    "payloadBytes": 869,
+    "runs": [
+      {
+        "round": 0,
+        "variant": "before",
+        "kind": "success-string",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 55.1,
+          "p95Us": 115,
+          "maxUs": 610
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.625,
+          "p95Ms": 1.75,
+          "maxMs": 4.105
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 0,
+        "variant": "before",
+        "kind": "failure-string",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 96.5,
+          "p95Us": 160,
+          "maxUs": 225
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.67,
+          "p95Ms": 1.69,
+          "maxMs": 8.13
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 0,
+        "variant": "before",
+        "kind": "failure-request",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 104.7,
+          "p95Us": 135,
+          "maxUs": 395
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.6,
+          "p95Ms": 0.97,
+          "maxMs": 1.105
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 0,
+        "variant": "before",
+        "kind": "failure-get",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 38.4,
+          "p95Us": 60,
+          "maxUs": 155
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.45,
+          "p95Ms": 0.8,
+          "maxMs": 1.365
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0,
+        "exportCost": {
+          "current300Events": {
+            "calls": 50,
+            "medianMs": 0.435,
+            "p95Ms": 0.62,
+            "maxMs": 0.815
+          },
+          "storageGrowingTo20Pages": {
+            "calls": 20,
+            "medianMs": 1.245,
+            "p95Ms": 1.405,
+            "maxMs": 1.525
+          },
+          "reportWithHistory": {
+            "calls": 50,
+            "medianMs": 1.27,
+            "p95Ms": 1.665,
+            "maxMs": 3.74
+          },
+          "storedBytes": 213613,
+          "storedCodeUnits": 183373,
+          "storedPages": 7
+        }
+      },
+      {
+        "round": 1,
+        "variant": "after",
+        "kind": "success-string",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 12.4,
+          "p95Us": 25,
+          "maxUs": 140
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.49,
+          "p95Ms": 0.78,
+          "maxMs": 4.12
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 1,
+        "variant": "after",
+        "kind": "failure-string",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 79.1,
+          "p95Us": 105,
+          "maxUs": 375
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.56,
+          "p95Ms": 1.035,
+          "maxMs": 2.61
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 1,
+        "variant": "after",
+        "kind": "failure-request",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 97.9,
+          "p95Us": 140,
+          "maxUs": 195
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.615,
+          "p95Ms": 1.06,
+          "maxMs": 2.795
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 1,
+        "variant": "after",
+        "kind": "failure-get",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 35.1,
+          "p95Us": 60,
+          "maxUs": 125
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.47,
+          "p95Ms": 1.02,
+          "maxMs": 1.805
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0,
+        "exportCost": {
+          "current300Events": {
+            "calls": 50,
+            "medianMs": 0.44,
+            "p95Ms": 0.51,
+            "maxMs": 1.775
+          },
+          "storageGrowingTo20Pages": {
+            "calls": 20,
+            "medianMs": 1.455,
+            "p95Ms": 1.515,
+            "maxMs": 1.6
+          },
+          "reportWithHistory": {
+            "calls": 50,
+            "medianMs": 1.065,
+            "p95Ms": 1.145,
+            "maxMs": 1.815
+          },
+          "storedBytes": 183193,
+          "storedCodeUnits": 157273,
+          "storedPages": 6
+        }
+      },
+      {
+        "round": 2,
+        "variant": "after",
+        "kind": "success-string",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 10,
+          "p95Us": 20,
+          "maxUs": 40
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.43,
+          "p95Ms": 0.715,
+          "maxMs": 1.595
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 2,
+        "variant": "after",
+        "kind": "failure-string",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 66.4,
+          "p95Us": 85,
+          "maxUs": 120
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.5,
+          "p95Ms": 0.795,
+          "maxMs": 4.25
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 2,
+        "variant": "after",
+        "kind": "failure-request",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 91.2,
+          "p95Us": 110,
+          "maxUs": 165
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.605,
+          "p95Ms": 1.06,
+          "maxMs": 1.735
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 2,
+        "variant": "after",
+        "kind": "failure-get",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 29.3,
+          "p95Us": 50,
+          "maxUs": 80
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.43,
+          "p95Ms": 1.06,
+          "maxMs": 1.825
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0,
+        "exportCost": {
+          "current300Events": {
+            "calls": 50,
+            "medianMs": 0.435,
+            "p95Ms": 0.56,
+            "maxMs": 1.705
+          },
+          "storageGrowingTo20Pages": {
+            "calls": 20,
+            "medianMs": 1.435,
+            "p95Ms": 1.635,
+            "maxMs": 1.67
+          },
+          "reportWithHistory": {
+            "calls": 50,
+            "medianMs": 1.07,
+            "p95Ms": 1.18,
+            "maxMs": 1.75
+          },
+          "storedBytes": 183157,
+          "storedCodeUnits": 157237,
+          "storedPages": 6
+        }
+      },
+      {
+        "round": 3,
+        "variant": "before",
+        "kind": "success-string",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 35.6,
+          "p95Us": 55,
+          "maxUs": 155
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.54,
+          "p95Ms": 1.36,
+          "maxMs": 6.47
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 3,
+        "variant": "before",
+        "kind": "failure-string",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 70.6,
+          "p95Us": 100,
+          "maxUs": 165
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.55,
+          "p95Ms": 0.85,
+          "maxMs": 3.48
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 3,
+        "variant": "before",
+        "kind": "failure-request",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 102.4,
+          "p95Us": 135,
+          "maxUs": 305
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.63,
+          "p95Ms": 1.31,
+          "maxMs": 2.795
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0
+      },
+      {
+        "round": 3,
+        "variant": "before",
+        "kind": "failure-get",
+        "visibilityAtEnd": "visible",
+        "overhead": {
+          "calls": 200,
+          "avgUs": 37.6,
+          "p95Us": 60,
+          "maxUs": 140
+        },
+        "wall": {
+          "calls": 200,
+          "medianMs": 0.445,
+          "p95Ms": 0.895,
+          "maxMs": 5.135
+        },
+        "captureFailures": 0,
+        "pending": 0,
+        "readers": 0,
+        "exportCost": {
+          "current300Events": {
+            "calls": 50,
+            "medianMs": 0.44,
+            "p95Ms": 0.475,
+            "maxMs": 0.5
+          },
+          "storageGrowingTo20Pages": {
+            "calls": 20,
+            "medianMs": 1.155,
+            "p95Ms": 1.33,
+            "maxMs": 1.4
+          },
+          "reportWithHistory": {
+            "calls": 50,
+            "medianMs": 1.21,
+            "p95Ms": 1.48,
+            "maxMs": 2.6
+          },
+          "storedBytes": 213767,
+          "storedCodeUnits": 183527,
+          "storedPages": 7
+        }
+      }
+    ],
+    "limitations": [
+      "Synthetic loopback workload; 200 sequential calls per class per round, including initial warmup. ABBA order limits but does not eliminate JIT and scheduling effects.",
+      "Instrumented capture CPU is a synchronous elapsed-time proxy; browser preemption can inflate it. Native I/O waits and timer/sampling bookkeeping are excluded; wall time includes flush and I/O.",
+      "Storage test dispatches synthetic pagehide events; it measures serialization/storage, not navigation wiring.",
+      "Not a client responsiveness or extension lifecycle test."
+    ]
+  },
+  "allbirds-performance": {
+    "complete": true,
+    "page": "https://www.allbirds.com/products/mens-tree-runner-nz-medium-grey",
+    "theme": "[DNAM Theme July 2026]",
+    "resourceCounts": {
+      "total": 1000,
+      "scripts": 169
+    },
+    "cartUnchanged": true,
+    "phases": [
+      {
+        "mode": "baseline",
+        "nativeControlDispatch": {
+          "samples": 10,
+          "medianMs": 21,
+          "p95Ms": 90.2,
+          "maxMs": 90.2
+        },
+        "throughTwoFrames": {
+          "samples": 10,
+          "medianMs": 96.7,
+          "p95Ms": 199.2,
+          "maxMs": 199.2
+        },
+        "cartReads": {
+          "samples": 5,
+          "medianMs": 204.5,
+          "p95Ms": 234,
+          "maxMs": 234
+        },
+        "cartReadsOK": true,
+        "longTasks": {
+          "count": 10,
+          "totalMs": 877
+        },
+        "capture": null
+      },
+      {
+        "mode": "captured",
+        "nativeControlDispatch": {
+          "samples": 10,
+          "medianMs": 19,
+          "p95Ms": 19.9,
+          "maxMs": 19.9
+        },
+        "throughTwoFrames": {
+          "samples": 10,
+          "medianMs": 92.6,
+          "p95Ms": 102.4,
+          "maxMs": 102.4
+        },
+        "cartReads": {
+          "samples": 5,
+          "medianMs": 205.2,
+          "p95Ms": 213.9,
+          "maxMs": 213.9
+        },
+        "cartReadsOK": true,
+        "longTasks": {
+          "count": 10,
+          "totalMs": 754
+        },
+        "capture": {
+          "counts": {
+            "console:info": 1,
+            "click": 10,
+            "console:warn": 30,
+            "request": 71
+          },
+          "overhead": {
+            "fetch": {
+              "calls": 59,
+              "avgUs": 437.3,
+              "p95Us": 900,
+              "maxUs": 1300
+            },
+            "xhr": {
+              "calls": 12,
+              "avgUs": 150,
+              "p95Us": 200,
+              "maxUs": 200
+            },
+            "console": {
+              "calls": 31,
+              "avgUs": 25.8,
+              "p95Us": 100,
+              "maxUs": 200
+            }
+          },
+          "captureFailures": 0,
+          "readerLimitOmissions": 0
+        }
+      },
+      {
+        "mode": "captured",
+        "nativeControlDispatch": {
+          "samples": 10,
+          "medianMs": 19.4,
+          "p95Ms": 28,
+          "maxMs": 28
+        },
+        "throughTwoFrames": {
+          "samples": 10,
+          "medianMs": 99.8,
+          "p95Ms": 104.7,
+          "maxMs": 104.7
+        },
+        "cartReads": {
+          "samples": 5,
+          "medianMs": 134.9,
+          "p95Ms": 227.1,
+          "maxMs": 227.1
+        },
+        "cartReadsOK": true,
+        "longTasks": {
+          "count": 10,
+          "totalMs": 780
+        },
+        "capture": {
+          "counts": {
+            "console:info": 1,
+            "click": 10,
+            "console:warn": 30,
+            "request": 70
+          },
+          "overhead": {
+            "fetch": {
+              "calls": 60,
+              "avgUs": 373.3,
+              "p95Us": 800,
+              "maxUs": 900
+            },
+            "xhr": {
+              "calls": 10,
+              "avgUs": 120,
+              "p95Us": 300,
+              "maxUs": 300
+            },
+            "console": {
+              "calls": 31,
+              "avgUs": 19.4,
+              "p95Us": 100,
+              "maxUs": 100
+            }
+          },
+          "captureFailures": 0,
+          "readerLimitOmissions": 0
+        }
+      },
+      {
+        "mode": "baseline",
+        "nativeControlDispatch": {
+          "samples": 10,
+          "medianMs": 19.1,
+          "p95Ms": 21.3,
+          "maxMs": 21.3
+        },
+        "throughTwoFrames": {
+          "samples": 10,
+          "medianMs": 99.1,
+          "p95Ms": 107.2,
+          "maxMs": 107.2
+        },
+        "cartReads": {
+          "samples": 5,
+          "medianMs": 213.1,
+          "p95Ms": 226.5,
+          "maxMs": 226.5
+        },
+        "cartReadsOK": true,
+        "longTasks": {
+          "count": 10,
+          "totalMs": 750
+        },
+        "capture": null
+      }
+    ],
+    "limitations": [
+      "Public reference stores, not the actual heavy client theme.",
+      "Post-load manual MAIN-world injection, no extension or early-navigation validation.",
+      "Ten scripted native-control clicks and five read-only cart requests per phase; no purchase or cart mutation.",
+      "Two animation frames and synchronous dispatch timings are descriptive, not INP; small samples and 100-us clock limit inference.",
+      "Single-page ABBA ordering does not eliminate cache, network or browser scheduling effects."
+    ]
+  },
+  "dawn-performance": {
+    "complete": true,
+    "page": "https://dawn-theme-default.myshopify.com/products/small-convertible-flex-bag-cappuccino",
+    "theme": "Dawn-2.0.0",
+    "resourceCounts": {
+      "total": 482,
+      "scripts": 36
+    },
+    "cartUnchanged": true,
+    "phases": [
+      {
+        "mode": "baseline",
+        "nativeControlDispatch": {
+          "samples": 10,
+          "medianMs": 2.7,
+          "p95Ms": 11.7,
+          "maxMs": 11.7
+        },
+        "throughTwoFrames": {
+          "samples": 10,
+          "medianMs": 30.7,
+          "p95Ms": 33.6,
+          "maxMs": 33.6
+        },
+        "cartReads": {
+          "samples": 5,
+          "medianMs": 136.6,
+          "p95Ms": 209.5,
+          "maxMs": 209.5
+        },
+        "cartReadsOK": true,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0
+        },
+        "capture": null
+      },
+      {
+        "mode": "captured",
+        "nativeControlDispatch": {
+          "samples": 10,
+          "medianMs": 2.6,
+          "p95Ms": 3.4,
+          "maxMs": 3.4
+        },
+        "throughTwoFrames": {
+          "samples": 10,
+          "medianMs": 32.4,
+          "p95Ms": 33.7,
+          "maxMs": 33.7
+        },
+        "cartReads": {
+          "samples": 5,
+          "medianMs": 132,
+          "p95Ms": 210.6,
+          "maxMs": 210.6
+        },
+        "cartReadsOK": true,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0
+        },
+        "capture": {
+          "counts": {
+            "console:info": 1,
+            "click": 10,
+            "input": 30,
+            "request": 23
+          },
+          "overhead": {
+            "fetch": {
+              "calls": 23,
+              "avgUs": 117.4,
+              "p95Us": 200,
+              "maxUs": 400
+            },
+            "xhr": {
+              "calls": 0
+            },
+            "console": {
+              "calls": 1,
+              "avgUs": 300,
+              "p95Us": 300,
+              "maxUs": 300
+            }
+          },
+          "captureFailures": 0,
+          "readerLimitOmissions": 0
+        }
+      },
+      {
+        "mode": "captured",
+        "nativeControlDispatch": {
+          "samples": 10,
+          "medianMs": 2.6,
+          "p95Ms": 5.2,
+          "maxMs": 5.2
+        },
+        "throughTwoFrames": {
+          "samples": 10,
+          "medianMs": 32.1,
+          "p95Ms": 33.5,
+          "maxMs": 33.5
+        },
+        "cartReads": {
+          "samples": 5,
+          "medianMs": 205.9,
+          "p95Ms": 220.5,
+          "maxMs": 220.5
+        },
+        "cartReadsOK": true,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0
+        },
+        "capture": {
+          "counts": {
+            "console:info": 1,
+            "click": 10,
+            "input": 30,
+            "request": 24
+          },
+          "overhead": {
+            "fetch": {
+              "calls": 24,
+              "avgUs": 75,
+              "p95Us": 100,
+              "maxUs": 200
+            },
+            "xhr": {
+              "calls": 0
+            },
+            "console": {
+              "calls": 1,
+              "avgUs": 0,
+              "p95Us": 0,
+              "maxUs": 0
+            }
+          },
+          "captureFailures": 0,
+          "readerLimitOmissions": 0
+        }
+      },
+      {
+        "mode": "baseline",
+        "nativeControlDispatch": {
+          "samples": 10,
+          "medianMs": 2.3,
+          "p95Ms": 2.7,
+          "maxMs": 2.7
+        },
+        "throughTwoFrames": {
+          "samples": 10,
+          "medianMs": 32.3,
+          "p95Ms": 33.4,
+          "maxMs": 33.4
+        },
+        "cartReads": {
+          "samples": 5,
+          "medianMs": 126.1,
+          "p95Ms": 130.1,
+          "maxMs": 130.1
+        },
+        "cartReadsOK": true,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0
+        },
+        "capture": null
+      }
+    ],
+    "limitations": [
+      "Public reference stores, not the actual heavy client theme.",
+      "Post-load manual MAIN-world injection, no extension or early-navigation validation.",
+      "Ten scripted native-control clicks and five read-only cart requests per phase; no purchase or cart mutation.",
+      "Two animation frames and synchronous dispatch timings are descriptive, not INP; small samples and 100-us clock limit inference.",
+      "Single-page ABBA ordering does not eliminate cache, network or browser scheduling effects."
+    ]
+  },
+  "navigation-performance": {
+    "hookPresentBeforeReinjection": false,
+    "pagesPersisted": 1,
+    "requestPersisted": true,
+    "syntheticSecretAbsent": true,
+    "pagesAfterManualReinjection": 2,
+    "limitations": [
+      "Real same-origin document navigation verifies pagehide persistence and history after manual reinjection only.",
+      "No automatic extension injection is implemented or validated."
+    ]
+  },
+  "performance-run-metadata": {
+    "recordedAtUTC": "2026-12-08T08:03:13.779372+00:00",
+    "browser": "Google Chrome 158 on macOS; actual Chrome MAIN-world bridge",
+    "branch": "docs/notion-project-context",
+    "baseCommit": "baa8fb8b45fb57c9738262649dbeeb5bbe6dfd79",
+    "sourceSHA256": {
+      "capture.js": "9c2e173b986f3d8d06802f60cd279e7a44f9f02eb6dcd952bb4ed1c968ae1930",
+      "capture.before-performance.js": "0dffcb6b8d31cd50ff88d893e049e616a7c4af591630f69490fd3894dd28d553",
+      "cost-benchmark.js": "77c34a7834be9bec8bec613347626ced690d20aff4790266ed36c8267e14b430",
+      "fixture-checks.js": "2d192867704bbd7c34c199606eab786e5aa872fc560fb892b78552fa4e421cc4",
+      "fixture-server.mjs": "60ea64b81eb93320d0192cdf49e4305bd8f3d2b3e7e235409dca57dadcc2aa2f",
+      "storefront-benchmark.js": "68af72cea7781875f8edd1dce8a61b19a61419599786ea9e5b9821d86e268eb4",
+      "browser-bridge.py": "7c8ee927626ab32f160fa6016001ca45c0a7f872f1845add9016fd10ce57ad9d"
+    },
+    "storefrontAndNavigationSourceSHA256": "7199f202c7d0de54e6b85bc0d11f27fbedfe6c86a7157ac01039d9ed75c7938d",
+    "sourceDifference": "Storefront/navigation source preceded only the final UTF-8 serialization-cap fix. Final suites and cost-abba use final candidate.",
+    "limitations": [
+      "No production extension files, permissions, deployment or version changed.",
+      "Normal timers have coarse resolution; isolated workload and public themes are different environments.",
+      "No actual BlueNest heavy client theme or automatic extension injection was verified.",
+      "Earlier exploratory and background results are retained and identified in PERFORMANCE.md."
+    ]
+  }
+}

@@ -58,6 +58,11 @@
   response = await fetch('/fail?case=nested-query&payload=' + encodeURIComponent(JSON.stringify({ token: fake.token, email: fake.email })));
   await response.text(); await wait();
   record('nested_URL_query_secrets_masked', findRequest('nested-query').length === 1 && !JSON.stringify(findRequest('nested-query')).includes(fake.token) && !JSON.stringify(findRequest('nested-query')).includes(fake.email));
+  response = await fetch('/fail?case=duplicate-query&tag=first&tag=second&' + encodeURIComponent(fake.email) + '=safe&token=' + fake.token);
+  await response.text(); await wait();
+  const duplicateUrl = new URL(findRequest('duplicate-query').at(-1).url);
+  record('URL_duplicate_query_values_preserved', duplicateUrl.searchParams.getAll('tag').join(',') === 'first,second');
+  record('URL_query_names_and_values_redacted', !duplicateUrl.href.includes(fake.token) && !decodeURIComponent(duplicateUrl.href).includes(fake.email));
   console.warn(JSON.stringify(fake));
   record('JSON_console_string_redacted', !JSON.stringify(getEvents().filter(e => e.kind === 'console')).includes(fake.token));
   let getterCalls = 0;
@@ -76,6 +81,10 @@
   const slow = await fetch('/slow?case=timeout'); const slowText = await slow.text(); await wait();
   record('body_timeout_preserves_caller_stream', slowText === 'safe slow body');
   record('body_timeout_is_bounded', findRequest('timeout').at(-1)?.responseBody === '[omitted: body timeout]');
+  const chunked = await fetch('/chunked?case=chunked');
+  const chunkedBody = await chunked.json(); await wait();
+  record('chunked_body_preserves_caller', chunkedBody.email === fake.email);
+  record('chunked_capture_redacts_across_chunks', findRequest('chunked').at(-1)?.responseBody === '{"email":"████"}');
   const reopen = new XMLHttpRequest(); reopen.open('GET', '/slow?case=xhr-abort-old'); reopen.send(); reopen.open('GET', '/ok?case=xhr-abort-new');
   await new Promise(resolve => { reopen.addEventListener('loadend', resolve, { once: true }); reopen.send(); }); await wait();
   record('open_aborts_old_XHR_without_stale_metadata', findRequest('xhr-abort-old').length === 1 && findRequest('xhr-abort-old')[0].status === 0 && findRequest('xhr-abort-new').length === 1 && findRequest('xhr-abort-new')[0].status === 200);
@@ -92,6 +101,22 @@
   const wrapped = window.fetch;
   await new Promise((resolve, reject) => { const script = document.createElement('script'); script.src = '/capture.js'; script.onload = () => { script.remove(); resolve(); }; script.onerror = reject; document.head.append(script); });
   record('reinjection_does_not_stack_wrappers', window.fetch === wrapped);
+  const pauseApi = window.__chirpSpike;
+  const eventsBeforePause = getEvents().length;
+  pauseApi.pause();
+  const pausedClock = pauseApi.report().summary.capturedForMs;
+  const pausedResponse = await fetch('/ok?case=paused-native'); await pausedResponse.text();
+  document.getElementById('fixture-action').click();
+  record('paused_capture_preserves_caller_without_new_events', pausedResponse.status === 200 && getEvents().length === eventsBeforePause);
+  record('paused_clock_excludes_time_away', pauseApi.report().summary.capturedForMs === pausedClock);
+  pauseApi.resume();
+  record('resume_reuses_existing_wrapper', pauseApi.status().active && window.fetch === wrapped);
+  window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+  record('persisted_pagehide_pauses_capture', !pauseApi.status().active);
+  pauseApi.resume();
+  window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+  record('repeated_snapshot_upserts_current_document', pauseApi.report().summary.pagesCaptured === 1);
+  pauseApi.resume(); pauseApi.clear();
   const n = 100;
   for (let i = 0; i < n; i++) { const r = await fetch(`/ok?case=bench-${i}`); await r.arrayBuffer(); }
   for (let i = 0; i < n; i++) { const x = new XMLHttpRequest(); await new Promise(resolve => { x.open('GET', `/ok?case=xhr-bench-${i}`); x.addEventListener('loadend', resolve, { once: true }); x.send(); }); }
@@ -108,11 +133,16 @@
   // Invalid native sends are timed attempts, but must not generate fake HTTP events.
   record('timing_has_no_pending_body_work', report.summary.pendingTimingSamples === 0 && report.summary.activeReaders === 0);
   record('all_exported_fixture_secrets_absent', !Object.values(fake).some(v => JSON.stringify(report).includes(v)));
+  for (let i = 0; i < 60; i++) window.dispatchEvent(new ErrorEvent('error', { message: 'π'.repeat(2000), filename: location.href }));
+  window.dispatchEvent(new PageTransitionEvent('pagehide'));
+  record('persisted_snapshot_cap_counts_UTF8_bytes', new TextEncoder().encode(sessionStorage.getItem('__chirpSpikePagesV2')).length <= 192 * 1024);
+  api.clear();
   if (api.stop) {
     const retainedFetch = window.fetch, retainedOpen = XMLHttpRequest.prototype.open, retainedSend = XMLHttpRequest.prototype.send;
     const inFlight = await fetch('/slow?case=stop');
     const callerRead = inFlight.text();
     api.stop();
+    record('stopped_capture_cannot_be_resumed', api.resume() === false && !api.status().active);
     record('stop_preserves_in_flight_caller_stream', await callerRead === 'safe slow body');
     await api.flush();
     record('stop_drains_capture_readers', api.report().summary.activeReaders === 0 && api.report().summary.pendingTimingSamples === 0);

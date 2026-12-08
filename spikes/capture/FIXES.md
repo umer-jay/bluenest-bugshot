@@ -1,5 +1,11 @@
 # Capture fixes and verification — 2026-12-08
 
+**Latest follow-up:** [LIFECYCLE.md](LIFECYCLE.md) records the persistent worker/BFCache checks;
+[URL-FOLLOWUP.md](URL-FOLLOWUP.md) records 48/48 checks, URL cost reductions,
+Pastael client checks and basic extension navigation. [PERFORMANCE.md](PERFORMANCE.md) preserves the
+intermediate performance work. The report below preserves the earlier 43-check repair run; the
+overall gate remains open.
+
 **Correctness repairs are verified: 43/43 browser checks pass in both normal and cross-origin-isolated
 Chrome pages.** The original thirteen assertions now all pass. The overall capture gate stays open:
 the isolated fetch p95 is 200 µs, which does not beat the under-200-µs target, and no BlueNest client

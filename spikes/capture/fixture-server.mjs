@@ -5,6 +5,7 @@ const port = Number(process.env.CHIRP_FIXTURE_PORT || 18743);
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://127.0.0.1:${port}`);
   if (url.pathname === '/capture.js') { res.setHeader('Content-Type', 'text/javascript'); res.end(await readFile(new URL('./capture.js', import.meta.url), 'utf8')); return; }
+  if (url.pathname === '/capture-before.js') { res.setHeader('Content-Type', 'text/javascript'); res.end(await readFile(new URL('./capture.before-performance.js', import.meta.url), 'utf8')); return; }
   if (url.pathname === '/slow') {
     res.writeHead(422, { 'Content-Type': 'text/plain' }); res.write('safe ');
     setTimeout(() => res.end('slow body'), 1500); return;
@@ -15,6 +16,21 @@ const server = http.createServer(async (req, res) => {
     res.end(); return;
   }
   if (url.pathname === '/health') { res.end('ok'); return; }
+  if (url.pathname.startsWith('/lifecycle/')) {
+    res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'private, max-age=60' });
+    res.end(`<!doctype html><meta charset="utf-8"><title>Chirp lifecycle fixture</title>
+      <h1>Local lifecycle fixture</h1><a href="/lifecycle/a">Page A</a> <a href="/lifecycle/b">Page B</a>
+      <script>window.__lifecycleFixture={id:crypto.randomUUID(),shown:[]};addEventListener('pageshow',e=>window.__lifecycleFixture.shown.push(e.persisted));</script>`);
+    return;
+  }
+  if (url.pathname === '/chunked') {
+    res.writeHead(422, { 'Content-Type': 'application/json' });
+    res.write('{"email":');
+    setTimeout(() => res.write('"synthetic@'), 20);
+    setTimeout(() => res.write('example.invalid"'), 40);
+    setTimeout(() => res.end('}'), 60);
+    return;
+  }
   if (url.pathname === '/ok' || url.pathname === '/fail') {
     let body = ''; for await (const chunk of req) body += chunk;
     res.writeHead(url.pathname === '/fail' ? 422 : 200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });

@@ -25,11 +25,13 @@
   const STREET = /\b\d{1,6}\s+(?:[A-Za-z]+\s+){0,5}(?:street|st|road|rd|avenue|ave|lane|ln|drive|dr|boulevard|blvd)\b/gi;
   const native = { fetch: window.fetch, open: XMLHttpRequest.prototype.open, send: XMLHttpRequest.prototype.send, console: {} };
   const t0 = performance.now();
+  const capturePageId = crypto.randomUUID();
   const now = () => performance.now();
   const rel = () => Math.round(now() - t0);
   const events = [], timing = { fetch: [], xhr: [], console: [] };
   const pending = new Set(), readers = new Set(), xhrMeta = new WeakMap(), xhrActive = new Map();
-  let active = true, droppedEvents = 0, captureFailures = 0, readerLimitOmissions = 0;
+  let active = true, stopped = false, pausedAt = null, pausedMs = 0;
+  let droppedEvents = 0, captureFailures = 0, readerLimitOmissions = 0;
   const omitted = reason => `[omitted: ${reason}]`;
   // All capture exceptions are contained; native request errors still propagate unchanged.
   function guard(fn, fallback) { try { return fn(); } catch { captureFailures++; return fallback; } }
@@ -59,13 +61,28 @@
     try {
       const u = new URL(raw, location.href);
       if (!['http:', 'https:', 'chrome-extension:'].includes(u.protocol)) return omitted('URL scheme');
-      u.username = ''; u.password = ''; u.hash = '';
-      u.pathname = text(decodeURIComponent(u.pathname), depth + 1);
-      for (const [key, val] of [...u.searchParams]) {
-        u.searchParams.set(key, KEY.test(key) ? MASK : value(val, depth + 1));
+      if (u.username || u.password) { u.username = ''; u.password = ''; }
+      if (u.hash) u.hash = '';
+      const path = decodeURIComponent(u.pathname), maskedPath = text(path, depth + 1);
+      if (maskedPath !== path) u.pathname = maskedPath;
+      if (u.search) {
+        // URL-bound searchParams.set() serializes the whole query each time.
+        // Build once, preserving duplicate keys and masking query names as well.
+        const query = new URLSearchParams();
+        for (const [key, val] of u.searchParams) {
+          query.append(text(key, depth + 1), KEY.test(key) ? MASK : queryValue(val, depth + 1));
+        }
+        u.search = query.toString();
       }
       return u.href;
     } catch { return omitted('invalid URL'); }
+  }
+  function queryValue(raw, depth) {
+    if (depth > 6) return omitted('object limit');
+    if (raw.length > BODY_CAP) return omitted('text limit');
+    // URLSearchParams yields strings, so ordinary values need no object budget
+    // or WeakSet. Keep the full structured path for embedded JSON values.
+    return /^\s*[\[{]/.test(raw) ? value(raw, depth) : text(raw, depth);
   }
   // Do not invoke getters/toJSON while observing console objects. Bound depth, nodes and strings.
   function value(input, depth = 0, seen = new WeakSet(), budget = { nodes: 128 }, jsonData = false) {
@@ -150,16 +167,16 @@
     const chunks = [];
     let size = 0;
     const deadline = now() + READ_TIMEOUT_MS;
+    let timer;
     try {
       reader = measure(state, () => { const r = stream.getReader(); readers.add(r); return r; });
+      // One deadline for the whole clone, rather than a new timer per chunk.
+      const timeout = measure(state, () => new Promise(resolve => {
+        timer = setTimeout(() => resolve({ timedOut: true }), READ_TIMEOUT_MS);
+      }));
       while (active) {
-        let timer;
-        const resultPromise = measure(state, () => Promise.race([reader.read(), new Promise(resolve => {
-          timer = setTimeout(() => resolve({ timedOut: true }), Math.max(0, deadline - now()));
-        })]));
-        let result;
-        try { result = await resultPromise; }
-        finally { measure(state, () => clearTimeout(timer)); }
+        const resultPromise = measure(state, () => Promise.race([reader.read(), timeout]));
+        const result = await resultPromise;
         // Background tabs can delay timer callbacks; enforce the deadline again on resume.
         if (result.timedOut || now() >= deadline) return omitted('body timeout');
         if (result.done) break;
@@ -178,6 +195,7 @@
       });
     } catch { return omitted('unreadable body'); }
     finally {
+      measure(state, () => clearTimeout(timer));
       if (reader) {
         measure(state, () => readers.delete(reader));
         // A tee cancellation can wait for the caller's branch. Never await it here.
@@ -198,7 +216,9 @@
     const method = ownData(init, 'method') || (isRequest ? input.method : 'GET');
     const rawBody = ownData(init, 'body');
     let requestBody;
-    if (typeof rawBody === 'string') requestBody = Promise.resolve(body(rawBody));
+    // String bodies are immutable. Retain at most the cap, and sanitize only if
+    // the request fails. Request streams still need an immediate bounded clone.
+    if (typeof rawBody === 'string') requestBody = rawBody.length <= BODY_CAP ? rawBody : Promise.resolve(omitted('body limit'));
     else if (rawBody !== undefined && rawBody !== null) requestBody = Promise.resolve(omitted('unsupported request body'));
     else if (isRequest && input.body) requestBody = readClone(() => input.clone(), state);
     else requestBody = Promise.resolve('');
@@ -206,7 +226,7 @@
   }
   function attachBodies(event, info, response, state) {
     if (state.sensitiveAtStart || sensitive()) return [];
-    const tasks = [info.requestBody.then(masked => {
+    const tasks = [Promise.resolve(typeof info.requestBody === 'string' ? body(info.requestBody) : info.requestBody).then(masked => {
       measure(state, () => { if (active && !sensitive()) event.requestBody = masked; });
     })];
     if (response) tasks.push(readClone(() => response.clone(), state).then(masked => {
@@ -267,7 +287,7 @@
     if (xhrActive.has(this)) return native.send.apply(this, args);
     const meta = xhrMeta.get(this) || { method: '[unavailable]', url: omitted('XHR metadata'), openCpuUs: 0 };
     const state = { kind: 'xhr', cpuUs: meta.openCpuUs, started: now(), sensitiveAtStart: sensitive() };
-    let maskedBody;
+    let requestBody;
     const listener = (event, reopened = false) => {
       if (state.completed || (event.type === 'readystatechange' && this.readyState !== 4)) return;
       state.completed = true;
@@ -275,7 +295,7 @@
         this.removeEventListener('readystatechange', listener, true); this.removeEventListener('loadend', listener, true); xhrActive.delete(this);
         const event = { t: rel(), kind: 'request', via: 'xhr', method: meta.method, url: meta.url, status: reopened ? 0 : this.status, durationMs: Math.round(now() - state.started) };
         if ((event.status === 0 || event.status >= 400) && !state.sensitiveAtStart && !sensitive()) {
-          event.requestBody = maskedBody;
+          event.requestBody = typeof requestBody === 'string' ? body(requestBody) : requestBody.masked;
           event.responseBody = reopened ? '' : !this.responseType || this.responseType === 'text' ? body(this.responseText) : omitted('non-text XHR body');
         }
         push(event);
@@ -283,7 +303,7 @@
       finish(state);
     };
     measure(state, () => guard(() => {
-      maskedBody = typeof args[0] === 'string' ? body(args[0]) : args[0] == null ? '' : omitted('unsupported request body');
+      requestBody = typeof args[0] === 'string' && args[0].length <= BODY_CAP ? args[0] : { masked: args[0] == null ? '' : omitted(typeof args[0] === 'string' ? 'body limit' : 'unsupported request body') };
       // Observe DONE before site load/loadend callbacks can reuse the same XHR.
       this.addEventListener('readystatechange', listener, true);
       this.addEventListener('loadend', listener, { once: true, capture: true });
@@ -344,7 +364,7 @@
     for (const event of events) { const key = event.kind + (event.level ? ':' + event.level : ''); counts[key] = (counts[key] || 0) + 1; }
     return {
       version: VERSION, page: url(location.href), shopify: window.Shopify ? value({ theme: window.Shopify.theme?.name, themeId: window.Shopify.theme?.id, shop: window.Shopify.shop }) : null,
-      sensitivePage: sensitive(), capturedForMs: Math.round(now() - t0), counts,
+      capturePageId, sensitivePage: sensitive(), capturedForMs: Math.round((pausedAt ?? now()) - t0 - pausedMs), counts,
       failedRequests: events.filter(e => e.kind === 'request' && (e.status === 0 || e.status >= 400)).length,
       droppedEvents, captureFailures, readerLimitOmissions,
       overhead: { fetch: stats(timing.fetch), xhr: stats(timing.xhr), console: stats(timing.console) },
@@ -352,17 +372,31 @@
       events,
     };
   }
-  const onPageHide = () => guard(() => {
-    const pages = [...history(), pageReport()].slice(-20);
+  const onPageHide = event => {
+    guard(() => persistPage());
+    // A frozen document keeps its JS heap and wrappers. Require a fresh worker
+    // consent check before resuming, including when stop happened on another page.
+    if (event.persisted) api.pause();
+  };
+  function persistPage() {
+    const pages = [...history().filter(p => p.capturePageId !== capturePageId), pageReport()].slice(-20);
     // Only sanitized records enter storage. Drop oldest material until the bounded snapshot fits.
     pages.at(-1).events = pages.at(-1).events.slice(-60);
     let serialized = JSON.stringify(pages);
-    while (serialized.length > STORAGE_CAP && (pages.length > 1 || pages[0].events.length)) {
+    while (encoder.encode(serialized).byteLength > STORAGE_CAP && (pages.length > 1 || pages[0].events.length)) {
       if (pages.length > 1) pages.shift(); else pages[0].events.shift();
       serialized = JSON.stringify(pages);
     }
     sessionStorage.setItem(PAGES_KEY, serialized);
-  });
+  }
+  const onResearchStop = event => {
+    if (event.detail?.epoch !== window.__chirpResearchEpoch) return;
+    api.stop(); api.clear();
+    delete window.__chirpResearchEpoch;
+    guard(() => sessionStorage.removeItem('__chirpResearchEpoch'));
+  };
+  // One-way stop only. Resuming requires the extension's verified MAIN injection.
+  window.addEventListener('__chirpResearchStop', onResearchStop);
   window.addEventListener('pagehide', onPageHide);
   guard(() => sessionStorage.removeItem('__chirpSpikePages')); // never export legacy unredacted records
   const sumStats = list => {
@@ -371,16 +405,28 @@
   };
   const api = {
     version: VERSION,
+    status() { return { active, stopped, capturePageId }; },
+    pause() {
+      if (active) { active = false; pausedAt = now(); }
+      for (const reader of readers) guard(() => reader.cancel().catch(() => {}));
+    },
+    resume() {
+      if (stopped) return false;
+      if (pausedAt !== null) { pausedMs += now() - pausedAt; pausedAt = null; }
+      active = true;
+      return true;
+    },
     async flush() { while (pending.size) await Promise.allSettled([...pending]); },
     report() {
-      const pages = [...history(), pageReport()];
+      const pages = [...history().filter(p => p.capturePageId !== capturePageId), pageReport()];
       const counts = {};
       for (const p of pages) for (const [key, count] of Object.entries(p.counts)) counts[key] = (counts[key] || 0) + count;
       return JSON.parse(JSON.stringify({ summary: { pagesCaptured: pages.length, pages: pages.map(p => p.page), shopify: pages.find(p => p.shopify)?.shopify || null, capturedForMs: pages.reduce((n, p) => n + p.capturedForMs, 0), counts, failedRequests: pages.reduce((n, p) => n + p.failedRequests, 0), overhead: { fetch: sumStats(pages.map(p => p.overhead.fetch)), xhr: sumStats(pages.map(p => p.overhead.xhr)), console: sumStats(pages.map(p => p.overhead.console)) }, timingMethod: 'One finalized instrumented CPU sample per invocation, including bounded async body processing and scheduling; native I/O wait excluded. Timer/sampling bookkeeping and report/storage work are separate.', pendingTimingSamples: pending.size, activeReaders: readers.size, resourceTimingOnFirstPage: pages[0].resourceTiming }, pages }));
     },
     clear() { guard(() => sessionStorage.removeItem(PAGES_KEY)); },
     stop() {
-      active = false;
+      api.pause();
+      stopped = true;
       if (window.fetch === wrappedFetch) window.fetch = native.fetch;
       if (XMLHttpRequest.prototype.open === wrappedOpen) XMLHttpRequest.prototype.open = native.open;
       if (XMLHttpRequest.prototype.send === wrappedSend) XMLHttpRequest.prototype.send = native.send;
@@ -390,6 +436,7 @@
       for (const reader of readers) guard(() => reader.cancel().catch(() => {}));
       readers.clear();
       window.removeEventListener('error', onError); window.removeEventListener('unhandledrejection', onRejection); window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('__chirpResearchStop', onResearchStop);
       document.removeEventListener('click', onClick, true); document.removeEventListener('change', onChange, true);
       if (window.__chirpSpike === api) delete window.__chirpSpike;
     },

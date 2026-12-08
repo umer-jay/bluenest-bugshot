@@ -1,0 +1,94 @@
+{
+  "start": {
+    "active": true,
+    "origin": "http://127.0.0.1:18743",
+    "results": [
+      {
+        "documentId": "0E9E248C4F00A0D24A3D8211E40A5FAD",
+        "ok": true,
+        "originMatches": true,
+        "path": "/",
+        "phase": "start"
+      }
+    ],
+    "tabId": 281969703
+  },
+  "nav": {
+    "state": {
+      "active": true,
+      "origin": "http://127.0.0.1:18743",
+      "results": [
+        {
+          "documentId": "0E9E248C4F00A0D24A3D8211E40A5FAD",
+          "ok": true,
+          "originMatches": true,
+          "path": "/",
+          "phase": "start"
+        },
+        {
+          "documentId": "814DAA5249DF46365531C8E61EDCD8EA",
+          "ok": true,
+          "originMatches": true,
+          "path": "/navigation",
+          "phase": "complete"
+        }
+      ],
+      "tabId": 281969703
+    },
+    "inspection": {
+      "events": 2,
+      "installed": true,
+      "pages": 2,
+      "pending": 0,
+      "readers": 0,
+      "requestObserved": true,
+      "syntheticSecretAbsent": true
+    }
+  },
+  "cross": {
+    "state": {
+      "active": true,
+      "origin": "http://127.0.0.1:18743",
+      "results": [
+        {
+          "documentId": "0E9E248C4F00A0D24A3D8211E40A5FAD",
+          "ok": true,
+          "originMatches": true,
+          "path": "/",
+          "phase": "start"
+        },
+        {
+          "documentId": "814DAA5249DF46365531C8E61EDCD8EA",
+          "ok": true,
+          "originMatches": true,
+          "path": "/navigation",
+          "phase": "complete"
+        },
+        {
+          "ok": false,
+          "originBoundary": true,
+          "phase": "loading"
+        },
+        {
+          "ok": false,
+          "originBoundary": true,
+          "phase": "complete"
+        }
+      ],
+      "tabId": 281969703
+    },
+    "inspection": {
+      "denied": true
+    }
+  },
+  "stop": {
+    "stopped": true
+  },
+  "serviceWorkerConsoleErrors": 0,
+  "limitations": [
+    "Runtime DevTools probe in the existing extension; no production files, permission or manifest changes.",
+    "Same-origin navigation and cross-origin revocation only; worker termination/restart, BFCache and earliest new-document requests are not established.",
+    "State uses chrome.storage.session; runtime-installed listeners are not durable across worker restart.",
+    "Only synthetic loopback data was captured; stop removed the listener and temporary session record."
+  ]
+}

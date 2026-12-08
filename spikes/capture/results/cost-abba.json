@@ -1,0 +1,448 @@
+{
+  "complete": true,
+  "crossOriginIsolated": true,
+  "visibilityAtStart": "visible",
+  "order": [
+    "before",
+    "after",
+    "after",
+    "before"
+  ],
+  "payloadBytes": 869,
+  "runs": [
+    {
+      "round": 0,
+      "variant": "before",
+      "kind": "success-string",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 55.1,
+        "p95Us": 115,
+        "maxUs": 610
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.625,
+        "p95Ms": 1.75,
+        "maxMs": 4.105
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 0,
+      "variant": "before",
+      "kind": "failure-string",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 96.5,
+        "p95Us": 160,
+        "maxUs": 225
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.67,
+        "p95Ms": 1.69,
+        "maxMs": 8.13
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 0,
+      "variant": "before",
+      "kind": "failure-request",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 104.7,
+        "p95Us": 135,
+        "maxUs": 395
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.6,
+        "p95Ms": 0.97,
+        "maxMs": 1.105
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 0,
+      "variant": "before",
+      "kind": "failure-get",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 38.4,
+        "p95Us": 60,
+        "maxUs": 155
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.45,
+        "p95Ms": 0.8,
+        "maxMs": 1.365
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0,
+      "exportCost": {
+        "current300Events": {
+          "calls": 50,
+          "medianMs": 0.435,
+          "p95Ms": 0.62,
+          "maxMs": 0.815
+        },
+        "storageGrowingTo20Pages": {
+          "calls": 20,
+          "medianMs": 1.245,
+          "p95Ms": 1.405,
+          "maxMs": 1.525
+        },
+        "reportWithHistory": {
+          "calls": 50,
+          "medianMs": 1.27,
+          "p95Ms": 1.665,
+          "maxMs": 3.74
+        },
+        "storedBytes": 213613,
+        "storedCodeUnits": 183373,
+        "storedPages": 7
+      }
+    },
+    {
+      "round": 1,
+      "variant": "after",
+      "kind": "success-string",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 12.4,
+        "p95Us": 25,
+        "maxUs": 140
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.49,
+        "p95Ms": 0.78,
+        "maxMs": 4.12
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 1,
+      "variant": "after",
+      "kind": "failure-string",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 79.1,
+        "p95Us": 105,
+        "maxUs": 375
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.56,
+        "p95Ms": 1.035,
+        "maxMs": 2.61
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 1,
+      "variant": "after",
+      "kind": "failure-request",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 97.9,
+        "p95Us": 140,
+        "maxUs": 195
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.615,
+        "p95Ms": 1.06,
+        "maxMs": 2.795
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 1,
+      "variant": "after",
+      "kind": "failure-get",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 35.1,
+        "p95Us": 60,
+        "maxUs": 125
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.47,
+        "p95Ms": 1.02,
+        "maxMs": 1.805
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0,
+      "exportCost": {
+        "current300Events": {
+          "calls": 50,
+          "medianMs": 0.44,
+          "p95Ms": 0.51,
+          "maxMs": 1.775
+        },
+        "storageGrowingTo20Pages": {
+          "calls": 20,
+          "medianMs": 1.455,
+          "p95Ms": 1.515,
+          "maxMs": 1.6
+        },
+        "reportWithHistory": {
+          "calls": 50,
+          "medianMs": 1.065,
+          "p95Ms": 1.145,
+          "maxMs": 1.815
+        },
+        "storedBytes": 183193,
+        "storedCodeUnits": 157273,
+        "storedPages": 6
+      }
+    },
+    {
+      "round": 2,
+      "variant": "after",
+      "kind": "success-string",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 10,
+        "p95Us": 20,
+        "maxUs": 40
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.43,
+        "p95Ms": 0.715,
+        "maxMs": 1.595
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 2,
+      "variant": "after",
+      "kind": "failure-string",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 66.4,
+        "p95Us": 85,
+        "maxUs": 120
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.5,
+        "p95Ms": 0.795,
+        "maxMs": 4.25
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 2,
+      "variant": "after",
+      "kind": "failure-request",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 91.2,
+        "p95Us": 110,
+        "maxUs": 165
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.605,
+        "p95Ms": 1.06,
+        "maxMs": 1.735
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 2,
+      "variant": "after",
+      "kind": "failure-get",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 29.3,
+        "p95Us": 50,
+        "maxUs": 80
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.43,
+        "p95Ms": 1.06,
+        "maxMs": 1.825
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0,
+      "exportCost": {
+        "current300Events": {
+          "calls": 50,
+          "medianMs": 0.435,
+          "p95Ms": 0.56,
+          "maxMs": 1.705
+        },
+        "storageGrowingTo20Pages": {
+          "calls": 20,
+          "medianMs": 1.435,
+          "p95Ms": 1.635,
+          "maxMs": 1.67
+        },
+        "reportWithHistory": {
+          "calls": 50,
+          "medianMs": 1.07,
+          "p95Ms": 1.18,
+          "maxMs": 1.75
+        },
+        "storedBytes": 183157,
+        "storedCodeUnits": 157237,
+        "storedPages": 6
+      }
+    },
+    {
+      "round": 3,
+      "variant": "before",
+      "kind": "success-string",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 35.6,
+        "p95Us": 55,
+        "maxUs": 155
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.54,
+        "p95Ms": 1.36,
+        "maxMs": 6.47
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 3,
+      "variant": "before",
+      "kind": "failure-string",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 70.6,
+        "p95Us": 100,
+        "maxUs": 165
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.55,
+        "p95Ms": 0.85,
+        "maxMs": 3.48
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 3,
+      "variant": "before",
+      "kind": "failure-request",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 102.4,
+        "p95Us": 135,
+        "maxUs": 305
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.63,
+        "p95Ms": 1.31,
+        "maxMs": 2.795
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0
+    },
+    {
+      "round": 3,
+      "variant": "before",
+      "kind": "failure-get",
+      "visibilityAtEnd": "visible",
+      "overhead": {
+        "calls": 200,
+        "avgUs": 37.6,
+        "p95Us": 60,
+        "maxUs": 140
+      },
+      "wall": {
+        "calls": 200,
+        "medianMs": 0.445,
+        "p95Ms": 0.895,
+        "maxMs": 5.135
+      },
+      "captureFailures": 0,
+      "pending": 0,
+      "readers": 0,
+      "exportCost": {
+        "current300Events": {
+          "calls": 50,
+          "medianMs": 0.44,
+          "p95Ms": 0.475,
+          "maxMs": 0.5
+        },
+        "storageGrowingTo20Pages": {
+          "calls": 20,
+          "medianMs": 1.155,
+          "p95Ms": 1.33,
+          "maxMs": 1.4
+        },
+        "reportWithHistory": {
+          "calls": 50,
+          "medianMs": 1.21,
+          "p95Ms": 1.48,
+          "maxMs": 2.6
+        },
+        "storedBytes": 213767,
+        "storedCodeUnits": 183527,
+        "storedPages": 7
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic loopback workload; 200 sequential calls per class per round, including initial warmup. ABBA order limits but does not eliminate JIT and scheduling effects.",
+    "Instrumented capture CPU is a synchronous elapsed-time proxy; browser preemption can inflate it. Native I/O waits and timer/sampling bookkeeping are excluded; wall time includes flush and I/O.",
+    "Storage test dispatches synthetic pagehide events; it measures serialization/storage, not navigation wiring.",
+    "Not a client responsiveness or extension lifecycle test."
+  ]
+}

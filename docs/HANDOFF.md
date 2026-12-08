@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-08 by Codex (capture correctness repairs verified)_
+_Last updated: 2026-12-08 by Codex (persistent worker/BFCache research verified)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -20,12 +20,16 @@ belongs in [DEVLOG.md](DEVLOG.md).
 - **Notion context:** a private [project hub](https://app.notion.com/p/42fd8c3ba71581dd818ac4828602d80b) now holds a 2026-12-08
   snapshot of the project record, signed-off spec, decisions, setup and history. The build checklist and workflow were refreshed on the same date. It is not
   automatically synchronized; repository docs remain the maintained engineering record.
-- **Capture repair (2026-12-08):** the working copy passes 43/43 controlled browser checks in
-  normal and isolated Chrome pages, including all thirteen original assertions. Privacy and request
-  lifecycle regressions are repaired. [Evidence and remaining gates](../spikes/capture/FIXES.md).
-  The isolated fetch p95 is 200 µs, so the under-200-µs target is not cleared. Real-client
-  responsiveness, report/storage cost and intended injection/navigation still need validation.
-  D24 records this status. The original untracked checkout and production extension are unchanged.
+- **Capture lifecycle follow-up (2026-12-08):** isolated persistent research build passes 22/22
+  lifecycle checks, including forced worker termination, actual BFCache restoration, consent/stop,
+  origin revocation and cached-hook cleanup. Collector regression checks pass 54/54 in normal and
+  isolated Chrome. [Latest evidence](../spikes/capture/LIFECYCLE.md). No production files or
+  permissions changed; the research build uses a fresh profile and a subset of existing permissions.
+- **Performance/client status:** prior Pastael functional checks and Allbirds 300–400 µs fetch p95
+  observations are in [URL-FOLLOWUP.md](../spikes/capture/URL-FOLLOWUP.md). They precede the latest
+  collector changes. The under-200-µs target, earliest requests and production integration remain
+  open. Scripted Pastael rejection signals remain unclassified. Accumulated work is maintained
+  on `docs/notion-project-context`; publication was authorized by Umer's go-ahead.
 
 ## In flight (active work claims)
 
@@ -38,11 +42,11 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-OAuth and the capture correctness repair are verified. Next, reduce/profile failed-body capture cost
-and validate the performance and client/lifecycle gates in [FIXES.md](../spikes/capture/FIXES.md).
-The capture gate remains open; video/upload still needs its separate spike before Phase 0.
-The original QA database and intermittent OAuth fetch-failure follow-ups remain. See
-[BUILD.md](BUILD.md) and [WORKFLOW.md](WORKFLOW.md).
+OAuth and the tested capture/lifecycle research paths are verified. Keep the overall capture gate
+open. Next: a bounded performance/earliest-request validation slice for the changed collector, then
+real-client integration checks. Run the separate video/upload spike before Phase 0. Full browser
+restart, extension reload/update and concurrent lifecycle stress remain outside the verified scope.
+Original QA-database and OAuth fetch-failure follow-ups also remain.
 
 [SPEC.md](SPEC.md) v1.0 is signed off (2026-11-16) and frozen. D9–D21 settle the product and
 codebase decisions; D22 consolidates the process. No Created by test or new spec sign-off is pending.

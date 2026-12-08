@@ -1,5 +1,9 @@
 # Reproduce the capture spike
 
+For the persistent worker, isolated extension build and BFCache runner, start with
+[LIFECYCLE.md](LIFECYCLE.md). The manual/runtime probe instructions below remain useful for
+reproducing earlier research but do not themselves test worker persistence.
+
 This is a disposable research harness, not v2 implementation. `capture.original.js` is the archived original
 prototype, SHA256 `9be67a186c6c0db046fe56a06153ecd15a34d4e6a640b07ae785a0e10b1c83bf`.
 The original checkout's untracked spike is untouched. See [FIXES.md](FIXES.md) for the repaired working copy and [RESULTS.md](RESULTS.md) for the baseline.
@@ -55,3 +59,35 @@ heaviest client theme. The saved results contain initial sampling metadata and l
 - Export counts, timing aggregates, sanitized page paths, status coverage and cleanup booleans only.
   Remove query strings from exported URLs. Record product/UI steps separately from direct API steps.
 - Close all owned test tabs. No fixture or public smoke result proves the full client-theme gate.
+
+## Separated cost and public-theme probes
+
+- On a fresh **foreground isolated** fixture, run `cost-benchmark.js` without preinjecting capture.
+  It fetches the archived before source and current candidate locally, then runs ABBA rounds and
+  report/storage checks. Read `return window.__chirpCostBenchmark;` after completion. Keep visibility
+  unchanged until complete. Save all runs, including unfavorable ones; see PERFORMANCE.md.
+- `storefront-benchmark.js` expects `window.__chirpCandidateSource` to contain the local candidate
+  text in MAIN world. It deletes that temporary value, installs/stops its own hooks per phase and
+  exports only aggregates to `window.__chirpStorefrontBenchmark`. Run in an owned foreground tab on
+  the documented Allbirds or Dawn product. Controls must match the selectors or it fails explicitly.
+  It makes read-only locale-aware cart calls and verifies unchanged line/quantity signatures in page
+  memory. Native control clicks are scripted; this does not measure trusted-input INP.
+- Close owned tabs and stop the local server when finished. These manual probes do not establish
+  intended extension injection or navigation behavior.
+
+## Diagnostic profile and existing-extension lifecycle
+
+- `python3 spikes/capture/profile-source.py` prints a diagnostic build. Supply it through the same
+  `__chirpCandidateSource` mechanism on an owned store tab. Diagnostic stage totals are exclusive
+  elapsed-time approximations; use the normal source for target comparisons. Do not export raw logs.
+- Pastael's configured probe selects Citron/Espresso through visible labels and requeries controls
+  after theme replacement. It records baseline error counts too. Confirm visibility stays visible;
+  this scripted test does not measure INP. Preserve exploratory failures with their limitations.
+- `python3 spikes/capture/build-lifecycle-probe.py` prints a static worker-console probe. In the
+  existing extension's owned worker DevTools, evaluate it, grant activeTab through the real capture
+  shortcut on the owned allowed tab, then call `__chirpLifecycleProbe.start(TAB_ID)`. The allowlist
+  is the local fixture and user-approved Pastael origin. No manifest changes are needed.
+- Navigate the owned tab, then inspect `report()` and `inspect()` from the worker console. Only
+  aggregate state is returned. Call `stop()` before closing the inspector; it removes the runtime
+  listener and temporary session record. Never read OAuth storage for this test. Runtime listeners
+  are not durable across worker restart. See URL-FOLLOWUP.md for exact results and limitations.

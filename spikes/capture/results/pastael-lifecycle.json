@@ -1,0 +1,63 @@
+{
+  "start": {
+    "active": true,
+    "origin": "https://pastael.co.uk",
+    "results": [
+      {
+        "documentId": "D3F5556D4B47B1AD05F9520C744E30D9",
+        "ok": true,
+        "originMatches": true,
+        "path": "/",
+        "phase": "start"
+      }
+    ],
+    "tabId": 281969733
+  },
+  "nav": {
+    "state": {
+      "active": true,
+      "origin": "https://pastael.co.uk",
+      "results": [
+        {
+          "documentId": "D3F5556D4B47B1AD05F9520C744E30D9",
+          "ok": true,
+          "originMatches": true,
+          "path": "/",
+          "phase": "start"
+        },
+        {
+          "documentId": "325186C219CE8360E3FEE8AB70C1D8A4",
+          "ok": true,
+          "originMatches": true,
+          "path": "/products/compressible-packing-cubes",
+          "phase": "loading"
+        },
+        {
+          "documentId": "325186C219CE8360E3FEE8AB70C1D8A4",
+          "ok": true,
+          "originMatches": true,
+          "path": "/products/compressible-packing-cubes",
+          "phase": "complete"
+        }
+      ],
+      "tabId": 281969733
+    },
+    "inspection": {
+      "events": 43,
+      "installed": true,
+      "pages": 2,
+      "pending": 0,
+      "readers": 0,
+      "requestObserved": false,
+      "syntheticSecretAbsent": true
+    }
+  },
+  "stop": {
+    "stopped": true
+  },
+  "limitations": [
+    "User-approved Pastael homepage to product navigation through native link; existing extension activeTab+scripting and MAIN injection.",
+    "Runtime DevTools-installed listener, not production integration or a worker-restart test.",
+    "Raw storefront event/body/console/cart data was not exported."
+  ]
+}

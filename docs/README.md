@@ -4,7 +4,7 @@ This folder is the living record of the project. Start here.
 
 A [Notion project context hub](https://app.notion.com/p/42fd8c3ba71581dd818ac4828602d80b)
 was created on 2026-12-08. Its pages are manual copies; this repository remains the engineering
-record. Latest capture evidence is in [FIXES.md](../spikes/capture/FIXES.md), with the original
+record. Latest capture evidence is in [LIFECYCLE.md](../spikes/capture/LIFECYCLE.md), with the original
 no-go run preserved in [RESULTS.md](../spikes/capture/RESULTS.md). Refresh affected Notion pages
 deliberately when the repository record changes; there is no automatic synchronization.
 
@@ -39,7 +39,10 @@ Other docs at the repo root:
 - `plan.md`: the original MVP build plan. It's the historical starting scope, not the current ceiling.
 - `README.md`: install and usage for teammates.
 - `worker/README.md`: Cloudflare Worker setup.
-- [spikes/capture/FIXES.md](../spikes/capture/FIXES.md): latest repaired-capture evidence and open gates;
+- [spikes/capture/LIFECYCLE.md](../spikes/capture/LIFECYCLE.md): persistent worker/BFCache checks and latest limits;
+  [URL-FOLLOWUP.md](../spikes/capture/URL-FOLLOWUP.md) preserves the preceding profile/client results;
+  [PERFORMANCE.md](../spikes/capture/PERFORMANCE.md) preserves the first cost follow-up;
+  [FIXES.md](../spikes/capture/FIXES.md) preserves the earlier correctness-repair run;
   [RESULTS.md](../spikes/capture/RESULTS.md) preserves the original no-go run, and
   [RUN.md](../spikes/capture/RUN.md) explains the disposable harness.
 

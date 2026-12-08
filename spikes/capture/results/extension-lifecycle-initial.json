@@ -1,0 +1,93 @@
+{
+  "start": {
+    "active": true,
+    "origin": "http://127.0.0.1:18743",
+    "results": [
+      {
+        "documentId": "8A8ABCBF7B911EE7F65577D6C9907BD0",
+        "ok": true,
+        "originMatches": true,
+        "path": "/",
+        "phase": "start"
+      }
+    ],
+    "tabId": 281969703
+  },
+  "nav": {
+    "state": {
+      "active": true,
+      "origin": "http://127.0.0.1:18743",
+      "results": [
+        {
+          "documentId": "8A8ABCBF7B911EE7F65577D6C9907BD0",
+          "ok": true,
+          "originMatches": true,
+          "path": "/",
+          "phase": "start"
+        },
+        {
+          "documentId": "94BBCC71498F008A81D24791AA0D1E0F",
+          "ok": true,
+          "originMatches": true,
+          "path": "/navigation",
+          "phase": "complete"
+        }
+      ],
+      "tabId": 281969703
+    },
+    "inspection": {
+      "events": 1,
+      "installed": true,
+      "pages": 2,
+      "pending": 0,
+      "readers": 0,
+      "requestObserved": false,
+      "syntheticSecretAbsent": true
+    }
+  },
+  "capture": {
+    "events": 2,
+    "installed": true,
+    "pages": 2,
+    "pending": 0,
+    "readers": 0,
+    "requestObserved": true,
+    "syntheticSecretAbsent": true
+  },
+  "cross": {
+    "state": {
+      "active": true,
+      "origin": "http://127.0.0.1:18743",
+      "results": [
+        {
+          "documentId": "8A8ABCBF7B911EE7F65577D6C9907BD0",
+          "ok": true,
+          "originMatches": true,
+          "path": "/",
+          "phase": "start"
+        },
+        {
+          "documentId": "94BBCC71498F008A81D24791AA0D1E0F",
+          "ok": true,
+          "originMatches": true,
+          "path": "/navigation",
+          "phase": "complete"
+        },
+        {
+          "ok": false,
+          "permissionDeniedOrDocumentGone": true,
+          "phase": "loading"
+        },
+        {
+          "ok": false,
+          "permissionDeniedOrDocumentGone": true,
+          "phase": "complete"
+        }
+      ],
+      "tabId": 281969703
+    },
+    "inspection": {
+      "denied": true
+    }
+  }
+}

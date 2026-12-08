@@ -1,0 +1,179 @@
+{
+  "complete": true,
+  "page": "https://dawn-theme-default.myshopify.com/products/small-convertible-flex-bag-cappuccino",
+  "theme": "Dawn-2.0.0",
+  "resourceCounts": {
+    "total": 482,
+    "scripts": 36
+  },
+  "cartUnchanged": true,
+  "phases": [
+    {
+      "mode": "baseline",
+      "nativeControlDispatch": {
+        "samples": 10,
+        "medianMs": 2.7,
+        "p95Ms": 11.7,
+        "maxMs": 11.7
+      },
+      "throughTwoFrames": {
+        "samples": 10,
+        "medianMs": 30.7,
+        "p95Ms": 33.6,
+        "maxMs": 33.6
+      },
+      "cartReads": {
+        "samples": 5,
+        "medianMs": 136.6,
+        "p95Ms": 209.5,
+        "maxMs": 209.5
+      },
+      "cartReadsOK": true,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0
+      },
+      "capture": null
+    },
+    {
+      "mode": "captured",
+      "nativeControlDispatch": {
+        "samples": 10,
+        "medianMs": 2.6,
+        "p95Ms": 3.4,
+        "maxMs": 3.4
+      },
+      "throughTwoFrames": {
+        "samples": 10,
+        "medianMs": 32.4,
+        "p95Ms": 33.7,
+        "maxMs": 33.7
+      },
+      "cartReads": {
+        "samples": 5,
+        "medianMs": 132,
+        "p95Ms": 210.6,
+        "maxMs": 210.6
+      },
+      "cartReadsOK": true,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0
+      },
+      "capture": {
+        "counts": {
+          "console:info": 1,
+          "click": 10,
+          "input": 30,
+          "request": 23
+        },
+        "overhead": {
+          "fetch": {
+            "calls": 23,
+            "avgUs": 117.4,
+            "p95Us": 200,
+            "maxUs": 400
+          },
+          "xhr": {
+            "calls": 0
+          },
+          "console": {
+            "calls": 1,
+            "avgUs": 300,
+            "p95Us": 300,
+            "maxUs": 300
+          }
+        },
+        "captureFailures": 0,
+        "readerLimitOmissions": 0
+      }
+    },
+    {
+      "mode": "captured",
+      "nativeControlDispatch": {
+        "samples": 10,
+        "medianMs": 2.6,
+        "p95Ms": 5.2,
+        "maxMs": 5.2
+      },
+      "throughTwoFrames": {
+        "samples": 10,
+        "medianMs": 32.1,
+        "p95Ms": 33.5,
+        "maxMs": 33.5
+      },
+      "cartReads": {
+        "samples": 5,
+        "medianMs": 205.9,
+        "p95Ms": 220.5,
+        "maxMs": 220.5
+      },
+      "cartReadsOK": true,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0
+      },
+      "capture": {
+        "counts": {
+          "console:info": 1,
+          "click": 10,
+          "input": 30,
+          "request": 24
+        },
+        "overhead": {
+          "fetch": {
+            "calls": 24,
+            "avgUs": 75,
+            "p95Us": 100,
+            "maxUs": 200
+          },
+          "xhr": {
+            "calls": 0
+          },
+          "console": {
+            "calls": 1,
+            "avgUs": 0,
+            "p95Us": 0,
+            "maxUs": 0
+          }
+        },
+        "captureFailures": 0,
+        "readerLimitOmissions": 0
+      }
+    },
+    {
+      "mode": "baseline",
+      "nativeControlDispatch": {
+        "samples": 10,
+        "medianMs": 2.3,
+        "p95Ms": 2.7,
+        "maxMs": 2.7
+      },
+      "throughTwoFrames": {
+        "samples": 10,
+        "medianMs": 32.3,
+        "p95Ms": 33.4,
+        "maxMs": 33.4
+      },
+      "cartReads": {
+        "samples": 5,
+        "medianMs": 126.1,
+        "p95Ms": 130.1,
+        "maxMs": 130.1
+      },
+      "cartReadsOK": true,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0
+      },
+      "capture": null
+    }
+  ],
+  "limitations": [
+    "Public reference stores, not the actual heavy client theme.",
+    "Post-load manual MAIN-world injection, no extension or early-navigation validation.",
+    "Ten scripted native-control clicks and five read-only cart requests per phase; no purchase or cart mutation.",
+    "Two animation frames and synchronous dispatch timings are descriptive, not INP; small samples and 100-us clock limit inference.",
+    "Single-page ABBA ordering does not eliminate cache, network or browser scheduling effects."
+  ]
+}

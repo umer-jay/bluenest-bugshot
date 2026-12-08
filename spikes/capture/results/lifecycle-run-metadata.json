@@ -1,0 +1,31 @@
+{
+  "recordedUTC": "2026-12-08T08:39:21.279969+00:00",
+  "baseCommit": "baa8fb8b45fb57c9738262649dbeeb5bbe6dfd79",
+  "browser": "Chrome/158.0.8127.108",
+  "profile": "Owned disposable profile; no copied credentials or OAuth connection",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "hostPermissions": [],
+  "sourceSHA256": {
+    "capture.js": "35fc50563fd37b51cdd065d587f7959ffe90cef174040c3a94a6680c4453f35a",
+    "capture.before-lifecycle.js": "9a7df9408ad46fc181eee2b85e54b83c32639a4589c44ddc8142a39c3806f0b1",
+    "fixture-checks.js": "27be022bc436301037105f13069a83993e0eabeacd1bba57b1a46ab2fed3facc",
+    "fixture-checks.before-lifecycle.js": "5fa12ed967d5238eef61ee3473d1f49bd65a0572cbaaff6a4d406f8193a89906",
+    "fixture-server.mjs": "e55c3df1fdb14c9ed5d504f5e61b52f9e71baeab674b7274f9df954b88bbfe78",
+    "durable/control.html": "c0029853805fbeffaa54be6ffa6e27103710d056364151a588425b0d2c8dcd57",
+    "durable/bridge.js": "52878bd923b840e9470efc420acbfdec62d4dc145fa03de75cb5895395f65a7c",
+    "durable/regression.mjs": "d55e6752ef52dfb1a4721ae3f37017cfb7ac834ece0552ca73e260df7aa3903f",
+    "durable/worker.js": "1451db54f130b6c5623178de787d61b9bbe52f9567d393812826ed01b78ca824",
+    "durable/check.mjs": "cc0f3a2aa2a1624951daa73644008fbaa82fd77b786c633290a761c9d41c65f5",
+    "durable/cdp.mjs": "3bb8656030efc609473cae30cab24d312ac9adb15654b3d43309ceeb6e7d8da2",
+    "durable/build.mjs": "7430eb6cd55f361170d89696d83885aa2e0929e80b34918e55d61435c9d27718"
+  },
+  "limitations": [
+    "Synthetic fixture only; not production integration or a new real-client performance run.",
+    "Worker termination is not a full browser restart or extension reload.",
+    "Earliest-request coverage and under-200-us target remain open."
+  ]
+}
