@@ -268,3 +268,13 @@ successful browser run used an isolated IPv4 resolver override; normal IPv6 rema
 No new capture/send console errors after provider login. Profiles/servers/tail cleaned up.
 [Full evidence and limits](staging/LIVE-SUCCESS.md). Next Figma shell/composer visual slice, while
 tracking CPU/IPv6/CI/recovery before dependable beta. All completed steps committed; no push.
+
+### 2026-12-09 — Frontend accuracy gate set before implementation
+
+Umer requires a1:1 Figma match verified with pixel diffs. Confirmed that the session has no Figma MCP
+tools or configured local server; the directory lists the plugin as not installed. Opened its
+install/connect prompt, which is confirmed but not complete. The browser editor now loads, but no
+MCP connection, frontend implementation or pixel-match pass is claimed. Recorded the exact full-frame
+comparison workflow and historical reference hashes in [PIXEL-PARITY](design/PIXEL-PARITY.md).
+Next obtain actual design context/fonts/assets/export through MCP, then build and measure the UI.
+No new screenshot: this step establishes the access/verification gate; existing Figma references remain.

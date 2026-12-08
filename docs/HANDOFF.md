@@ -69,6 +69,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
+| Phase1 editor shell and composer | Codex | docs/notion-project-context | 2026-12-09 | Awaiting Figma MCP install/connect (confirmed, incomplete). Strict1:1/pixel-diff requirement recorded; no UI code yet. Next actual design context/assets/export, then shell/composer; docs/design/PIXEL-PARITY.md |
 
 ## Next steps
 

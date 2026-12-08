@@ -3,6 +3,17 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Frontend requires strict Figma parity; MCP connection pending
+
+- Claimed the first editor shell/composer slice and reread SPEC/design references. Umer requires
+  Figma1:1 and pixel diffs, then explicitly questioned the missing Figma MCP. No UI code started.
+- Confirmed no callable Figma tools/local MCP servers. Directory reports Figma not installed; opened
+  install/connect prompt (user_confirmed:true, completed:false). No successful connection claimed.
+  Browser editor now loads; full MCP design context remains pending.
+- Recorded standing requirement and strict comparison workflow with immutable historical export
+  hashes. No pixel diff or match is claimed yet. Next finish connection, then fetch source geometry/
+  fonts/assets/export and implement the actual UI against it. Docs-only link/diff checks; commit step.
+
 ## 2026-12-09: Real native screenshot card and image hash verified
 
 - Umer completed native Notion consent. Real extension action/capture/IndexedDB→deployed Worker→

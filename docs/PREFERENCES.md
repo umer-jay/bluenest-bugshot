@@ -18,6 +18,7 @@ when someone states one.
 | Commit each completed project step; keep related code, evidence and docs together. Push only when asked. | Umer, 2026-12-09 |
 | Continue backend/foundation work while Umer resolves Figma; use the design before building the actual interface. | Umer, 2026-12-08 |
 | Maintain the Chirp case study with screenshots; update it after every project step. Keep repository and Notion editions current, with verified outcomes and explicit limits. | Umer, 2026-12-08 |
+| Frontend must match Figma 1:1; verify with pixel diffs and report remaining mismatches explicitly. | Umer, 2026-12-09 |
 | Short, direct communication | Observed |
 | Keep one current workflow and a short build checklist; link to the signed-off spec for detail. | Umer, 2026-12-08 |
 | Plan the capture measurement redesign before proceeding to video/upload work. | Umer, 2026-12-08 |

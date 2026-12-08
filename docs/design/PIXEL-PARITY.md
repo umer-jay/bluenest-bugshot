@@ -1,0 +1,44 @@
+# Figma pixel parity requirement — 2026-12-09
+
+Umer requires1:1 Figma matching with pixel diffs. This replaces the earlier provisional visual-only
+review criterion. No frontend component has been implemented or claimed pixel-matched yet.
+
+## Design access checkpoint
+
+No Figma tools are callable in this session, and `codex mcp list --json` returns an empty list.
+The plugin directory reports the Figma plugin not installed. An install/connect request was opened;
+its result says user_confirmed:true but completed:false. Do not describe that as an authenticated
+MCP connection. The browser editor now loads the file, unlike the earlier stalled attempt; this
+alone does not provide MCP design context/assets/variables.
+
+## Required comparison workflow
+
+1. Once connected, use Figma MCP on file wDPf3PQbym860jK1TwrA6s, screenshot node2:17532 first.
+   Fetch current design context/metadata, exact frame dimensions, typography/variables, assets and
+   a fresh screenshot/export. Confirm current design before relying on earlier thumbnails.
+2. Pin that source node/export, version/date and SHA256 as an immutable baseline. Keep the existing
+   recovered previews as history; never overwrite or substitute them with a browser render.
+3. Use the same frame viewport, device scale, fonts, assets and deterministic content when rendering
+   the actual reusable UI. Do not use a full-frame screenshot as the implementation.
+4. Compare full-frame decoded RGBA pixels. Record exact changed-pixel count/percentage, absolute
+   channel error, side-by-side/overlay and highlighted diff artifacts. Do not silently resize,
+   crop, blur, mask text/assets or increase tolerances to manufacture a pass.
+5. Iterate the implementation against those artifacts. The strict1:1 gate is zero differing pixels.
+   Report remaining differences, including any font-rasterization/environment limits, instead of
+   claiming1:1 or quietly relaxing the gate. A partial shell can be reviewable without being accepted.
+6. Verify current labels/controls against frozen SPEC/D20. If the latest source still conflicts with
+   Reported by/Assignee or phased features, flag the exact conflict explicitly before final acceptance;
+   do not silently copy obsolete semantics or conceal the resulting pixel differences.
+7. Commit each completed step and publish real implementation/diff screenshots in the living case
+   study, clearly distinguished from reference images. Production capture/send integration and
+   permissions retain their separate checks; no new manifest grants are authorized by visual work.
+
+## Earlier recovered exports (history only)
+
+All three are1280×910 source-rendered previews. A fresh MCP baseline is still pending.
+
+| File | SHA256 |
+|---|---|
+| figma-screenshot.png | `d19e698733efe0726849368ca1059c36c074805987baab25d383712c0a8da209` |
+| figma-video-dropzone.png | `b02cb27dcbeb74ee7b835dd94a2ca0c95bcbe58f3acfd515b57f409a997b8133` |
+| figma-video-attachments.png | `25ebbe68bb705f75474405069cc9fd2a7958f270c7918e4883137ffe0b64ea80` |
