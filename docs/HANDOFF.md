@@ -87,7 +87,7 @@ HTTP/1.1 health/auth-start pass; native Chrome auth/start fails ERR_CONNECTION_R
 Owned browser/profile/server cleanup complete; next diagnose direct browser transport. No production or push change.
 No bucket/lifecycle is needed for the screenshot gate. Unknown creates with no visible match stay
 pending; full S-8 recovery remains open. Preparation50c5487, host activationc09c9bb and deployment1e2dc81 are committed. The live diagnostic
-checkpoint is committed separately under Umer’s new every-step preference. Last pushedd02a9c3; no push requested.
+checkpoint is committedfa07868 under Umer’s new every-step preference. Last pushedd02a9c3; no push requested.
 
 **Frontend redesign starts after the live P0-D screenshot gate.** The recovered Figma references
 map Phase1 to the shared in-page shell/composer, screenshot tools and send/error/restored states.

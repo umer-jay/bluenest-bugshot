@@ -2,6 +2,15 @@
 
 Status as of 2026-12-09: original staging resources remain in Umer’s account. Access to Axel’s company account (`5ece423fd08e9afa3c6641223740cd57`) is verified and R2 is already enabled there. Review direct-to-Notion upload without R2 before more provisioning. No migration, Worker deployment or push. The inventory below records the original setup.
 
+## Live status — 2026-12-09
+
+Umer approved deployment and the exact new host grant. Staging is deployed with its two secrets and
+proof gate at https://chirp-v2-staging.axel-ece.workers.dev, version726bb56e-4696-4566-9505-37537c3ced8e.
+HTTP/1.1 health/auth-start pass; the actual native Chrome flow fails before consent with a connection
+reset. [Observed result and real screenshot](staging/LIVE-RESULT.md). No real v2 card or CPU acceptance.
+Preparation50c5487, hostc09c9bb, deployment1e2dc81 and live diagnosticfa07868 are committed; no push.
+The earlier review/pending-deployment notes below are historical. No R2 or paid-plan activation.
+
 ## Company setup ready for review — 2026-12-09
 
 The company staging D1 now exists: `f6a863d2-65ce-4968-9515-0a23e8b9fd77` in account

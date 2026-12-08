@@ -1,7 +1,8 @@
 # Company staging deployment review — 2026-12-09
 
-Prepared for explicit approval under [AGENTS.md](../../AGENTS.md). Nothing has been deployed.
-The configuration below is a concrete proposal, not permission to publish it.
+Approved by Umer on2026-12-09 and deployed as version726bb56e-4696-4566-9505-37537c3ced8e.
+The original review below is retained as the approved scope. [Live attempt](LIVE-RESULT.md) records
+the current browser transport blocker; no live card acceptance yet. [AGENTS.md](../../AGENTS.md).
 
 ## Already prepared
 
