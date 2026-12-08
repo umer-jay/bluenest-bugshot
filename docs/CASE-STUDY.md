@@ -182,3 +182,12 @@ secret upload, deployment, new permission, commit or push occurred. Deployment a
 also be obtained for the company account. Live screenshot receipt and free-plan CPU remain open.
 No screenshot archived: the browser reported that screenshot frames were not available. Rendered
 schema table readback verifies setup; the failed screenshot attempt is retained as a limitation.
+
+### 2026-12-09 — Approved company host activated
+
+Umer approved the concrete deployment and test-host replacement, and requested git commits after
+every completed step. Preparation is committed50c5487. Updated the test extension to the company
+host and reran all82 checks/types/builds; the first run exposed a stale manifest-policy expectation,
+corrected before the passing rerun (native checks3.9s, no observed console/page errors). Cloudflare
+authentication was restricted to Axel’s account with no billing scope. Next: authorized deployment
+and actual send verification. No new screenshot for this configuration-only step.

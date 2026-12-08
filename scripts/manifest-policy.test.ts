@@ -19,7 +19,7 @@ describe('built extension identity and grant policy', () => {
       'identity',
     ]);
     expect(built.host_permissions ?? []).toEqual([
-      'https://chirp-v2-staging.umer-626.workers.dev/*',
+      'https://chirp-v2-staging.axel-ece.workers.dev/*',
     ]);
     expect(built.action.default_popup).toBe('proof.html');
     expect(built.optional_permissions ?? []).toEqual([]);

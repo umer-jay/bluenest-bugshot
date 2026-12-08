@@ -3,6 +3,17 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Approved company host activated and reverified
+
+- Preparation committed50c5487. Applied the exact approved company host replacement in the isolated
+  test extension/fixed API/native test, plus the manifest-policy assertion omitted from the patch.
+  Initial check caught that stale old-host assertion; corrected full rerun passes82/types/builds,
+  including2 native Chromium checks in3.9s with no observed console/page errors.
+- Cloudflare Wrangler OAuth authenticated through the existing browser session, scoped only to Axel’s
+  account and account/user read, Workers/D1 write. No billing scope; no manual credential requested.
+  CLI adds background access automatically; explicit offline_access argument was rejected and removed.
+- Next authorized staging deployment/secrets and actual live proof. No production/push/version change.
+
 ## 2026-12-09: Deployment/host approved; commit each step
 
 - Umer explicitly approved the concrete company staging deployment and exact replacement host grant.

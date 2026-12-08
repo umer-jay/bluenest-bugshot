@@ -24,7 +24,7 @@ declare const chrome: {
   >;
   identity: { getRedirectURL(path: string): string };
 };
-const api = 'https://chirp-v2-staging.umer-626.workers.dev';
+const api = 'https://chirp-v2-staging.axel-ece.workers.dev';
 const identity = {
   workspaceId: '55555555-5555-4555-8555-555555555555',
   notionUserId: '44444444-4444-4444-8444-444444444444',

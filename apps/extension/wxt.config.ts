@@ -20,7 +20,7 @@ export default defineConfig({
     key: legacy.key,
     version: legacy.version,
     permissions: ['activeTab', 'storage', 'identity'],
-    host_permissions: ['https://chirp-v2-staging.umer-626.workers.dev/*'],
+    host_permissions: ['https://chirp-v2-staging.axel-ece.workers.dev/*'],
     content_security_policy: {
       extension_pages: "script-src 'self'; object-src 'self'",
     },
