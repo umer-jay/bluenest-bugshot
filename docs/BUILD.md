@@ -1,0 +1,57 @@
+# Build checklist
+
+_Last updated: 2026-12-08. OAuth send verified; v2 implementation and spike results remain Planned._
+
+This is the short route through the work. [SPEC.md](SPEC.md) v1.0 is the frozen build contract;
+its acceptance checks, schema, limits and exclusions still apply. This checklist changes no requirement.
+Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF.md) for live status.
+
+## Work in this order
+
+- [x] **1. Verify the existing OAuth send.** Verified on 2026-12-08 after reloading the local build:
+  annotated region capture, OAuth-only send, Notion image/metadata, and service-worker console.
+  [Evidence card](https://app.notion.com/p/42fd8c3ba7158122952bc0dc0fd56331). Retry after one "Failed to fetch" kept the draft and created one card.
+  The intended saved database remains inaccessible; tests used a dedicated database, then restored
+  the original setting. Follow-ups and complete evidence are in [DEVLOG.md](DEVLOG.md).
+- [ ] **2. Complete the capture spike.** Correctness repairs pass 43/43 checks on normal and isolated
+  Chrome fixtures. The isolated fetch p95 is 200 µs, so the under-200-µs target is not cleared.
+  Profile/reduce failed-body overhead, measure report/storage and actual client responsiveness,
+  then validate intended injection/navigation. [Evidence and remaining gates](../spikes/capture/FIXES.md).
+- [ ] **3. Run the video/upload spike.** Prove tab recording and large-file multi-part upload through
+  a local or approved staging Worker without buffering a whole video in memory. Record the limits,
+  result and decision before production implementation. Spikes together have a 2–3 day budget.
+- [ ] **4. Phase 0 — foundation (1 week).** Create the WXT + TypeScript monorepo from D21, shared
+  contracts, CI, Vitest/Playwright and Worker tests, a staging Worker and test database. Establish the
+  real end-to-end chirp test required by SPEC §6. Infrastructure is not already set up.
+- [ ] **5. Phase 1 — screenshot to card (2 weeks).** Build the in-page popup, all screenshot modes
+  and annotation tools, composer, Settings, per-person OAuth and shared destination mapping. Send via
+  the Worker into the complete Bugs schema with safe retries, saved drafts and the sent screen.
+  Check S-1, S-2, S-3, S-6.1–3 and S-6.5, S-7.1–3, and S-8; Slack setup/toggle belongs here,
+  actual notification delivery follows in Phase 2. Start beta with Umer and 1–2 QA teammates.
+- [ ] **6. Phase 2 — captured context (2 weeks).** Add console, fetch/XHR, actions, environment,
+  Shopify, element and DOM capture; one event clock; JSON/HAR files; summary/fact sheet; masking;
+  Slack delivery and Copy for agent. Check S-5, S-6.4, S-7.3–4, S-8's Slack behavior, S-9.1 and S-10.
+- [ ] **7. Phase 3 — video and agent skill (2 weeks).** Add tab video, optional microphone, trim,
+  seekable WebM, multi-part upload and the shared `chirp-fix` skill. Check S-4, the recording parts of
+  S-7.4/S-8, and S-9.2. Agents finish at In review, never Done.
+- [ ] **8. Release.** Verify all SPEC acceptance checks, including S-11 performance, permissions and
+  private distribution. Umer owns the version and release approval. Preserve the extension identity;
+  retain old v1 databases as archives (D19). v1 stays available until v2 is ready (D21).
+
+## Apply to every slice
+
+- Pick one observable result and the relevant SPEC IDs; claim its files before editing.
+- Build the smallest complete slice, test it, review the diff against those checks, and demo it.
+- Privacy (S-10), draft preservation and retry safety (S-6.5/S-8), and quality (S-11) apply as the
+  affected functionality is introduced. They are not postponed until release.
+- Mark an item complete only with recorded evidence. Passing a mock is not a real-site verification.
+- The budgets above come from SPEC §6. If one is exceeded, show the result and propose a cut or a new
+  budget; do not silently drop a signed-off requirement. Scope changes need Axel's approval and a
+  SPEC change-log entry.
+
+## Keep out of the current build
+
+No device-emulation detection, real-mobile support, desktop app, Shopify alert system, always-on
+buffer, debugger-based deep capture or theme snippet. Later opt-ins and ideas live in
+[FEATURES.md](FEATURES.md), outside this checklist. Product decisions D9–D21 are settled; the spike
+results are technical unknowns, not a reason to reopen those decisions.

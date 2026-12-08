@@ -2,7 +2,17 @@
 
 This folder is the living record of the project. Start here.
 
-**New here?** Read [ONBOARDING.md](ONBOARDING.md). **Picking up work?** Read [HANDOFF.md](HANDOFF.md).
+A [Notion project context hub](https://app.notion.com/p/42fd8c3ba71581dd818ac4828602d80b)
+was created on 2026-12-08. Its pages are manual copies; this repository remains the engineering
+record. Latest capture evidence is in [FIXES.md](../spikes/capture/FIXES.md), with the original
+no-go run preserved in [RESULTS.md](../spikes/capture/RESULTS.md). Refresh affected Notion pages
+deliberately when the repository record changes; there is no automatic synchronization.
+
+Publication branch: [docs/notion-project-context](https://github.com/umer-jay/bluenest-bugshot/tree/docs/notion-project-context).
+
+**Start work:** [HANDOFF.md](HANDOFF.md) → [BUILD.md](BUILD.md) → [WORKFLOW.md](WORKFLOW.md).
+Read the relevant [SPEC.md](SPEC.md) checks when implementing a slice.
+**New here?** Setup is in [ONBOARDING.md](ONBOARDING.md).
 **AI agent, or one of several people working at once?** Read [../AGENTS.md](../AGENTS.md).
 
 | File | What it holds | Update when |
@@ -11,15 +21,16 @@ This folder is the living record of the project. Start here.
 | [HANDOFF.md](HANDOFF.md) | Where things stand *now*, who's working on what, next steps, gotchas | Every time work starts, stops, or changes hands (rewrite, don't append) |
 | [ONBOARDING.md](ONBOARDING.md) | New-developer guide: what to read, access, setup, first change | Setup steps or access change |
 | [STRUCTURE.md](STRUCTURE.md) | Repo layout, what each file does, data flow, where to put things | Files are added, moved, or change role |
+| [BUILD.md](BUILD.md) | Short ordered implementation checklist linking to the frozen spec | Work order/status changes, without changing requirements |
 | [SPEC.md](SPEC.md) | **The Chirp v2 build contract:** every requirement with acceptance checks, schema, page layout, build order. Frozen after Axel signs off. | Only through its change log, with Axel's OK |
 | [AXEL_REQUIREMENTS.md](AXEL_REQUIREMENTS.md) | Axel's Chirp v2 asks, itemized (A1–A9) from his spec and Figma, with our feasibility notes and questions for him | Axel's spec changes, or he answers a question |
-| [REQUIREMENTS.md](REQUIREMENTS.md) | What the product must do: v1 (built) and Chirp v2 (planned), with status | A requirement is added, changed, cut, or met |
+| [REQUIREMENTS.md](REQUIREMENTS.md) | v1 status and an index to the authoritative v2 SPEC checks | Status or traceability changes; v2 requirements change only through SPEC |
 | [FEATURES.md](FEATURES.md) | Every shipped or planned feature, with version and status | A feature ships, changes, or is planned |
 | [CHANGELOG.md](CHANGELOG.md) | User-facing release notes, one entry per version | Every version bump (bullets go under Unreleased first) |
 | [DEVLOG.md](DEVLOG.md) | Dated work log: what was done, found, or decided in each session | At the end of every work session |
 | [DECISIONS.md](DECISIONS.md) | Decision records: what was decided, why, and what was rejected | A real decision is made (or reversed) |
 | [RESEARCH.md](RESEARCH.md) | Research questions, findings, and sources | Research is done (add a dated section) |
-| [WORKFLOW.md](WORKFLOW.md) | How work gets done: dev loop, testing, releases, Claude sessions, v2 process | The process changes |
+| [WORKFLOW.md](WORKFLOW.md) | One current development loop, area checks, review and release rules | The process changes |
 | [PREFERENCES.md](PREFERENCES.md) | Standing preferences and conventions (working style, product, code, writing) | Someone states a preference, or a convention settles |
 
 Other docs at the repo root:
@@ -28,6 +39,9 @@ Other docs at the repo root:
 - `plan.md`: the original MVP build plan. It's the historical starting scope, not the current ceiling.
 - `README.md`: install and usage for teammates.
 - `worker/README.md`: Cloudflare Worker setup.
+- [spikes/capture/FIXES.md](../spikes/capture/FIXES.md): latest repaired-capture evidence and open gates;
+  [RESULTS.md](../spikes/capture/RESULTS.md) preserves the original no-go run, and
+  [RUN.md](../spikes/capture/RUN.md) explains the disposable harness.
 
 ## Rules for keeping these current
 

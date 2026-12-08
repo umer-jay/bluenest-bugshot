@@ -53,7 +53,7 @@ icon / shortcut / right-click menu
 | Change OAuth | `oauth.js` + `worker/src/index.js`. Read `plan.md` section 14 first. |
 | Add a permission | `manifest.json`. Justify it in CLAUDE.md "Permissions stay minimal". |
 
-## Planned layout for Chirp v2 (proposal, D7)
+## Planned layout for Chirp v2 (decided, D21; not built yet)
 
 ```
 apps/

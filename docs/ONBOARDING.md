@@ -1,19 +1,15 @@
 # Onboarding: new developer guide
 
-_Last updated: 2026-11-15_
+_Last updated: 2026-12-08_
 
 Welcome. This gets you from zero to a first merged change. Allow about half a day.
 
-## 1. Understand the project (about 45 min)
+## 1. Understand the project
 
-Read these in order:
-1. [CONTEXT.md](CONTEXT.md): what this is, who's who, where it's going.
-2. [HANDOFF.md](HANDOFF.md): current state and what's next.
-3. [STRUCTURE.md](STRUCTURE.md): where the code lives.
-4. `CLAUDE.md` (repo root): architecture rules and known traps. It's long, but every rule exists
-   because something broke.
-5. [WORKFLOW.md](WORKFLOW.md) and [PREFERENCES.md](PREFERENCES.md): how we work.
-6. Skim [REQUIREMENTS.md](REQUIREMENTS.md) and [DECISIONS.md](DECISIONS.md).
+Start with [HANDOFF.md](HANDOFF.md), [BUILD.md](BUILD.md) and [WORKFLOW.md](WORKFLOW.md).
+Then read [AGENTS.md](../AGENTS.md), [PREFERENCES.md](PREFERENCES.md), and the parts of
+[CLAUDE.md](../CLAUDE.md) covering your files. For v2, read the relevant acceptance checks in
+[SPEC.md](SPEC.md). Use CONTEXT, STRUCTURE and DECISIONS when you need background.
 
 ## 2. Get access
 
@@ -54,8 +50,8 @@ For Worker work: `cd worker && npm install` (if needed), then `npx wrangler logi
 
 - **Pick a task:** a small item from [HANDOFF.md](HANDOFF.md) "Next steps", or ask Umer.
 - **Claim it:** add a row to the "In flight" table in HANDOFF.md.
-- **Branch:** create a branch such as `fix/text-tool-color-freeze`. Once the v2 workflow is agreed,
-  don't push to `main`.
+- **Branch and worktree:** use your own, such as `fix/text-tool-color-freeze`. Follow AGENTS.md;
+  commit or push only when asked, and never push to `main` without explicit approval.
 - **Build:** follow the dev loop in [WORKFLOW.md](WORKFLOW.md). Reload the extension, check the
   service worker console, and test in a real page.
 - **Check:** run the relevant parts of the manual checklist in `plan.md` section 8.
@@ -67,12 +63,14 @@ For Worker work: `cd worker && npm install` (if needed), then `npx wrangler logi
 
 - `currentColor` can drift while a text input is open. Freeze it the same way font size is frozen
   (see CLAUDE.md "Text size").
-- Verify the OAuth end-to-end send and document the result.
+- Re-share or reselect the intended QA database; the saved database is inaccessible. OAuth sending
+  itself was verified with a dedicated test database on 2026-12-08. Investigate the intermittent
+  "Failed to fetch" reported in DEVLOG.
 - Add a minimal automated test harness for `notion.js`'s `buildPropertyValue`.
 
 ## Ground rules
 
 - **Never commit secrets.** `secrets/`, `.dev.vars` and `*.pem` are gitignored for a reason.
-- **Don't add Chrome permissions** without a written reason (see CLAUDE.md).
+- **Don't add Chrome permissions** without explicit approval and a written reason (see AGENTS.md).
 - **Ask before deploying the Worker.** It's live for the whole team.
 - **When unsure, ask in Slack.** Do that rather than guessing at the Notion schema or scope.

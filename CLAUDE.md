@@ -11,17 +11,20 @@ region-select-only scope. Note that full-page capture was explicitly listed as "
 `plan.md` section 2; it's since been added anyway at the user's request, so treat `plan.md` as the
 historical starting scope, not the current feature ceiling. This file documents the as-built state.
 
-**Active work in progress: Team OAuth, see `plan.md` section 14.** Replacing the manual
+**Team OAuth is verified end to end (2026-12-08); see `plan.md` section 14.** Replaced the manual
 internal-integration-token Settings flow with per-teammate Notion OAuth via a Cloudflare Worker backend
 (`worker/`, deployed at the URL hardcoded in `oauth.js`'s `WORKER_BASE_URL`). This is the first time this
 project has had any backend — previously a deliberate non-goal ("no backend needed," `plan.md` section
 3). Settings also now has a database picker (dropdown, built on Notion's search API) instead of requiring
 the database ID to be copied by hand. Since v1.6.0, it can also create a correctly-shaped QA database
 inside a chosen Notion page. Both are described at the end of `plan.md` section 14. Read section 14 before
-touching Settings/`notion.js`/`background.js`/`oauth.js` auth-related code while this is in flight, since
+touching Settings/`notion.js`/`background.js`/`oauth.js` auth-related code, since
 it changes where the Notion token and database ID come from without changing how `notion.js` itself calls
 the Notion API. Status: built, Worker deployed and responding, OAuth consent flow reaches Settings
-successfully; end-to-end testing (send a real capture via an OAuth-sourced token) not yet confirmed.
+successfully. On 2026-12-08 a real annotated region capture was sent through the existing OAuth
+connection after reloading the local build, and its image and metadata were checked in Notion.
+Evidence and limitations are in `docs/DEVLOG.md`: the old configured database is inaccessible, and
+one post-reload send returned "Failed to fetch" before succeeding on retry with its draft intact.
 
 The project is named **Chirp** (Axel's name, adopted 2026-11-15; formerly "Bluenest Bugshot",
 working title "QA Screenshot to Notion"). Use "Chirp" in all new UI text, docs, and log prefixes
@@ -42,9 +45,9 @@ add a dated entry to `docs/DEVLOG.md`. Release notes live only in `docs/CHANGELO
 
 A Manifest V3 Chrome extension for QA testers: select a region of a page, annotate the screenshot
 (text/arrow/rectangle), and send it to a Notion database as a new page with auto-filled metadata
-(URL, title, browser, OS, viewport, pixel ratio, timestamp). MVP targets internal team use with a
-Notion internal integration token — no OAuth, no backend, no Chrome Web Store release (that's Phase 2,
-see `plan.md` section 12).
+(URL, title, browser, OS, viewport, pixel ratio, timestamp). The current release is for internal team use with
+per-user OAuth through the Worker, plus a manual-token fallback. There is no Chrome Web Store
+listing yet. The original MVP scope in `plan.md` is historical.
 
 ## Development workflow
 
@@ -52,9 +55,10 @@ see `plan.md` section 12).
   Mode → "Load unpacked").
 - After any change, reload the extension in `chrome://extensions` and re-check the service worker
   console (the "service worker" link on the extension's card) for errors.
-- Build from `plan.md` one numbered step at a time (section 7). Each step has an explicit "Done when"
-  checklist — verify it in Chrome before moving to the next step.
-- Full manual test checklist lives in `plan.md` section 8; run it after Step 5 and again after Step 6.
+- Start with `docs/BUILD.md` and follow the single loop in `docs/WORKFLOW.md`. `docs/SPEC.md` v1.0
+  is the frozen v2 contract; `plan.md`'s original six build steps are complete.
+- Full v1 manual test checklist lives in `plan.md` section 8; run the relevant checks for a change
+  and the full checklist before a release touching capture, crop math or sending.
 
 ## Architecture
 

@@ -1,6 +1,6 @@
 # Context
 
-_Last updated: 2026-11-15_
+_Last updated: 2026-12-08_
 
 ## What this is
 
@@ -42,7 +42,10 @@ redesign, below) are both Chirp.
   - Team OAuth through the Worker.
   - Database picker.
   - Create a QA database from Settings.
-- **Not yet confirmed:** an end-to-end send using an OAuth-sourced token.
+- **OAuth send verified 2026-12-08:** a real annotated capture from the reloaded local build
+  reached Notion with correct metadata. One "Failed to fetch" recovered on retry with the draft
+  intact. The original saved database is inaccessible; tests used a dedicated database, then
+  restored the original setting. See [DEVLOG.md](DEVLOG.md) for evidence and follow-ups.
 - **Distribution:** loaded unpacked by the team. A privacy policy exists for a possible Chrome Web
   Store submission, but the extension isn't listed.
 - **Size:** about 3,200 lines of JS, HTML, and CSS across the extension and Worker. 18 commits between
@@ -63,8 +66,8 @@ On 2026-11-09, Axel proposed a redesign that makes the tool behave like jam.dev:
 - **AI agents can fix bugs from cards** through Notion MCP, a `chirp-fix` skill, and a "Copy for agent"
   button.
 
-Requirements and feasibility are in [REQUIREMENTS.md](REQUIREMENTS.md). The phased plan and workflow
-are in [DECISIONS.md](DECISIONS.md).
+The build contract is [SPEC.md](SPEC.md); feasibility history is in [RESEARCH.md](RESEARCH.md).
+Use [BUILD.md](BUILD.md) for work order and [WORKFLOW.md](WORKFLOW.md) for the development loop.
 
 **Out of scope:** a Shopify store alert system that Axel also floated. On 2026-11-15, Umer confirmed
 this project is the bug tool only.
@@ -87,17 +90,10 @@ this project is the bug tool only.
 - **Slack posting:** channel dropdown per project, on by default, toggle per chirp (D13).
 - **Chrome Web Store listing:** private to the BlueNest domain for now; public maybe later (D14).
 
-## Still open
+## Current reading path
 
-None of the original questions remain open. The sixth property is Reported by (decided by Umer).
-New questions for SPEC.md:
-
-- **For Axel** (on the Notion page, 2026-11-15):
-  1. ~~Request bodies~~: decided, with Axel's proposal and masking (D15).
-  2. ~~Where `chirp-fix` lives~~: decided, a shared skills repo (D16).
-  3. ~~The "Change" link~~: decided, both database and project, with create or connect (D17).
-  4. ~~Share the Bugs database~~: not needed. We start fresh and Chirp creates it (D18).
-- **For Umer:** 5–7 decided with the defaults (D19): v1 databases kept as an archive; one shared
-  site mapping on the Worker; beta with Umer plus one or two QA people from week 2.
-
-**All open questions are closed as of 2026-11-15.** Next: `SPEC.md`.
+Product decisions D9–D21 are settled. [SPEC.md](SPEC.md) v1.0 was signed off on 2026-11-16 and is
+frozen. D21 chooses a fresh WXT + TypeScript codebase, carrying over proven v1 behavior and identity.
+Read [BUILD.md](BUILD.md) for the ordered checklist, [WORKFLOW.md](WORKFLOW.md) for the development
+loop, and [HANDOFF.md](HANDOFF.md) for live status. See [HANDOFF.md](HANDOFF.md) for current spike results and open validation; technical findings
+do not change the frozen spec.

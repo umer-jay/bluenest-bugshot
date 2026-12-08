@@ -7,6 +7,26 @@ research as a new dated section; don't rewrite old findings, mark them outdated 
 
 ---
 
+## R8: Capture repairs and timing verification (2026-12-08)
+
+The repaired research copy passes 43/43 controlled Chrome checks in normal and isolated contexts.
+All original thirteen assertions now pass. Redaction, request/XHR transparency, bounded streams,
+SPA-sensitive paths, persistence and teardown are covered. Timings now aggregate instrumented async
+CPU; the isolated fetch p95 is 200 µs. Client/lifecycle and the under-200-µs gates remain open.
+
+[Changes, raw aggregate evidence and measurement limits](../spikes/capture/FIXES.md). See D24.
+
+## R7: Capture spike — measured no-go (2026-12-08)
+
+Executed the unchanged prototype in Chrome MAIN world on a synthetic local fixture and public
+Allbirds/Dawn themes. The controlled checks found masking and wrapper-transparency failures; normal
+product/cart smoke paths worked and cleanup was verified. Resource Timing gave useful partial
+pre-open metadata, while the existing overhead instrumentation cannot decide the performance gate.
+
+[Full evidence, method, limitations and required next slice](../spikes/capture/RESULTS.md).
+D23 records the consequence. The actual heaviest client theme and intended extension lifecycle
+remain unvalidated; do not treat this public-store smoke test as satisfying SPEC S-11.2.
+
 ## R1: How strong teams build projects like this (workflow)
 
 **Question:** We built v1 by "vibe coding." What do experienced teams do for a product this size,
@@ -39,7 +59,8 @@ especially with AI coding tools?
 8. **Keep CLAUDE.md short, and enforce rules with tests and hooks** where possible (Claude Code best
    practices).
 
-**Outcome:** the proposed workflow in [WORKFLOW.md](WORKFLOW.md) Part B, and D6 in
+**Outcome (historical):** the workflow proposed in D6, since superseded by the single
+[WORKFLOW.md](WORKFLOW.md) process under D22. See the original record in
 [DECISIONS.md](DECISIONS.md).
 
 **Sources**
@@ -126,7 +147,8 @@ especially with AI coding tools?
 
 **Question:** Can a Chrome extension do everything in Axel's spec?
 
-**Findings:** the full table is in [REQUIREMENTS.md](REQUIREMENTS.md) Part B, under "Feasibility".
+**Findings:** the historical feasibility inventory is preserved in R6 below.
+[SPEC.md](SPEC.md) defines current scope and [BUILD.md](BUILD.md) defines the remaining spikes.
 Summary:
 - **Feasible:** most of the spec.
 - **Partial:** the before-the-click buffer, full network coverage, DOM in iframes, event listeners,
@@ -222,9 +244,55 @@ It works only on sites we control (BlueNest's Shopify themes), but there it can 
 before-the-click data with no extension permissions. Added to the ideas list in
 [FEATURES.md](FEATURES.md).
 
+## R6: Historical feasibility inventory (moved 2026-12-08)
+
+This preserves the 2026-11-15 inventory formerly duplicated in REQUIREMENTS.md. It is research
+history, not current scope or a new platform verification. SPEC.md controls what ships; BUILD.md
+lists the validation needed now. Later decisions defer broad permissions and desktop/always-on ideas.
+Revalidate external quotas when implementing the affected integration.
+
+- **Feasible:**
+  - The popup (shadow root or iframe).
+  - Screenshots.
+  - Tab video (`tabCapture` plus an offscreen document and MediaRecorder; Notion accepts `.webm`).
+  - Console capture (MAIN-world script at `document_start`).
+  - fetch/XHR patching with bodies.
+  - Actions timeline with masking.
+  - Computed styles.
+  - Shopify context.
+  - Building the HAR file ourselves.
+  - **Recording the whole desktop or another window**, not just the tab. This uses Chrome's
+    screen-share picker (the `desktopCapture` permission, or `getDisplayMedia`). Jam's extension
+    offers a Tab / Desktop choice. Console and network data still come only from the browser tab.
+  - **Microphone narration** while recording, after a permission prompt. This enables Axel's later
+    voice-transcript item.
+- **Partial:**
+  - **Capture from before the click:** needs `<all_urls>`, which can be an optional permission.
+    There's no video from before the click. Jam keeps a 2-minute DOM buffer (rrweb) instead.
+  - **Documents, images, and service-worker requests:** `webRequest` gives these without bodies.
+    Full coverage needs the `debugger` permission.
+  - **DOM snapshot:** cross-origin iframes need stitching, and closed shadow roots need CDP.
+  - **Event listeners:** need CDP or patching `addEventListener`.
+  - **Network speed:** only a coarse reading is available.
+  - **Video size:** large videos need multi-part upload.
+  - **Video format:** MP4 support varies, WebM needs a duration fix, and trimming needs a re-encode.
+- **Not feasible:**
+  - Detecting DevTools device emulation.
+  - Capturing restricted pages (`chrome://`, Web Store).
+- **Platform limits to design around:**
+  - **Notion uploads:** single-part up to 20 MB. Max file size is 5 GiB on paid workspaces and
+    5 MiB on free ones.
+  - **Cloudflare Workers:** request body up to 100 MB on Free and Pro. 128 MB memory. 50 subrequests
+    on Free.
+  - **Chrome Web Store:** `debugger` and `<all_urls>` trigger in-depth review (third parties report
+    1–3 weeks).
+
+
 ## Research still to do
 
-- Read the METR Feb 2026 update and correct R1 if the numbers changed.
+- Optional background follow-up: read the METR Feb 2026 update before reusing the figures in R1.
+  This does not block the build.
 - Run spikes for tab video (offscreen document + MediaRecorder), multi-part Notion upload through the
   Worker, and the cost of patching fetch/XHR on heavy Shopify themes.
-- Decide between rrweb and a custom actions recorder for the timeline.
+- Choose the timeline implementation during Phase 2 against SPEC S-5.6. This is an implementation
+  choice, not an open product decision. BUILD.md owns the work order.

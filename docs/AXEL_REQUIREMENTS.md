@@ -5,19 +5,19 @@ _Transcribed 2026-11-15 from Axel's spec, revision 10, dated 2026-11-08, and the
 This file is a faithful record of **what Axel asked for**, in his terms, with an ID on each item so
 we can refer to it. Our own notes (feasibility, conflicts, questions) are kept apart in the **Our
 notes** column and the last section, so you can always tell the ask from our opinion of it.
-[REQUIREMENTS.md](REQUIREMENTS.md) Part B summarizes this; **this file is the source of truth for
-Axel's asks.**
+[REQUIREMENTS.md](REQUIREMENTS.md) Part B indexes the final acceptance checks; **this file records the original asks. [SPEC.md](SPEC.md) v1.0 is the signed-off build contract.**
+For current scope and order, use [BUILD.md](BUILD.md); historical questions below do not reopen it.
 
 **Sources**
 - Spec: "Chirp → Notion: data and agent spec" (Claude Doc, view only),
-  https://claude.ai/artifact/SRq3NuxrxuoekWQ6qe7KHM. It's a live doc, so re-read it before building
-  and update this file if it changed.
+  https://claude.ai/artifact/SRq3NuxrxuoekWQ6qe7KHM. This is the original source; later changes must be reconciled
+  through the signed-off SPEC change log, rather than silently replacing the build contract.
 - Design: Figma "BlueNest Bug Reporter", file `wDPf3PQbym860jK1TwrA6s`. Screens: 2:17532
   (screenshot), 2:17667 (video and drop zone), 2:18903 (video and attachments).
 - Slack #tools-and-ideas, 2026-11-09: "behave exactly like jam.dev".
 
 **Our-notes key:** ✅ feasible · ⚠️ partial, or needs a decision · ❌ not feasible in an extension.
-The detail behind each verdict is in [REQUIREMENTS.md](REQUIREMENTS.md) and [RESEARCH.md](RESEARCH.md) R3.
+The historical detail behind each verdict is in [RESEARCH.md](RESEARCH.md) R3 and R6.
 
 ---
 
@@ -161,10 +161,9 @@ about 10–15 Notion calls per chirp.
 | A7.6 | Rate limits | Queue requests and honour `Retry-After` on 429 (180 requests per minute on non-Business plans) |
 | A7.7 | Retry safety | A 503 on create can mean the page was saved anyway, so a retry restarts at A7.1. That's why the Chirp ID matters. |
 
-**Our notes:** ⚠️ the Worker owning the token conflicts with the per-user OAuth that's built now
-(open decision 3 in [CONTEXT.md](CONTEXT.md)). Cloudflare limits apply: 100 MB request body on Free
-and Pro, 128 MB memory, 50 subrequests on Free. So large videos should stream to Notion in parts,
-not be buffered whole in the Worker.
+**Our notes (resolved by D11 and D20):** the Worker sends using each person's OAuth token; Chirp
+fills Reported by as a People property. Large videos stream to Notion in parts, never buffered whole
+in the Worker. Historical platform-limit research is kept in [RESEARCH.md](RESEARCH.md) R6.
 
 ## A8. Agents
 
@@ -176,7 +175,7 @@ not be buffered whole in the Worker.
 | A8.4 | The **timeline replaces the video** for agents, since they can't watch video |
 | A8.5 | **`chirp-fix` skill:** a short skill file. Steps: fetch the page, read the JSON if needed, state the root cause in one sentence, make the smallest fix, run tests, comment on the page, set In review, **never Done**. |
 
-## A9. Decisions in Axel's spec
+## A9. Decisions in Axel's original spec (historical)
 
 | ID | Item | State in the spec |
 |---|---|---|
@@ -188,14 +187,13 @@ not be buffered whole in the Worker.
 
 ---
 
-## Our questions and concerns for Axel
+## Original questions and their resolution
 
-**Answered 2026-11-15** (D10): Q2 (cut; record window size), Q3 (WebM OK), Q4 (from the click
-first), Q6 (event listeners deferred to deep capture), Q8 (mobile not needed for now). Q1 was decided by Umer (D11): per-user Notion
-sign-in, with the Worker sending as that person. The "Created by" test picks between Notion's Created
-by field and an explicit People property. Q7 was decided by Umer (D13): channel picked from a dropdown per project, posting
-on by default with a per-chirp toggle. Q5 was decided by Umer: the sixth property is **Reported by**, so the six are Page URL,
-Environment, Console errors, Failed requests, Chirp ID and Reported by (A9.3). All Q1–Q8 are closed.
+**All Q1–Q8 are closed.** D10 resolves window size, WebM, capture from open, deferred event
+listeners and mobile. D11 chooses per-user OAuth with Worker-side sending. D13 settles Slack.
+D20 makes the sixth property Reported by, explicitly filled as a People property; no Created by
+test remains. D15–D18 resolve the original A9.3–A9.5 items. The question text below is historical,
+not an active task list. See [DECISIONS.md](DECISIONS.md) for the decisions.
 
 - **Q1. "Reported by = Created by" may show the bot, not the person.** If the Worker creates pages
   with a single BlueNest token (A7), Notion probably records the integration as the creator, so every

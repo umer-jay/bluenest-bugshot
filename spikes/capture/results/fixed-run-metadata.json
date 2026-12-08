@@ -1,0 +1,27 @@
+{
+  "recordedAt": "2026-12-07T23:26:07.352690+00:00",
+  "date": "2026-12-08",
+  "branch": "docs/notion-project-context",
+  "productionCodeChanged": false,
+  "chromePermissionsAdded": false,
+  "sourceHashes": {
+    "capture.js": "0dffcb6b8d31cd50ff88d893e049e616a7c4af591630f69490fd3894dd28d553",
+    "capture.original.js": "9be67a186c6c0db046fe56a06153ecd15a34d4e6a640b07ae785a0e10b1c83bf",
+    "fixture-checks.js": "4cde3450f1ebe522d2c50cc738b2ead65a94fe7d2d2d14345abec77db26a1ebd",
+    "fixture-checks.original.js": "dc62d8ec731ab684aafaeb1de26c91cd082974c18811ff5748969bda9c7da2cf",
+    "fixture-baseline.js": "4e7acf3d6b450fc751cfb6b4bd0048ee95eca12c3119e24d74f77b451ca31741",
+    "paired-benchmark.js": "5e826f78f4f34ce232f5acfc796e542135d9b6bfcb7ebc5c6fcb7af1299897c3",
+    "fixture-server.mjs": "1a931035b345bc75c76fbf2e00f64b8b7ac228bd7aa885e16a80397b1e3db114"
+  },
+  "normalChecks": 43,
+  "isolatedChecks": 43,
+  "failures": 0,
+  "originalThirteenChecksPassed": 13,
+  "performanceGatePassed": false,
+  "clientThemeGatePassed": false,
+  "notes": [
+    "The normal page clock has 0.1 ms observed resolution; isolated fixture has 0.005 ms.",
+    "Isolated fetch p95 is 200 us, not below the under-200-us target.",
+    "No real client theme or production injection/navigation lifecycle was revalidated."
+  ]
+}

@@ -3,6 +3,130 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-08: prepared project work for requested GitHub push
+
+- Umer explicitly requested pushing the accumulated work. Prepared the project record, simplified
+  workflow/build checklist, OAuth verification, capture repairs, reproducible fixtures and aggregate
+  evidence on `docs/notion-project-context` for publication to origin.
+- Rechecked JavaScript syntax, local document links, source hashes against both saved 43/43 browser
+  runs, sanitized fixture exports and the unchanged signed-off SPEC. No browser rerun was needed
+  because the tested source hashes still match. Secret-pattern and artifact-size review found no
+  credentials or oversized files in the publication set.
+- Performance/client/injection gates remain open as recorded in FIXES.md. No main push, history
+  rewrite, production extension change or Worker deployment is part of this publication.
+
+## 2026-12-08: repaired capture redaction, request lifecycle and measurements
+
+- Repaired this branch's disposable capture copy; retained capture.original.js and the original
+  thirteen-assertion harness. The original checkout and production extension remain unchanged.
+- Fixed all previously failing assertions and added coverage for XHR reuse/reopen races, native
+  errors and caller streams, nested URL/console data, slow/large bodies, persistence and teardown.
+- Final runs: 43/43 pass in normal Chrome and 43/43 in a local isolated context. The same original
+  thirteen now all pass. Both runs and source hashes are saved under spikes/capture/results/.
+- Corrected timing aggregation and removed avoidable allocations. Normal clock granularity is
+  100 µs; isolated is 5 µs. Isolated fetch p95 is 200 µs, XHR 100 µs. The under-200-µs target and
+  actual client responsiveness/report/storage/injection gates are not cleared. Paired loopback
+  timings include network and scheduling noise; see FIXES.md for the exact observations.
+- Recorded D24, updated current docs and Notion, and retained the prior no-go report as history.
+  No live-store capture, permission change, deployment, version bump, commit or push this session.
+- Next: profile/reduce failed-body overhead and validate the real client/lifecycle gates; video
+  upload remains its own spike. Full evidence: [FIXES.md](../spikes/capture/FIXES.md).
+
+## 2026-12-08: capture spike — fixture failures and public-store smoke run
+
+- Copied the original untracked capture script into this session's worktree without changing it;
+  added a synthetic fixture server, browser checks and a macOS MAIN-world bridge. No extension was
+  installed and no new Chrome permissions were granted. The original checkout remains untouched.
+- Found that Apple Events execute in an isolated world in this Chrome build. Verified MAIN-world
+  injection using a temporary script element before testing the actual page wrappers.
+- Controlled checks: 4 passed, 9 failed. Failures include malformed form decoding changing fetch
+  behavior, duplicate XHR listeners, incomplete body capture, unmasked console/free text, damaged
+  nested JSON redaction and stale sensitive-page detection after SPA navigation.
+- Public smoke run: Allbirds (122 initial scripts) and Dawn (32). Product navigation, variant/size
+  selection and native add-to-cart worked; direct Cart API quantity changes worked; both original
+  empty carts were verified restored. No recorded console errors. No purchase or checkout.
+- Exported aggregate reports only, with query strings removed. Raw store event/body/console logs
+  stayed in the owned test browsing contexts. Fixture data is synthetic. See
+  [RESULTS.md](../spikes/capture/RESULTS.md) for source hash, measurements and limitations.
+- Resource Timing was useful but partial. Existing timing samples omit work and cannot establish
+  the p95 gate. No paired site baseline, client-theme gate or extension navigation test was passed.
+- Recorded D23: no-go for this prototype. Updated BUILD/HANDOFF and Notion; SPEC remains unchanged.
+  Next: the remediation slice in RESULTS, rerun the fixture, then validate the heavy client theme.
+  Video/upload remains separate. No commit, push, version bump or Worker deployment.
+
+## 2026-12-08: real OAuth capture/send verified after reload
+
+- Verified in local Google Chrome 158 on macOS with the installed unpacked Chirp extension. The
+  shared preview cannot open extension URLs. Targeted the actual Chrome process after discovering
+  that name-only Apple Events selected another running Chrome instance. No other browser sessions
+  were reused for the test.
+- Chirp showed the existing BlueNest OAuth connection and no manual token. The saved database
+  `d478233a-1c13-4f91-90c3-599fda03b7e7` returned "Database not found". Created a labeled
+  [test database](https://app.notion.com/p/42fd8c3ba715812f9b76c327e4d9fea3) under BlueNest Hub through Chirp Settings; schema check passed.
+- Used the real Cmd+Shift+U shortcut and a mouse region selection on example.com. The editor showed
+  1400×700 pixels at devicePixelRatio 2; added a red rectangle and submitted the form.
+  [Initial card](https://app.notion.com/p/42fd8c3ba71581379a14f2620402122f) succeeded.
+- Opened Chirp's service-worker DevTools, reloaded with `chrome.runtime.reload()`, and repeated the
+  real capture with the current local build. Console logs changed to the current `[chirp]` prefix.
+  No service-worker console errors were present during the checked post-reload run.
+- The first post-reload submission returned "Failed to fetch". Screenshot, annotation, title and
+  notes remained intact; one retry succeeded. [Post-reload card](https://app.notion.com/p/42fd8c3ba7158122952bc0dc0fd56331). Queried the test database: exactly two intentionally submitted
+  test cards, one before reload and one after; the retry added no duplicate. This does not claim
+  crash-safe or concurrent de-duplication beyond the observed run.
+- Fetched both cards independently through Notion. Each contains screenshot.jpg and the expected
+  title, notes, reporter, Low severity, New status, page URL/title, Chrome/macOS, 1470×801 viewport,
+  pixel ratio 2 and capture timestamp. Visually checked the annotated canvas before upload.
+- Restored the original database setting after the test. Kept the labeled test database/cards as
+  evidence. OAuth reuses an existing connection; fresh consent and token refresh/expiry were not
+  retested. Generic fetch-failure cause is not yet isolated. The full manual regression suite was
+  not run. No extension code, permissions, version, deployment, commit or push changed.
+- Next: re-share/reselect the intended QA database and investigate the intermittent network failure;
+  v2 work proceeds to the capture and video/upload spikes, then Phase 0.
+
+## 2026-12-08: OAuth verification attempt — waiting for Chrome automation
+
+- The shared preview runs in T3/Electron and rejects `chrome-extension:` URLs with
+  `unsupported-protocol`; it cannot run the installed Chirp extension.
+- Checked local Google Chrome instead. Chirp's pinned extension ID is installed unpacked from the
+  original checkout in two Chrome profiles, with no disable reasons recorded.
+- Chrome refused script automation: "Executing JavaScript through AppleScript is turned off."
+  Asked Umer to enable View → Developer → Allow JavaScript from Apple Events before continuing.
+- OAuth-backed capture/send, card contents, extension reload and service-worker console remain
+  unverified. No test card, code change, deployment, commit or push was made.
+- Next: resume in a Chrome profile containing Chirp after automation is enabled, then complete the
+  real OAuth capture/send and inspect the resulting Notion card. Keep the active handoff claim.
+
+## 2026-12-08: simplified workflow and spec reading path
+
+- Added BUILD.md: one ordered checklist from OAuth verification and spikes through release, with
+  SPEC references and existing time budgets. SPEC.md v1.0 remains byte-for-byte unchanged.
+- Replaced the split v1/v2 workflow with one loop: spike, small slice, test, review, demo. Kept area
+  checks and existing approval rules; no new sign-off or tooling gate before implementation.
+- Replaced the competing v2 requirement summary with an index to SPEC. Corrected stale Owner,
+  OAuth and Reported by wording, phase assignments and onboarding/main-branch instructions.
+- Recorded D22 and marked old proposals/questions as historical. Preserved the original asks and
+  DEVLOG entries, and moved the duplicated feasibility inventory into RESEARCH R6.
+- Refreshed the corresponding Notion reference pages and shortened the hub around the build
+  checklist and workflow. Notion copies remain manual snapshots of the local working branch.
+- Verification: local Markdown links resolve, git diff --check passes, and SPEC matches HEAD exactly.
+  Docs only: no runtime/Chrome checks, commit, push, permissions, version bump or deployment.
+- Next: verify the real OAuth-backed send, then record measured capture and video/upload spike results.
+
+## 2026-12-08: project context published to Notion
+
+- Created a private [Chirp project context hub](https://app.notion.com/p/42fd8c3ba71581dd818ac4828602d80b) with a reading guide,
+  current-state summary, next work, v1/v2 architecture, delivery order and operating rules.
+- Added 21 reference pages: all 20 tracked Markdown documents at `57f88a9`, plus the original
+  checkout's untracked capture-spike README. Converted 65 internal links to Notion references.
+- Preserved the signed-off spec and historical records. Added context notes for superseded
+  decisions, workflow conflicts, phase differences and the restricted-page wording discrepancy.
+- Linked the existing feasibility page without changing it. Excluded secrets, credential files and
+  source-code dumps. The repository remains the maintained engineering record; no automatic sync.
+- Verified that creation and content writes succeeded for the hub and every reference page, with no
+  reported warnings. This docs-only task did not run Chrome checks, send a real capture or deploy.
+- Still needed: real OAuth-backed send verification, measured capture/video/upload spike results,
+  then Phase 0. No code, version, permission or deployment changes; no commit or push.
+
 ## 2026-11-16: spec signed off
 
 - **Axel accepted the spec summary** and the six assumptions. SPEC.md is now v1.0 and frozen.

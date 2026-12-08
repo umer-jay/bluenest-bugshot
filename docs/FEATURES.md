@@ -1,6 +1,6 @@
 # Features
 
-_Last updated: 2026-11-15. For release notes, see [CHANGELOG.md](CHANGELOG.md)._
+_Last updated: 2026-12-08. For release notes, see [CHANGELOG.md](CHANGELOG.md)._
 
 ## Shipped (v1.6.0)
 
@@ -49,7 +49,8 @@ _Last updated: 2026-11-15. For release notes, see [CHANGELOG.md](CHANGELOG.md)._
 
 ## Planned (Chirp v2)
 
-See [REQUIREMENTS.md](REQUIREMENTS.md) Part B for detail and feasibility.
+[SPEC.md](SPEC.md) §6 defines phase order; [BUILD.md](BUILD.md) is the working checklist.
+Later opt-ins and ideas below are outside the signed-off release.
 
 | Feature | Phase | Status |
 |---|---|---|
@@ -57,14 +58,17 @@ See [REQUIREMENTS.md](REQUIREMENTS.md) Part B for detail and feasibility.
 | In-page popup, new composer, new schema, send through the Worker | 1 | Planned |
 | Console, network, actions, DOM, and Shopify capture (from the click) | 2 | Planned |
 | Tab video with trim | 3 | Planned |
-| Opt-in always-on buffer, and deep capture through `debugger` | 4 | Planned |
-| "Copy for agent" and the `chirp-fix` skill | 1–2 | Planned |
+| Opt-in always-on buffer, and deep capture through `debugger` | After v2; no budget set | Planned |
+| Copy for agent | 2 | Planned |
+| Shared `chirp-fix` skill | 3 | Planned |
 | Destination picker (database and project) with per-site defaults; Settings can create a database or connect an existing one, with "Add the missing columns" (D17) | 1 | Planned |
-| Slack post per chirp: channel dropdown per project, on by default, toggle in the composer (D13) | 1–2 | Planned |
+| Slack channel setup and composer toggle (D13) | 1 | Planned |
+| Slack notification delivery (D13) | 2 | Planned |
 
 ## Ideas (seen in Jam, not in Axel's spec)
 
-Not committed. Raise with Axel before planning.
+Outside the current release. The optional snippet is a later decision (D12); other ideas are
+uncommitted and need Axel's agreement before entering the build checklist. None blocks v2.
 
 | Idea | How Jam does it | How Chirp could do it | Limit | Status |
 |---|---|---|---|---|

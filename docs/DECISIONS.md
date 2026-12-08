@@ -3,6 +3,58 @@
 Each record gives the decision, its date, why it was made, and what was rejected. Don't edit a past
 decision; add a new one that replaces it, and mark the old one `Superseded by Dn`.
 
+## D24: Capture correctness repairs verified; performance/client gates remain open (2026-12-08)
+
+- **Finding:** the repaired working copy passes all 43 browser checks on normal and isolated local
+  pages, including the original 13. [FIXES.md](../spikes/capture/FIXES.md) records changes and evidence.
+- **Changes:** sanitized persistence, fail-closed bounded body handling, transparent caller results,
+  Request/abort support, XHR DONE/reopen lifecycle, dynamic account/checkout checks and teardown.
+  Timings aggregate instrumented CPU across async stages; bookkeeping/report/storage remain separate.
+- **Gate:** isolated fetch p95 is 200 µs, not under 200 µs. Client responsiveness and intended
+  extension injection/navigation were not validated. Do not infer production readiness.
+- **Supersedes D23 only for the repaired copy's correctness status.** Its original no-go findings,
+  source and public-store observations remain archived evidence. No spec, production extension,
+  Worker deployment or Chrome permission changed. Next work is the remaining FIXES.md gate list.
+
+## D23: Capture prototype is not ready; retain only the research findings (2026-12-08)
+
+**Follow-up:** D24 supersedes correctness status for the repaired working copy; this original baseline remains historical evidence.
+
+- **Finding:** the unchanged throwaway capture prototype passes 4/13 targeted browser fixture
+  assertions and fails 9, spanning privacy, request semantics and lifecycle edge cases. The
+  detailed [results](../spikes/capture/RESULTS.md) and aggregate JSON files are the evidence.
+- **Consequence:** do not promote this prototype to v2 or treat the capture gate as passed. Make
+  redaction fail closed, keep wrappers transparent to site code, and measure complete per-request
+  cost before a client run. The ordered remediation slice is in RESULTS.md.
+- **Useful evidence:** pre-open Resource Timing status metadata was available for 64/82 fetch/XHR
+  entries on Allbirds and 17/17 on Dawn. Coverage is partial and carries no bodies.
+- **Scope of the smoke run:** public reference themes, manual MAIN-world injection/reinjection,
+  product/variant/add-to-cart UI, quantity changes via API and verified cart cleanup. No console
+  errors were recorded, but there was no paired uncaptured responsiveness baseline or BlueNest
+  client-theme run. Injection/navigation lifecycle is still unverified.
+- **Measurement limit:** reported p95 values are multiple partial samples, omitting work. They do
+  not establish the under-200-µs gate. No new Chrome permissions or production code were introduced.
+- **No contract change:** SPEC remains frozen; its S-5/S-10/S-11 checks still apply. Video/upload
+  remains a separate spike. The original untracked checkout is unchanged.
+
+## D22: One workflow and one short build checklist (2026-12-08)
+
+- **Decision (Umer):** simplify the current spec reading path and workflow. WORKFLOW.md is the single
+  active process: spike → build a small slice → test → review → demo. BUILD.md is the ordered checklist.
+- **Authority:** SPEC.md v1.0 remains unchanged and frozen. It owns acceptance checks and build order;
+  AGENTS.md owns coordination/approvals; HANDOFF.md owns current status. Original asks, proposals and
+  DEVLOG entries remain historical evidence, not competing instructions.
+- **Settled:** D11 owns per-user OAuth, D20 owns the explicit Reported by People field, and D21 owns
+  the new WXT + TypeScript codebase. No Created by test or fresh spec sign-off is needed to begin.
+- **Tooling:** Phase 0 establishes tests, CI and staging. D7's extra implementation suggestions
+  (monitoring and release automation choices) are candidates, not additional gates before the first
+  working slice. This decision does not claim any infrastructure is already built.
+- **Supersedes:** D6's pending process and D8's proposal as current planning instructions; use SPEC §6
+  and BUILD for delivery order. D7's core stack was settled by D21; its remaining suggestions stay
+  historical until a concrete implementation decision requires them.
+- **No scope change:** phases, budgets, acceptance checks and exclusions in the signed-off SPEC stay
+  intact. A scope cut still needs Axel's approval and a SPEC change-log entry.
+
 ## D1: Vanilla JS, no build step (2026-10-30), for v1
 
 - **Why:** fastest path to a working internal MVP, and easy to debug unpacked.
@@ -15,6 +67,8 @@ decision; add a new one that replaces it, and mark the old one `Superseded by Dn
   partly reversed.
 
 ## D3: Per-user Notion OAuth through a Cloudflare Worker (2026-11-01)
+
+**Status update:** the open-decision note below is superseded by D11; token ownership is settled.
 
 - **Why:**
   - No shared secret gets passed around.
@@ -193,6 +247,8 @@ Umer: "defaults are fine".
 
 ## D11: Each person connects their own Notion account (2026-11-15)
 
+**Attribution update:** D20 supersedes the Created by test below; use an explicit People property.
+
 - **Decision (Umer):** keep per-user Notion OAuth (Option B). This replaces the single shared BlueNest
   token in Axel's spec (A7) and settles open question 3 and Q1.
 - **The Worker still does the sending:**
@@ -227,6 +283,8 @@ Umer: "defaults are fine".
 
 ## D10: Axel's answers on the feasibility doc (2026-11-15)
 
+**Status update:** D11 and D20 resolve the token/attribution question below; no Created by test remains.
+
 Axel's reply in Slack: "I don't think we need device emulation, we just need the size screen of the
 window we're reviewing … everything else seems ok!"
 
@@ -246,6 +304,8 @@ window we're reviewing … everything else seems ok!"
 
 ## D6: Proposed workflow for v2 (2026-11-15), pending team agreement
 
+**Status:** Superseded by D22. Original proposal follows for history.
+
 1. **Pitch:** Axel's spec.
 2. **SPEC.md:** written through an interview, then reviewed in a fresh session.
 3. **Spike the riskiest unknowns first.** Record each result as a decision.
@@ -261,6 +321,8 @@ window we're reviewing … everything else seems ok!"
 
 ## D7: Proposed stack for v2 (2026-11-15), pending
 
+**Status:** Core stack settled by D21; proposal status clarified by D22. Not an infrastructure status report.
+
 | Area | Choice |
 |---|---|
 | Extension | WXT + TypeScript, Preact rendered in a shadow root |
@@ -272,6 +334,8 @@ window we're reviewing … everything else seems ok!"
 | Store | Separate beta and production listings |
 
 ## D8: Proposed phases for v2 (2026-11-15), pending
+
+**Status:** Superseded by D22 as active planning instructions; SPEC §6 owns the signed-off build order.
 
 | Phase | Scope | Time |
 |---|---|---|

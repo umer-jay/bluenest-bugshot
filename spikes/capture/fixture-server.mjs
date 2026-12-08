@@ -1,0 +1,31 @@
+// Local synthetic-data fixture. Never forwards traffic or talks to a store.
+import http from 'node:http';
+import { readFile } from 'node:fs/promises';
+const port = Number(process.env.CHIRP_FIXTURE_PORT || 18743);
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, `http://127.0.0.1:${port}`);
+  if (url.pathname === '/capture.js') { res.setHeader('Content-Type', 'text/javascript'); res.end(await readFile(new URL('./capture.js', import.meta.url), 'utf8')); return; }
+  if (url.pathname === '/slow') {
+    res.writeHead(422, { 'Content-Type': 'text/plain' }); res.write('safe ');
+    setTimeout(() => res.end('slow body'), 1500); return;
+  }
+  if (url.pathname === '/large') {
+    res.writeHead(422, { 'Content-Type': 'text/plain' });
+    for (let i = 0; i < 32; i++) res.write('x'.repeat(2048));
+    res.end(); return;
+  }
+  if (url.pathname === '/health') { res.end('ok'); return; }
+  if (url.pathname === '/ok' || url.pathname === '/fail') {
+    let body = ''; for await (const chunk of req) body += chunk;
+    res.writeHead(url.pathname === '/fail' ? 422 : 200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify({ ok: url.pathname === '/ok', email: 'synthetic@example.invalid', phone: '+1-202-555-0100', address: '123 Synthetic Lane', password: 'SYNTHETIC_PASSWORD', token: 'SYNTHETIC_TOKEN', card: '4111111111111111', message: 'Contact synthetic@example.invalid or +1-202-555-0100; card 4111111111111111', echoed: body }));
+    return;
+  }
+  if (url.searchParams.get('isolate') === '1') {
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+    res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp');
+  }
+  res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' });
+  res.end('<!doctype html><meta charset="utf-8"><title>Chirp capture spike — synthetic fixture</title><h1>Chirp capture spike</h1><p>Local synthetic data only. No orders, checkout or external services.</p><input id="fixture-input" name="email"><button id="fixture-action">Synthetic action</button>');
+});
+server.listen(port, '127.0.0.1', () => console.log(`Chirp fixture: http://127.0.0.1:${port}`));

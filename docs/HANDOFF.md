@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-11-15 by Umer (with Claude Code)_
+_Last updated: 2026-12-08 by Codex (capture correctness repairs verified)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -9,10 +9,23 @@ belongs in [DEVLOG.md](DEVLOG.md).
 ## Where things stand
 
 - **v1.6.0 is the latest release** (2026-11-04) and is used by the team as an unpacked extension.
-- **Team OAuth:** built, the Worker is deployed, and the consent flow reaches Settings.
-  **Not yet verified:** sending a real capture with an OAuth token.
+- **Team OAuth:** verified end to end on 2026-12-08, including a real annotated screenshot sent
+  after reloading the local build, Notion image/metadata checks, and a clean service-worker console.
+  [Verified card](https://app.notion.com/p/42fd8c3ba7158122952bc0dc0fd56331). One send failed with "Failed to fetch"; retry preserved the draft
+  and created one card. The original saved database is inaccessible; verification used a dedicated
+  [test database](https://app.notion.com/p/42fd8c3ba715812f9b76c327e4d9fea3), and the original setting was restored.
 - **Chirp v2:** researched and scoped (2026-11-15). Feasibility, requirements, stack, workflow and
   phases are all written down. **No v2 code yet.**
+
+- **Notion context:** a private [project hub](https://app.notion.com/p/42fd8c3ba71581dd818ac4828602d80b) now holds a 2026-12-08
+  snapshot of the project record, signed-off spec, decisions, setup and history. The build checklist and workflow were refreshed on the same date. It is not
+  automatically synchronized; repository docs remain the maintained engineering record.
+- **Capture repair (2026-12-08):** the working copy passes 43/43 controlled browser checks in
+  normal and isolated Chrome pages, including all thirteen original assertions. Privacy and request
+  lifecycle regressions are repaired. [Evidence and remaining gates](../spikes/capture/FIXES.md).
+  The isolated fetch p95 is 200 µs, so the under-200-µs target is not cleared. Real-client
+  responsiveness, report/storage cost and intended injection/navigation still need validation.
+  D24 records this status. The original untracked checkout and production extension are unchanged.
 
 ## In flight (active work claims)
 
@@ -23,18 +36,16 @@ See [AGENTS.md](../AGENTS.md).
 |---|---|---|---|---|
 | _none_ | | | | |
 
-## Next steps, in order
+## Next steps
 
-1. **Verify OAuth end to end:** send a real capture using an OAuth token, then update CLAUDE.md
-   "Project status".
-2. **All product decisions are made** (D9–D20). "Reported by" is a People column Chirp fills (D20),
-   so no "Created by" test is needed.
-3. **[SPEC.md](SPEC.md) v1.0 is signed off** (Axel, 2026-11-16). It's frozen; changes go through its
-   change log.
-4. **Spikes:** video recording plus multi-part upload via the Worker, and network capture on a heavy
-   Shopify theme.
-5. **Phase 0 foundation:** WXT monorepo, CI, tests, staging Worker ([DECISIONS.md](DECISIONS.md)
-   D7–D8).
+OAuth and the capture correctness repair are verified. Next, reduce/profile failed-body capture cost
+and validate the performance and client/lifecycle gates in [FIXES.md](../spikes/capture/FIXES.md).
+The capture gate remains open; video/upload still needs its separate spike before Phase 0.
+The original QA database and intermittent OAuth fetch-failure follow-ups remain. See
+[BUILD.md](BUILD.md) and [WORKFLOW.md](WORKFLOW.md).
+
+[SPEC.md](SPEC.md) v1.0 is signed off (2026-11-16) and frozen. D9–D21 settle the product and
+codebase decisions; D22 consolidates the process. No Created by test or new spec sign-off is pending.
 
 ## Watch out for
 

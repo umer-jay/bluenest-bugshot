@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-08",
+  "browser": "Google Chrome 158 on macOS",
+  "captureSourceSHA256": "9be67a186c6c0db046fe56a06153ecd15a34d4e6a640b07ae785a0e10b1c83bf",
+  "captureSourceModified": false,
+  "injection": "Manual DOM script in MAIN world; no new Chrome permission or extension installed",
+  "rawStorefrontEventsExported": false,
+  "storeSelection": {
+    "allbirds": {
+      "initialResources": 326,
+      "initialScripts": 122,
+      "initialFetchXhr": 81,
+      "clientSite": false
+    },
+    "dawn": {
+      "initialResources": 336,
+      "initialScripts": 32,
+      "initialFetchXhr": 17,
+      "clientSite": false
+    }
+  },
+  "limitations": [
+    "Public reference stores, not the heaviest BlueNest client theme.",
+    "Manual reinjection after document navigation; extension injection and navigation continuity not validated.",
+    "No matched uncaptured baseline for site responsiveness.",
+    "Prototype p95 excludes parts of capture work and is not acceptance evidence."
+  ]
+}

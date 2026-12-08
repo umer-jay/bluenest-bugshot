@@ -1,98 +1,52 @@
 # Workflow
 
-_Last updated: 2026-11-15_
+_Last updated: 2026-12-08. Current process; replaces the former v1/v2 split (D22)._
 
-How work gets done on this project, from a single edit up to a release. Part A is how v1 was built and
-still applies today. Part B is the stricter workflow proposed for Chirp v2 (see
-[DECISIONS.md](DECISIONS.md) D6). Part B is waiting on team agreement and replaces Part A once agreed.
+**Spike → build one small slice → test → review → demo.**
 
-## Part A: current workflow (v1)
+Start with [BUILD.md](BUILD.md) for the ordered work. [SPEC.md](SPEC.md) is the v2 build contract;
+[AGENTS.md](../AGENTS.md) governs coordination and approvals. Pitch and spec sign-off are complete.
 
-### Dev loop
+## One development loop
 
-1. Load the extension unpacked: `chrome://extensions` → Developer mode → **Load unpacked** → select
-   `bluenest-bugshot/`.
-2. Make a change. There is no build step.
-3. Reload the extension on its card in `chrome://extensions`.
-4. Open the **service worker** link on the card and check the console for errors.
-5. Check the change in a real page and in the editor tab.
+1. **Pick and claim.** Read HANDOFF, PREFERENCES and the latest DEVLOG entry. Choose one observable
+   result and its SPEC acceptance checks (or the relevant `plan.md` §8 checks for v1). Add your task,
+   files, owner, branch and date to HANDOFF's In flight table. Coordinate overlapping claims first.
+2. **Work in isolation.** Use your own branch and worktree. Keep v1 fixes in `bluenest-bugshot/`;
+   build v2 in the new structure from D21. Make the smallest diff that completes the slice.
+3. **Test.** Run the relevant checks below and record the result, including failures and anything
+   not run. For v2 code, use a regression test for a bug fix and the SPEC acceptance checks.
+4. **Review.** Check the diff against the selected requirements, privacy rules and CLAUDE.md traps.
+   Prepare a small PR with the behavior changed, SPEC IDs, evidence and open issues. Commit, push
+   or open the PR when authorized; do not push to main or rewrite shared history without approval.
+5. **Demo and hand off.** Check on a real site; demo progress to Axel weekly. Update affected docs
+   and DEVLOG, then remove your claim or leave its status and next step. If a budget runs out,
+   propose scope/budget changes; signed-off requirements change only with Axel's OK in SPEC's log.
 
-### Worker loop
+## Checks for the area you changed
 
-- **Run it locally:** `cd worker && npx wrangler dev`.
-- **Deploy:** `npx wrangler deploy`. The extension calls the deployed URL (`WORKER_BASE_URL` in
-  `oauth.js`), so a deploy affects every teammate immediately.
-- **Secrets:** set them with `npx wrangler secret put <NAME>`. Never put them in `wrangler.toml` or
-  commit them.
-- Full setup steps are in `worker/README.md`.
+| Area | Check |
+|---|---|
+| v1 extension | No build step. Load `bluenest-bugshot/` unpacked, reload after edits, inspect the service-worker console, and run the affected `plan.md` §8 checks on a real page. |
+| Capture, crop or send | Include DPI/zoom, scrolled and restricted pages, double-submit, invalid token and missing-column checks where affected; run the full manual checklist before a release touching these areas. |
+| v2 extension | Phase 0 establishes Vitest and Playwright in Chromium with a persistent context; relevant tests and CI must pass. Verify the affected SPEC checks on a real client site. |
+| Worker | Develop locally with Wrangler; v2 adds Worker tests and staging. Test the affected routes and failure/retry behavior. No production deploy without Umer's explicit go-ahead. |
+| Docs only | Check links, consistency and the diff. Report runtime tests as not run; documentation edits cannot prove extension behavior. |
 
-### Testing
+No automated harness or staging environment is recorded as implemented yet. Phase 0 creates them;
+do not describe proposed tooling as working infrastructure. Concrete setup commands belong in
+[ONBOARDING.md](ONBOARDING.md) and [worker/README.md](../worker/README.md).
 
-- **No automated tests yet.** Testing is manual.
-- **Full checklist:** `plan.md` section 8 (capture, editor, Notion, general). Run it before any
-  release that touches capture, crop math, or sending.
-- **Always check:** retina or zoomed pages, a scrolled page, a `chrome://` page (expect the friendly
-  notice), double-click Send (expect no duplicate), and the bad-token and missing-property errors.
+## Done and release
 
-### Committing and releasing
+A v2 slice is done when its acceptance checks pass, relevant tests pass in CI, it has been checked on
+a real site, review is complete and its docs are current. Evidence belongs in the PR and the project
+record. A docs-only slice uses the docs checks above.
 
-- **Branching:** work happens on `main`. Commit after each step that passes its checks.
-- **Commit messages:** release commits start with the version, like
-  `v1.6.0: Create QA database from Settings`. Other commits use a plain imperative summary, like
-  `Add privacy policy for Chrome Web Store submission`.
-- **To release:**
-  1. Bump `"version"` in `bluenest-bugshot/manifest.json`. Patch (x.y.**Z**) is for fixes and
-     hardening, minor (x.**Y**.0) is for new features.
-  2. Add an entry to [CHANGELOG.md](CHANGELOG.md) and update [FEATURES.md](FEATURES.md).
-  3. If behavior or a rule changed, update `CLAUDE.md`.
-  4. Tell the team to pull and reload.
+Umer is the release owner unless delegated. Only the release owner bumps the manifest version;
+update CHANGELOG under Unreleased until the release is cut, update affected feature/architecture
+docs, and give the team reload/install instructions. Changes go through staging and beta once Phase 0
+establishes them. Store distribution follows SPEC S-11.4. Preserve the manifest key and OAuth identity.
 
-### Working with Claude Code
-
-- **Start of a session:** read [CONTEXT.md](CONTEXT.md) and the latest [DEVLOG.md](DEVLOG.md) entry.
-  Re-read the live Chirp spec before building anything from it, since it may have changed.
-- **During the session:** one task at a time. Verify in Chrome before moving on.
-- **End of a session:** add a DEVLOG entry, update any doc the work touched, and commit only when Umer
-  asks.
-
-## Part B: proposed workflow for Chirp v2
-
-Why it's needed: v2 adds a build system, a backend that sends cards, store review, and much more
-capture code. Testing by hand and pushing straight to `main` stop being safe at that size.
-
-### Stages
-
-| # | Stage | Output | Gate to next stage |
-|---|---|---|---|
-| 1 | **Pitch** | Axel's spec and Figma | Scope agreed; out-of-scope items written down |
-| 2 | **Spec** | `SPEC.md`: requirements, edge cases, acceptance checks. Written through a Claude interview, then reviewed in a fresh session. | Axel signs off; open decisions are answered |
-| 3 | **Spikes** | Throwaway prototypes for the riskiest unknowns: tab video, network capture, multi-part upload, Worker limits | Each spike gets a decision record in [DECISIONS.md](DECISIONS.md) |
-| 4 | **Thin version** | One end-to-end path in week 1: popup, screenshot, Worker, Notion card | Works on a real BlueNest site |
-| 5 | **Build in slices** | One piece per branch, as a small PR | CI passes, a reviewer checks it against SPEC.md, and evidence is attached |
-| 6 | **Demo and decide** | Weekly demo to Axel | Over the time budget → ship what's there or cut scope. Don't extend by default. |
-
-### Rules
-
-- **Branches and PRs:** no direct pushes to `main`. Each PR covers one piece and shows proof it works:
-  test output, screenshots, or a short recording.
-- **Tests:**
-  - Unit tests with Vitest.
-  - End-to-end tests with Playwright, running the real extension in Chromium.
-  - Worker tests with `@cloudflare/vitest-plugin`.
-  - A bug fix starts with a test that fails without the fix.
-- **Turn rules into checks:** a rule in CLAUDE.md that a test, lint rule, or hook can enforce should be
-  enforced that way. Keep CLAUDE.md under 200 lines.
-- **Environments:** staging and production Workers, plus separate beta and production store listings.
-  Changes go to staging and beta first.
-- **CI:** GitHub Actions runs the tests on every PR. Releases go out with `wxt submit` and
-  `wrangler-action`.
-- **Monitoring:** Sentry for errors in the extension and the Worker.
-- **AI-assisted coding:** treat AI output like a junior's PR. Review it and test it. Feeling productive
-  is not evidence: METR measured experienced developers as 19% slower with AI tools.
-
-### Definition of done (for a v2 piece)
-
-- It meets the acceptance checks in SPEC.md.
-- Tests cover it and pass in CI.
-- It's been demoed or checked on a real site.
-- The docs in `docs/` are updated in the same PR.
+Secrets stay in approved local/Worker secret storage. New permissions and Worker deployment require
+explicit approval. See AGENTS.md for the complete guardrails.

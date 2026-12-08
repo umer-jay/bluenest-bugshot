@@ -1,6 +1,6 @@
 # Requirements
 
-_Last updated: 2026-11-15. Status values: `Done`, `In progress`, `Planned`, `Open question`, `Cut`._
+_Last updated: 2026-12-08. Status values: `Done`, `In progress`, `Planned`, `Open question`, `Cut`._
 
 ## Part A: v1 Chirp (as built)
 
@@ -21,7 +21,7 @@ _Last updated: 2026-11-15. Status values: `Done`, `In progress`, `Planned`, `Ope
 | R11 | Copy the annotated image to the clipboard as a fallback | Done |
 | R12 | Capture the visible area and the full page (added after the MVP) | Done |
 | R13 | Redact sensitive data in a way that can't be reversed (pixelation) | Done |
-| R14 | Each teammate signs in to Notion with their own account (OAuth), with no shared token | In progress. Built and deployed; end-to-end send not yet confirmed. |
+| R14 | Each teammate signs in to Notion with their own account (OAuth), with no shared token | Done. Real OAuth-only send verified 2026-12-08; database-access and intermittent-fetch follow-ups in DEVLOG. |
 | R15 | Create a correctly shaped QA database from Settings | Done |
 
 ### Non-functional
@@ -37,87 +37,29 @@ _Last updated: 2026-11-15. Status values: `Done`, `In progress`, `Planned`, `Ope
 | N7 | Restricted pages (`chrome://`, Web Store) show a friendly notification | Done |
 | N8 | From spotting a bug to a finished card in under 30 seconds | Done (MVP target) |
 
-## Part B: Chirp v2 (planned; source: Axel's spec and Figma, 2026-11-09)
+## Part B: Chirp v2 — index to the signed-off contract
 
-This is a summary. **The full, itemized record of Axel's asks (A1–A9), with our questions, is
-[AXEL_REQUIREMENTS.md](AXEL_REQUIREMENTS.md).** Where the two differ, that file wins. Re-read the live
-spec before building, since it may have changed.
+All v2 work is Planned. **[SPEC.md](SPEC.md) v1.0 is authoritative.**
+[AXEL_REQUIREMENTS.md](AXEL_REQUIREMENTS.md) preserves the original asks; it does not override later
+signed-off decisions. [BUILD.md](BUILD.md) gives the implementation order.
 
-### UI
-
-| ID | Requirement | Status |
+| Existing IDs | Topic | Acceptance checks in SPEC |
 |---|---|---|
-| C1 | Show capture as an in-page popup (jam.dev style), not a new tab | Planned |
-| C2 | Screenshot toolbar: color, select, pencil, rectangle, circle, arrow, line, text, blur, undo, redo | Planned |
-| C3 | Tab video recording with a trim filmstrip | Planned |
-| C4 | Right panel with title, description, attachments, and a drop zone | Planned |
-| C5 | Right panel fields: Project (required), Priority, Deadline, Owner, and For (Assignee) | Planned |
-| C6 | "Copy for agent" button, and "Create card" with ⌘↵ | Planned |
+| C1 | In-page popup | S-2 |
+| C2 | Screenshots and annotation | S-3 |
+| C3 | Tab video and trim | S-4 |
+| C4–C6 | Composer, editable fields, attachments and Copy for agent | S-6 |
+| C7–C12 | Console, requests, actions, DOM, element, Shopify and environment | S-5, S-10 |
+| C13–C15 | Bugs schema, card body and attached context files | S-7; §4–5 |
+| C16 | Worker sending with per-user OAuth, de-duplication and multi-part upload | S-1.1, S-8; D11, D20 |
+| C17 | Notion MCP and chirp-fix | S-9 |
+| Additional setup | Create/connect databases, shared site mappings and Slack settings | S-1 |
+| Cross-cutting | Privacy, performance, permissions and distribution | S-10–11 |
 
-### Data captured
+The composer has Project, Priority, Deadline and Assignee; no Owner field. Reported by is a People
+property filled by Chirp. Failed-request bodies only are retained, with masking and no bodies on
+checkout/account pages. These are settled requirements, not open questions.
 
-| ID | Requirement | Status |
-|---|---|---|
-| C7 | Console logs and errors | Planned |
-| C8 | Network requests (fetch/XHR with bodies), failed requests, and a HAR file | Planned |
-| C9 | User actions timeline, with sensitive input masked | Planned |
-| C10 | DOM snapshot (`page.html`) and the picked element with computed styles | Planned |
-| C11 | Shopify theme and cart context (`window.Shopify`, `/cart.js`) | Planned |
-| C12 | Environment details | Planned |
-
-### Notion card and sending
-
-| ID | Requirement | Status |
-|---|---|---|
-| C13 | New schema. Properties: Name, Project (select), Priority (default Medium), Deadline, Assignee, Reported by, Status (Triage), Page URL, Environment, Console errors, Failed requests, Chirp ID. | Planned |
-| C14 | Page body: media, description, agent callout, summary, fact sheet, toggles (errors, requests, timeline, element), then files | Planned |
-| C15 | Attachments: `chirp-context.json`, `network.har.json`, `page.html`, and the original media | Planned |
-| C16 | The Worker owns the Notion token, sends the card, de-duplicates by Chirp ID, and uploads large files in parts | Open question (decision 3) |
-
-### Agents
-
-| ID | Requirement | Status |
-|---|---|---|
-| C17 | Agents read cards through Notion MCP and a `chirp-fix` skill | Planned |
-
-### Feasibility in a Chrome extension (researched 2026-11-15)
-
-- **Feasible:**
-  - The popup (shadow root or iframe).
-  - Screenshots.
-  - Tab video (`tabCapture` plus an offscreen document and MediaRecorder; Notion accepts `.webm`).
-  - Console capture (MAIN-world script at `document_start`).
-  - fetch/XHR patching with bodies.
-  - Actions timeline with masking.
-  - Computed styles.
-  - Shopify context.
-  - Building the HAR file ourselves.
-  - **Recording the whole desktop or another window**, not just the tab. This uses Chrome's
-    screen-share picker (the `desktopCapture` permission, or `getDisplayMedia`). Jam's extension
-    offers a Tab / Desktop choice. Console and network data still come only from the browser tab.
-  - **Microphone narration** while recording, after a permission prompt. This enables Axel's later
-    voice-transcript item.
-- **Partial:**
-  - **Capture from before the click:** needs `<all_urls>`, which can be an optional permission.
-    There's no video from before the click. Jam keeps a 2-minute DOM buffer (rrweb) instead.
-  - **Documents, images, and service-worker requests:** `webRequest` gives these without bodies.
-    Full coverage needs the `debugger` permission.
-  - **DOM snapshot:** cross-origin iframes need stitching, and closed shadow roots need CDP.
-  - **Event listeners:** need CDP or patching `addEventListener`.
-  - **Network speed:** only a coarse reading is available.
-  - **Video size:** large videos need multi-part upload.
-  - **Video format:** MP4 support varies, WebM needs a duration fix, and trimming needs a re-encode.
-- **Not feasible:**
-  - Detecting DevTools device emulation.
-  - Capturing restricted pages (`chrome://`, Web Store).
-- **Platform limits to design around:**
-  - **Notion uploads:** single-part up to 20 MB. Max file size is 5 GiB on paid workspaces and
-    5 MiB on free ones.
-  - **Cloudflare Workers:** request body up to 100 MB on Free and Pro. 128 MB memory. 50 subrequests
-    on Free.
-  - **Chrome Web Store:** `debugger` and `<all_urls>` trigger in-depth review (third parties report
-    1–3 weeks).
-
-### Out of scope
-
-- Shopify store alert system. Cut on 2026-11-15.
+Feasibility research is in [RESEARCH.md](RESEARCH.md) R3. The remaining technical validation is the
+capture and video/upload spikes in BUILD. Exclusions and later ideas are in SPEC §1 and
+[FEATURES.md](FEATURES.md); feasibility does not put an idea into the committed scope.
