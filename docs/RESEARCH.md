@@ -7,6 +7,16 @@ research as a new dated section; don't rewrite old findings, mark them outdated 
 
 ---
 
+## R21: Real large recording and authenticated multipart verified (2026-12-08)
+
+Real200,645,289-byte VP9 tabCapture/offscreen clip survives navigation/worker stop, repairs metadata
+in-browser and reaches real Notion through an actual local Worker in20 parts. Known pre-forward503
+and Worker/controller restart resume from part5; one native attachment, full SHA256 download match
+and hosted playback/seeks1/18/35s pass.15 focused tests and8 large extension checks pass. Core
+feasibility checkpoint complete; disk export/Node driver is not the product uploader. Initial spool,
+redirect and hosted wait failures retained. No production/deploy/new-grant/SPEC change. Separate
+capture acceptance remains Inconclusive. [Evidence and limits](../spikes/video-upload/LIVE-RESULTS.md).
+
 ## R20: Bounded browser WebM repair and small live Notion clip (2026-12-08)
 
 Pure JS remux writes duration/SeekHead/keyframe Cues, copies encoded clusters in 64-KiB ranges and

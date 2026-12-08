@@ -1,0 +1,6 @@
+{
+  "reason": "Inspect uncertain create before retry",
+  "allResultsExamined": 6,
+  "newMultipartUploadsFound": 0,
+  "identifiedCause": "Workerd requires compatibility flag for fetch redirect:error; use manual and reject redirects instead. Failure occurs before outbound request."
+}

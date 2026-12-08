@@ -1,0 +1,53 @@
+{
+  "live": false,
+  "realRecording": false,
+  "method": "Node runner -> local Node adapter of Worker -> in-process Notion protocol fake",
+  "bytes": 22020096,
+  "complete": true,
+  "phases": [
+    {
+      "name": "pause-after-first-part",
+      "passed": true
+    },
+    {
+      "name": "503-preserves-next-unacknowledged-part",
+      "passed": true
+    },
+    {
+      "name": "relay-and-controller-restart-resume",
+      "passed": true
+    },
+    {
+      "name": "completed-resume-does-not-reattach",
+      "passed": true
+    },
+    {
+      "name": "uncertain-attachment-refuses-replay",
+      "passed": true
+    },
+    {
+      "name": "uncertain-create-refuses-replay",
+      "passed": true
+    }
+  ],
+  "expectedSHA256": "31a207fae2988df4e16cd70de674074d92ea08252f9a95bf581b502444560687",
+  "receivedSHA256": "31a207fae2988df4e16cd70de674074d92ea08252f9a95bf581b502444560687",
+  "acknowledgedParts": [
+    {
+      "part": 1,
+      "bytes": 10485760,
+      "peakChunkBytes": 65527
+    },
+    {
+      "part": 2,
+      "bytes": 10485760,
+      "peakChunkBytes": 65527
+    },
+    {
+      "part": 3,
+      "bytes": 1048576,
+      "peakChunkBytes": 48371
+    }
+  ],
+  "nativeAttachmentCount": 1
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "path": "/users/me",
+    "status": 200,
+    "limits": {
+      "max_file_upload_size_in_bytes": 5368709120
+    }
+  },
+  {
+    "path": "/pages/42fd8c3b-a715-8162-8867-c2ca6449e8a8",
+    "status": 404
+  },
+  {
+    "path": "/pages/42fd8c3b-a715-8122-952b-c0dc0fd56331",
+    "status": 200
+  }
+]

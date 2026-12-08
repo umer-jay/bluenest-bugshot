@@ -17,11 +17,12 @@ Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF
   finished: 9 tests, 6 browser controls, 168 blocks and 96 reporting probes pass. Pilot 16 attempts,
   10 complete; invalid baselines/incomplete pairs and unresolved original-target scope yield
   Inconclusive. No integration pass. [Result](../spikes/capture/REDESIGN-RESULTS.md).
-- [ ] **3. Run the video/upload spike.** Browser-only duration/cue repair passes with final 16/16
-  extension checks and 8 focused tests. Small live Notion upload/native attachment/hosted playback
-  and byte-hash round-trip pass. Remaining: authenticated 200-MB Worker→Notion multipart test;
-  connected single-part route is capped at 20 MiB. [Evidence](../spikes/video-upload/DURATION-RESULTS.md).
-  Local 200-MiB fake-upstream proof remains separate. No production deployment or SPEC waiver.
+- [x] **3. Run the core video/upload feasibility spike.** Real200.645-MB tabCapture/offscreen clip,
+  browser duration repair, actual local Worker→Notion multipart, known pre-forward503 recovery,
+  process restart/resume, native video attachment, full hash round-trip and hosted playback/seeking
+  verified.15 tests and8 large extension checks pass. [Result/limits](../spikes/video-upload/LIVE-RESULTS.md).
+  Research uses a disk-based Node uploader; product browser/auth, total memory, microphone/trim,
+  wider lifecycle and Notion editor acceptance stay in their implementation phases. No SPEC waiver.
 - [ ] **4. Phase 0 — foundation (1 week).** Create the WXT + TypeScript monorepo from D21, shared
   contracts, CI, Vitest/Playwright and Worker tests, a staging Worker and test database. Establish the
   real end-to-end chirp test required by SPEC §6. Infrastructure is not already set up.

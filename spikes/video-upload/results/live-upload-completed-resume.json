@@ -1,0 +1,126 @@
+{
+  "recordedUTC": "2026-12-08T11:50:40.345Z",
+  "live": true,
+  "inputBytes": 200645289,
+  "sha256": "b8d1c7e9b2841598643c1beb3ebdfc39c32cf04e87ea2fe3572b44c22b1d87e9",
+  "partBytes": 10485760,
+  "complete": true,
+  "playbackVerified": false,
+  "memoryMeasured": false,
+  "events": [],
+  "uploadId": "430d8c3b-a715-812c-aa1d-00b260f09982",
+  "resumedFrom": 21,
+  "initialStatus": {
+    "id": "430d8c3b-a715-812c-aa1d-00b260f09982",
+    "status": "uploaded",
+    "bytes": 200645289,
+    "parts": {
+      "total": 20,
+      "sent": 20
+    }
+  },
+  "blockId": "430d8c3b-a715-8124-ac70-d93ced0fa98f",
+  "pageId": "42fd8c3b-a715-8122-952b-c0dc0fd56331",
+  "acknowledgedParts": [
+    {
+      "part": 1,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 2,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 3,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 4,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 5,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 6,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 7,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 8,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 9,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 10,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 11,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 12,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 13,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 14,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 15,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 16,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 17,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 18,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 19,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 20,
+      "bytes": 1415849,
+      "peakChunkBytes": 4096
+    }
+  ]
+}

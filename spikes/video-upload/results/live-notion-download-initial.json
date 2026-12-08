@@ -1,0 +1,7 @@
+{
+  "complete": false,
+  "bytesSaved": 197787648,
+  "error": "Read timeout",
+  "socketTimeoutSeconds": 30,
+  "retry": "Resume validated byte range from saved size"
+}

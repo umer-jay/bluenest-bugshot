@@ -1,0 +1,9 @@
+{
+  "complete": false,
+  "source": "Notion signed hosted asset for persisted native video block; URL deliberately not exported",
+  "notionEditorControlsAutomated": false,
+  "error": {
+    "name": "Error",
+    "message": "Error: Hosted metadata timeout\n    at <anonymous>:1:106"
+  }
+}

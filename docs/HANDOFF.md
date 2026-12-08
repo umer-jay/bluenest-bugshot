@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-08 by Codex (browser duration repair and small live Notion playback verified)_
+_Last updated: 2026-12-08 by Codex (large live recording/upload feasibility verified)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -33,15 +33,22 @@ belongs in [DEVLOG.md](DEVLOG.md).
 - **Video/upload local phase:** owned Web API recording survives source navigation; duration/seeking
   verified after local ffmpeg remux. 200-MiB fixture uploads through actual local Wrangler Worker
   in 10-MiB parts with matching hash, 503 retry and worker-restart/controller-reload resume. 3 relay
-  tests pass. [Evidence/limits](../spikes/video-upload/README.md). Full large-file live upload remains unverified. User approved research-only tabCapture/offscreen;
+  tests pass. [Evidence/limits](../spikes/video-upload/README.md). Large live proof is recorded below. User approved research-only tabCapture/offscreen;
   real extension passes 14/14 lifecycle assertions and playback after local remux.
-  [Extension evidence](../spikes/video-upload/EXTENSION-RESULTS.md). Overall spike remains open.
+  [Extension evidence](../spikes/video-upload/EXTENSION-RESULTS.md). See the current large proof below.
 
 - **Browser duration/live clip:** offscreen chunk-backed repair writes duration/seek indexes without
   ffmpeg; final extension 16/16 and 8 focused tests pass. Small real Notion native video attachment,
   hash round-trip, hosted playback and seeks pass. [Evidence](../spikes/video-upload/DURATION-RESULTS.md).
-  Connected upload route is single-part 20 MiB; full 200-MB authenticated Worker→Notion multipart
-  remains unverified. No production/deploy/permission change.
+  That connected single-part route is limited to20 MiB; the separate Chirp-authenticated
+  large proof below now verifies multipart. No production/deploy/permission change.
+
+- **Large live recording/upload verified:** real200,645,289-byte VP9 clip, browser metadata repair,
+  actual local Worker→Notion20-part upload, pre-forward503 recovery, process restart/resume,
+  one native attachment and matching full-download SHA256. Notion-hosted playback and seeks1/18/35s
+  pass after loading/driver adjustments; earlier timeouts retained.15 tests and8 large extension
+  checks pass. [Result/limits](../spikes/video-upload/LIVE-RESULTS.md). Core research checkpoint complete;
+  disk-based Node upload driver, not the product browser uploader. No production/deploy/grant change.
 
 ## In flight (active work claims)
 
@@ -53,11 +60,11 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-Browser duration/index repair and small live Notion upload/hosted playback are verified. Next is a
-real authenticated multipart route and 200-MB Worker→Notion recording test. The connected tool's
-20-MiB single-part ceiling cannot perform that test; local fake-upstream evidence is not substituted.
-[Current result/limits](../spikes/video-upload/DURATION-RESULTS.md). Overall video/upload and separate
-capture acceptance remain open; no production deployment, push or extra grants authorized.
+Core video recording/repair/large-upload feasibility is verified. Next is Phase0 foundation planning
+against the frozen spec; capture integration remains held by its separate Inconclusive result.
+Product browser-uploader/auth, memory, microphone/trim and wider lifecycle acceptance remain planned
+implementation checks. [Large proof and limitations](../spikes/video-upload/LIVE-RESULTS.md).
+No production deployment, push or extra grants authorized.
 
 [SPEC.md](SPEC.md) v1.0 is signed off (2026-11-16) and frozen. D9–D21 settle the product and
 codebase decisions; D22 consolidates the process. No Created by test or new spec sign-off is pending.

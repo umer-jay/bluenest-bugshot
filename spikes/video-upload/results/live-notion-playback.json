@@ -1,0 +1,109 @@
+{
+  "complete": true,
+  "source": "Notion signed hosted asset for persisted native video block; URL deliberately not exported",
+  "notionEditorControlsAutomated": false,
+  "network": [
+    {
+      "event": "request",
+      "range": "bytes=0-"
+    },
+    {
+      "event": "response",
+      "status": 206,
+      "contentLength": "200645289",
+      "contentRange": "bytes 0-200645288/200645289"
+    },
+    {
+      "event": "request",
+      "range": "bytes=1015808-"
+    },
+    {
+      "event": "request",
+      "range": "bytes=5046272-"
+    },
+    {
+      "event": "response",
+      "status": 206,
+      "contentLength": "195599017",
+      "contentRange": "bytes 5046272-200645288/200645289"
+    },
+    {
+      "event": "request",
+      "range": "bytes=200638464-"
+    },
+    {
+      "event": "response",
+      "status": 206,
+      "contentLength": "6825",
+      "contentRange": "bytes 200638464-200645288/200645289"
+    },
+    {
+      "event": "request",
+      "range": "bytes=0-"
+    },
+    {
+      "event": "response",
+      "status": 206,
+      "contentLength": "200645289",
+      "contentRange": "bytes 0-200645288/200645289"
+    },
+    {
+      "event": "request",
+      "range": "bytes=36438016-"
+    },
+    {
+      "event": "request",
+      "range": "bytes=75628544-"
+    },
+    {
+      "event": "response",
+      "status": 206,
+      "contentLength": "125016745",
+      "contentRange": "bytes 75628544-200645288/200645289"
+    },
+    {
+      "event": "request",
+      "range": "bytes=186941440-"
+    },
+    {
+      "event": "response",
+      "status": 206,
+      "contentLength": "13703849",
+      "contentRange": "bytes 186941440-200645288/200645289"
+    }
+  ],
+  "metadata": {
+    "finite": true,
+    "duration": 36.3514,
+    "width": 2940,
+    "height": 1912
+  },
+  "initialPlayback": {
+    "advancedSeconds": 0.6035,
+    "decodedFrames": 14
+  },
+  "seeks": [
+    {
+      "requested": 1,
+      "actual": 1,
+      "readyState": 4,
+      "seekable": true
+    },
+    {
+      "requested": 18,
+      "actual": 18,
+      "readyState": 3,
+      "seekable": true
+    },
+    {
+      "requested": 35,
+      "actual": 35,
+      "readyState": 4,
+      "seekable": true
+    }
+  ],
+  "playback": {
+    "advancedSeconds": 1.3513999999999982,
+    "decodedFrames": 157
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "complete": true,
+  "raw": {
+    "finiteDuration": false,
+    "duration": null
+  },
+  "fixed": {
+    "finiteDuration": true,
+    "duration": 36.3514,
+    "width": 2940,
+    "height": 1912
+  },
+  "frames": [
+    {
+      "requestedTime": 1,
+      "actualTime": 1,
+      "seekable": true,
+      "pixel": [
+        142,
+        85,
+        100,
+        255
+      ]
+    },
+    {
+      "requestedTime": 18,
+      "actualTime": 18,
+      "seekable": true,
+      "pixel": [
+        92,
+        138,
+        99,
+        255
+      ]
+    },
+    {
+      "requestedTime": 35,
+      "actualTime": 35,
+      "seekable": true,
+      "pixel": [
+        123,
+        159,
+        123,
+        255
+      ]
+    }
+  ]
+}

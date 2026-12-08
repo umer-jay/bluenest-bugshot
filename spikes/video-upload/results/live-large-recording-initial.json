@@ -1,0 +1,21 @@
+{
+  "complete": false,
+  "syntheticScene": true,
+  "realTabCapture": true,
+  "padded": false,
+  "reencoded": false,
+  "browser": "Chrome/158.0.8127.108",
+  "checks": [],
+  "error": {
+    "name": "Error",
+    "message": "Timed out: worker-independent recording"
+  },
+  "diagnosis": {
+    "rawBytes": 4278033,
+    "peakQueuedBytes": 4278032,
+    "spoolLimitBytes": 2097152,
+    "error": "Spool backlog limit",
+    "sourceArchive": "extension/offscreen.before-large-spool.js",
+    "fix": "Large-only spool bound8 MiB; default small path2 MiB unchanged"
+  }
+}

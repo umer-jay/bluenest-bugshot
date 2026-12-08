@@ -1,0 +1,28 @@
+{
+  "complete": false,
+  "source": "Notion signed hosted asset for persisted native video block; URL deliberately not exported",
+  "notionEditorControlsAutomated": false,
+  "network": [
+    {
+      "event": "request",
+      "range": "bytes=0-"
+    },
+    {
+      "event": "response",
+      "status": 206,
+      "contentLength": "200645289",
+      "contentRange": "bytes 0-200645288/200645289"
+    }
+  ],
+  "metadata": {
+    "finite": true,
+    "duration": 36.3514,
+    "width": 2940,
+    "height": 1912
+  },
+  "seeks": [],
+  "error": {
+    "name": "Error",
+    "message": "Timed out: Hosted seek"
+  }
+}

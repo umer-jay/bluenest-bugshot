@@ -1,12 +1,18 @@
 # Video and multipart-upload local spike
 
-**Current:** [DURATION-RESULTS.md](DURATION-RESULTS.md) verifies browser duration/cue repair without
+Latest checkpoint: [real large recording/live multipart proof](LIVE-RESULTS.md) and
+[reproduction](LIVE-RUN.md).200.645-MB real extension clip reaches Notion through the local Worker,
+resumes after a known pre-forward503/process restart, matches the downloaded hash and plays/seeks
+from hosted storage. Core research feasibility verified; product acceptance remains separate.
+
+
+**Previous checkpoint:** [DURATION-RESULTS.md](DURATION-RESULTS.md) verifies browser duration/cue repair without
 ffmpeg and a small real Notion upload/native attachment/hosted playback. Final extension 16/16 and
-8 focused tests pass. Remaining: real 200-MB authenticated Worker→Notion multipart verification.
+8 focused tests pass. At that checkpoint, real200-MB multipart verification remained open; the latest result above now verifies it.
 The local-only and earlier permission statements below preserve prior phases.
 
 
-**Latest follow-up:** [EXTENSION-RESULTS.md](EXTENSION-RESULTS.md) verifies the explicitly approved
+**Earlier extension follow-up:** [EXTENSION-RESULTS.md](EXTENSION-RESULTS.md) verifies the explicitly approved
 research tabCapture/offscreen path with 14/14 lifecycle checks and local remux/playback. The report
 below preserves the earlier Web API/local-upload phase and its then-pending permission boundary.
 Overall video/upload gate remains open.

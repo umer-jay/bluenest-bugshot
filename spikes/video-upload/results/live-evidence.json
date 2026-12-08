@@ -1,0 +1,1485 @@
+{
+  "metadata": {
+    "recordedUTC": "2026-12-08T12:01:05.013477+00:00",
+    "baseCommit": "432571d",
+    "sourceSHA256": {
+      "client.js": "fd357d9262639fea2626baf9182829a165f6b8c54a0058d38470d7a985eea88e",
+      "run-upload.mjs": "443c3937422203d1b910c5a4ed44f1c8ec0c9f6af8a95336a352ec8985d3f03f",
+      "live.test.mjs": "71fd34b728686cdb771661d07538af0c3fa4695ad0ad38017c04147465ed18b0",
+      "run-live.mjs": "5346f33412c33799983b348f1cca93540a417abc09fe65f314acf1913bf5f728",
+      "run-live-fixture.mjs": "7f84f32cb8e21554f75a29b32173baa68c6904e8bdb6476c6da69abf1fdcb371",
+      "index.html": "180874da8536d1365f0b6641cfea0268b8cc4a771c034629e4bad5683e0c2e46",
+      "LIVE-RUN.md": "7ef53587f101f039875ad45adcfc7d3a65f81c0766114f902edfc3d14defc4b3",
+      "webm-duration.before-range-guard.mjs": "0460e1dc4ab5172d44a3f7261ae1c823e119cab12e685f9796e006e92d2f7bab",
+      "run-extension.mjs": "4eb5f7fddffdc510a02ea31fc72d3cd058487e870bf5880ed5329faebe0f8628",
+      "EXTENSION-RESULTS.md": "86bd70273278db2658bbbb9c64e881d480fe05abcf6299fe37ed1e704fc4ccf4",
+      "live-limits.mjs": "83e75b09ca8570905100c6af0fbb19833885fefb48b23775e611c8c9f4aef479",
+      "worker.test.mjs": "c909d7ab200ced6c7bdaa1cd228030c5a29406a16f8dc9145a0c32283c526274",
+      "DURATION-RESULTS.md": "5ef3096d6d6dda75e0184ecc97d512ab30ca244354229d8da95ffadc651311c8",
+      "run-extension.before-observer-session.mjs": "27debabf6de1b16eb7ef84cee598618344f85b3b17f36e985b194aef69b2b041",
+      "webm-duration.test.mjs": "e1044fccef6fd9d34151370e26afe409d9921cc9434fd26155840d7fe909108b",
+      "README.md": "ebd83364893fbd0e4d3d4f767b95a5eed0d19867ac9b9376c9d0749ebaf02859",
+      "scene.html": "c5ceaa081873517da599e53603eab49e85c80fdaf9c100e0e70c82f8df79dc76",
+      "webm-duration.mjs": "f346ea5ab8e28cb05af5ab83b7abd4a2ea6d7392f4693147b92274ddf573623a",
+      "build-extension.mjs": "6f0f4ba01953b707499c85e76318b1de38415417fe1e0d9e65e8f40b07e0e526",
+      "mock-notion.mjs": "8ce91474f3820991efe9b26a4b095d889d295e87b66eff77c4d3d4fafcb8398a",
+      "run-extension.before-target-refresh.mjs": "fab4c406d39a46f7da0db1d42c6e9abf6d1df5ce14773671ea4b5c62e2ea283f",
+      "run-large-recording.mjs": "00dfa770f5e7a30ea8fd1f9b02a803e1f62267b6045bb7beee9e774e51b5012d",
+      "prepare-live.mjs": "26d2e3ac4c2c6eb760736cc137a93c4b8313ff8f093006e2d1e3a6b5a09c5333",
+      "run-recording.mjs": "2e6a17775b3215e8a22f0f53d82015cce3459555bfa44e76fcb1df780a401bbe",
+      "server.mjs": "84c7897469b8dbd01eee31662a78703c7227375d6db69fafdc2acf14786e7475",
+      "PLAN.md": "83154bbefc1eedd759678dcc207908e61bad23f37fc76942210f8ee177c1a313",
+      "EXTENSION-PLAN.md": "de1fd6986621b2c7a59a124acac8585beb0ed1a699eb4d90bcd6d88830ee7e58",
+      "LIVE-RESULTS.md": "6c481886df7625fe047f68b3f482826e512de6e62507efaafbf5435c4171a546",
+      "run-notion-playback.mjs": "24dba347bdf2e0c21956d4be672ed95f6c6f94c5e586815c988b1b52618eade5",
+      "client.upload-tested.js": "6d8fcf63308f355ca8f219542de87e887bacaebed678840a1f69fed6112e7d37",
+      "run-playback.mjs": "bd72a37b6de07eb43689a53cd72adb56c0357be51b8984f54c0d9f6bbb88f681",
+      "extension/offscreen.before-duration.js": "4846c4883bfe0f3ad42ebb643546d3af4694093cdb7015e01ba3b252e619d613",
+      "extension/offscreen.before-stop-clock.js": "1b496881912f1b30cfe26d5a86142683abbee1295c6acba5916600a1398cd9e4",
+      "extension/offscreen.before-large-spool.js": "3c5ac46db0ed4f1cab70afd8594632e3bbffee9c8d2871619be5bbcd6af12940",
+      "extension/control.html": "3feb60fe43cda382f323c7f29cb3939c4286cbbfd488cdc3ba8b7d8e4906bc9c",
+      "extension/offscreen.html": "1b3df4dbc5533e9f3e33e7336017130e00cb47f6a384e773490a896896fbe747",
+      "extension/worker.js": "edc386b48f2e5046b6c0e7d81fcab12938ef611ed69f7041582cf54fe7bf412f",
+      "extension/worker.before-lifecycle.js": "6efb0921af4a83aa663506d14537c9c2ae5679ba979386ea0bc946cf8419876c",
+      "extension/offscreen.js": "3fc370823b6d88448523a307343205d0f0630966703a062b029fd6707d058ad0",
+      "worker/wrangler.jsonc": "2268d2ecfe563a212eee523d6fb97c5721c8b1672ef581de0ddd2ca4b414bde7",
+      "worker/live.mjs": "7ec51effc038f33615330be95e8dbdcc2d1a442be4fd5fafa9e5d1bbacb23b0b",
+      "worker/index.mjs": "12116190a6527b9b2d0f69cea24cfd8dbe1a096a08df14cdea295e3dbf9af4fe"
+    },
+    "builtSHA256": {
+      "control.html": "3feb60fe43cda382f323c7f29cb3939c4286cbbfd488cdc3ba8b7d8e4906bc9c",
+      "offscreen.html": "1b3df4dbc5533e9f3e33e7336017130e00cb47f6a384e773490a896896fbe747",
+      "worker.js": "edc386b48f2e5046b6c0e7d81fcab12938ef611ed69f7041582cf54fe7bf412f",
+      "webm-duration.mjs": "f346ea5ab8e28cb05af5ab83b7abd4a2ea6d7392f4693147b92274ddf573623a",
+      "manifest.json": "a14f59167fc67f19d4d4a0acf5cfc5beeaf42b116d2e4ddd4d93d654d384f919",
+      "offscreen.js": "3fc370823b6d88448523a307343205d0f0630966703a062b029fd6707d058ad0"
+    },
+    "artifactSHA256": {
+      "live-notion-integrity.json": "fc62e795e234b24ab697f1013b699073bbd780cfde7b5e26a48aa94ab3c40ec9",
+      "live-upload-paused.json": "c2bb427df1cae4e722228af0c95c11b26920888f3aaf5ec3503c6a9c458ec391",
+      "live-notion-preflight.json": "58def73584432866c803c1ecbf307b537621ba6cd9cdccfde2e7f38fad5165c6",
+      "live-notion-playback.json": "0cfb2ba4914e5e82b34253a7b6dbfb089a17ece06c72aab98ea3d3a9a4ee4cd1",
+      "live-native-block.json": "c9d44c1b705efcb7e0ecfb2c4ac099cb902a3e75a8b9499b61db414535c8fa41",
+      "live-notion-playback-auto-timeout.json": "7aa90a5f4b23748e6f99df663f6aff1b7cf3f566b5b37bf2f92823fb3131ed96",
+      "live-create-reconciliation.json": "82b3ff6db7f2649c90c3c5a604d0b97d368c408ed51daf355f9a806a2bbf2deb",
+      "live-access-check.json": "78ccc568f38735603b201339a8e3fee13070dbb5193b88add573bf0df2eed53f",
+      "live-large-recording-initial.json": "3960bb066ffd2f25dd3dca97217360b11f633a2a3fa35d0a6a93984748310299",
+      "live-upload-create-initial.json": "92000f01bcbdb32cf768be58d98c1d597f72f74b06a5db0049b32ad6f20b55df",
+      "live-notion-playback-seek-timeout.json": "e630b586f990363e6baf7a8a504f6640b5becaa49dc76f6a94f07d73f605ed57",
+      "live-upload-completed-resume.json": "2178985a22206feef2d3c1085eb42360a05a3fc9deb481c00fd19640b6412041",
+      "live-route-fixture.json": "c3ea3dbc20b5dfdc4d62dd2e673b14ef83283ab5931a13ccf55b627619e62bab",
+      "live-upload-create-type-error.json": "1ab76fc074d44847d4a0540ed14726c46745af600cab7aeb96933896d5b59f18",
+      "live-large-local-playback.json": "7867951d91abf1a9fda35bc8432cbc39831eed005343617cc1d33cad0e7e15d9",
+      "live-upload-injected503.json": "d5e9f055aed570bd161389cb1aa6498f3a945c0e0edbb1069ab06f042b984351",
+      "live-restart-checkpoint.json": "360c79eeb55c3be8cd89f11a1acdee1dbc6ac28deed8f279436882c6753555fd",
+      "live-notion-range.json": "9914ffb58bad1d9cca17debdcc8e5c016203429940b2cf86854a18b9c931829e",
+      "live-notion-download-initial.json": "ad835e8d924d024206ae91de09e75890fba14cfdcd4c7db26b153ba8e6c9d147",
+      "live-notion-playback-initial.json": "ce9c945ca07acb1776bf658a19406372aea7b9dbfd7137f8eb42a706240aa734",
+      "live-large-recording.json": "13a2ccef19a8d0e43efb69f8fadf555d6df69ac92c9ddf6dbbe15de764fb8975",
+      "live-upload-complete.json": "f6c27515f343857388c771a3227726816e2c460fa890c1cbeba03458f406e18e",
+      "live-runtime-smoke.json": "d184ccba5f8059a35f37edd0c7808d71eec7fc364db3a41d079d2dbe96830533",
+      "live-large-local-far-playback.json": "029861f1545614289e28ff1414db9653617cd01e093304b83aa35777f607ae7c"
+    },
+    "media": {
+      "raw.webm": {
+        "bytes": 200644940,
+        "sha256": "9fef3a7a0295c65dd069e714bd4e74cfc80935ae929f0ae46518680cea1af19b"
+      },
+      "fixed.webm": {
+        "bytes": 200645289,
+        "sha256": "b8d1c7e9b2841598643c1beb3ebdfc39c32cf04e87ea2fe3572b44c22b1d87e9"
+      },
+      "notion.webm": {
+        "bytes": 200645289,
+        "sha256": "b8d1c7e9b2841598643c1beb3ebdfc39c32cf04e87ea2fe3572b44c22b1d87e9"
+      }
+    },
+    "permissions": [
+      "activeTab",
+      "storage",
+      "tabCapture",
+      "offscreen"
+    ],
+    "newPermissions": false,
+    "productionChanged": false,
+    "deployed": false,
+    "pushed": false,
+    "unitTests": {
+      "liveRelay": 7,
+      "duration": 5,
+      "originalRelay": 3,
+      "passed": 15
+    },
+    "largeExtensionChecks": 8,
+    "runtimeSmokeChecks": 5,
+    "fixturePhases": 6,
+    "route": "Real extension IndexedDB repair -> diagnostic disk export -> Node64-KiB stream -> actual local Wrangler Worker -> real authenticated Notion multipart",
+    "uploadId": "430d8c3b-a715-812c-aa1d-00b260f09982",
+    "nativeVideoReference": "notion-file-block://430d8c3b-a715-8124-ac70-d93ced0fa98f/0699ea72-730e-47e7-9b5d-af0dd01381f4?space_id=d6caf3b2-2c7d-453e-a7b3-091050cda9ac&name=chirp-synthetic-multipart.webm",
+    "hostedPlaybackAndSeekVerified": true,
+    "notionEditorControlsAutomated": false,
+    "totalHeapMeasured": false,
+    "fault": "Explicit authenticated local503 before forwarding part5; no ambiguous upstream-acceptance guarantee",
+    "credentialSource": "Existing Chirp OAuth via browser-origin request; token/private job state only in mode0600 temporary files",
+    "secretsOrSignedURLsPersisted": false,
+    "remaining": [
+      "Product browser uploader and auth integration",
+      "Production heap budget, microphone/audio, trim/timeline",
+      "Full browser/update/concurrency lifecycle and ambiguous-send retry semantics",
+      "Separate capture acceptance remains Inconclusive"
+    ],
+    "retainedFailures": [
+      "Initial large packet exceeded default2-MiB spool guard; large-only limit8 MiB",
+      "Missing optional workerd; scalar entrypoint export; redirect:error compatibility mismatch",
+      "Initial hosted metadata/paused seek timeouts; final playback-initialized driver passed after wait/loading changes",
+      "Full download socket timeout; range resume/hash verified"
+    ]
+  },
+  "results": {
+    "live-notion-integrity.json": {
+      "downloaded": true,
+      "bytes": 200645289,
+      "sha256": "b8d1c7e9b2841598643c1beb3ebdfc39c32cf04e87ea2fe3572b44c22b1d87e9",
+      "matchesUploaded": true,
+      "resumedAtByte": 197787648,
+      "rangeResponseValidated": true
+    },
+    "live-upload-paused.json": {
+      "recordedUTC": "2026-12-08T11:48:44.589Z",
+      "live": true,
+      "inputBytes": 200645289,
+      "sha256": "b8d1c7e9b2841598643c1beb3ebdfc39c32cf04e87ea2fe3572b44c22b1d87e9",
+      "partBytes": 10485760,
+      "complete": false,
+      "playbackVerified": false,
+      "memoryMeasured": false,
+      "events": [
+        {
+          "part": 1,
+          "acknowledged": true
+        },
+        {
+          "part": 2,
+          "acknowledged": true
+        },
+        {
+          "part": 3,
+          "acknowledged": true
+        }
+      ],
+      "uploadId": "430d8c3b-a715-812c-aa1d-00b260f09982",
+      "resumedFrom": 1,
+      "initialStatus": {
+        "id": "430d8c3b-a715-812c-aa1d-00b260f09982",
+        "status": "pending",
+        "bytes": null,
+        "parts": {
+          "total": 20,
+          "sent": 0
+        }
+      },
+      "paused": true,
+      "acknowledgedParts": [
+        {
+          "part": 1,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 2,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 3,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        }
+      ]
+    },
+    "live-notion-preflight.json": [
+      {
+        "path": "/users/me",
+        "status": 200,
+        "limits": {
+          "max_file_upload_size_in_bytes": 5368709120
+        }
+      },
+      {
+        "path": "/pages/42fd8c3b-a715-8162-8867-c2ca6449e8a8",
+        "status": 404
+      },
+      {
+        "path": "/pages/42fd8c3b-a715-8122-952b-c0dc0fd56331",
+        "status": 200
+      }
+    ],
+    "live-notion-playback.json": {
+      "complete": true,
+      "source": "Notion signed hosted asset for persisted native video block; URL deliberately not exported",
+      "notionEditorControlsAutomated": false,
+      "network": [
+        {
+          "event": "request",
+          "range": "bytes=0-"
+        },
+        {
+          "event": "response",
+          "status": 206,
+          "contentLength": "200645289",
+          "contentRange": "bytes 0-200645288/200645289"
+        },
+        {
+          "event": "request",
+          "range": "bytes=1015808-"
+        },
+        {
+          "event": "request",
+          "range": "bytes=5046272-"
+        },
+        {
+          "event": "response",
+          "status": 206,
+          "contentLength": "195599017",
+          "contentRange": "bytes 5046272-200645288/200645289"
+        },
+        {
+          "event": "request",
+          "range": "bytes=200638464-"
+        },
+        {
+          "event": "response",
+          "status": 206,
+          "contentLength": "6825",
+          "contentRange": "bytes 200638464-200645288/200645289"
+        },
+        {
+          "event": "request",
+          "range": "bytes=0-"
+        },
+        {
+          "event": "response",
+          "status": 206,
+          "contentLength": "200645289",
+          "contentRange": "bytes 0-200645288/200645289"
+        },
+        {
+          "event": "request",
+          "range": "bytes=36438016-"
+        },
+        {
+          "event": "request",
+          "range": "bytes=75628544-"
+        },
+        {
+          "event": "response",
+          "status": 206,
+          "contentLength": "125016745",
+          "contentRange": "bytes 75628544-200645288/200645289"
+        },
+        {
+          "event": "request",
+          "range": "bytes=186941440-"
+        },
+        {
+          "event": "response",
+          "status": 206,
+          "contentLength": "13703849",
+          "contentRange": "bytes 186941440-200645288/200645289"
+        }
+      ],
+      "metadata": {
+        "finite": true,
+        "duration": 36.3514,
+        "width": 2940,
+        "height": 1912
+      },
+      "initialPlayback": {
+        "advancedSeconds": 0.6035,
+        "decodedFrames": 14
+      },
+      "seeks": [
+        {
+          "requested": 1,
+          "actual": 1,
+          "readyState": 4,
+          "seekable": true
+        },
+        {
+          "requested": 18,
+          "actual": 18,
+          "readyState": 3,
+          "seekable": true
+        },
+        {
+          "requested": 35,
+          "actual": 35,
+          "readyState": 4,
+          "seekable": true
+        }
+      ],
+      "playback": {
+        "advancedSeconds": 1.3513999999999982,
+        "decodedFrames": 157
+      }
+    },
+    "live-native-block.json": {
+      "pageId": "42fd8c3b-a715-8122-952b-c0dc0fd56331",
+      "blockId": "430d8c3b-a715-8124-ac70-d93ced0fa98f",
+      "nativeVideoCountOnOriginalCard": 1,
+      "independentlyFetchedAfterCompletedRerun": true,
+      "reference": "notion-file-block://430d8c3b-a715-8124-ac70-d93ced0fa98f/0699ea72-730e-47e7-9b5d-af0dd01381f4?space_id=d6caf3b2-2c7d-453e-a7b3-091050cda9ac&name=chirp-synthetic-multipart.webm",
+      "signedURLsPersisted": false
+    },
+    "live-notion-playback-auto-timeout.json": {
+      "complete": false,
+      "source": "Notion signed hosted asset for persisted native video block; URL deliberately not exported",
+      "notionEditorControlsAutomated": false,
+      "network": [
+        {
+          "event": "request",
+          "range": "bytes=0-"
+        },
+        {
+          "event": "response",
+          "status": 206,
+          "contentLength": "200645289",
+          "contentRange": "bytes 0-200645288/200645289"
+        }
+      ],
+      "metadata": {
+        "finite": true,
+        "duration": 36.3514,
+        "width": 2940,
+        "height": 1912
+      },
+      "seeks": [],
+      "error": {
+        "name": "Error",
+        "message": "Timed out: Hosted seek"
+      }
+    },
+    "live-create-reconciliation.json": {
+      "reason": "Inspect uncertain create before retry",
+      "allResultsExamined": 6,
+      "newMultipartUploadsFound": 0,
+      "identifiedCause": "Workerd requires compatibility flag for fetch redirect:error; use manual and reject redirects instead. Failure occurs before outbound request."
+    },
+    "live-access-check.json": {
+      "liveMultipartToolAvailable": false,
+      "connectedUploadLimitMiB": 20,
+      "localCredentialFileAvailable": false,
+      "relevantEnvironmentTokenAvailable": false,
+      "existingChirpOAuthBrowserStatus": 200,
+      "authenticationRecovered": true,
+      "secretEntryToolAvailable": false,
+      "credentialsLogged": false,
+      "productionChanged": false,
+      "terminalOAuthAttempt": "HTTP error; browser-origin OAuth request succeeded",
+      "defaultBrowserProbeTabsClosed": true,
+      "productionSettingsChanged": false
+    },
+    "live-large-recording-initial.json": {
+      "complete": false,
+      "syntheticScene": true,
+      "realTabCapture": true,
+      "padded": false,
+      "reencoded": false,
+      "browser": "Chrome/158.0.8127.108",
+      "checks": [],
+      "error": {
+        "name": "Error",
+        "message": "Timed out: worker-independent recording"
+      },
+      "diagnosis": {
+        "rawBytes": 4278033,
+        "peakQueuedBytes": 4278032,
+        "spoolLimitBytes": 2097152,
+        "error": "Spool backlog limit",
+        "sourceArchive": "extension/offscreen.before-large-spool.js",
+        "fix": "Large-only spool bound8 MiB; default small path2 MiB unchanged"
+      }
+    },
+    "live-upload-create-initial.json": {
+      "recordedUTC": "2026-12-08T11:47:33.846Z",
+      "live": true,
+      "inputBytes": 200645289,
+      "sha256": "b8d1c7e9b2841598643c1beb3ebdfc39c32cf04e87ea2fe3572b44c22b1d87e9",
+      "partBytes": 10485760,
+      "complete": false,
+      "playbackVerified": false,
+      "memoryMeasured": false,
+      "events": [],
+      "error": {
+        "kind": "Error",
+        "status": 502,
+        "code": "relay_error"
+      },
+      "acknowledgedParts": []
+    },
+    "live-notion-playback-seek-timeout.json": {
+      "complete": false,
+      "source": "Notion signed hosted asset for persisted native video block; URL deliberately not exported",
+      "notionEditorControlsAutomated": false,
+      "metadata": {
+        "finite": true,
+        "duration": 36.3514,
+        "width": 2940,
+        "height": 1912
+      },
+      "seeks": [],
+      "error": {
+        "name": "Error",
+        "message": "Timed out: Hosted seek"
+      }
+    },
+    "live-upload-completed-resume.json": {
+      "recordedUTC": "2026-12-08T11:50:40.345Z",
+      "live": true,
+      "inputBytes": 200645289,
+      "sha256": "b8d1c7e9b2841598643c1beb3ebdfc39c32cf04e87ea2fe3572b44c22b1d87e9",
+      "partBytes": 10485760,
+      "complete": true,
+      "playbackVerified": false,
+      "memoryMeasured": false,
+      "events": [],
+      "uploadId": "430d8c3b-a715-812c-aa1d-00b260f09982",
+      "resumedFrom": 21,
+      "initialStatus": {
+        "id": "430d8c3b-a715-812c-aa1d-00b260f09982",
+        "status": "uploaded",
+        "bytes": 200645289,
+        "parts": {
+          "total": 20,
+          "sent": 20
+        }
+      },
+      "blockId": "430d8c3b-a715-8124-ac70-d93ced0fa98f",
+      "pageId": "42fd8c3b-a715-8122-952b-c0dc0fd56331",
+      "acknowledgedParts": [
+        {
+          "part": 1,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 2,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 3,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 4,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 5,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 6,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 7,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 8,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 9,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 10,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 11,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 12,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 13,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 14,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 15,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 16,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 17,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 18,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 19,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 20,
+          "bytes": 1415849,
+          "peakChunkBytes": 4096
+        }
+      ]
+    },
+    "live-route-fixture.json": {
+      "live": false,
+      "realRecording": false,
+      "method": "Node runner -> local Node adapter of Worker -> in-process Notion protocol fake",
+      "bytes": 22020096,
+      "complete": true,
+      "phases": [
+        {
+          "name": "pause-after-first-part",
+          "passed": true
+        },
+        {
+          "name": "503-preserves-next-unacknowledged-part",
+          "passed": true
+        },
+        {
+          "name": "relay-and-controller-restart-resume",
+          "passed": true
+        },
+        {
+          "name": "completed-resume-does-not-reattach",
+          "passed": true
+        },
+        {
+          "name": "uncertain-attachment-refuses-replay",
+          "passed": true
+        },
+        {
+          "name": "uncertain-create-refuses-replay",
+          "passed": true
+        }
+      ],
+      "expectedSHA256": "31a207fae2988df4e16cd70de674074d92ea08252f9a95bf581b502444560687",
+      "receivedSHA256": "31a207fae2988df4e16cd70de674074d92ea08252f9a95bf581b502444560687",
+      "acknowledgedParts": [
+        {
+          "part": 1,
+          "bytes": 10485760,
+          "peakChunkBytes": 65527
+        },
+        {
+          "part": 2,
+          "bytes": 10485760,
+          "peakChunkBytes": 65527
+        },
+        {
+          "part": 3,
+          "bytes": 1048576,
+          "peakChunkBytes": 48371
+        }
+      ],
+      "nativeAttachmentCount": 1
+    },
+    "live-upload-create-type-error.json": {
+      "recordedUTC": "2026-12-08T11:48:15.669Z",
+      "live": true,
+      "inputBytes": 200645289,
+      "sha256": "b8d1c7e9b2841598643c1beb3ebdfc39c32cf04e87ea2fe3572b44c22b1d87e9",
+      "partBytes": 10485760,
+      "complete": false,
+      "playbackVerified": false,
+      "memoryMeasured": false,
+      "events": [],
+      "error": {
+        "kind": "Error",
+        "status": 502,
+        "code": "TypeError"
+      },
+      "acknowledgedParts": []
+    },
+    "live-large-local-playback.json": {
+      "complete": true,
+      "raw": {
+        "finiteDuration": false,
+        "duration": null
+      },
+      "fixed": {
+        "finiteDuration": true,
+        "duration": 36.3514,
+        "width": 2940,
+        "height": 1912
+      },
+      "frames": [
+        {
+          "requestedTime": 1,
+          "actualTime": 1,
+          "seekable": true,
+          "pixel": [
+            142,
+            85,
+            100,
+            255
+          ]
+        },
+        {
+          "requestedTime": 5,
+          "actualTime": 5,
+          "seekable": true,
+          "pixel": [
+            111,
+            118,
+            68,
+            255
+          ]
+        }
+      ]
+    },
+    "live-upload-injected503.json": {
+      "recordedUTC": "2026-12-08T11:49:20.661Z",
+      "live": true,
+      "inputBytes": 200645289,
+      "sha256": "b8d1c7e9b2841598643c1beb3ebdfc39c32cf04e87ea2fe3572b44c22b1d87e9",
+      "partBytes": 10485760,
+      "complete": false,
+      "playbackVerified": false,
+      "memoryMeasured": false,
+      "events": [
+        {
+          "part": 4,
+          "acknowledged": true
+        }
+      ],
+      "uploadId": "430d8c3b-a715-812c-aa1d-00b260f09982",
+      "resumedFrom": 4,
+      "initialStatus": {
+        "id": "430d8c3b-a715-812c-aa1d-00b260f09982",
+        "status": "pending",
+        "bytes": 31457280,
+        "parts": {
+          "total": 20,
+          "sent": 3
+        }
+      },
+      "error": {
+        "kind": "Error",
+        "status": 503,
+        "code": "injected_before_forward"
+      },
+      "acknowledgedParts": [
+        {
+          "part": 1,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 2,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 3,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 4,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        }
+      ]
+    },
+    "live-restart-checkpoint.json": {
+      "nextPart": 5,
+      "acknowledgedParts": 4,
+      "uploadId": "430d8c3b-a715-812c-aa1d-00b260f09982",
+      "samePrivateConfigPreserved": true
+    },
+    "live-notion-range.json": {
+      "status": 206,
+      "contentLength": "1024",
+      "contentRange": "bytes 0-1023/200645289",
+      "acceptRanges": "bytes",
+      "contentType": "video/webm",
+      "firstBytes": 1024,
+      "seconds": 9.452792000000045
+    },
+    "live-notion-download-initial.json": {
+      "complete": false,
+      "bytesSaved": 197787648,
+      "error": "Read timeout",
+      "socketTimeoutSeconds": 30,
+      "retry": "Resume validated byte range from saved size"
+    },
+    "live-notion-playback-initial.json": {
+      "complete": false,
+      "source": "Notion signed hosted asset for persisted native video block; URL deliberately not exported",
+      "notionEditorControlsAutomated": false,
+      "error": {
+        "name": "Error",
+        "message": "Error: Hosted metadata timeout\n    at <anonymous>:1:106"
+      }
+    },
+    "live-large-recording.json": {
+      "complete": true,
+      "syntheticScene": true,
+      "realTabCapture": true,
+      "padded": false,
+      "reencoded": false,
+      "browser": "Chrome/158.0.8127.108",
+      "checks": [
+        {
+          "name": "large_recording_grows_with_worker_stopped",
+          "passed": true
+        },
+        {
+          "name": "real_recording_at_least_200_decimal_MB_within_200_MiB",
+          "passed": true
+        },
+        {
+          "name": "tracks_ended_and_spool_drained",
+          "passed": true
+        },
+        {
+          "name": "browser_metadata_repair_complete",
+          "passed": true
+        },
+        {
+          "name": "large_summary_persisted",
+          "passed": true
+        },
+        {
+          "name": "replacement_worker_reads_stopped_offscreen_result",
+          "passed": true
+        },
+        {
+          "name": "large_export_sizes_match",
+          "passed": true
+        },
+        {
+          "name": "observed_worker_and_owner_errors_clean",
+          "passed": true
+        }
+      ],
+      "recording": {
+        "chunks": 370,
+        "chunkSizes": [
+          1,
+          1048576,
+          1048576,
+          1048576,
+          1048576,
+          953027,
+          1048576,
+          308336,
+          568939,
+          512143,
+          127169,
+          1048576,
+          911478,
+          452680,
+          292504,
+          378521,
+          196230,
+          1048576,
+          842558,
+          391747,
+          383893,
+          384399,
+          196403,
+          1048576,
+          840004,
+          383364,
+          384811,
+          384180,
+          981341,
+          484732,
+          441362,
+          1048576,
+          35664,
+          454363,
+          441446,
+          1048576,
+          7852,
+          444685,
+          433923,
+          1048576,
+          7960,
+          437670,
+          433156,
+          1036027,
+          438539,
+          427683,
+          1034866,
+          451825,
+          440780,
+          1035659,
+          477129,
+          747422,
+          1048576,
+          276483,
+          575103,
+          541358,
+          535384,
+          535230,
+          1048576,
+          274350,
+          427632,
+          1048576,
+          24346,
+          452345,
+          1048576,
+          1048576,
+          1048576,
+          60301,
+          1048576,
+          3553,
+          437702,
+          442063,
+          232182,
+          1048576,
+          36537,
+          432767,
+          471463,
+          1048576,
+          36021,
+          451076,
+          463812,
+          1048576,
+          46095,
+          461877,
+          464652,
+          1048576,
+          45734,
+          451533,
+          221005,
+          494198,
+          1048576,
+          345902,
+          574944,
+          536785,
+          1048576,
+          360681,
+          396247,
+          1048576,
+          267388,
+          445693,
+          460715,
+          306865,
+          1048576,
+          77502,
+          521666,
+          494182,
+          1048576,
+          78226,
+          460413,
+          470335,
+          1048576,
+          52631,
+          452190,
+          454568,
+          1048576,
+          51996,
+          445191,
+          468363,
+          1048576,
+          60439,
+          446070,
+          455679,
+          1048576,
+          38710,
+          445195,
+          447456,
+          1048576,
+          39535,
+          445051,
+          448099,
+          1048576,
+          37931,
+          445727,
+          455595,
+          1048576,
+          30549,
+          1048576,
+          1048576,
+          1048576,
+          217699,
+          428796,
+          1048576,
+          18635,
+          446094,
+          454692,
+          1048576,
+          39150,
+          445817,
+          455415,
+          1048576,
+          39453,
+          444452,
+          455123,
+          1048576,
+          38968,
+          453783,
+          455556,
+          1048576,
+          37414,
+          451653,
+          455139,
+          1048576,
+          38862,
+          451896,
+          447156,
+          1048576,
+          21917,
+          451967,
+          454826,
+          1048576,
+          38898,
+          453242,
+          455779,
+          1048576,
+          37760,
+          445359,
+          456413,
+          1048576,
+          38082,
+          438082,
+          455685,
+          1048576,
+          37780,
+          452158,
+          454849,
+          1048576,
+          38586,
+          452623,
+          455953,
+          1048576,
+          38235,
+          452582,
+          462507,
+          1048576,
+          45823,
+          452286,
+          455178,
+          1048576,
+          37442,
+          451723,
+          454855,
+          1048576,
+          38545,
+          453049,
+          455506,
+          1048576,
+          1048576,
+          1048576,
+          931489,
+          469386,
+          456112,
+          1048576,
+          40099,
+          454520,
+          448298,
+          1048576,
+          37773,
+          458997,
+          454294,
+          1048576,
+          45438,
+          460628,
+          469566,
+          1048576,
+          61873,
+          459081,
+          462119,
+          1048576,
+          39227,
+          452272,
+          454650,
+          1048576,
+          38581,
+          451378,
+          470149,
+          1048576,
+          60800,
+          452939,
+          462905,
+          1048576,
+          59560,
+          460375,
+          469601,
+          1048576,
+          60044,
+          460143,
+          469812,
+          1048576,
+          59233,
+          452665,
+          469206,
+          1048576,
+          52275,
+          452210,
+          454497,
+          1048576,
+          38769,
+          460008,
+          455065,
+          1048576,
+          38110,
+          452815,
+          454558,
+          1048576,
+          37715,
+          452034,
+          469842,
+          861297,
+          471753,
+          1048576,
+          186564,
+          1048576,
+          379778,
+          588233,
+          569616,
+          1048576,
+          1048576,
+          1048576,
+          398017,
+          664210,
+          1048576,
+          107191,
+          429172,
+          461883,
+          1048576,
+          47149,
+          453015,
+          461831,
+          1048576,
+          37782,
+          445912,
+          455777,
+          1048576,
+          44596,
+          451696,
+          470086,
+          1048576,
+          58875,
+          459709,
+          454831,
+          1048576,
+          38685,
+          452927,
+          469415,
+          1048576,
+          59405,
+          461385,
+          462825,
+          1048576,
+          52007,
+          458921,
+          454620,
+          1048576,
+          37248,
+          452833,
+          455641,
+          1048576,
+          37682,
+          452312,
+          454682,
+          1048576,
+          36688,
+          453285,
+          470086,
+          1048576,
+          60006,
+          459548,
+          469541,
+          1048576,
+          59247,
+          460190,
+          470021,
+          1048576,
+          60529,
+          459809,
+          469411,
+          1048576,
+          59778,
+          459554,
+          462282,
+          1048576,
+          44197,
+          452624,
+          453985,
+          1048576,
+          1048576,
+          1048576,
+          1048576,
+          110658,
+          453914,
+          456996,
+          1048576,
+          43135,
+          452293,
+          455160,
+          1048576,
+          58950,
+          451347,
+          454781,
+          1048576,
+          37728,
+          451218,
+          454479,
+          1048576,
+          37924,
+          445102,
+          454494,
+          1048576,
+          38611,
+          225862
+        ],
+        "bytes": 200644940,
+        "queuedBytes": 0,
+        "peakQueuedBytes": 5147331,
+        "status": "stopped",
+        "started": 1796730389219,
+        "durationMs": 36351.40000000037,
+        "repair": {
+          "sourceBytes": 200644940,
+          "outputBytes": 200645289,
+          "durationMs": 36351.40000000037,
+          "timestampScale": 1000000,
+          "lastTimestampMs": 35641,
+          "codec": "V_VP9",
+          "cues": 6,
+          "clusters": 6,
+          "readBytes": 235706700,
+          "peakReadBytes": 65536,
+          "peakWriteBytes": 65536,
+          "metadataLimit": 1048576,
+          "encodedPayloadsCopied": true,
+          "chunks": 3067,
+          "complete": true
+        },
+        "recorderState": "inactive",
+        "tracks": [
+          "ended"
+        ]
+      },
+      "raw": {
+        "bytes": 200644940,
+        "sha256": "9fef3a7a0295c65dd069e714bd4e74cfc80935ae929f0ae46518680cea1af19b"
+      },
+      "fixed": {
+        "bytes": 200645289,
+        "sha256": "b8d1c7e9b2841598643c1beb3ebdfc39c32cf04e87ea2fe3572b44c22b1d87e9"
+      },
+      "errors": []
+    },
+    "live-upload-complete.json": {
+      "recordedUTC": "2026-12-08T11:49:53.702Z",
+      "live": true,
+      "inputBytes": 200645289,
+      "sha256": "b8d1c7e9b2841598643c1beb3ebdfc39c32cf04e87ea2fe3572b44c22b1d87e9",
+      "partBytes": 10485760,
+      "complete": true,
+      "playbackVerified": false,
+      "memoryMeasured": false,
+      "events": [
+        {
+          "part": 5,
+          "acknowledged": true
+        },
+        {
+          "part": 6,
+          "acknowledged": true
+        },
+        {
+          "part": 7,
+          "acknowledged": true
+        },
+        {
+          "part": 8,
+          "acknowledged": true
+        },
+        {
+          "part": 9,
+          "acknowledged": true
+        },
+        {
+          "part": 10,
+          "acknowledged": true
+        },
+        {
+          "part": 11,
+          "acknowledged": true
+        },
+        {
+          "part": 12,
+          "acknowledged": true
+        },
+        {
+          "part": 13,
+          "acknowledged": true
+        },
+        {
+          "part": 14,
+          "acknowledged": true
+        },
+        {
+          "part": 15,
+          "acknowledged": true
+        },
+        {
+          "part": 16,
+          "acknowledged": true
+        },
+        {
+          "part": 17,
+          "acknowledged": true
+        },
+        {
+          "part": 18,
+          "acknowledged": true
+        },
+        {
+          "part": 19,
+          "acknowledged": true
+        },
+        {
+          "part": 20,
+          "acknowledged": true
+        }
+      ],
+      "uploadId": "430d8c3b-a715-812c-aa1d-00b260f09982",
+      "resumedFrom": 5,
+      "initialStatus": {
+        "id": "430d8c3b-a715-812c-aa1d-00b260f09982",
+        "status": "pending",
+        "bytes": 41943040,
+        "parts": {
+          "total": 20,
+          "sent": 4
+        }
+      },
+      "blockId": "430d8c3b-a715-8124-ac70-d93ced0fa98f",
+      "pageId": "42fd8c3b-a715-8122-952b-c0dc0fd56331",
+      "acknowledgedParts": [
+        {
+          "part": 1,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 2,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 3,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 4,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 5,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 6,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 7,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 8,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 9,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 10,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 11,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 12,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 13,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 14,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 15,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 16,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 17,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 18,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 19,
+          "bytes": 10485760,
+          "peakChunkBytes": 4096
+        },
+        {
+          "part": 20,
+          "bytes": 1415849,
+          "peakChunkBytes": 4096
+        }
+      ]
+    },
+    "live-runtime-smoke.json": {
+      "complete": true,
+      "runtime": "Wrangler4.171.1/workerd1.20261203.1",
+      "liveNotionRequests": 0,
+      "syntheticCredentialsOnly": true,
+      "checks": [
+        {
+          "name": "no-local-auth",
+          "status": 403,
+          "passed": true
+        },
+        {
+          "name": "browser-origin-denied",
+          "status": 403,
+          "passed": true
+        },
+        {
+          "name": "invalid-size-before-network",
+          "status": 400,
+          "passed": true
+        },
+        {
+          "name": "signed-job-wrong-exact-part-size",
+          "status": 400,
+          "passed": true
+        },
+        {
+          "name": "modified-capability-denied",
+          "status": 403,
+          "passed": true
+        }
+      ],
+      "initialFailures": [
+        "Cached npx runtime lacked optional workerd binary; installed isolated temporary runtime.",
+        "Workerd rejects scalar named exports in entrypoint; moved shared size constant to separate module."
+      ],
+      "limits": "Compilation/authentication/validation smoke only; no actual Notion forwarding or live streaming acceptance."
+    },
+    "live-large-local-far-playback.json": {
+      "complete": true,
+      "raw": {
+        "finiteDuration": false,
+        "duration": null
+      },
+      "fixed": {
+        "finiteDuration": true,
+        "duration": 36.3514,
+        "width": 2940,
+        "height": 1912
+      },
+      "frames": [
+        {
+          "requestedTime": 1,
+          "actualTime": 1,
+          "seekable": true,
+          "pixel": [
+            142,
+            85,
+            100,
+            255
+          ]
+        },
+        {
+          "requestedTime": 18,
+          "actualTime": 18,
+          "seekable": true,
+          "pixel": [
+            92,
+            138,
+            99,
+            255
+          ]
+        },
+        {
+          "requestedTime": 35,
+          "actualTime": 35,
+          "seekable": true,
+          "pixel": [
+            123,
+            159,
+            123,
+            255
+          ]
+        }
+      ]
+    }
+  }
+}

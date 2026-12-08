@@ -1,0 +1,14 @@
+{
+  "liveMultipartToolAvailable": false,
+  "connectedUploadLimitMiB": 20,
+  "localCredentialFileAvailable": false,
+  "relevantEnvironmentTokenAvailable": false,
+  "existingChirpOAuthBrowserStatus": 200,
+  "authenticationRecovered": true,
+  "secretEntryToolAvailable": false,
+  "credentialsLogged": false,
+  "productionChanged": false,
+  "terminalOAuthAttempt": "HTTP error; browser-origin OAuth request succeeded",
+  "defaultBrowserProbeTabsClosed": true,
+  "productionSettingsChanged": false
+}

@@ -1,0 +1,53 @@
+{
+  "recordedUTC": "2026-12-08T11:48:44.589Z",
+  "live": true,
+  "inputBytes": 200645289,
+  "sha256": "b8d1c7e9b2841598643c1beb3ebdfc39c32cf04e87ea2fe3572b44c22b1d87e9",
+  "partBytes": 10485760,
+  "complete": false,
+  "playbackVerified": false,
+  "memoryMeasured": false,
+  "events": [
+    {
+      "part": 1,
+      "acknowledged": true
+    },
+    {
+      "part": 2,
+      "acknowledged": true
+    },
+    {
+      "part": 3,
+      "acknowledged": true
+    }
+  ],
+  "uploadId": "430d8c3b-a715-812c-aa1d-00b260f09982",
+  "resumedFrom": 1,
+  "initialStatus": {
+    "id": "430d8c3b-a715-812c-aa1d-00b260f09982",
+    "status": "pending",
+    "bytes": null,
+    "parts": {
+      "total": 20,
+      "sent": 0
+    }
+  },
+  "paused": true,
+  "acknowledgedParts": [
+    {
+      "part": 1,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 2,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    },
+    {
+      "part": 3,
+      "bytes": 10485760,
+      "peakChunkBytes": 4096
+    }
+  ]
+}

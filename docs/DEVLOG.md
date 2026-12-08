@@ -3,6 +3,26 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-08: real large-recording multipart proof verified
+
+- Reused existing Chirp OAuth through browser-origin request; terminal request failed. Confirmed
+  workspace file limit and used the existing authorized OAuth test card, not an inaccessible
+  connector-created page. No settings/consent/refresh/deploy change or new database/page.
+- Added a separate fixed-endpoint local live relay, private job capabilities, bounded file-stream
+  runner and explicit pre-forward503 injection.15 tests,6 synthetic runner phases and5 actual
+  local workerd smoke checks pass. Production files and original fake-only relay unchanged.
+- Actual200,645,289-byte/36.3514s VP9 extension recording passes8 checks; browser repair,20 real
+  Notion parts, pause,503 recovery, Worker/controller restart/resume at part5 and one attachment pass.
+  Full download matches source SHA256. Hosted playback and seeks1/18/35s pass after driver/loading
+  changes; earlier metadata/seek timeouts and resumed download retained as limits/evidence.
+- First large packet exceeded2-MiB guard; large-only mode now8 MiB (peak5,147,331 bytes), default
+  unchanged. Workerd required moving scalar export and using manual redirects. Initial create
+  failures occurred before dispatch; reconciled before retry. No orphan/duplicate upload found.
+- Core feasibility checkpoint complete. Product browser-uploader/auth, heap, audio/trim and broader
+  lifecycle remain implementation checks; capture acceptance independently Inconclusive.
+  [Result/runbook](../spikes/video-upload/LIVE-RESULTS.md). Owned processes/profile/media/private
+  auth/client/job/config/runtime cleaned; actual credential scan passed. User requested commit; no push.
+
 ## 2026-12-08: browser-only duration repair and live Notion clip verified
 
 - Existing checkpoint 37ee839 was clean. Added bounded WebM metadata remux and IndexedDB repaired

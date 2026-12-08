@@ -1,0 +1,38 @@
+{
+  "complete": true,
+  "runtime": "Wrangler4.171.1/workerd1.20261203.1",
+  "liveNotionRequests": 0,
+  "syntheticCredentialsOnly": true,
+  "checks": [
+    {
+      "name": "no-local-auth",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "browser-origin-denied",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "invalid-size-before-network",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "name": "signed-job-wrong-exact-part-size",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "name": "modified-capability-denied",
+      "status": 403,
+      "passed": true
+    }
+  ],
+  "initialFailures": [
+    "Cached npx runtime lacked optional workerd binary; installed isolated temporary runtime.",
+    "Workerd rejects scalar named exports in entrypoint; moved shared size constant to separate module."
+  ],
+  "limits": "Compilation/authentication/validation smoke only; no actual Notion forwarding or live streaming acceptance."
+}

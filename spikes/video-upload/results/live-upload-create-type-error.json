@@ -1,0 +1,17 @@
+{
+  "recordedUTC": "2026-12-08T11:48:15.669Z",
+  "live": true,
+  "inputBytes": 200645289,
+  "sha256": "b8d1c7e9b2841598643c1beb3ebdfc39c32cf04e87ea2fe3572b44c22b1d87e9",
+  "partBytes": 10485760,
+  "complete": false,
+  "playbackVerified": false,
+  "memoryMeasured": false,
+  "events": [],
+  "error": {
+    "kind": "Error",
+    "status": 502,
+    "code": "TypeError"
+  },
+  "acknowledgedParts": []
+}
