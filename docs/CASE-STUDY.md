@@ -302,3 +302,17 @@ control, not a Figma parity result. No new frontend screenshot exists for this t
 
 Next retrieve the current Figma node/fonts/assets through MCP, pin its export and implement the
 first shell/composer against real pixel differences. See [comparison instructions](design/PIXEL-PARITY.md).
+
+
+### 2026-12-09 — Actual Figma MCP access verified
+
+The runtime now exposes Figma tools. A file session, layer metadata, detailed design context and
+native-size screenshot request all succeed for the actual screenshot-editor node. This resolves the
+access blocker. The frame is1440×1024; the1153×679 editor combines869px media and284px composer,
+using Inter Tight. The older previews were scaled down and are retained as history.
+
+![Actual Figma source export at1440×1024, retrieved through MCP on2026-12-09. Design reference only; frontend implementation remains pending.](design/figma-editor-mcp-2026-12-09.png)
+
+Next implement the shell/composer from actual assets/styles and compare full-frame pixels. The
+source still shows Owner/For, empty Priority and Copy for agent; frozen product identity/defaults/
+phasing remain explicit conflicts to resolve before acceptance. No frontend completion or1:1 pass.

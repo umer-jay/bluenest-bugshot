@@ -3,6 +3,16 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Figma MCP project access verified
+
+- Runtime now exposes official Figma tools. Created session, read2:17532 metadata, detailed context
+  with screenshot, and requested native1440×1024 screenshot. Source editor1153×679; Inter Tight.
+- Recovered previews were scaled1280×910, not source dimensions. Archived actual layer tree/export
+  separately; no original Figma edit. Owner/For/default priority/Copy for agent conflicts with frozen
+  product scope remain explicit. No UI or pixel-match acceptance is claimed.
+- Next adapt shell/composer from real source assets/styles, then strict pixel diff. Access-only
+  docs/assets step; extension runtime unchanged, no new permissions/deployment/push.
+
 ## 2026-12-09: Strict PNG comparison tool prepared; runtime MCP unavailable
 
 - CLI verifies enabled/OAuth Figma; native resource lookup rejects unknown server and current tools

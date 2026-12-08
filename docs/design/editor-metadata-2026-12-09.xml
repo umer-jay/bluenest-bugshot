@@ -1,0 +1,138 @@
+<frame id="2:17532" name="Desktop - 2" x="1371" y="2473" width="1440" height="1024">
+  <rounded-rectangle id="2:17533" name="Rectangle 1" x="0" y="0" width="1440" height="1024" />
+  <frame id="2:17534" name="Frame 9" x="135" y="174" width="1153" height="679">
+    <frame id="2:17535" name="Frame 2" x="0" y="0" width="869" height="679">
+      <frame id="2:17536" name="Button" x="16" y="16" width="48" height="48">
+        <frame id="2:17537" name="Badge" x="83" y="6" width="26" height="20" hidden="true">
+          <instance id="2:17538" name="Badge" x="0" y="0" width="26" height="20" />
+        </frame>
+        <instance id="2:17539" name="tail-icon" x="111" y="8" width="16" height="16" hidden="true" />
+        <frame id="2:17540" name="X" x="12" y="12" width="24" height="24" />
+      </frame>
+      <frame id="2:17542" name="Button" x="245" y="611" width="376" height="44">
+        <frame id="2:17543" name="Badge" x="83" y="6" width="26" height="20" hidden="true">
+          <instance id="2:17544" name="Badge" x="0" y="0" width="26" height="20" />
+        </frame>
+        <instance id="2:17545" name="tail-icon" x="111" y="8" width="16" height="16" hidden="true" />
+        <ellipse id="2:17546" name="Ellipse 1" x="10" y="12" width="20" height="20" />
+        <frame id="2:17547" name="Frame 3" x="38" y="8" width="252" height="28">
+          <frame id="2:17548" name="Cursor" x="0" y="0" width="28" height="28">
+            <vector id="2:17549" name="Vector" x="6.500437259674072" y="6.500339984893799" width="14.999125480651855" height="14.999320030212402" />
+          </frame>
+          <frame id="2:17550" name="Pencil" x="32" y="0" width="28" height="28">
+            <vector id="2:17551" name="Vector" x="6" y="6.187201023101807" width="15.62481689453125" height="15.625597953796387" />
+          </frame>
+          <frame id="2:17552" name="Square" x="64" y="0" width="28" height="28">
+            <vector id="2:17553" name="Vector" x="6.5" y="6.5" width="15" height="15" />
+          </frame>
+          <frame id="2:17554" name="Circle" x="96" y="0" width="28" height="28">
+            <vector id="2:17555" name="Vector" x="5.874998092651367" y="5.874998092651367" width="16.250003814697266" height="16.250003814697266" />
+          </frame>
+          <frame id="2:17556" name="ArrowUpRight" x="128" y="0" width="28" height="28">
+            <vector id="2:17557" name="Vector" x="8.374826431274414" y="8.374826431274414" width="11.250348091125488" height="11.250348091125488" />
+          </frame>
+          <frame id="2:17558" name="ArrowUpRight" x="160" y="0" width="28" height="28">
+            <vector id="2:17559" name="Line 1 (Stroke)" x="7.96956729888916" y="18.969772338867188" width="12.060866043786518" height="12.060866043786518" />
+          </frame>
+          <frame id="2:17560" name="TextT" x="192" y="0" width="28" height="28">
+            <vector id="2:17561" name="Vector" x="7.75" y="7.75" width="12.5" height="12.5" />
+          </frame>
+          <frame id="2:17562" name="EyeSlash" x="224" y="0" width="28" height="28">
+            <vector id="2:17563" name="Vector" x="4.625007629394531" y="6.494454383850098" width="18.749984741210938" height="15.011091232299805" />
+          </frame>
+        </frame>
+        <line id="2:17564" name="Line 2" x="298" y="36" width="0" height="28" />
+        <frame id="2:17565" name="Frame 4" x="306" y="8" width="60" height="28">
+          <frame id="2:17566" name="ArrowUUpLeft" x="0" y="0" width="28" height="28">
+            <vector id="2:17567" name="Vector" x="5.874753952026367" y="7.124825954437256" width="16.250492095947266" height="13.750348091125488" />
+          </frame>
+          <frame id="2:17568" name="ArrowUUpRight" x="32" y="0" width="28" height="28">
+            <vector id="2:17569" name="Vector" x="5.874753952026367" y="7.124825954437256" width="16.250492095947266" height="13.750348091125488" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="2:17570" name="Frame 2" x="16" y="116" width="810" height="468">
+        <rounded-rectangle id="2:17571" name="CleanShot 2026-11-07 at 22.30.51@2x 1" x="179" y="-21" width="388" height="468" />
+      </frame>
+    </frame>
+    <frame id="2:17572" name="Frame 3" x="869" y="0" width="284" height="679">
+      <frame id="2:17630" name="Frame 20" x="0" y="0" width="284" height="109">
+        <frame id="2:17573" name="Frame 10" x="0" y="0" width="284" height="37">
+          <frame id="2:17574" name="Frame 6" x="0" y="0" width="284" height="37">
+            <text id="2:17575" name="Files to Bugs in BlueNest" x="16" y="8.5" width="125" height="20" />
+            <text id="2:17576" name="Label" x="227" y="6.5" width="41" height="24" />
+          </frame>
+          <line id="2:17577" name="Line 2" x="13.5" y="37" width="257" height="0" />
+        </frame>
+        <frame id="2:17625" name="Frame 19" x="0" y="61" width="284" height="48">
+          <text id="2:17626" name="Title" x="16" y="0" width="252" height="20" />
+          <text id="2:17627" name="Write a description or paste files" x="16" y="28" width="252" height="20" />
+          <line id="2:17628" name="Line 3" x="16" y="29" width="0" height="18" />
+        </frame>
+      </frame>
+      <frame id="2:17631" name="Frame 21" x="0" y="466" width="284" height="197">
+        <frame id="2:17578" name="Frame 17" x="13.5" y="0" width="257" height="145">
+          <line id="2:17579" name="Line 2" x="0" y="0" width="257" height="0" />
+          <frame id="2:17580" name="Frame 14" x="8" y="13" width="241" height="132">
+            <frame id="2:17581" name="Frame 12" x="0" y="0" width="241" height="20">
+              <frame id="2:17582" name="Frame 11" x="0" y="0" width="119" height="20">
+                <text id="2:17583" name="Project*" x="0" y="0" width="59" height="20" />
+                <text id="2:17584" name="Poubel" x="83" y="0" width="36" height="20" />
+              </frame>
+              <frame id="2:17585" name="CaretUpDown" x="229" y="4" width="12" height="12" />
+            </frame>
+            <frame id="2:17587" name="Frame 13" x="0" y="28" width="241" height="20">
+              <frame id="2:17588" name="Frame 11" x="0" y="0" width="120" height="20">
+                <text id="2:17589" name="Priority" x="0" y="0" width="59" height="20" />
+                <text id="2:17590" name="Priority" x="83" y="0" width="37" height="20" />
+              </frame>
+              <frame id="2:17591" name="CaretUpDown" x="229" y="4" width="12" height="12" />
+            </frame>
+            <frame id="2:17593" name="Frame 14" x="0" y="56" width="241" height="20">
+              <frame id="2:17594" name="Frame 11" x="0" y="0" width="150" height="20">
+                <text id="2:17595" name="Deadline" x="0" y="0" width="59" height="20" />
+                <text id="2:17596" name="dd/mm/yyyy" x="83" y="0" width="67" height="20" />
+              </frame>
+              <frame id="2:17597" name="CalendarDots" x="229" y="4" width="12" height="12" />
+            </frame>
+            <frame id="2:17599" name="Frame 15" x="0" y="84" width="241" height="20">
+              <frame id="2:17600" name="Frame 11" x="0" y="0" width="106" height="20">
+                <text id="2:17601" name="Owner" x="0" y="0" width="59" height="20" />
+                <text id="2:17602" name="Axel" x="83" y="0" width="23" height="20" />
+              </frame>
+              <frame id="2:17603" name="CaretUpDown" x="229" y="4" width="12" height="12" />
+            </frame>
+            <frame id="2:17605" name="Frame 16" x="0" y="112" width="241" height="20">
+              <frame id="2:17606" name="Frame 11" x="0" y="0" width="141" height="20">
+                <text id="2:17607" name="For" x="0" y="0" width="59" height="20" />
+                <text id="2:17608" name="Select user" x="83" y="0" width="58" height="20" />
+              </frame>
+              <frame id="2:17609" name="CaretUpDown" x="229" y="4" width="12" height="12" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="2:17611" name="Frame 18" x="16" y="161" width="252" height="36">
+          <frame id="2:17621" name="Button" x="0" y="0" width="101" height="36">
+            <instance id="2:17622" name="lead-icon" x="12" y="10" width="20" height="20" hidden="true" />
+            <text id="2:17623" name="Label" x="12" y="8" width="77" height="20" />
+            <instance id="2:17624" name="tail-icon" x="123" y="10" width="20" height="20" hidden="true" />
+          </frame>
+          <frame id="2:17612" name="Button" x="105" y="0" width="147" height="36">
+            <instance id="2:17613" name="lead-icon" x="12" y="10" width="20" height="20" hidden="true" />
+            <text id="2:17614" name="Label" x="12" y="8" width="61" height="20" />
+            <frame id="2:17615" name="Badge" x="102" y="8" width="33" height="20">
+              <instance id="2:17616" name="lead-icon" x="3" y="3" width="14" height="14" hidden="true" />
+              <frame id="2:17617" name="Label" x="2" y="2" width="29" height="16">
+                <text id="2:17618" name="Label" x="3" y="0" width="23" height="16" />
+              </frame>
+              <instance id="2:17619" name="tail-icon" x="60" y="3" width="14" height="14" hidden="true" />
+            </frame>
+            <instance id="2:17620" name="tail-icon" x="123" y="10" width="20" height="20" hidden="true" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="2:17640" name="Frame 22" x="14" y="402" width="48" height="48" />
+      <frame id="2:17659" name="Frame 23" x="75" y="402" width="48" height="48" />
+    </frame>
+  </frame>
+</frame>

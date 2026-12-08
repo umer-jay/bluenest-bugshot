@@ -3,6 +3,22 @@
 Umer requires1:1 Figma matching with pixel diffs. This replaces the earlier provisional visual-only
 review criterion. No frontend component has been implemented or claimed pixel-matched yet.
 
+## Current access — verified 2026-12-09
+
+Figma MCP is now callable in this runtime. Created a file session and successfully retrieved
+metadata, detailed design context (with screenshot) and a native-size screenshot for node2:17532.
+The access blocker below is historical and resolved. No UI implementation or parity pass yet.
+
+The actual frame is1440×1024, not the1280×910 historical preview. Shared editor frame2:17534 is
+1153×679 at135,174; media869×679 and composer284×679. Typeface is Inter Tight Regular/Medium.
+The source still has Owner/For, empty Priority and Copy for agent: D20/Medium default/Phase2
+conflicts remain explicit. Do not claim a literal whole-frame match while silently changing these.
+Metadata archive: [editor-metadata-2026-12-09.xml](editor-metadata-2026-12-09.xml).
+Fresh export: [figma-editor-mcp-2026-12-09.png](figma-editor-mcp-2026-12-09.png).
+Verified1440×1024/8-bit PNG; SHA256
+`2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a`.
+File-version identifier was not returned; this pins the downloaded export/date/node, not a version ID.
+
 ## MCP setup follow-up — 2026-12-09
 
 At Umer’s explicit request, registered the official remote Figma MCP server with

@@ -69,7 +69,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Phase1 editor shell and composer | Codex | docs/notion-project-context | 2026-12-09 | Official MCP enabled/OAuth verified; runtime rejects unknown Figma server, no reload tool. Strict comparator scripts/pixel-diff.ts and five controls prepared; root package/docs included. No UI code or parity pass. Next host connection reload, actual design context/assets/export, then shell/composer; docs/design/PIXEL-PARITY.md |
+| Phase1 editor shell and composer | Codex | docs/notion-project-context | 2026-12-09 | Figma MCP file access now verified: create_session, metadata, design context and screenshot work for2:17532. Source1440×1024, editor1153×679, Inter Tight. Archiving actual metadata/export in docs/design; strict comparator ready. No UI implementation/parity pass yet. Next adapt shell/composer and compare, with explicit SPEC/D20 field conflicts. |
 
 ## Next steps
 
