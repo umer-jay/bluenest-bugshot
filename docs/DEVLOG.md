@@ -3,6 +3,18 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Company staging deployed with approved secrets
+
+- Published the isolated staging Worker in Axel’s account, then installed the2 secrets and enabled
+  only the reviewed company workers.dev route/proof flag. Version726bb56e-4696-4566-9505-37537c3ced8e.
+  No R2, paid-plan activation, production Worker edit or push. HTTP/1.1 health and auth/start return200.
+- Initial OAuth workers:write scope lacked deployment access; reauthenticated company-only with the
+  specific workers_scripts:write scope. Initial failed deployment did not publish a Worker.
+- Native live driver has no seeded session or upstream mocks. Browser QUIC/reset transport failures
+  occurred; retrying HTTP/1.1-compatible browser transport. Real Notion consent/card and free-plan
+  CPU acceptance remain open. Last native/local check82 passed; activation committedc09c9bb.
+- Commit this completed deployment step; live proof remains in progress and gets its own record.
+
 ## 2026-12-09: Approved company host activated and reverified
 
 - Preparation committed50c5487. Applied the exact approved company host replacement in the isolated

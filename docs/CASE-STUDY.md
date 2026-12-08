@@ -191,3 +191,16 @@ host and reran all82 checks/types/builds; the first run exposed a stale manifest
 corrected before the passing rerun (native checks3.9s, no observed console/page errors). Cloudflare
 authentication was restricted to Axel’s account with no billing scope. Next: authorized deployment
 and actual send verification. No new screenshot for this configuration-only step.
+
+### 2026-12-09 — Company staging deployed
+
+Published the approved isolated Worker and its two secrets at
+https://chirp-v2-staging.axel-ece.workers.dev, with the narrow proof gate enabled. There is no R2
+binding or paid-plan activation. Health and sign-in-start endpoints return200 over HTTP/1.1.
+Initial deployment scope was insufficient; the specific company-only Worker script scope resolved it.
+
+The real native-extension test has started without a seeded session or mocked upstream. Browser
+transport errors occurred despite successful HTTP/1.1 endpoint checks; diagnosing transport before
+claiming live sign-in/card success. Last local check remains82. No new screenshot: browser transport
+has not reached a useful proof state yet. Deployment is a separate committed checkpoint; live test
+and free-plan CPU acceptance remain open.
