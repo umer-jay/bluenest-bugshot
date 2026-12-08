@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-08 by Codex (measurement redesign implemented; pilot acceptance inconclusive)_
+_Last updated: 2026-12-08 by Codex (capture work committed; video local feasibility verified, permission step pending)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -28,7 +28,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
   one setup timeout and variable rejection baseline. Allbirds 3/8 completed; five occlusion failures.
   Items unchanged, note/attribute drift also occurs natively. No valid full store pairing; target
   scope unresolved. No capture integration pass. [Result](../spikes/capture/REDESIGN-RESULTS.md).
-  Video/upload is next independent research. Work local/uncommitted; d02a9c3 remains pushed.
+  Capture/measurement checkpoint committed locally as 6106856; d02a9c3 remains last pushed.
+
+- **Video/upload local phase:** owned Web API recording survives source navigation; duration/seeking
+  verified after local ffmpeg remux. 200-MiB fixture uploads through actual local Wrangler Worker
+  in 10-MiB parts with matching hash, 503 retry and worker-restart/controller-reload resume. 3 relay
+  tests pass. [Evidence/limits](../spikes/video-upload/README.md). No live Notion or real extension
+  path claimed. Overall spike remains open; tabCapture/offscreen approval is the next boundary.
 
 ## In flight (active work claims)
 
@@ -37,15 +43,17 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Video/upload local feasibility | Codex | docs/notion-project-context | 2026-12-08 | New spikes/video-upload and docs/Notion; no production deployment or permission grants |
+| Video/upload local feasibility | Codex | docs/notion-project-context | 2026-12-08 | Local phase complete; awaiting explicit tabCapture/offscreen grants for disposable extension; live Notion still unverified |
 
 ## Next steps
 
-The measurement redesign and its fixed verification attempt are finished. Next independent work:
-video/upload spike. Capture integration remains held. Closing capture acceptance needs an explicit
-original-target mapping and reliable control/cart/error baselines under a new bounded setup-fix
-plan, not unchanged repeat-to-pass. [Current evidence](../spikes/capture/REDESIGN-RESULTS.md).
-Broader lifecycle checks and original QA-database/OAuth fetch-failure follow-ups remain recorded.
+Capture/measurement research is committed; its acceptance remains Inconclusive. Video/upload local
+feasibility is verified and the extension source/permission proposal is ready. Obtain explicit
+approval under AGENTS before generating/loading the disposable extension's tabCapture/offscreen
+manifest, then test real offscreen recording and worker death. Live Notion upload/attachment/playback
+and a browser/Worker duration solution remain unverified. [Scope/evidence](../spikes/video-upload/README.md).
+No production deployment or push is authorized by the commit request. Broader capture acceptance
+and original QA-database/OAuth follow-ups remain open.
 
 [SPEC.md](SPEC.md) v1.0 is signed off (2026-11-16) and frozen. D9–D21 settle the product and
 codebase decisions; D22 consolidates the process. No Created by test or new spec sign-off is pending.

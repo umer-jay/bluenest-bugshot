@@ -1,0 +1,7 @@
+{
+  "name": "chirp-video-upload-local-spike",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": false,
+  "vars": { "UPSTREAM": "http://127.0.0.1:18748/v1" }
+}

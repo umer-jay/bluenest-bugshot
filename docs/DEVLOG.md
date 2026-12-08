@@ -3,6 +3,24 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-08: commit capture research; verify local video/upload feasibility
+
+- Committed accumulated coverage/profiling/measurement work as 6106856 on docs/notion-project-context;
+  nine decision tests and JSON/syntax/credential-pattern checks pass. No push requested/performed.
+- New isolated local spike records an owned synthetic tab across navigation. WebM duration absent
+  initially; disk remux and HTTP Range fixture fix give finite duration and verified seeking/scenes.
+  Retained adverse seek output; final normal recording retested after fail-loud backlog guard.
+- Actual local Wrangler/workerd streams 200-MiB binary in 20 parts to a loopback fake; full hash matches.
+  One forced 503 retries, partial acks survive Worker restart/controller reload, resume at part 4.
+  Premature completion/oversize checks and 3 relay tests pass. No whole-video application buffer;
+  observed buffer/chunk bounds are not runtime-RSS proof.
+- Prepared offscreen/Worker source and explicit permission proposal; no manifest with new grants
+  built/loaded. AGENTS requires approval for tabCapture/offscreen. No real extension/live Notion,
+  production deployment, microphone, trim or integrated timeline claim. Overall spike stays open.
+- Cleaned owned Chrome/server/runtime/data/profile artifacts; retained code/aggregate evidence/hashes.
+  Docs/Notion updated. Save this local spike in the authorized commit sequence. Next: explicit
+  disposable-extension grant approval, then real offscreen/worker-death test. No push or main change.
+
 ## 2026-12-08: measurement redesign implemented; acceptance remains inconclusive
 
 - Added versioned metric contract/result schema, failure-aware validator, isolated browser helper,

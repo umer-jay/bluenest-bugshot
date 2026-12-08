@@ -1,0 +1,79 @@
+{
+  "recordedUTC": "2026-12-08T11:03:36.632386+00:00",
+  "captureCheckpoint": "6106856",
+  "branch": "docs/notion-project-context",
+  "sourceSHA256": {
+    "client.js": "fd357d9262639fea2626baf9182829a165f6b8c54a0058d38470d7a985eea88e",
+    "run-upload.mjs": "443c3937422203d1b910c5a4ed44f1c8ec0c9f6af8a95336a352ec8985d3f03f",
+    "index.html": "180874da8536d1365f0b6641cfea0268b8cc4a771c034629e4bad5683e0c2e46",
+    "worker.test.mjs": "c909d7ab200ced6c7bdaa1cd228030c5a29406a16f8dc9145a0c32283c526274",
+    "README.md": "e454d084b08b1693c568ec990235466e87ac956204e754e757c754cb71b09e25",
+    "scene.html": "5dfbb6325ec976fea4a0128ce41c287d785a9fca142d64f0dc4a19109a52ff8d",
+    "build-extension.mjs": "db85135757adb7b76a615ae6e800f9c41970b9fbfad0ebca34e93e661a12645b",
+    "mock-notion.mjs": "8ce91474f3820991efe9b26a4b095d889d295e87b66eff77c4d3d4fafcb8398a",
+    "run-recording.mjs": "2e6a17775b3215e8a22f0f53d82015cce3459555bfa44e76fcb1df780a401bbe",
+    "server.mjs": "84c7897469b8dbd01eee31662a78703c7227375d6db69fafdc2acf14786e7475",
+    "PLAN.md": "83154bbefc1eedd759678dcc207908e61bad23f37fc76942210f8ee177c1a313",
+    "EXTENSION-PLAN.md": "25cd16c3e6281f8bb33e03011348bfd232339803456c07328561ddea70b04a15",
+    "client.upload-tested.js": "6d8fcf63308f355ca8f219542de87e887bacaebed678840a1f69fed6112e7d37",
+    "run-playback.mjs": "4eca932b5c60036a634570d622ae9f11f81e4dd46f8fe8e7fb19582480ff6b64",
+    "extension/offscreen.html": "1b3df4dbc5533e9f3e33e7336017130e00cb47f6a384e773490a896896fbe747",
+    "extension/worker.js": "6efb0921af4a83aa663506d14537c9c2ae5679ba979386ea0bc946cf8419876c",
+    "extension/offscreen.js": "4846c4883bfe0f3ad42ebb643546d3af4694093cdb7015e01ba3b252e619d613",
+    "worker/wrangler.jsonc": "2268d2ecfe563a212eee523d6fb97c5721c8b1672ef581de0ddd2ca4b414bde7",
+    "worker/index.mjs": "12116190a6527b9b2d0f69cea24cfd8dbe1a096a08df14cdea295e3dbf9af4fe"
+  },
+  "artifactSHA256": {
+    "playback-before-range.json": "4397fc63abe4ef4e0c8be16341123593ad12b9fe5327221490ff5b2daea1de00",
+    "playback.json": "1e98e3ca903b59c213bff7d7949ddbfd38d761422854fb4a4960194d13b2afbd",
+    "recording-before-backlog-guard.json": "9ab96f190dd9c6860cdeaa61da0336062a911022eafec6652e1ba83a6b8c59bf",
+    "recording.json": "f356529437ab80aba00b9b4168a1b0880732132e128e8b144771587c50dea277",
+    "runtime-setup.json": "ebe93715d96e736449a46fb204d850dcf4e9265ec6ad4fa306be2bc07fd14803",
+    "upload.json": "abe52e040358c354aab8b7b64a4513414fb619a00cc1a7edc690fe65de3845d3"
+  },
+  "temporaryMedia": {
+    "raw.webm": {
+      "bytes": 319625,
+      "sha256": "658bab8dc6c02764da305e2ae0ad649d2121358827c309de3f08b48a27c8fe97"
+    },
+    "fixed.webm": {
+      "bytes": 319991,
+      "sha256": "08525b1fad3b91733abb14fa1df879336f0df8969cbff019bbbae562c35ec764"
+    }
+  },
+  "result": {
+    "localRecording": true,
+    "navigationAcrossRecording": true,
+    "fixedWebMSeek": true,
+    "local200MiBTransfer": true,
+    "retry503": true,
+    "workerRestartResume": true,
+    "newExtensionPermissionsGranted": false,
+    "realTabCaptureOffscreenTested": false,
+    "liveNotionTested": false,
+    "productionDeployed": false
+  },
+  "bufferObservations": {
+    "clientPartBytes": 10485760,
+    "generatorChunkBytes": 1048576,
+    "relayChunkBytes": 4096,
+    "fakeParserBytes": 4146,
+    "recordingQueueBytes": 54018
+  },
+  "provenance": {
+    "upload": "Client upload-tested archive is the exact upload variant; later change only makes recording spool overflow fail loudly, not pause silently. Upload code unchanged.",
+    "recording": "Final guard source retested; first positive run retained from exact tool output. Guard overflow branch not triggered by these small recordings.",
+    "playback": "Initial failed seek retained; added HTTP Range serving and cache-busting URLs, then verified final remuxed file actual seek/currentTime and scene pixels.",
+    "runtime": "Pinned Wrangler4.171.1/workerd1.20261203.1 in disposable dependency directory; runtime binary installation repaired. Actual local Worker process stopped and restarted between parts3/4.",
+    "memory": "Application buffer/chunk observations only; not an isolate RSS or full-browser-memory proof.",
+    "media": "Synthetic clips kept outside git and hashed before cleanup.200-MiB fixture is deterministic binary, not a200-MB recording or live Notion verification."
+  },
+  "limitations": [
+    "No tabCapture/offscreen grants added or extension manifest built/loaded.",
+    "Prepared offscreen/Worker source is syntax-checked only, awaiting explicit permission approval.",
+    "Local ffmpeg remux is not a browser/Worker streaming duration fix.",
+    "Loopback fake does not verify Notion authentication/rate limits/quotas/expiry/idempotency/attachment/playback.",
+    "No Worker deployment, live200-MB recording upload or S-4.3 sign-off.",
+    "No microphone, trim, recording/timeline integration or crash/concurrency coverage."
+  ]
+}

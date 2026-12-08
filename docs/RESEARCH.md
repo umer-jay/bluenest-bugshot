@@ -7,6 +7,17 @@ research as a new dated section; don't rewrite old findings, mark them outdated 
 
 ---
 
+## R18: Local video and streamed multipart feasibility (2026-12-08)
+
+Owned synthetic Web API recording survives source navigation. Raw WebM lacks duration; ffmpeg remux
+plus HTTP Range serving yields actual browser seeking and both scene colors. This is not an
+extension or browser/Worker remux implementation. 200-MiB deterministic binary reaches a loopback
+Notion-protocol fake via an actual local Wrangler Worker, 20 sequential 10-MiB parts, matching SHA256.
+Forced 503 retry and restart/controller-reload resume at part 4 pass; client 10-MiB/Worker 4-KiB chunk
+bounds observed, not RSS proof. 3 relay tests pass. No new permission, deployment or live Notion
+verification. [Sources/evidence/limits](../spikes/video-upload/README.md). Real tabCapture/offscreen
+test awaits AGENTS-required explicit grants; complete video/upload gate remains open.
+
 ## R17: Measurement redesign execution (2026-12-08)
 
 Implemented contract/schema and strict separate collection/reporting. 9 automated tests, 6 browser

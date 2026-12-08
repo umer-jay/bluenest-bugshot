@@ -1,0 +1,22 @@
+{
+  "complete": true,
+  "browser": "Chrome/158.0.8127.108",
+  "recordedFrom": "Exact first-run tool output; before fail-loud backlog guard.",
+  "start": {
+    "displaySurface": "browser",
+    "mime": "video/webm;codecs=vp9"
+  },
+  "targetNavigated": true,
+  "recording": {
+    "bytes": 317692,
+    "job": {
+      "id": "recording",
+      "bytes": 317692,
+      "chunks": 14,
+      "peakQueuedBytes": 55312,
+      "maxEventBytes": 55312,
+      "mime": "video/webm;codecs=vp9",
+      "wallDurationMs": 7022.200000000186
+    }
+  }
+}

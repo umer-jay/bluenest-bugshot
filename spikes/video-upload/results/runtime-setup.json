@@ -1,0 +1,10 @@
+{
+  "wrangler": "4.171.1",
+  "workerd": "1.20261203.1",
+  "compatibilityDate": "2026-12-03",
+  "initialNpxFailure": "Missing @cloudflare/workerd-darwin-arm64 optional binary",
+  "resolution": "Installed pinned wrangler and platform workerd binary in /tmp/chirp-video-runtime; no production Worker or repository dependency change.",
+  "workerRestartAfterAcknowledgedPart": 3,
+  "clientResume": "A new controller target reloads the same origin IndexedDB manifest after local Worker process restart.",
+  "deployment": false
+}

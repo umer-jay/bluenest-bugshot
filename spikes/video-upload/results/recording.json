@@ -1,0 +1,24 @@
+{
+  "complete": true,
+  "browser": "Chrome/158.0.8127.108",
+  "method": "Web getDisplayMedia, owned synthetic tab auto-selected by title; no extension permissions",
+  "audio": false,
+  "start": {
+    "displaySurface": "browser",
+    "mime": "video/webm;codecs=vp9"
+  },
+  "targetNavigated": true,
+  "recording": {
+    "bytes": 319625,
+    "job": {
+      "id": "recording",
+      "bytes": 319625,
+      "chunks": 14,
+      "peakQueuedBytes": 54018,
+      "maxEventBytes": 54018,
+      "mime": "video/webm;codecs=vp9",
+      "wallDurationMs": 7018.300000000745
+    },
+    "exportPath": "Small fixture-only export; the200-MiB upload uses bounded readPart instead."
+  }
+}

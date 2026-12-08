@@ -1,0 +1,421 @@
+{
+  "complete": true,
+  "bytes": 209715200,
+  "method": "IndexedDB chunks -> one10-MiB Blob -> local actual Wrangler Worker stream -> loopback Notion-protocol fake",
+  "generated": {
+    "bytes": 209715200,
+    "chunks": 200
+  },
+  "created": {
+    "id": "f47bc495-8e28-42b5-b8a3-05ae3bdd8727",
+    "parts": 20
+  },
+  "controls": {
+    "premature": {
+      "ok": false,
+      "status": 409,
+      "error": "Missing parts"
+    },
+    "oversize": {
+      "ok": false,
+      "status": 400,
+      "error": "Invalid part size/number"
+    }
+  },
+  "paused": {
+    "paused": true,
+    "nextPart": 4,
+    "acks": 3
+  },
+  "beforeReloadStats": {
+    "peakUploadPartBytes": 10485760,
+    "maxGeneratorBytes": 1048576,
+    "attempts": [
+      {
+        "number": 1,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 2,
+        "attempt": 0,
+        "status": 503,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 2,
+        "attempt": 1,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 3,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      }
+    ],
+    "recording": null
+  },
+  "resumedFrom": {
+    "nextPart": 4,
+    "acks": 3
+  },
+  "completion": {
+    "ok": true,
+    "status": "uploaded",
+    "id": "f47bc495-8e28-42b5-b8a3-05ae3bdd8727",
+    "bytes": 209715200,
+    "sha256": "0e06389ca1eac060a6477bc779291974a5f1556d9ca30f0c5338f51d7c41ad71"
+  },
+  "afterReloadStats": {
+    "peakUploadPartBytes": 10485760,
+    "maxGeneratorBytes": 0,
+    "attempts": [
+      {
+        "number": 4,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 5,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 6,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 7,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 8,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 9,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 10,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 11,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 12,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 13,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 14,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 15,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 16,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 17,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 18,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 19,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      },
+      {
+        "number": 20,
+        "attempt": 0,
+        "status": 200,
+        "relay": {
+          "forwarded": 10485760,
+          "peakChunkBytes": 4096,
+          "wholeFileBuffered": false
+        }
+      }
+    ],
+    "recording": null
+  },
+  "upstream": [
+    {
+      "id": "f47bc495-8e28-42b5-b8a3-05ae3bdd8727",
+      "total": 20,
+      "bytes": 209715200,
+      "parts": [
+        {
+          "part": 1,
+          "size": 10485760,
+          "sha256": "fef0e218ebf10d7b41281f0af98e1373e287f8529be10b6cbd85e42ad08a59d9",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 2,
+          "size": 10485760,
+          "sha256": "99ee005f3e2a25b749528d4c5946b686de4c575b33c619422675da753a1896ea",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 3,
+          "size": 10485760,
+          "sha256": "7234b8ba2e8d466d53369ecbdfef36138d8ce1082c34d69e3839a8e2a2a935ba",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 4,
+          "size": 10485760,
+          "sha256": "c5c0e7e29658c7de1b743486f4126cab4caf9682aaa12248c987bf341216fcbf",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 5,
+          "size": 10485760,
+          "sha256": "85620ac08ebdc8e43d72edb96d69ca0a2db97fe290e0b55fe75324735f50bd7a",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 6,
+          "size": 10485760,
+          "sha256": "802cda4176f670adaf9942e5b99af47597594d866c094a0d83b3225228f8a066",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 7,
+          "size": 10485760,
+          "sha256": "6b7f647abd40e03ef175230ea4bf6b276788ca9c54e3be45dd252af218f3bc81",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 8,
+          "size": 10485760,
+          "sha256": "3c16eac86779683aec0a715be46fbc14c08435ea990e72705057aafe60d3ed1c",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 9,
+          "size": 10485760,
+          "sha256": "ce9f7abd7dcd170fd9a648ccffa8542d7b370d59d7cde3545af013532234e107",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 10,
+          "size": 10485760,
+          "sha256": "8ac16fbdcf140a1ce58a50588fb6f89ce3078dff9069d178da19a063ab0acc97",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 11,
+          "size": 10485760,
+          "sha256": "15036a383e8c136b9974fe468413a64ce26549d5b81f5570025c35b6ead5237a",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 12,
+          "size": 10485760,
+          "sha256": "f806f33f8afd75278b15d91a5a4bed528001be5b608c25b219e558067d938137",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 13,
+          "size": 10485760,
+          "sha256": "007c86f7d4aec25938b70a1396f21546db4a0042fd4a45e0d2f344e9c995af67",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 14,
+          "size": 10485760,
+          "sha256": "bf1b9df92565406ab4f03a96fc16618dd6e6fa947cb84081f4f7a98fa6a86e09",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 15,
+          "size": 10485760,
+          "sha256": "d097821347c29eaef8b5aa6382c8db37aea56c25730c5e52ba40771a4e45f6c1",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 16,
+          "size": 10485760,
+          "sha256": "fd8e109187ca338574c660ea327e0c90ca10ebcde0c29a9ba738bc68d56088f9",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 17,
+          "size": 10485760,
+          "sha256": "59e93530d31d9ddb907eae164d7ae1a3a2f1daabc2cb256332fe595cc5eaca56",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 18,
+          "size": 10485760,
+          "sha256": "28242dfc946056fa469fbde9d2b21e989677ff06f304d0e119aa0328e355f3d2",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 19,
+          "size": 10485760,
+          "sha256": "26552e62a4d6a6de78d7278d9f6e6ceb65d50f589d4730a7671fed558b9e9591",
+          "peakParserBytes": 4146
+        },
+        {
+          "part": 20,
+          "size": 10485760,
+          "sha256": "17f5384c1ebb561dbf595783e2f0d31608e0e52388ccf0b697c3121f76507153",
+          "peakParserBytes": 4146
+        }
+      ],
+      "attempts": {
+        "1": 1,
+        "2": 2,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "14": 1,
+        "15": 1,
+        "16": 1,
+        "17": 1,
+        "18": 1,
+        "19": 1,
+        "20": 1
+      },
+      "forced503": 1,
+      "completeAttempts": 2,
+      "status": "uploaded",
+      "sha256": "0e06389ca1eac060a6477bc779291974a5f1556d9ca30f0c5338f51d7c41ad71"
+    }
+  ],
+  "expectedSHA256": "0e06389ca1eac060a6477bc779291974a5f1556d9ca30f0c5338f51d7c41ad71"
+}
