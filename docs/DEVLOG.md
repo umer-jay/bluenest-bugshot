@@ -3,6 +3,14 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-08: R2 activation approved; payment setup required
+
+- Umer explicitly approved the $0-now R2 subscription with metered overage and auto-renewal.
+  Clicked the subscription button through the shared Cloudflare browser.
+- Cloudflare redirected to mandatory card/billing-address checkout; left it open for Umer.
+  No payment details entered, subscription activation, bucket, lifecycle, Worker deployment or push.
+- Resume private staging bucket/retention setup after checkout, then concrete deployment review.
+
 ## 2026-12-08: Concrete staging Notion and D1 setup; R2 activation blocked
 
 - Created dedicated private staging parent/Bugs database; verified all12 schema fields/options.

@@ -58,7 +58,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Concrete isolated staging setup | Codex | docs/notion-project-context | 2026-12-08 | Paused at final R2 subscription activation; awaiting Umer approval. Notion/D1 setup and private-config dry-run complete; no Worker deployment/push |
+| Concrete isolated staging setup | Codex | docs/notion-project-context | 2026-12-08 | R2 activation approved; checkout requires user card/billing address. Shared browser left open. Resume private bucket/lifecycle after activation; no Worker deployment/push |
 
 ## Next steps
 
@@ -76,7 +76,8 @@ D1/R2 IDs and lifecycle configuration, then request deployment approval on that 
 Concrete staging setup now has a separate Notion OAuth connection and verified12-property Bugs
 schema, plus new D1 database and both remote migrations. Ignored private config dry-run passes;
 secrets remain only in ignored local files. R2 API rejects access until dashboard activation
-(code10042); browser assistance reached the final R2 subscription button ($0 now, metered overage/auto-renewal); awaiting Umer’s activation approval. No bucket/lifecycle yet.
+(code10042); Umer approved R2 activation. Subscription button led to mandatory card/billing-address checkout,
+left open for Umer in the shared browser. R2 is not activated; no bucket/lifecycle yet.
 [Actual inventory and resume steps](STAGING-SETUP.md). No deployment/push. Worker sender flag remains unset (default501).
 Unknown creates with no visible match stay pending; full S-8 recovery and live P0-D remain open.
 Capture collector integration remains held.

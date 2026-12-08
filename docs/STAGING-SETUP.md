@@ -38,8 +38,10 @@ No new extension reload is needed for this documentation/resource-only slice; li
 
 1. Browser sign-in via the existing Google session succeeded. R2 activation page is open in the
    shared browser, with $0 due now, free monthly limits and metered overage, automatically renewing.
-   The final “Add R2 subscription to my account” click awaits Umer’s approval. No payment details
-   were entered and no subscription was activated. Then finish bucket setup.
+   Umer approved activation and the subscription button was clicked. Cloudflare redirected to
+   `/r2/checkout/payment` and requires a card plus billing address before the final Activate R2 step.
+   Checkout is open in the shared browser for Umer to enter payment details. No subscription is
+   activated yet. Then finish bucket setup.
 2. Create the private staging bucket, verify public access off, apply and read back the one-day
    `proof/` lifecycle. Verify account Workers subdomain from the dashboard.
 3. Review concrete deployment changes: staging-only workers.dev route, the two Worker secrets,
