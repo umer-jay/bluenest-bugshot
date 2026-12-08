@@ -1,0 +1,12 @@
+import {beforeEach,expect,it} from 'vitest';
+import {fakeBrowser} from 'wxt/testing/fake-browser';
+import {loadDraft,saveDraft,sendSavedDraft,recoverDraft} from './drafts';
+import {report} from '../../../packages/shared/src/test-fixture';
+import {draftSchema} from '@chirp/shared/send';
+const draft=()=>draftSchema.parse({request:report,localMediaKey:'33333333-3333-4333-8333-333333333333',annotations:[{type:'rectangle',x:12}],capturedContext:{events:['synthetic']},state:'draft'});
+beforeEach(()=>fakeBrowser.reset());
+it('restores media, annotations, fields and context after a failed send',async()=>{const original=draft();await saveDraft(9,original);await sendSavedDraft(9,async()=>{throw Error('private transport details');});const restored=await loadDraft(9);expect(restored).toMatchObject({...original,state:'failed',error:{code:'UNAVAILABLE',retryable:true}});expect(JSON.stringify(restored)).not.toContain('private transport details');});
+it('keeps a reconnect error and retries with the same Chirp ID',async()=>{await saveDraft(9,draft());await sendSavedDraft(9,async()=>({ok:false,error:{code:'RECONNECT_REQUIRED',message:'Reconnect to Notion.',retryable:false}}));expect((await loadDraft(9))?.error?.code).toBe('RECONNECT_REQUIRED');await sendSavedDraft(9,async request=>({ok:true,chirpId:request.chirpId,pageUrl:'https://app.notion.com/test'}));expect(await loadDraft(9)).toMatchObject({state:'sent',request:{chirpId:report.chirpId}});expect((await loadDraft(9))?.error).toBeUndefined();});
+it('recovers an interrupted send without discarding the draft or posting again',async()=>{await saveDraft(9,{...draft(),state:'sending'});expect(await recoverDraft(9)).toMatchObject({state:'failed',request:report,localMediaKey:draft().localMediaKey});});
+it('does not treat an invalid reply or mismatched ID as success',async()=>{await saveDraft(9,draft());await sendSavedDraft(9,async()=>({ok:true,chirpId:'different-chirp-0001',pageUrl:'https://app.notion.com/test'}));expect((await loadDraft(9))?.state).toBe('failed');});
+it('does not erase corrupt storage or another tab draft',async()=>{await saveDraft(10,draft());await fakeBrowser.storage.session.set({'chirp:draft:9':{corrupt:true}});await expect(loadDraft(9)).rejects.toThrow();expect((await fakeBrowser.storage.session.get('chirp:draft:9'))['chirp:draft:9']).toEqual({corrupt:true});expect(await loadDraft(10)).toEqual(draft());});

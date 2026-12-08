@@ -3,6 +3,31 @@
 Each record gives the decision, its date, why it was made, and what was rejected. Don't edit a past
 decision; add a new one that replaces it, and mark the old one `Superseded by Dn`.
 
+## D26: Phase0 screenshot proof uses private temporary media and conservative create recovery (2026-12-08)
+
+- **Implementation:** private staging R2 holds bounded PNG bytes; D1 binds owner, Chirp ID, hash and
+  expiry. Notion file uploads occur after the duplicate query, and screenshot blobs stay out of D1.
+  Success deletes the temporary object; a one-day bucket lifecycle is required before live activation.
+- **Retry safety:** a transactional ledger/lease allows one page-create attempt. Known pre-create
+  failures retry safely. Unknown outcomes query by ID; an absent result stays pending rather than
+  triggering another blind create. Full automatic S-8 recovery remains an open acceptance gate.
+- **Scope/evidence:** [local proof preparation](SCREENSHOT-PROOF.md),73 tests; provider/privileged
+  extension APIs mocked. The owned-fixture restriction and feature flag keep this out of normal
+  use. R2 is a proposed staging binding only; no resources, grants or deployments authorized here.
+  This changes no frozen requirement or phase budget.
+
+## D25: v2 OAuth/session state uses transactional storage (2026-12-08)
+
+- **Implementation decision:** use D1 primary queries/conditional writes and transactional batches for
+  one-use login state, verifier-bound handoffs, session revocation/generations and refresh leases.
+  P0-B's KV-only session lookup is superseded in the new local Worker. v1's deployed KV stays unchanged.
+- **Why:** eventually consistent KV cannot atomically consume a login or reliably revoke across
+  locations. OAuth provider tokens stay Worker-side, encrypted with connection/generation-bound
+  AES-GCM; the browser receives only an opaque bearer. This preserves D11/D20 and the frozen SPEC.
+- **Evidence/limits:** [local results](AUTH-RESULTS.md),46 total tests, provider responses mocked.
+  Staging D1 is a dummy binding; real resource creation/deploy and extension grants still need approval.
+  Real consent, browser auth wiring, send/idempotency and operations/retention remain open.
+
 ## D24: Capture correctness repairs verified; performance/client gates remain open (2026-12-08)
 
 - **Finding:** the repaired working copy passes all 43 browser checks on normal and isolated local

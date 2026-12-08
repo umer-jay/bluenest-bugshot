@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Review template only: no account, real resource IDs, secrets or public route.
+  // Copy to ignored wrangler.staging.jsonc after environment approval.
+  "name": "chirp-v2-staging",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [],
+  "observability": { "enabled": false },
+  "vars": {
+    "EXTENSION_ORIGIN": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj",
+    "TOKEN_ENCRYPTION_KEY_ID": "staging-v1"
+  },
+  // NOTION_CLIENT_ID, NOTION_CLIENT_SECRET and TOKEN_ENCRYPTION_KEY are unset.
+  // The exact NOTION_OAUTH_CALLBACK remains pending the reviewed staging host.
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "chirp-v2-staging-auth",
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+,
+  // Proposed staging-only temporary screenshot storage; not provisioned.
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "chirp-v2-staging-media" }]
+}

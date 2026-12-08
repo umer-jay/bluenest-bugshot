@@ -21,6 +21,13 @@ Read the relevant [SPEC.md](SPEC.md) checks when implementing a slice.
 | [HANDOFF.md](HANDOFF.md) | Where things stand *now*, who's working on what, next steps, gotchas | Every time work starts, stops, or changes hands (rewrite, don't append) |
 | [ONBOARDING.md](ONBOARDING.md) | New-developer guide: what to read, access, setup, first change | Setup steps or access change |
 | [STRUCTURE.md](STRUCTURE.md) | Repo layout, what each file does, data flow, where to put things | Files are added, moved, or change role |
+| [SCREENSHOT-PROOF.md](SCREENSHOT-PROOF.md) | Local extension/Worker screenshot path, test evidence, exact pending grants and live gates | Screenshot proof or activation changes |
+| [AUTH-RESULTS.md](AUTH-RESULTS.md) | Local transactional OAuth/session implementation, replay/refresh/expiry evidence and live gaps | Auth lifecycle or verification changes |
+| [STAGING-PREP.md](STAGING-PREP.md) | P0-C credential-free CI, closed staging template, local evidence and proposed OAuth/session lifecycle | CI/staging/auth preparation changes |
+| [BACKEND-FOUNDATION.md](BACKEND-FOUNDATION.md) | P0-B contracts, draft preservation, local auth/Worker validation tests and open live-send gates | Backend boundary changes |
+| [design/README.md](design/README.md) | Recovered actual Figma frame previews, sources and crawl limitations | Design access or reference changes |
+| [FOUNDATION-RESULTS.md](FOUNDATION-RESULTS.md) | P0-A local workspace/build/manifest/Chromium reload evidence and remaining Phase0 gates | Foundation implementation or verification changes |
+| [PHASE-0-PLAN.md](PHASE-0-PLAN.md) | Foundation slices, dependencies and evidence for the one-week Phase0 budget | Foundation planning or implementation gates change |
 | [BUILD.md](BUILD.md) | Short ordered implementation checklist linking to the frozen spec | Work order/status changes, without changing requirements |
 | [CAPTURE-MEASUREMENT-PLAN.md](CAPTURE-MEASUREMENT-PLAN.md) | Current measurement redesign plan, proposed criteria, fixed execution budget and decision rules | Measurement implementation or acceptance planning changes |
 | [SPEC.md](SPEC.md) | **The Chirp v2 build contract:** every requirement with acceptance checks, schema, page layout, build order. Frozen after Axel signs off. | Only through its change log, with Axel's OK |

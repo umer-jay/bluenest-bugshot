@@ -1,0 +1,163 @@
+import { APP_NAME } from '@chirp/shared';
+import {
+  sendRequestSchema,
+  type SendError,
+  type SendResult,
+} from '@chirp/shared/send';
+import { authenticate, type Env } from './session';
+import { authRoute, AuthFailure } from './auth';
+import {
+  proofConfig,
+  proofDestination,
+  uploadAsset,
+  sendScreenshot,
+} from './screenshot-send';
+const MAX_JSON_BYTES = 64 * 1024;
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const path = new URL(request.url).pathname;
+    if (path.startsWith('/v1/auth/')) return authRoute(request, env);
+    const origin = request.headers.get('Origin');
+    const headers = new Headers({
+      'Cache-Control': 'no-store',
+      Vary: 'Origin',
+    });
+    const fail = (
+      code: SendError['code'],
+      message: string,
+      status: number,
+      retryable = false,
+    ) =>
+      Response.json(
+        { ok: false, error: { code, message, retryable } } satisfies SendResult,
+        { status, headers },
+      );
+    if (origin && origin !== env.EXTENSION_ORIGIN)
+      return fail('ORIGIN_DENIED', 'This origin is not allowed.', 403);
+    if (origin) headers.set('Access-Control-Allow-Origin', origin);
+    if (request.method === 'GET' && path === '/health')
+      return Response.json(
+        { service: APP_NAME, stage: 'foundation', sendingAvailable: false },
+        { headers },
+      );
+    const assetMatch = path.match(/^\/v1\/assets\/([a-fA-F0-9-]{36})$/);
+    const configRoute = path === '/v1/proof/config';
+    if (path !== '/v1/chirps' && !assetMatch && !configRoute)
+      return fail('INVALID_REQUEST', 'Route not found.', 404);
+    if (
+      !env.AUTH_DB ||
+      !/^chrome-extension:\/\/[a-p]{32}$/.test(env.EXTENSION_ORIGIN || '')
+    )
+      return fail('UNAVAILABLE', 'Chirp is not configured yet.', 503, true);
+    if (request.method === 'OPTIONS') {
+      if (!origin)
+        return fail('ORIGIN_DENIED', 'An extension origin is required.', 403);
+      headers.set(
+        'Access-Control-Allow-Methods',
+        assetMatch ? 'PUT' : configRoute ? 'GET' : 'POST',
+      );
+      headers.set(
+        'Access-Control-Allow-Headers',
+        'Authorization, Content-Type, X-Chirp-ID',
+      );
+      return new Response(null, { status: 204, headers });
+    }
+    if (request.method !== (assetMatch ? 'PUT' : configRoute ? 'GET' : 'POST'))
+      return fail('INVALID_REQUEST', 'Use POST for this route.', 405);
+    try {
+      const session = await authenticate(request, env);
+      if (!session)
+        return fail(
+          'RECONNECT_REQUIRED',
+          'Reconnect to Notion. Your draft is saved.',
+          401,
+        );
+      if (configRoute)
+        return Response.json(proofDestination(env, session), { headers });
+      if (assetMatch) {
+        const response = await uploadAsset(
+          request,
+          env,
+          session,
+          assetMatch[1]!,
+        );
+        response.headers.forEach((value, name) => headers.set(name, value));
+        return new Response(response.body, {
+          status: response.status,
+          headers: headers,
+        });
+      }
+      if (
+        request.headers
+          .get('Content-Type')
+          ?.split(';')[0]
+          ?.trim()
+          .toLowerCase() !== 'application/json'
+      )
+        return fail('INVALID_REQUEST', 'Send the report as JSON.', 415);
+      if (!request.body)
+        return fail('INVALID_REQUEST', 'A report is required.', 400);
+      const reader = request.body.getReader();
+      const chunks: Uint8Array[] = [];
+      let total = 0;
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          total += value.byteLength;
+          if (total > MAX_JSON_BYTES) {
+            await reader.cancel();
+            return fail(
+              'PAYLOAD_TOO_LARGE',
+              'Report metadata exceeds the request limit.',
+              413,
+            );
+          }
+          chunks.push(value);
+        }
+      } finally {
+        reader.releaseLock();
+      }
+      const bytes = new Uint8Array(total);
+      let offset = 0;
+      for (const chunk of chunks) {
+        bytes.set(chunk, offset);
+        offset += chunk.length;
+      }
+      let input: unknown;
+      try {
+        input = JSON.parse(
+          new TextDecoder('utf-8', { fatal: true }).decode(bytes),
+        );
+      } catch {
+        return fail('INVALID_REQUEST', 'The report JSON is invalid.', 400);
+      }
+      const parsed = sendRequestSchema.safeParse(input);
+      if (!parsed.success)
+        return fail(
+          'INVALID_REQUEST',
+          'Check the report fields and try again.',
+          422,
+        );
+      proofConfig(env);
+      return Response.json(await sendScreenshot(env, session, parsed.data), {
+        headers,
+      });
+    } catch (error) {
+      if (error instanceof AuthFailure)
+        return fail(
+          error.code,
+          error.message,
+          error.status,
+          error.status >= 500,
+        );
+      // Do not echo storage contents, credentials, validation values or arbitrary exception messages.
+      return fail(
+        'UNAVAILABLE',
+        'Could not send. Your draft is saved. Try again.',
+        503,
+        true,
+      );
+    }
+  },
+};

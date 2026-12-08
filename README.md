@@ -112,9 +112,13 @@ the "Team OAuth" one) for the full walkthrough of that flow.
 
 ## Development
 
-No build step — vanilla JS, loaded unpacked directly. After any code change, reload the extension in
+v1 uses vanilla JS, loaded unpacked directly. After a v1 code change, reload the extension in
 `chrome://extensions` and check the service worker console (the "service worker" link on the extension's
 card) for errors. See `CLAUDE.md` for architecture and implementation notes.
+
+The v2 WXT/TypeScript workspace now builds alongside v1. Its current UI is a development preview.
+See [v2 development setup](docs/ONBOARDING.md#v2-foundation-development) and
+[verified scope](docs/FOUNDATION-RESULTS.md).
 
 ## Changelog
 

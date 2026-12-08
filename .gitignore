@@ -4,3 +4,18 @@ secrets/
 *.pem
 .dev.vars
 worker/.wrangler/
+
+# v2 workspace build/runtime artifacts
+node_modules/
+.wxt/
+.output/
+dist/
+.wrangler/
+test-results/
+playwright-report/
+
+# Private staging configuration and local credential files
+apps/worker/wrangler.staging.jsonc
+.dev.vars.*
+.env
+.env.*

@@ -1,0 +1,431 @@
+import { beforeEach, expect, it, vi } from 'vitest';
+import worker from '../src/index';
+import { encryptTokens } from '../src/auth-crypto';
+import { sha256 } from '@chirp/shared/auth';
+import { notion } from '../src/notion';
+import { authenticate } from '../src/session';
+import { report as base } from '../../../packages/shared/src/test-fixture';
+import {
+  bindings,
+  credential,
+  seedSession,
+  databaseHooks,
+  request,
+  connectionId,
+  generation,
+  personId,
+  workspaceId,
+} from './helpers';
+
+databaseHooks();
+const png = Uint8Array.from(
+  atob(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6f3sAAAAASUVORK5CYII=',
+  ),
+  (c) => c.charCodeAt(0),
+);
+const report = {
+  ...base,
+  page: {
+    url: 'http://127.0.0.1:4173/fixture.html',
+    title: 'Chirp proof fixture',
+  },
+  screenshot: { ...base.screenshot, bytes: png.length },
+  capture: {
+    capturedAt: '2026-12-08T10:00:00Z',
+    timezone: 'UTC',
+    browser: 'Chrome 159',
+    os: 'Test OS',
+    width: 1,
+    height: 1,
+    pixelRatio: 1,
+    locale: 'en-GB',
+  },
+};
+const env = {
+  ...bindings,
+  SCREENSHOT_SEND_ENABLED: 'phase0-proof',
+  PROOF_DATA_SOURCE_ID: base.destination.dataSourceId,
+  PROOF_WORKSPACE_ID: workspaceId,
+  PROOF_PROJECT: 'Test',
+};
+const properties = Object.fromEntries(
+  Object.entries({
+    Name: 'title',
+    Project: 'select',
+    Priority: 'select',
+    Deadline: 'date',
+    Assignee: 'people',
+    Status: 'select',
+    'Reported by': 'people',
+    'Page URL': 'url',
+    Environment: 'rich_text',
+    'Console errors': 'number',
+    'Failed requests': 'number',
+    'Chirp ID': 'rich_text',
+  }).map(([name, type]) => [
+    name,
+    {
+      type,
+      ...(type === 'select'
+        ? {
+            select: {
+              options: (name === 'Project'
+                ? ['Test']
+                : name === 'Priority'
+                  ? ['Low', 'Medium', 'High', 'Critical']
+                  : ['Triage', 'To do', 'In progress', 'In review', 'Done']
+              ).map((name) => ({ name })),
+            },
+          }
+        : {}),
+    },
+  ]),
+);
+const receipt = () => ({
+  id: '99999999-9999-4999-8999-999999999999',
+  url: 'https://app.notion.com/proof',
+  parent: {
+    type: 'data_source_id',
+    data_source_id: base.destination.dataSourceId,
+  },
+  properties: {
+    'Reported by': { people: [{ id: personId }] },
+    'Chirp ID': { rich_text: [{ plain_text: report.chirpId }] },
+  },
+});
+const send = (value: unknown = report) =>
+  worker.fetch(request('/v1/chirps', 'POST', value, credential), env);
+const upload = (data: Uint8Array<ArrayBuffer> = png) =>
+  worker.fetch(
+    new Request(`https://local.test/v1/assets/${report.screenshot.assetId}`, {
+      method: 'PUT',
+      headers: {
+        Authorization: 'Bearer ' + credential,
+        Origin: bindings.EXTENSION_ORIGIN,
+        'Content-Type': 'image/png',
+        'X-Chirp-ID': report.chirpId,
+      },
+      body: data,
+    }),
+    env,
+  );
+interface PageBody {
+  properties: Record<string, unknown>;
+  children: unknown[];
+}
+function provider() {
+  let creates = 0;
+  let files = 0;
+  let mode: 'normal' | 'save503' | 'empty503' | 'file503' = 'normal';
+  let pages: unknown[] = [];
+  const bodies: PageBody[] = [];
+  const uploads = new Map<string, Uint8Array>();
+  const spy = vi
+    .spyOn(globalThis, 'fetch')
+    .mockImplementation(async (url, init) => {
+      // Simulate upstream processing time freeing the reserved queue slot; a separate test below
+      // exercises a real persisted Retry-After block without this shortcut.
+      await bindings.AUTH_DB.prepare('UPDATE notion_queue SET next_at=0').run();
+      expect(new Headers(init?.headers).get('Authorization')).toBe(
+        'Bearer synthetic-access',
+      );
+      const path = new URL(String(url)).pathname;
+      if (path === `/v1/data_sources/${base.destination.dataSourceId}`)
+        return Response.json({ id: base.destination.dataSourceId, properties });
+      if (path === `/v1/users/${personId}`)
+        return Response.json({ id: personId, type: 'person' });
+      if (path.endsWith('/query'))
+        return Response.json({ results: pages, has_more: false });
+      if (path === '/v1/file_uploads') {
+        files++;
+        if (mode === 'file503')
+          return new Response('private-file-error', { status: 503 });
+        return Response.json({ id: crypto.randomUUID() });
+      }
+      if (path.endsWith('/send')) {
+        const file = (init!.body as FormData).get('file') as File;
+        uploads.set(file.name, new Uint8Array(await file.arrayBuffer()));
+        return Response.json({ id: path.split('/')[3], status: 'uploaded' });
+      }
+      if (path === '/v1/pages') {
+        creates++;
+        bodies.push(JSON.parse(init!.body as string));
+        if (mode === 'save503') {
+          pages = [receipt()];
+          return new Response('private-create-error', { status: 503 });
+        }
+        if (mode === 'empty503')
+          return new Response('private-create-error', { status: 503 });
+        pages = [receipt()];
+        return Response.json(receipt());
+      }
+      throw Error('Unexpected provider path: ' + path);
+    });
+  return {
+    spy,
+    uploads,
+    bodies,
+    get creates() {
+      return creates;
+    },
+    get files() {
+      return files;
+    },
+    setMode(value: typeof mode) {
+      mode = value;
+    },
+    setPages(value: unknown[]) {
+      pages = value;
+    },
+  };
+}
+beforeEach(async () => {
+  await seedSession();
+  await bindings.AUTH_DB.prepare(
+    'UPDATE connections SET token_pair=? WHERE id=?',
+  )
+    .bind(
+      await encryptTokens(
+        {
+          access_token: 'synthetic-access',
+          refresh_token: 'synthetic-refresh',
+        },
+        `${connectionId}:${generation}`,
+        bindings,
+      ),
+      connectionId,
+    )
+    .run();
+});
+it('captures upload bytes into R2 idempotently before any Notion file upload', async () => {
+  const outgoing = provider();
+  const first = await upload();
+  expect(first.status).toBe(200);
+  expect(await first.json()).toMatchObject({
+    ok: true,
+    bytes: png.length,
+    digest: await sha256(png),
+  });
+  expect((await upload()).status).toBe(200);
+  expect(outgoing.spy).not.toHaveBeenCalled();
+  const changed = png.slice();
+  changed[changed.length - 1] = changed[changed.length - 1]! ^ 1;
+  expect((await upload(changed)).status).toBe(409);
+  const object = await bindings.MEDIA.get(
+    `proof/${connectionId}/${report.screenshot.assetId}`,
+  );
+  expect(new Uint8Array(await object!.arrayBuffer())).toEqual(png);
+});
+it('sends one complete proof card with server identity, original bytes and truthful context', async () => {
+  const outgoing = provider();
+  await upload();
+  const response = await send({
+    ...report,
+    page: {
+      ...report.page,
+      url:
+        report.page.url + '?email=synthetic-private-marker#token=secret-marker',
+    },
+  });
+  expect(response.status).toBe(200);
+  expect(await response.json()).toEqual({
+    ok: true,
+    chirpId: report.chirpId,
+    pageUrl: 'https://app.notion.com/proof',
+  });
+  expect(outgoing.creates).toBe(1);
+  const body = outgoing.bodies[0]!;
+  expect(body.properties['Reported by']).toEqual({
+    people: [{ id: personId }],
+  });
+  expect(body.properties.Status).toEqual({ select: { name: 'Triage' } });
+  expect(body.properties.Priority).toEqual({ select: { name: 'Medium' } });
+  expect(body.properties.Project).toEqual({ select: { name: 'Test' } });
+  expect(body.children).toHaveLength(11);
+  expect(outgoing.uploads.get('screenshot.png')).toEqual(png);
+  const context = JSON.parse(
+    new TextDecoder().decode(outgoing.uploads.get('chirp-context.json')),
+  );
+  expect(context.chirp).toMatchObject({
+    version: 2,
+    reporter: { name: 'Test person', notionUserId: personId },
+  });
+  expect(context.events).toEqual([]);
+  expect(context.captureAvailability.console).toBe(false);
+  expect(
+    JSON.stringify(
+      [...outgoing.uploads.values()].map((v) => new TextDecoder().decode(v)),
+    ) + JSON.stringify(body),
+  ).not.toMatch(/synthetic-private-marker|secret-marker/);
+  expect((await bindings.MEDIA.list()).objects).toHaveLength(0);
+});
+it('a retry returns the same stored receipt without another page creation', async () => {
+  const outgoing = provider();
+  await upload();
+  expect((await send()).status).toBe(200);
+  expect((await send()).status).toBe(200);
+  expect(outgoing.creates).toBe(1);
+  expect(outgoing.files).toBe(2);
+});
+it('concurrent sends create one page even with separate request handlers', async () => {
+  const outgoing = provider();
+  await upload();
+  const responses = await Promise.all([send(), send()]);
+  expect(responses.some((r) => r.status === 200)).toBe(true);
+  expect(outgoing.creates).toBe(1);
+  expect((await send()).status).toBe(200);
+});
+it('ambiguous create success is reconciled by ID after a retry, with no second create', async () => {
+  const outgoing = provider();
+  outgoing.setMode('save503');
+  await upload();
+  const first = await send();
+  expect(first.status).toBe(503);
+  expect(await first.text()).not.toContain('private-create-error');
+  expect((await send()).status).toBe(200);
+  expect(outgoing.creates).toBe(1);
+});
+it('an unknown create outcome with no visible match stays uncertain instead of risking duplicates', async () => {
+  const outgoing = provider();
+  outgoing.setMode('empty503');
+  await upload();
+  expect((await send()).status).toBe(503);
+  expect((await send()).status).toBe(503);
+  expect((await send()).status).toBe(503);
+  expect(outgoing.creates).toBe(1);
+  expect(
+    (await bindings.AUTH_DB.prepare('SELECT state FROM chirp_sends').first())
+      ?.state,
+  ).toBe('uncertain');
+});
+it('a failure before create releases its lease and safely retries', async () => {
+  const outgoing = provider();
+  outgoing.setMode('file503');
+  await upload();
+  expect((await send()).status).toBe(503);
+  expect(outgoing.creates).toBe(0);
+  expect(
+    await bindings.AUTH_DB.prepare(
+      'SELECT state,lease FROM chirp_sends',
+    ).first(),
+  ).toMatchObject({ state: 'prepared', lease: null });
+  outgoing.setMode('normal');
+  expect((await send()).status).toBe(200);
+  expect(outgoing.creates).toBe(1);
+});
+it('lost receipt persistence reconciles the already-created page instead of posting again', async () => {
+  const outgoing = provider();
+  await upload();
+  await bindings.AUTH_DB.exec(
+    "CREATE TRIGGER fail_receipt BEFORE UPDATE ON chirp_sends WHEN NEW.state='done' BEGIN SELECT RAISE(ABORT,'private-receipt-error'); END;",
+  );
+  try {
+    const response = await send();
+    expect(response.status).toBe(503);
+    expect(await response.text()).not.toContain('private-receipt-error');
+  } finally {
+    await bindings.AUTH_DB.exec('DROP TRIGGER fail_receipt;');
+  }
+  expect((await send()).status).toBe(200);
+  expect(outgoing.creates).toBe(1);
+});
+it('refuses a changed report for the same ID, wrong destination and different workspace', async () => {
+  const outgoing = provider();
+  await upload();
+  expect((await send()).status).toBe(200);
+  expect((await send({ ...report, title: 'changed' })).status).toBe(409);
+  outgoing.spy.mockClear();
+  expect(
+    (
+      await send({
+        ...report,
+        destination: { ...report.destination, project: 'Wrong' },
+      })
+    ).status,
+  ).toBe(403);
+  expect(
+    (
+      await worker.fetch(
+        request('/v1/proof/config', 'GET', undefined, credential),
+        { ...env, PROOF_WORKSPACE_ID: '88888888-8888-4888-8888-888888888888' },
+      )
+    ).status,
+  ).toBe(403);
+  expect(outgoing.spy).not.toHaveBeenCalled();
+});
+it('refuses expired, missing, corrupt or differently-owned screenshot data before creating', async () => {
+  const outgoing = provider();
+  expect((await send()).status).toBe(422);
+  await upload();
+  await bindings.AUTH_DB.prepare('UPDATE screenshot_assets SET expires_at=?')
+    .bind(Date.now() - 1)
+    .run();
+  expect((await send()).status).toBe(422);
+  await upload();
+  await bindings.AUTH_DB.prepare(
+    "INSERT INTO connections(id,workspace_id,notion_user_id,workspace_name,person_name,generation,status) VALUES('foreign-connection',?,'88888888-8888-4888-8888-888888888888','Test','Other',?,'active')",
+  )
+    .bind(workspaceId, generation)
+    .run();
+  await bindings.AUTH_DB.prepare(
+    "UPDATE screenshot_assets SET connection_id='foreign-connection'",
+  ).run();
+  expect((await send()).status).toBe(422);
+  await bindings.AUTH_DB.prepare('UPDATE screenshot_assets SET connection_id=?')
+    .bind(connectionId)
+    .run();
+  await bindings.MEDIA.put(
+    `proof/${connectionId}/${report.screenshot.assetId}`,
+    new Uint8Array([1, 2, 3]),
+  );
+  expect((await send()).status).toBe(422);
+  expect(outgoing.creates).toBe(0);
+});
+it('rejects another reporter’s duplicate card and ambiguous duplicates', async () => {
+  const outgoing = provider();
+  const other = receipt();
+  other.properties['Reported by'].people[0]!.id =
+    '88888888-8888-4888-8888-888888888888';
+  outgoing.setPages([other]);
+  expect((await send()).status).toBe(409);
+  outgoing.setPages([receipt(), receipt()]);
+  expect((await send()).status).toBe(409);
+  expect(outgoing.creates).toBe(0);
+});
+it('honors Retry-After by persisting a queue block before any further provider attempt', async () => {
+  const outgoing = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+    new Response('rate limited', {
+      status: 429,
+      headers: { 'Retry-After': '60' },
+    }),
+  );
+  const session = await authenticate(
+    request('/v1/proof/config', 'GET', undefined, credential),
+    bindings,
+  );
+  expect(session).not.toBeNull();
+  await expect(
+    notion(env, session!, `/data_sources/${base.destination.dataSourceId}`),
+  ).rejects.toMatchObject({ status: 429 });
+  const row = await bindings.AUTH_DB.prepare(
+    'SELECT next_at FROM notion_queue',
+  ).first<{ next_at: number }>();
+  expect(row!.next_at).toBeGreaterThan(Date.now() + 59000);
+  await expect(
+    notion(env, session!, `/data_sources/${base.destination.dataSourceId}`),
+  ).rejects.toMatchObject({ status: 429 });
+  expect(outgoing).toHaveBeenCalledTimes(1);
+});
+it('rejects invalid PNG and missing schema without creating or sending files', async () => {
+  const outgoing = provider();
+  expect((await upload(new Uint8Array([1, 2, 3]))).status).toBe(400);
+  const copy = { ...properties };
+  delete copy['Reported by'];
+  outgoing.spy.mockImplementation(async () =>
+    Response.json({ id: base.destination.dataSourceId, properties: copy }),
+  );
+  expect((await send()).status).toBe(422);
+  expect(outgoing.creates).toBe(0);
+  expect(outgoing.files).toBe(0);
+});

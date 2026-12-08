@@ -1,8 +1,8 @@
 # Project structure
 
-_Last updated: 2026-11-15 (v1.6.0)_
+_Last updated: 2026-12-08 (v1.6.0 and local v2 foundation)_
 
-## Repo layout today
+## Existing v1 layout
 
 ```
 Bluenest Bugshot/          # repo folder (keeps its old name; renaming it is optional)
@@ -42,7 +42,7 @@ icon / shortcut / right-click menu
        ↑ token comes from oauth.js (via the Worker) or the manual token in Settings
 ```
 
-## Where to put things
+## Where to put v1 changes
 
 | You want to… | Go to |
 |---|---|
@@ -53,7 +53,33 @@ icon / shortcut / right-click menu
 | Change OAuth | `oauth.js` + `worker/src/index.js`. Read `plan.md` section 14 first. |
 | Add a permission | `manifest.json`. Justify it in CLAUDE.md "Permissions stay minimal". |
 
-## Planned layout for Chirp v2 (decided, D21; not built yet)
+## Implemented v2 foundation (P0-A)
+
+- Root package/workspace/lockfile and TypeScript configs pin the local toolchain.
+- `.github/workflows/ci.yml` runs credential-free checks and a staging dry-run, with no deployment.
+- `apps/worker/wrangler.staging.example.jsonc` is a closed staging review template with dummy binding;
+  `staging:dry-run` bundles only. Auth/resource preparation is in [STAGING-PREP](STAGING-PREP.md).
+- `apps/extension/wxt.config.ts` reads v1's public key/version and emits no permissions/host access.
+- `apps/extension/entrypoints/background.ts` answers the foundation readiness message; the Preact
+  preview is in `entrypoints/popup/`. No product capture/composer or Notion client exists yet.
+- `apps/worker/src/index.ts` exports a module Worker skeleton with a health response and501 fallback;
+  `dist/` is a local build artifact. Local auth/validation/workerd tests exist; extension OAuth wiring, real sends and deployed staging remain pending.
+- `apps/worker/src/auth.ts`, `auth-crypto.ts` and `session.ts` implement local OAuth/session/refresh
+  lifecycle with encrypted tokens and D1; `migrations/0001_auth.sql` owns the local auth schema.
+  [Evidence and live gaps](AUTH-RESULTS.md).
+- `apps/extension/src/auth.ts`, `proof.ts` and `proof-store.ts` prepare background-owned login,
+  owned-fixture capture, IndexedDB draft/bytes and transport; `entrypoints/proof/` is disabled with
+  the current manifest. Activation patch is in `docs/approvals/`; it is not applied.
+- `apps/worker/src/notion.ts` and `screenshot-send.ts`, plus `migrations/0002_screenshot.sql`,
+  prepare gated authorized uploads, proof formatting, request queue and durable send recovery.
+  `tests/fixtures/fixture.html` and `scripts/proof-fixture.mjs` provide only the owned local test page.
+- `packages/shared/src/index.ts` exports foundation constants; `@chirp/shared/send` now provides P0-B screenshot send/draft/result schemas.
+- `scripts/manifest-policy.test.ts` checks the built artifact. `tests/e2e/foundation.spec.ts` checks
+  popup/worker/reload in isolated Chromium. Root Vitest/Playwright configs wire those local checks.
+
+[Setup](ONBOARDING.md#v2-foundation-development), [verified scope](FOUNDATION-RESULTS.md).
+
+## Target v2 product layout (D21; product features still Planned)
 
 ```
 apps/

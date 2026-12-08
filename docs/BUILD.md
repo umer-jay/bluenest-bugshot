@@ -23,14 +23,24 @@ Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF
   verified.15 tests and8 large extension checks pass. [Result/limits](../spikes/video-upload/LIVE-RESULTS.md).
   Research uses a disk-based Node uploader; product browser/auth, total memory, microphone/trim,
   wider lifecycle and Notion editor acceptance stay in their implementation phases. No SPEC waiver.
-- [ ] **4. Phase 0 — foundation (1 week).** Create the WXT + TypeScript monorepo from D21, shared
+- [ ] **4. Phase 0 — foundation (1 week).** [Implementation plan](PHASE-0-PLAN.md):
+  P0-A local workspace/type-check/build/manifest tests/Chromium reload smoke verified
+  ([results](FOUNDATION-RESULTS.md)). P0-B local contracts/draft recovery/workerd boundary tests also pass
+  ([scope](BACKEND-FOUNDATION.md)). [P0-C CI/staging preparation](STAGING-PREP.md) is ready locally:
+  workflow lint and staging dry-run pass; GitHub execution/deployment remain unverified.
+  [Local OAuth/session lifecycle](AUTH-RESULTS.md) and [screenshot proof preparation](SCREENSHOT-PROOF.md)
+  now pass73 local tests. Next review isolated test-build grants, verify privileged capture/identity
+  and prepare the concrete staging deployment review. P0-D remains incomplete until the real card is verified.
+  Continue the WXT + TypeScript monorepo from D21, shared
   contracts, CI, Vitest/Playwright and Worker tests, a staging Worker and test database. Establish the
-  real end-to-end chirp test required by SPEC §6. Infrastructure is not already set up.
-- [ ] **5. Phase 1 — screenshot to card (2 weeks).** Build the in-page popup, all screenshot modes
+  real end-to-end chirp test required by SPEC §6. CI/staging/live-send infrastructure remains Planned.
+- [ ] **5. Phase 1 — screenshot to card (2 weeks).** Follow the [Figma implementation handoff](design/README.md#implementation-handoff-after-preview-review):
+  first review the shared in-page shell/composer against the recovered preview, then integrate all screenshot modes
   and annotation tools, composer, Settings, per-person OAuth and shared destination mapping. Send via
   the Worker into the complete Bugs schema with safe retries, saved drafts and the sent screen.
   Check S-1, S-2, S-3, S-6.1–3 and S-6.5, S-7.1–3, and S-8; Slack setup/toggle belongs here,
-  actual notification delivery follows in Phase 2. Start beta with Umer and 1–2 QA teammates.
+  actual notification delivery follows in Phase 2. Include empty/filled attachment states and
+  sending/error/Retry/restored-draft/sent states. Use automatic Reported by and Assignee (D20). Start beta with Umer and 1–2 QA teammates.
 - [ ] **6. Phase 2 — captured context (2 weeks).** Add console, fetch/XHR, actions, environment,
   Shopify, element and DOM capture; one event clock; JSON/HAR files; summary/fact sheet; masking;
   Slack delivery and Copy for agent. Check S-5, S-6.4, S-7.3–4, S-8's Slack behavior, S-9.1 and S-10.

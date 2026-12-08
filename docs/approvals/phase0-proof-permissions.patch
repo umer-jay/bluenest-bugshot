@@ -1,0 +1,16 @@
+--- a/apps/extension/wxt.config.ts
++++ b/apps/extension/wxt.config.ts
+@@ -14,10 +14,10 @@
+     description: 'Capture a bug and help your team fix it.',
+     key: legacy.key,
+     version: legacy.version,
+-    permissions: [],
+-    host_permissions: [],
++    permissions: ['activeTab', 'storage', 'identity'],
++    host_permissions: ['https://chirp-v2-staging.umer-626.workers.dev/*'],
+     content_security_policy: { extension_pages: "script-src 'self'; object-src 'self'" },
+-    action: { default_title: 'Open Chirp' },
++    action: { default_title: 'Open Chirp', default_popup: 'proof.html' },
+   },
+   vite: () => ({ plugins: [preact()] }),
+ });

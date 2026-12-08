@@ -1,0 +1,47 @@
+import { z } from 'zod';
+import { captureSchema } from './auth';
+
+const id = z.string().regex(/^[a-zA-Z0-9_-]{16,32}$/);
+const nonempty = z.string().trim().min(1);
+const httpUrl = z.string().max(2000).url().refine(value => {
+  try { const url = new URL(value); return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password; } catch { return false; }
+});
+
+// Transport envelope only; this is not SPEC §5's full chirp-context.json schema.
+export const sendRequestSchema = z.strictObject({
+  transportVersion: z.literal(1),
+  chirpId: id,
+  destination: z.strictObject({ dataSourceId: z.uuid(), project: nonempty }),
+  title: nonempty,
+  description: z.string(),
+  priority: z.enum(['Low', 'Medium', 'High', 'Critical']),
+  page: z.strictObject({ url: httpUrl, title: z.string() }),
+  capture: captureSchema.optional(),
+  screenshot: z.strictObject({ assetId: z.uuid(), contentType: z.literal('image/png'), bytes: z.number().int().positive().max(Number.MAX_SAFE_INTEGER) }),
+});
+export type SendRequest = z.infer<typeof sendRequestSchema>;
+
+export const sendErrorSchema = z.strictObject({
+  code: z.enum(['RECONNECT_REQUIRED', 'INVALID_REQUEST', 'PAYLOAD_TOO_LARGE', 'ORIGIN_DENIED', 'UNAVAILABLE']),
+  message: nonempty,
+  retryable: z.boolean(),
+});
+export type SendError = z.infer<typeof sendErrorSchema>;
+export const sendResultSchema = z.discriminatedUnion('ok', [
+  z.strictObject({ ok: z.literal(true), chirpId: id, pageUrl: z.url().refine(value => {
+    try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password && (url.hostname === 'www.notion.so' || url.hostname === 'notion.so' || url.hostname === 'app.notion.com'); } catch { return false; }
+  }) }),
+  z.strictObject({ ok: z.literal(false), error: sendErrorSchema }),
+]);
+export type SendResult = z.infer<typeof sendResultSchema>;
+
+export const draftSchema = z.strictObject({
+  request: sendRequestSchema,
+  localMediaKey: z.uuid(),
+  annotations: z.array(z.json()),
+  capturedContext: z.json(),
+  state: z.enum(['draft', 'sending', 'failed', 'sent']),
+  error: sendErrorSchema.optional(),
+  pageUrl: z.string().optional(),
+});
+export type ScreenshotDraft = z.infer<typeof draftSchema>;

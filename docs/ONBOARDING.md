@@ -46,6 +46,41 @@ cd "Bluenest Bugshot"   # repo folder still has the old name
 For Worker work: `cd worker && npm install` (if needed), then `npx wrangler login` and
 `npx wrangler dev`. See `worker/README.md`.
 
+## v2 foundation development
+
+Use Node26.12.1 (tested; `.node-version`) and pnpm10.23.0. The dependency stack requires at least
+Node22.12; other Node versions have not been verified here. No global pnpm installation is needed:
+
+```sh
+npx --yes pnpm@10.23.0 install --frozen-lockfile
+npx --yes pnpm@10.23.0 exec playwright install chromium --no-shell
+npx --yes pnpm@10.23.0 check
+```
+
+Individual root commands are `typecheck`, `build`, `test` and `test:e2e`; `check` runs them in that
+order. Run `build` before the artifact-based manifest tests or browser smoke. Package versions and
+transitive dependencies are pinned by package files and `pnpm-lock.yaml`. Build outputs, generated
+WXT types, node_modules and test artifacts are ignored by git.
+
+The extension build is `apps/extension/.output/chrome-mv3`; the Worker bundle is
+`apps/worker/dist/index.js`. Shared workspace imports resolve through `@chirp/shared`.
+For manual preview, load the extension build unpacked **in an isolated Chrome profile** with
+Developer mode enabled. It uses the existing Chirp identity/version, so a separate profile keeps
+the team's v1 installation available. Click the toolbar action, then **Check Chirp** to verify
+that its background worker responds. Reload it and check the service-worker console after edits.
+
+The automated smoke uses bundled Chromium, a disposable profile, Chrome's own Developer Mode
+configuration and explicit unpacked loading. It tests the declared popup document and a real
+extension reload. It does not use your normal Chrome profile or connect to Notion/Cloudflare.
+The Worker now has strict send-envelope/auth validation and a local workerd test suite.
+`wrangler.test.jsonc` is test-only with a dummy D1 ID and synthetic test-only OAuth/key values; it is not a deployment target. Valid send
+requests return501 until real sending exists. The credential-free PR workflow and staging dry-run are prepared locally; GitHub execution, live
+privileged extension capture/identity tests, live OAuth consent, deployed staging and live sends remain open.
+The [screenshot proof path and unapplied permission proposal](SCREENSHOT-PROOF.md) are prepared locally.
+[Local OAuth/session evidence](AUTH-RESULTS.md). Run
+`npx --yes pnpm@10.23.0 --filter @chirp/worker staging:dry-run` to bundle the closed template without
+deploying. [Staging/auth preparation](STAGING-PREP.md). [Workspace results](FOUNDATION-RESULTS.md), [backend scope](BACKEND-FOUNDATION.md).
+
 ## 4. Make a first change
 
 - **Pick a task:** a small item from [HANDOFF.md](HANDOFF.md) "Next steps", or ask Umer.

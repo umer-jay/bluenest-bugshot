@@ -51,7 +51,19 @@ listing yet. The original MVP scope in `plan.md` is historical.
 
 ## Development workflow
 
-- No build step. Vanilla JS with ES modules, loaded unpacked via `chrome://extensions` (enable Developer
+**v2 local foundation (P0-A) is implemented:** root pnpm workspace, `apps/extension` (WXT/Preact),
+`apps/worker` (module skeleton) and `packages/shared` (foundation constants). Root type-check/build,
+manifest policy tests and isolated Chromium reload smoke pass locally. P0-B now adds local shared validation, mock-tested draft recovery and actual workerd/KV boundary tests.
+Credential-free CI and a closed staging dry-run template are prepared locally; GitHub execution,
+[local OAuth/session lifecycle](docs/AUTH-RESULTS.md) is verified with D1 and mocked provider responses;
+[extension auth/screenshot path](docs/SCREENSHOT-PROOF.md) is prepared with73 local tests; privileged
+browser APIs, live consent/send, deployed staging and a real v2 chirp remain unverified.
+[Staging/auth preparation](docs/STAGING-PREP.md). Setup and evidence:
+[ONBOARDING](docs/ONBOARDING.md#v2-foundation-development), [workspace result](docs/FOUNDATION-RESULTS.md), [backend result](docs/BACKEND-FOUNDATION.md).
+The temporary toolbar preview is not the Figma in-page popup. v1 remains the team build below.
+
+
+- v1 has no build step. Vanilla JS with ES modules, loaded unpacked via `chrome://extensions` (enable Developer
   Mode → "Load unpacked").
 - After any change, reload the extension in `chrome://extensions` and re-check the service worker
   console (the "service worker" link on the extension's card) for errors.

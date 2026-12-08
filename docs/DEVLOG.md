@@ -3,6 +3,119 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-08: Prepared checkpoint requested; isolated proof grants approved
+
+- Umer requested "commit and go ahead" in direct response to the exact permission review. This
+  approves activeTab/storage/identity and the proposed staging host for the isolated v2 test build.
+- Commit the prepared foundation/auth/screenshot/design record first, then apply that patch and
+  verify native browser behavior. No push or Worker deployment was requested or authorized.
+
+## 2026-12-08: Extension auth/screenshot path and Worker sender prepared locally
+
+- Added background-owned extension auth with trusted storage, persisted verifier/state/handoff,
+  same-person reconnect and stale-credential consent recovery. Added owned-fixture PNG capture,
+  IndexedDB bytes/report drafts, immutable send/retry and a disabled developer proof screen.
+- Added bounded immutable R2 uploads, D1 metadata/send ledger, staging workspace/destination/schema
+  checks, per-person Notion calls, request queue/Retry-After, proof context/card formatting and safe
+  create reconciliation. Unknown outcomes with no visible card stay pending; full S-8 remains open.
+- Full check passes73 tests/types/builds:10 root,19 extension,43 workerd/D1/R2 and1 actual Chromium
+  worker reload/proof-disabled UI. Provider, privileged extension APIs and IndexedDB are mocked in
+  focused tests; real new-extension capture/consent/send is unverified. Fixed incomplete API mocks
+  and callback overload typings. Frozen/offline install passes; fake-indexeddb pinned6.2.9.
+- Staging dry-run passes824.21 KiB/131.90 KiB gzip with proposed private R2. Prepared/checked exact
+  grant patch without applying it. Manifest/key/version, production v1/Worker and SPEC unchanged.
+  No secrets, new grants, provision, deploy, commit or push. Recorded D26 and updated docs/Notion.
+- Next explicit isolated test-build grant review, privileged browser checks and concrete staging
+  OAuth/database/resource/deployment review. [Evidence and unapplied patch](SCREENSHOT-PROOF.md).
+
+## 2026-12-08: Transactional OAuth/session lifecycle verified locally
+
+- Implemented Worker start/callback/handoff/session endpoints, D1 migration and primary authorization;
+  no KV fallback. Provider-owner attribution, fixed return, verifier binding, account-pinned reconnect,
+  sliding30-day inactivity, generation invalidation and disconnect preserve D11/D20.
+- Provider token pairs use AES-GCM; internal refresh serializes rotation and fails closed on uncertain
+  outcomes. Concurrent redemption/reconnect/logout cannot revive an obsolete session. No raw-token route.
+- Full check passes46 tests, types/builds:30 actual workerd/D1 (22 auth +8 boundary), plus existing16.
+  Initial multiline D1.exec setup failed; Cloudflare migration helpers resolve it. Provider responses
+  are mocked. Actual Chromium reload passes without observed console/page errors; live sign-in unverified.
+- Closed staging template now uses dummy D1; dry-run passes793.60 KiB/125.26 KiB gzip. No new secrets,
+  grants, production changes, provision, deploy, commit or push. Recorded D25 and updated docs/Notion.
+- Next prepare extension auth wiring and narrow P0-D screenshot sender, asset/destination checks and
+  actual send/idempotency; then exact staging approval diff. [Scope/limits](AUTH-RESULTS.md).
+
+## 2026-12-08: P0-C CI/staging preparation verified locally
+
+- Added a credential-free GitHub PR/push/manual workflow with pinned actions, read-only checkout,
+  frozen install, full local checks, bundled Chromium and staging dry-run; no secrets/deploy/artifact upload.
+- Added separate closed staging template with dummy KV binding and pinned Wrangler4.171.1. Original
+  Worker/extension, SPEC, identity/version and production permissions unchanged.
+- Documented fixed callback/origin/resource/secret proposal and one-use OAuth handoff, verifier,
+  provider-owner attribution, opaque sessions, inactivity expiry/revocation and serialized refresh.
+  Proposed transactional D1 auth replaces local-only KV before live issuance; not implemented/provisioned.
+- Frozen/offline install, types/builds and24 tests pass, including actual Chromium worker reload with
+  no observed console/page errors. Actionlint1.7.12 passes; shellcheck unavailable. Staging dry-run
+  passes (777.81 KiB bundle/121.52 KiB gzip). GitHub/Linux execution and live acceptance are unverified.
+- Next implement/test OAuth/session lifecycle locally, then the real screenshot sender and exact
+  staging approval diff. Updated docs/Notion; no commit, push, provision, deploy or new grants.
+
+## 2026-12-08: Plan refined against actual Figma previews
+
+- Mapped the three recovered frames to one shared in-page shell/composer, screenshot tools in
+  Phase 1 and video/trim controls in Phase 3. Added an early visual review and explicit empty/filled
+  attachments, sending/error/Retry/restored-draft/sent verification. Settings/OAuth remain Phase 1.
+- Preserved SPEC/D20's automatic Reported by and Assignee; source Owner/For is historical. Exact
+  editable tokens/measurements/interactions remain unverified. No feature, requirement or budget change.
+- Updated BUILD, design handoff and Phase 0 transition, plus existing Notion Build. P0-C remains next.
+  Documentation consistency/link checks only; no runtime changes, commit, push or deployment.
+
+## 2026-12-08: P0-B local boundary verified and Figma previews recovered
+
+- Added strict shared send/receipt schemas, session-backed draft preservation/recovery helpers,
+  hashed bearer-session verification and a fail-closed Worker boundary. Valid metadata still501;
+  no actual sender, OAuth issuer, asset authorization or upstream access. Manifest unchanged.
+- Root check passes24 tests, types/builds:2 manifest,8 shared,5 WXT browser-mock drafts,8 actual
+  workerd/KV boundary,1 Chromium reload. Vitest5.1.2 worker runner failed;5.0.4 matches plugin1.10.4's
+  tested setup and passes all suites. Updated URL/Worker types and pinned lockfile/build allowlist.
+- Figma retry passed sign-in into editor shell but canvas/prototype stalled. Recovered3 real node
+  previews via Figma thumbnail/CDN routes at1280×910, saved PNGs without visual changes. Full layers,
+  tokens/fonts/measurements/interactions still unverified; no MCP connection or source edits.
+  [Design previews](design/README.md), [backend result](BACKEND-FOUNDATION.md).
+- User will resolve Figma; continue backend/foundation first. Recorded preference. P0-C next;
+  CI/staging/new Bugs database/live-v2-send and full auth/dedup/privacy acceptance remain open.
+- Updated docs/Notion; workspace and prior planning remain uncommitted. No production edits,
+  new grants, deployment, commit or push. Frozen SPEC unchanged.
+
+## 2026-12-08: P0-A local v2 workspace verified
+
+- Added pinned pnpm/WXT/Preact/TypeScript workspace beside v1, module Worker skeleton and shared
+  foundation constants. Public manifest key/version read from v1; generated grants/hosts empty.
+  Temporary toolbar preview sends a readiness message to its real extension worker.
+- Initial install and fresh frozen/offline scratch install pass. Types/builds and2 built-manifest
+  Vitest checks pass;1 real Chromium popup/worker/reload test passes. Worker bundle only: actual
+  workerd/auth/send tests are P0-B. [Evidence](FOUNDATION-RESULTS.md), [setup](ONBOARDING.md#v2-foundation-development).
+- Smoke harness initially waited for an idle worker, then hit reload navigation failures. Chrome
+  diagnostics showed unsupportedDeveloperExtension after reload. Correctly enabling Developer Mode
+  through Chrome's own API in the disposable profile fixed it; preseeded preferences did not.
+  Final test2.1s, no observed console/page errors; diagnostic browsers/profiles cleaned up.
+- Confirmed the recorded Figma file reference. Current web tool could not verify live access; no
+  design fidelity claimed for the foundation preview. No client page or team browser captured.
+- Phase0 remains In progress. Next: P0-B contracts/local boundary/workerd tests. CI, staging and a
+  real v2 Notion chirp remain Planned. No production code, permission/version/SPEC change, resources,
+  deployment, commit or push. Workspace and preceding plan/docs remain uncommitted; Notion updated.
+
+## 2026-12-08: Phase0 foundation plan prepared
+
+- Converted SPEC §6 and settled D21/D22 into four verifiable slices: workspace bootstrap, shared
+  contracts/local Worker boundary, CI/staging preparation, and one real screenshot chirp through
+  the new extension/staging Worker. [Plan](PHASE-0-PLAN.md). Preserved the one-week budget.
+- Defined evidence needed for each slice; mocked sends and previous research do not satisfy the
+  real Notion smoke test. Capture integration remains held. Product video work remains Phase3.
+- Checked current WXT, Playwright and Cloudflare testing docs. Version pinning waits for an actual
+  compatibility/build run. CI deploy/store actions are not introduced by this plan.
+- Staging/new-host deployment approvals stay at a concrete config/diff review; none requested now.
+  No code/dependencies/runtime tests, resources, permissions, version, deployment, commit or push.
+- Updated BUILD/HANDOFF and the existing Notion project pages. Next: P0-A workspace bootstrap.
+
 ## 2026-12-08: real large-recording multipart proof verified
 
 - Reused existing Chirp OAuth through browser-origin request; terminal request failed. Confirmed

@@ -1,0 +1,1 @@
+export const report = {transportVersion:1,chirpId:'test-chirp-000001',destination:{dataSourceId:'11111111-1111-4111-8111-111111111111',project:'Test'},title:'Synthetic bug',description:'Details',priority:'Medium',page:{url:'https://example.com/',title:'Fixture'},screenshot:{assetId:'22222222-2222-4222-8222-222222222222',contentType:'image/png',bytes:1024}};

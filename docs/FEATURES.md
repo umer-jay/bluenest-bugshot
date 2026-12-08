@@ -54,7 +54,7 @@ Later opt-ins and ideas below are outside the signed-off release.
 
 | Feature | Phase | Status |
 |---|---|---|
-| Foundation: WXT + TypeScript, tests, CI, staging and production | 0 | Planned |
+| Foundation: WXT + TypeScript, tests, CI, staging and production | 0 | In progress: P0-A workspace and P0-B local contracts/draft/Worker checks verified; CI/staging/live send remain Planned ([evidence](FOUNDATION-RESULTS.md)) |
 | In-page popup, new composer, new schema, send through the Worker | 1 | Planned |
 | Console, network, actions, DOM, and Shopify capture (from the click) | 2 | Planned |
 | Tab video with trim | 3 | Planned |

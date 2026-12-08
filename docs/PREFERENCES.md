@@ -16,6 +16,7 @@ when someone states one.
 | Questions for Axel go in the doc or thread he reads (e.g. the Notion page), not only in local docs | Umer, 2026-11-15 |
 | Keep a living record in `docs/`: requirements, features, context, a log, and so on | Umer, 2026-11-15 |
 | Commit or push only when asked | Project practice |
+| Continue backend/foundation work while Umer resolves Figma; use the design before building the actual interface. | Umer, 2026-12-08 |
 | Short, direct communication | Observed |
 | Keep one current workflow and a short build checklist; link to the signed-off spec for detail. | Umer, 2026-12-08 |
 | Plan the capture measurement redesign before proceeding to video/upload work. | Umer, 2026-12-08 |
@@ -42,7 +43,7 @@ when someone states one.
 | **`notion.js` is the only file that talks to the Notion API** in v1. For v2 that moves to the Worker; see D11 and SPEC.md S-8. | CLAUDE.md |
 | **Secrets** never go in code or git: tokens in `chrome.storage.local`, client secrets in Wrangler secrets, and `secrets/` is gitignored | CLAUDE.md |
 | **Fail loudly rather than partially succeed.** For example, a send with missing columns is refused. | CLAUDE.md |
-| v1 stays vanilla JS with no build step. v2 uses WXT + TypeScript (D21); implementation is Planned. | D1, D21 |
+| v1 stays vanilla JS with no build step. v2 uses WXT + TypeScript (D21); P0-A local foundation is implemented, product features remain Planned. | D1, D21 |
 | Comments explain *why*. Known limitations are written down as limitations so nobody "fixes" them by mistake. | CLAUDE.md |
 
 ## Writing and docs

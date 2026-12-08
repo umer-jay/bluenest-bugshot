@@ -1,0 +1,11 @@
+:root { font-family: system-ui, sans-serif; color: #192c2b; background: #f7faf8; }
+body { margin: 0; width: 320px; }
+main { padding: 24px; }
+h1 { font-size: 30px; margin: 8px 0 16px; }
+p { line-height: 1.5; }
+.eyebrow { color: #45635b; font-size: 12px; }
+.muted { color: #596963; }
+button { width: 100%; padding: 12px; border: 0; border-radius: 8px; background: #205948; color: white; font: inherit; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+button:focus-visible { outline: 3px solid #95bfaa; outline-offset: 3px; }
+[role="status"] { min-height: 24px; font-size: 14px; }

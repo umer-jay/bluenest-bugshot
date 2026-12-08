@@ -1,0 +1,190 @@
+import { browser } from 'wxt/browser';
+import {
+  assetReplySchema,
+  captureSchema,
+  proofConfigSchema,
+  samePerson,
+  sha256,
+} from '@chirp/shared/auth';
+import { sendRequestSchema, sendResultSchema } from '@chirp/shared/send';
+import { api, getConnection, restrictStorage } from './auth';
+import { PROOF_FIXTURE, PROOF_API } from './proof-config';
+import { readProof, writeProof } from './proof-store';
+export function proofAvailable(): boolean {
+  const manifest = browser.runtime.getManifest();
+  return (
+    ['activeTab', 'storage', 'identity'].every((permission) =>
+      (manifest.permissions as string[] | undefined)?.includes(permission),
+    ) && !!manifest.host_permissions?.includes(PROOF_API + '/*')
+  );
+}
+async function activeTab() {
+  const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+  if (!tab || tab.id === undefined || tab.windowId === undefined)
+    throw Error('Open the owned test page first.');
+  return tab;
+}
+export async function captureProof(): Promise<void> {
+  await restrictStorage();
+  const connection = await getConnection();
+  if (!connection) throw Error('Connect to Notion first.');
+  const tab = await activeTab();
+  const url = new URL(tab.url || '');
+  const target = new URL(PROOF_FIXTURE);
+  if (url.origin + url.pathname !== target.origin + target.pathname)
+    throw Error('This proof only captures the owned local fixture.');
+  const previous = await readProof(tab.id!);
+  if (previous && previous.state !== 'sent')
+    throw Error(
+      'An unsent screenshot is saved. Send or keep it before taking another.',
+    );
+  const configured = await api('/v1/proof/config', {}, connection.credential);
+  if (!configured.ok) throw Error('The staging proof is not configured.');
+  const destination = proofConfigSchema.parse(await configured.json());
+  const data = await browser.tabs.captureVisibleTab(tab.windowId, {
+    format: 'png',
+  });
+  const after = await activeTab();
+  if (after.id !== tab.id || after.url !== tab.url)
+    throw Error('The tab changed during capture. Capture again.');
+  if (!data.startsWith('data:image/png;base64,'))
+    throw Error('The screenshot format is invalid.');
+  const bytes = Uint8Array.from(
+    atob(data.slice('data:image/png;base64,'.length)),
+    (character) => character.charCodeAt(0),
+  );
+  const screenshot = new Blob([bytes], { type: 'image/png' });
+  if (!screenshot.size || screenshot.size > 5 * 1024 * 1024)
+    throw Error('The proof screenshot exceeds the 5 MiB limit.');
+  // Deliberately collect no inputs, referrer, query, fragment, custom logs or client-page title.
+  // Actual pixels remain a user-visible capture; this proof fixture must contain no visible PII.
+  url.search = '';
+  url.hash = '';
+  url.username = '';
+  url.password = '';
+  if (!tab.width || !tab.height || bytes.length < 24)
+    throw Error('Could not measure the screenshot viewport.');
+  const pixelRatio = new DataView(bytes.buffer).getUint32(16) / tab.width;
+  const ua = navigator.userAgent;
+  const capture = captureSchema.parse({
+    capturedAt: new Date().toISOString(),
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    browser: ua.match(/(?:Chrome|Chromium)\/[\d.]+/)?.[0] || 'Unknown browser',
+    os: /Mac/.test(ua)
+      ? 'macOS'
+      : /Windows/.test(ua)
+        ? 'Windows'
+        : /Linux/.test(ua)
+          ? 'Linux'
+          : 'Unknown OS',
+    width: tab.width,
+    height: tab.height,
+    pixelRatio,
+    locale: navigator.language,
+  });
+  const request = sendRequestSchema.parse({
+    transportVersion: 1,
+    chirpId: crypto.randomUUID().replaceAll('-', ''),
+    destination,
+    title: '[TEST] Chirp screenshot proof',
+    description:
+      'Owned synthetic fixture; captured context is not enabled in this Phase 0 proof.',
+    priority: 'Medium',
+    page: { url: url.href, title: 'Chirp proof fixture' },
+    capture,
+    screenshot: {
+      assetId: crypto.randomUUID(),
+      contentType: 'image/png',
+      bytes: screenshot.size,
+    },
+  });
+  await writeProof({
+    tabId: tab.id!,
+    request,
+    screenshot,
+    identity: connection.session,
+    state: 'draft',
+  });
+}
+export async function sendProof(): Promise<void> {
+  const tab = await activeTab();
+  const draft = await readProof(tab.id!);
+  if (!draft) throw Error('Capture a screenshot first.');
+  if (draft.state === 'sent') return;
+  const connection = await getConnection();
+  if (!connection || !samePerson(connection.session, draft.identity))
+    throw Error(
+      'Reconnect with the person and workspace that captured this draft.',
+    );
+  // The background Web Lock covers the complete operation; persisted sending survives its restart.
+  await writeProof({ ...draft, state: 'sending' });
+  try {
+    const uploaded = await api(
+      '/v1/assets/' + draft.request.screenshot.assetId,
+      {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'image/png',
+          'X-Chirp-ID': draft.request.chirpId,
+        },
+        body: draft.screenshot,
+      },
+      connection.credential,
+    );
+    if (!uploaded.ok)
+      throw Error(
+        uploaded.status === 401
+          ? 'Reconnect to Notion. Your screenshot is saved.'
+          : 'Could not upload. Your screenshot is saved. Retry.',
+      );
+    const asset = assetReplySchema.parse(await uploaded.json());
+    if (
+      asset.assetId !== draft.request.screenshot.assetId ||
+      asset.bytes !== draft.screenshot.size ||
+      asset.digest !==
+        (await sha256(new Uint8Array(await draft.screenshot.arrayBuffer())))
+    )
+      throw Error('Could not verify the screenshot upload.');
+    const sent = await api(
+      '/v1/chirps',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(draft.request),
+      },
+      connection.credential,
+    );
+    const result = sendResultSchema.parse(await sent.json());
+    if (!result.ok) throw Error(result.error.message);
+    if (!sent.ok || result.chirpId !== draft.request.chirpId)
+      throw Error('Could not confirm this card.');
+    await writeProof({ ...draft, state: 'sent', pageUrl: result.pageUrl });
+  } catch (error) {
+    const message =
+      error instanceof Error &&
+      /^(Reconnect|Could not|The card)/.test(error.message)
+        ? error.message
+        : 'Could not send. Your screenshot is saved. Retry.';
+    await writeProof({ ...draft, state: 'failed', message });
+    throw Error(message);
+  }
+}
+export async function proofStatus() {
+  const tab = await activeTab();
+  const draft = await readProof(tab.id!);
+  const connection = await getConnection();
+  return {
+    connected: !!connection,
+    person: connection?.session.personName || '',
+    draft: draft
+      ? {
+          state: draft.state === 'sending' ? 'failed' : draft.state,
+          message:
+            draft.state === 'sending'
+              ? 'Previous send was interrupted. Retry with the saved screenshot.'
+              : draft.message || '',
+          pageUrl: draft.pageUrl || '',
+        }
+      : null,
+  };
+}

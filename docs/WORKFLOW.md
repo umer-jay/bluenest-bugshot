@@ -29,13 +29,16 @@ Start with [BUILD.md](BUILD.md) for the ordered work. [SPEC.md](SPEC.md) is the 
 |---|---|
 | v1 extension | No build step. Load `bluenest-bugshot/` unpacked, reload after edits, inspect the service-worker console, and run the affected `plan.md` §8 checks on a real page. |
 | Capture, crop or send | Include DPI/zoom, scrolled and restricted pages, double-submit, invalid token and missing-column checks where affected; run the full manual checklist before a release touching these areas. |
-| v2 extension | Phase 0 establishes Vitest and Playwright in Chromium with a persistent context; relevant tests and CI must pass. Verify the affected SPEC checks on a real client site. |
+| v2 extension | Local artifact-policy Vitest and persistent-Chromium foundation smoke are implemented. Add feature tests as behavior is built; CI is still P0-C. Verify affected SPEC checks on a real client site. |
 | Worker | Develop locally with Wrangler; v2 adds Worker tests and staging. Test the affected routes and failure/retry behavior. No production deploy without Umer's explicit go-ahead. |
 | Docs only | Check links, consistency and the diff. Report runtime tests as not run; documentation edits cannot prove extension behavior. |
 
-No automated harness or staging environment is recorded as implemented yet. Phase 0 creates them;
-do not describe proposed tooling as working infrastructure. Concrete setup commands belong in
-[ONBOARDING.md](ONBOARDING.md) and [worker/README.md](../worker/README.md).
+P0-A supplies local type-check/build, manifest policy tests and a real extension reload smoke.
+Actual workerd boundary and browser-mock draft tests are now implemented in P0-B. CI, staging and
+the real-v2-send suite remain P0-C/D; don't label
+those proposed gates as implemented. [Evidence](FOUNDATION-RESULTS.md). Executable setup commands
+belong in [ONBOARDING.md](ONBOARDING.md); v1 Worker setup remains in
+[worker/README.md](../worker/README.md).
 
 ## Done and release
 
