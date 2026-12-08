@@ -1,0 +1,184 @@
+# Chirp — Living case study
+
+[Notion edition](https://app.notion.com/p/430d8c3ba7158135bb89cc4bf905d3b0)
+
+Last updated: 2026-12-09. Living case study; v2 is in development.
+
+## Turning a screenshot into a useful bug report
+
+Chirp is BlueNest’s Chrome extension for reporting website bugs to Notion. The goal is to let a tester capture a problem, annotate it and create a useful bug card without repeatedly copying page details. The target is a report in under 30 seconds; that timing is a product goal, not a measured result yet.
+
+Umer builds the extension and backend. Axel supplied the v2 requirements and Figma designs. QA teammates are the intended users. This case study follows the work as it happens and preserves setbacks alongside successful checks.
+
+## Starting point: an existing tool
+
+The existing v1.6.0 extension supports region, visible-area and full-page screenshots; text, arrows, rectangles, move, crop, pixelation and undo; and sending to Notion. It remains the team’s available build while v2 develops.
+
+On 2026-12-08, a real annotated screenshot reached Notion through the existing per-person OAuth connection after reloading the extension. One send failed with “Failed to fetch.” The draft survived, and retry produced one card. The previously configured database was inaccessible, so verification used a dedicated test database and restored the original setting afterward.
+
+[Verified v1 test card](https://app.notion.com/p/42fd8c3ba7158122952bc0dc0fd56331)
+
+## Defining v2 before building it
+
+The signed-off specification fixes the report schema, identity rules, privacy requirements and phased delivery. The workflow was simplified to one loop: choose a small result, build it, test it, review it and record the evidence.
+
+V2 adds an in-page editor, richer diagnostic context, dependable drafts and retries, and later video and agent support. The team kept the existing extension identity and working v1 available rather than disrupting installations during the rebuild.
+
+## Recovering the design reference
+
+Figma access repeatedly stalled at sign-in or Loading. Three actual frame previews were recovered on 2026-12-08, giving a usable visual direction: one large media area, an annotation toolbar and a shared report composer.
+
+These images are Axel’s design references. They do not show the implemented v2 interface. Editable layers, exact measurements and interactions remain unverified. Historical Owner/For labels in the designs are superseded by automatic Reported by and editable Assignee in the signed-off specification.
+
+![Design reference — screenshot editor and annotation toolbar. Recovered from Figma node 2:17532 on 2026-12-08; Phase 1 implementation is pending.](design/figma-screenshot.png)
+
+![Design reference — video filmstrip and empty attachment drop zone. Recovered from node 2:17667; product video remains Phase 3.](design/figma-video-dropzone.png)
+
+![Design reference — the same composer with attachments. Recovered from node 2:18903; shared states informed the implementation plan.](design/figma-video-attachments.png)
+
+## Testing the risky assumptions
+
+Capture research included privacy masking, lifecycle behavior, measurement controls and real storefront attempts. The redesigned measurement checks passed: 9 automated tests, 6 browser controls, 168 matrix blocks containing 16,800 calls, and 96 report/persistence probes.
+
+The client pilot remained inconclusive. Of 16 attempts across Pastael and Allbirds, 10 completed. Timeouts, occlusion failures, variable baselines and incomplete store pairings prevented a valid overall pass. Capture collector integration remains held. Technical research has produced useful evidence; it has not resolved every acceptance gate.
+
+Separate video research proved a real 200,645,289-byte recording could survive navigation and an extension-worker stop, gain seekable metadata in the browser, and reach Notion in 20 parts. The downloaded bytes matched the original hash, and hosted playback and seeking passed. That proof used a diagnostic disk export and Node upload driver. The product browser uploader, microphone, trimming and broader acceptance remain to build.
+
+## Building a dependable foundation
+
+V2 now has a WXT, Preact and TypeScript workspace, shared report validation, a Cloudflare Worker and D1-backed OAuth/session handling. The narrow screenshot path retains PNG bytes and report fields locally, binds retries to the same report ID, and keeps provider credentials on the Worker.
+
+The latest full local check passed 75 tests, plus type checks and builds. This includes actual Chromium capture, pixel/dimension checks, native storage, draft retention after an upload failure, extension reload and retry with identical image bytes and report ID. Native testing exposed a capture-height mismatch and a toolbar-routing issue; both were corrected and checked.
+
+The browser capture is real. Its staging responses and session are synthetic. This does not prove live v2 OAuth or a deployed screenshot-to-Notion send. Unknown card-creation outcomes are handled conservatively to avoid duplicate creation; complete automatic recovery remains open.
+
+## Current step: preparing live staging
+
+A separate Notion staging parent, full 12-property Bugs schema and workspace-limited OAuth connection are prepared. A new staging D1 database exists, and both migrations passed remotely. The concrete private configuration bundles successfully in a local deployment dry-run.
+
+Cloudflare R2 is intended to hold screenshots temporarily while they are uploaded to Notion. Activation requires a payment card and billing address, even with the free allowance. Umer approved activation, but payment setup was not completed. On 2026-12-09, access to Axel’s company account was confirmed in the dashboard; R2 is already enabled there. No new subscription is needed for that account. The earlier resources remain in Umer’s separate account; nothing has been migrated. The narrow screenshot relay now forwards directly to Notion and passes local checks without R2.
+
+No staging bucket or one-day cleanup rule is required by the current screenshot design. No v2 Worker has been deployed, and no live v2 card has been verified. The existing production Worker and team build remain available.
+
+[Staging setup and test database](https://app.notion.com/p/430d8c3ba715818f8aaac45e0e74145d)
+
+## What happens next
+
+1. Prepare the verified direct-to-Notion screenshot design in Axel’s account, with D1 for session/send metadata.
+2. Review the real company-account hostname, OAuth callback and exact extension host permission.
+3. Review the exact staging deployment and obtain the required deployment approval.
+4. Run real extension sign-in, capture and send; independently check the resulting Notion card, image, properties and report ID.
+5. Begin the Figma-based screenshot interface in Phase 1 after the foundation gate is met.
+
+## Evidence and screenshot policy
+
+Update this page after every completed project step or meaningful blocker/change. Add the date, problem, change, evidence, result and next step. Refresh the current summary while retaining earlier results and limitations.
+
+Include a relevant real screenshot for visual milestones and observed failures, with a caption explaining its date, source and what it proves. A screenshot supports observable UI state; test logs and independent checks establish behavior. For code-only or documentation steps, link evidence and state when no new visual exists. Never invent historical screenshots or present designs as shipped UI.
+
+The initial visual archive contains the three recovered design references above. Historical native-capture, Notion-receipt and video-playback screenshots are not currently archived here; their linked engineering records carry the evidence. Capture safe screenshots at future visual milestones. Exclude credentials, payment details, personal information and unrelated client data.
+
+Repository counterpart: docs/CASE-STUDY.md. This is maintained during project work, with no background schedule. Detailed engineering evidence stays in the source documents; the case study explains what changed and why.
+
+[Build checklist and detailed evidence](https://app.notion.com/p/42fd8c3ba7158181966ce376040b0316)
+
+## Engineering sources
+
+- [Existing v1 and product context](CONTEXT.md)
+- [Frozen specification](SPEC.md) and [build order](BUILD.md)
+- [Figma recovery and implementation handoff](design/README.md)
+- [Capture measurement results and limitations](../spikes/capture/REDESIGN-RESULTS.md)
+- [Large recording/upload evidence and limits](../spikes/video-upload/LIVE-RESULTS.md)
+- [Native screenshot verification](SCREENSHOT-PROOF.md)
+- [OAuth/session evidence](AUTH-RESULTS.md)
+- [Staging inventory and readiness](STAGING-SETUP.md)
+
+## Update checklist for each project step
+
+- Refresh the current state and next steps above; preserve historical findings.
+- Add a dated entry below: problem → change → verification → result/limits → next step.
+- Add safe, genuine screenshots for visual changes. Store new evidence in `docs/case-study/assets/`
+  with a date and descriptive filename. Reuse existing design files instead of duplicating them.
+- Caption each image with source/date and whether it shows design, implementation or a failure.
+- For nonvisual steps, record “No new screenshot — [reason]” and link the relevant evidence.
+- Mirror the affected prose and images to the existing Notion edition in the same work session.
+- Check relative links and image files. Inspect images before including them; exclude secrets,
+  payment details and unrelated client/personal data. Never replace missing evidence with mockups.
+
+## Step journal
+
+### 2026-12-08 — Case study established
+
+Created the ongoing narrative from the project records and added three actual Figma reference
+screenshots with captions and provenance. Added this maintenance step to WORKFLOW/PREFERENCES,
+and published the corresponding page under the Notion project hub. No new implementation screenshot:
+this step changes documentation; native proof and live-send screenshot gaps remain explicit above.
+Documentation/image links checked; runtime tests not run for this documentation-only update.
+Next: await Axel’s Cloudflare account direction, then resume staging setup.
+
+
+### 2026-12-09 — Company Cloudflare access verified; storage choice under review
+
+Umer supplied the invitation landing URL. It still pointed at Umer’s original account, but the
+account switcher listed Axel’s company account (`5ece423fd08e9afa3c6641223740cd57`). Selected it
+and verified the R2 overview: R2 is already enabled with existing buckets. No billing activation,
+new bucket, migration or deployment was performed. Existing unrelated buckets were untouched.
+
+The separate Worker supports protected OAuth and coordinated sends; Notion remains the final report
+and media store. R2 is an implementation choice, not a fundamental requirement. Next review direct
+relay from the extension through the Worker to Notion before provisioning more infrastructure.
+Previously prepared D1/OAuth callback/host configuration still targets the old account and needs
+review before any company-account deployment. No new screenshot archived: the dashboard includes
+unrelated project inventory. Read-only portal inspection verifies account/R2 access only; runtime
+behavior and direct upload remain unverified.
+
+### 2026-12-09 — Free-plan suitability checked in the company account
+
+The company account’s Workers plans page marks Free ($0) as Current plan: 100,000 requests/day
+and 10 ms CPU/request. R2 overview shows146.58 MB stored and $0 current-period billable usage.
+Published Standard R2 allowance is10 GB-month/month,1 million Class A operations and10 million
+Class B operations. D1 Free includes5 GB storage,5 million rows read/day and100,000 written/day.
+Sources: [Workers](https://developers.cloudflare.com/workers/platform/pricing/),
+[D1](https://developers.cloudflare.com/d1/platform/pricing/),
+[R2](https://developers.cloudflare.com/r2/pricing/).
+
+For illustration only,100 screenshots/day at5 MB each with one-day retention would hold roughly
+0.5 GB of Chirp media; this is not measured team demand or a strict lifecycle deletion guarantee.
+Expected screenshot usage appears to fit without additional charges, but live Worker CPU and
+actual aggregate account usage must be checked. Other projects share the allowances, R2 overages
+are billable, and future video use needs a separate estimate. No plan or billing change performed.
+No new screenshot archived: the snapshot tool reported the inspected plan tab no longer existed.
+Next: direct-relay review and a live free-plan runtime check before guaranteeing cost suitability.
+
+### 2026-12-09 — Removed the extra screenshot storage dependency
+
+Umer questioned whether additional media storage was necessary. The Worker now forwards the bounded
+PNG straight to Notion, retaining only an immutable upload reference/hash/expiry in D1. Chrome keeps
+its draft. R2 was an implementation choice; the existing screenshot helper could handle the relay.
+The small backend remains for protected OAuth and coordinated sends. No R2 billing or bucket setup
+is needed for this proof, and no autonomous upload after Chrome closes is claimed.
+
+All82 tests plus type checks/builds pass:10 root,20 extension,50 no-R2 workerd/D1 and2 native Chromium.
+Failed/expired uploads retry from the original bytes; uncertain card creation still avoids blind
+re-creation. Concurrent/interrupted forwards can leave unused files in Notion until provider expiry.
+Native capture/reload/retry passes, while Notion/session responses remain synthetic. Live card and
+free-plan CPU checks stay open. [Engineering result](DIRECT-UPLOAD.md).
+
+No new UI screenshot: this step changes backend transport, with the same developer proof screen.
+Existing Figma screenshots remain references for Phase1, after live P0-D. No deployment, remote
+migration, new permission, commit or push. Next: concrete company staging and host/callback review.
+
+### 2026-12-09 — Company staging prepared for concrete approval
+
+Verified the company Workers suffix axel-ece.workers.dev and created a new isolated company D1.
+Applied all3 migrations and the migration ledger through the dashboard; readback confirms schema
+and upload-reference column. Added the company callback to the separate Notion staging connection.
+No old database or unrelated bucket was changed. Prepared the proposed Worker configuration and an
+unapplied exact extension-host patch; company dry-run passes824.05 KiB/131.83 KiB gzip.
+
+[Concrete review](staging/COMPANY-DEPLOYMENT-REVIEW.md) is the next approval gate: publish only the
+new staging Worker and replace the test build’s old host grant with the company host. No Worker
+secret upload, deployment, new permission, commit or push occurred. Deployment authentication must
+also be obtained for the company account. Live screenshot receipt and free-plan CPU remain open.
+No screenshot archived: the browser reported that screenshot frames were not available. Rendered
+schema table readback verifies setup; the failed screenshot attempt is retained as a limitation.

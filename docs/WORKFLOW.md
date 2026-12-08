@@ -22,6 +22,13 @@ Start with [BUILD.md](BUILD.md) for the ordered work. [SPEC.md](SPEC.md) is the 
 5. **Demo and hand off.** Check on a real site; demo progress to Axel weekly. Update affected docs
    and DEVLOG, then remove your claim or leave its status and next step. If a budget runs out,
    propose scope/budget changes; signed-off requirements change only with Axel's OK in SPEC's log.
+   Update [the living case study](CASE-STUDY.md) and its linked Notion edition after every step,
+   including failed checks and blockers. Add a dated problem/change/result/next-step entry and a
+   genuine screenshot for visual milestones; for nonvisual work, link evidence and state why no
+   new screenshot applies. Caption design references separately from implemented UI. Keep secrets,
+   billing details and unrelated personal/client data out of images. This is part of the handoff,
+   maintained during work rather than by a background schedule.
+
 
 ## Checks for the area you changed
 

@@ -23,7 +23,4 @@
       "migrations_dir": "migrations"
     }
   ]
-,
-  // Proposed staging-only temporary screenshot storage; not provisioned.
-  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "chirp-v2-staging-media" }]
 }

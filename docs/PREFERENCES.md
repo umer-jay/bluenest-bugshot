@@ -15,8 +15,9 @@ when someone states one.
 | Check feasibility before committing to a feature. Say plainly when Chrome can't do something. | Umer, 2026-11-15 |
 | Questions for Axel go in the doc or thread he reads (e.g. the Notion page), not only in local docs | Umer, 2026-11-15 |
 | Keep a living record in `docs/`: requirements, features, context, a log, and so on | Umer, 2026-11-15 |
-| Commit or push only when asked | Project practice |
+| Commit each completed project step; keep related code, evidence and docs together. Push only when asked. | Umer, 2026-12-09 |
 | Continue backend/foundation work while Umer resolves Figma; use the design before building the actual interface. | Umer, 2026-12-08 |
+| Maintain the Chirp case study with screenshots; update it after every project step. Keep repository and Notion editions current, with verified outcomes and explicit limits. | Umer, 2026-12-08 |
 | Short, direct communication | Observed |
 | Keep one current workflow and a short build checklist; link to the signed-off spec for detail. | Umer, 2026-12-08 |
 | Plan the capture measurement redesign before proceeding to video/upload work. | Umer, 2026-12-08 |

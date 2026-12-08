@@ -3,6 +3,21 @@
 Each record gives the decision, its date, why it was made, and what was rejected. Don't edit a past
 decision; add a new one that replaces it, and mark the old one `Superseded by Dn`.
 
+## D27: Relay Phase0 screenshots directly to Notion; remove R2 dependency (2026-12-09)
+
+- Umer questioned the extra backend storage and authorized checking/simplifying the path.
+  Notion remains the final report/media store; Chrome retains unsent drafts. The Worker remains
+  for OAuth and coordinated sends, with D1 for metadata/ledger only.
+- Supersedes D26’s R2 choice for the narrow5-MiB PNG proof: authenticated PUT forwards to Notion,
+  persists immutable ownership/hash and uploaded-file ID/expiry, then card send attaches that ID.
+  No R2 binding/bucket/lifecycle is required. SPEC unchanged; video/product uploader still separate.
+- Tradeoff: interrupted/concurrent forwards may leave unattached Notion files until provider expiry.
+  Expired references re-upload from Chrome; conservative uncertain-create handling remains, not full
+  S-8 recovery. There is no autonomous upload job after Chrome closes.
+- Verified82 tests/types/builds with actual no-R2 workerd/D1 and native capture/retry; upstream/live
+  staging still synthetic. Free-plan CPU/live consent/card verification remain open. No deployment,
+  cloud migration, permission or billing change. [Detailed result](DIRECT-UPLOAD.md).
+
 ## D26: Phase0 screenshot proof uses private temporary media and conservative create recovery (2026-12-08)
 
 - **Implementation:** private staging R2 holds bounded PNG bytes; D1 binds owner, Chirp ID, hash and

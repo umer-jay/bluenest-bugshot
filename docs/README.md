@@ -17,10 +17,12 @@ Read the relevant [SPEC.md](SPEC.md) checks when implementing a slice.
 
 | File | What it holds | Update when |
 |---|---|---|
+| [CASE-STUDY.md](CASE-STUDY.md) | Living project story, screenshots, verified results, setbacks and next steps; linked Notion edition | Every project step, including blockers and visual milestones |
 | [CONTEXT.md](CONTEXT.md) | What the project is, who's involved, where things live, current state | The project's direction, owners, or status changes |
 | [HANDOFF.md](HANDOFF.md) | Where things stand *now*, who's working on what, next steps, gotchas | Every time work starts, stops, or changes hands (rewrite, don't append) |
 | [ONBOARDING.md](ONBOARDING.md) | New-developer guide: what to read, access, setup, first change | Setup steps or access change |
 | [STRUCTURE.md](STRUCTURE.md) | Repo layout, what each file does, data flow, where to put things | Files are added, moved, or change role |
+| [DIRECT-UPLOAD.md](DIRECT-UPLOAD.md) | Screenshot relay without R2, expiration/retry tradeoffs, current checks and live gates | Upload architecture or verification changes |
 | [SCREENSHOT-PROOF.md](SCREENSHOT-PROOF.md) | Local extension/Worker screenshot path, test evidence, exact pending grants and live gates | Screenshot proof or activation changes |
 | [AUTH-RESULTS.md](AUTH-RESULTS.md) | Local transactional OAuth/session implementation, replay/refresh/expiry evidence and live gaps | Auth lifecycle or verification changes |
 | [STAGING-SETUP.md](STAGING-SETUP.md) | Actual staging resource IDs, OAuth/schema setup, verification and remaining R2/deploy gates | Staging provisioning or live readiness changes |

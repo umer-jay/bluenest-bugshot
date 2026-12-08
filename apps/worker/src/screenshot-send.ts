@@ -28,7 +28,6 @@ const uuid = z.uuid();
 export function proofConfig(env: Env) {
   if (
     env.SCREENSHOT_SEND_ENABLED !== 'phase0-proof' ||
-    !env.MEDIA ||
     !uuid.safeParse(env.PROOF_WORKSPACE_ID).success
   )
     throw new AuthFailure(
@@ -67,7 +66,7 @@ interface Asset {
   chirp_id: string;
   digest: string;
   bytes: number;
-  object_key: string;
+  notion_upload_id: string;
   expires_at: number;
 }
 export async function uploadAsset(
@@ -137,7 +136,6 @@ export async function uploadAsset(
       'Invalid screenshot dimensions.',
     );
   const digest = await sha256(bytes);
-  const key = `proof/${session.connectionId}/${id}`;
   const existing = await env.AUTH_DB.prepare(
     'SELECT * FROM screenshot_assets WHERE id=?',
   )
@@ -154,37 +152,24 @@ export async function uploadAsset(
       'INVALID_REQUEST',
       'This screenshot ID is already in use.',
     );
-  const object = await env.MEDIA.put(key, bytes, {
-    onlyIf: { etagDoesNotMatch: '*' },
-    httpMetadata: { contentType: 'image/png' },
-    customMetadata: { digest, chirpId, connection: session.connectionId },
-  });
-  if (!object) {
-    const head = await env.MEDIA.head(key);
-    if (
-      head?.customMetadata?.digest !== digest ||
-      head?.customMetadata?.chirpId !== chirpId
-    )
-      throw new AuthFailure(
-        409,
-        'INVALID_REQUEST',
-        'This screenshot ID is already in use.',
-      );
-  }
+  // Reserve the immutable owner/hash binding before contacting Notion. A failed or concurrent
+  // upload may leave an unattached Notion file, but must never let this ID change its bytes/owner.
   await env.AUTH_DB.prepare(
-    `INSERT INTO screenshot_assets(id,connection_id,chirp_id,digest,bytes,object_key,expires_at) VALUES(?,?,?,?,?,?,?)
-    ON CONFLICT(id) DO UPDATE SET expires_at=excluded.expires_at WHERE connection_id=excluded.connection_id AND digest=excluded.digest AND chirp_id=excluded.chirp_id`,
-  )
-    .bind(
-      id,
-      session.connectionId,
-      chirpId,
-      digest,
-      total,
-      key,
-      Date.now() + 60 * 60_000,
-    )
-    .run();
+    `INSERT INTO screenshot_assets(id,connection_id,chirp_id,digest,bytes,notion_upload_id,expires_at)
+    VALUES(?,?,?,?,?,'',0) ON CONFLICT DO NOTHING`,
+  ).bind(id, session.connectionId, chirpId, digest, total).run();
+  const reserved = await env.AUTH_DB.prepare('SELECT * FROM screenshot_assets WHERE id=?')
+    .bind(id).first<Asset>();
+  if (!reserved || reserved.connection_id !== session.connectionId ||
+      reserved.chirp_id !== chirpId || reserved.digest !== digest || reserved.bytes !== total)
+    throw new AuthFailure(409, 'INVALID_REQUEST', 'This screenshot ID is already in use.');
+  if (!uuid.safeParse(reserved.notion_upload_id).success || reserved.expires_at <= Date.now()) {
+    const uploaded = await uploadFile(env, session, 'screenshot.png', 'image/png', bytes);
+    await env.AUTH_DB.prepare(
+      `UPDATE screenshot_assets SET notion_upload_id=?,expires_at=?
+       WHERE id=? AND connection_id=? AND chirp_id=? AND digest=?`,
+    ).bind(uploaded.id, uploaded.expiresAt, id, session.connectionId, chirpId, digest).run();
+  }
   const confirmed = await env.AUTH_DB.prepare(
     'SELECT * FROM screenshot_assets WHERE id=?',
   )
@@ -193,7 +178,9 @@ export async function uploadAsset(
   if (
     confirmed?.connection_id !== session.connectionId ||
     confirmed.digest !== digest ||
-    confirmed.chirp_id !== chirpId
+    confirmed.chirp_id !== chirpId ||
+    !uuid.safeParse(confirmed.notion_upload_id).success ||
+    confirmed.expires_at <= Date.now()
   )
     throw new AuthFailure(
       409,
@@ -346,7 +333,7 @@ async function uploadFile(
   type: string,
   bytes: Uint8Array<ArrayBuffer>,
 ) {
-  const created = z.object({ id: uuid }).parse(
+  const created = z.object({ id: uuid, expiry_time: z.iso.datetime({ offset: true }) }).parse(
     await notion(env, session, '/file_uploads', 'POST', {
       mode: 'single_part',
       filename,
@@ -367,7 +354,10 @@ async function uploadFile(
       ),
     );
   if (uploaded.id !== created.id) throw new NotionFailure(502);
-  return created.id;
+  // Keep a safety margin for attaching; expired/unattached files require re-upload from Chrome.
+  const expiresAt = Date.parse(created.expiry_time) - 60_000;
+  if (expiresAt <= Date.now()) throw new NotionFailure(502);
+  return { id: created.id, expiresAt };
 }
 const text = (content: string) => [{ type: 'text', text: { content } }];
 const paragraph = (content: string) => ({
@@ -668,30 +658,9 @@ export async function sendScreenshot(
         'INVALID_REQUEST',
         'Upload the saved screenshot again.',
       );
-    const object = await env.MEDIA.get(asset.object_key);
-    if (!object || !('arrayBuffer' in object))
-      throw new AuthFailure(
-        422,
-        'INVALID_REQUEST',
-        'Upload the saved screenshot again.',
-      );
-    const bytes = new Uint8Array(await object.arrayBuffer());
-    if (
-      bytes.byteLength !== asset.bytes ||
-      (await sha256(bytes)) !== asset.digest
-    )
-      throw new AuthFailure(
-        422,
-        'INVALID_REQUEST',
-        'Could not verify the saved screenshot.',
-      );
-    const screenshot = await uploadFile(
-      env,
-      session,
-      'screenshot.png',
-      'image/png',
-      bytes,
-    );
+    if (!uuid.safeParse(asset.notion_upload_id).success)
+      throw new AuthFailure(422, 'INVALID_REQUEST', 'Upload the saved screenshot again.');
+    const screenshot = asset.notion_upload_id;
     const context = await uploadFile(
       env,
       session,
@@ -713,10 +682,9 @@ export async function sendScreenshot(
       session,
       '/pages',
       'POST',
-      pageBody(report, session, screenshot, context, statusType),
+      pageBody(report, session, screenshot, context.id, statusType),
     );
     const result = await saveReceipt(receipt(created, report, session));
-    await env.MEDIA.delete(asset.object_key).catch(() => undefined);
     return result;
   } catch (error) {
     await env.AUTH_DB.prepare(

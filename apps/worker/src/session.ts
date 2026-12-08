@@ -1,9 +1,8 @@
-import type { D1Database, R2Bucket } from '@cloudflare/workers-types';
+import type { D1Database } from '@cloudflare/workers-types';
 import type { KeyConfig } from './auth-crypto';
 import { digest } from './auth-crypto';
 export interface Env extends KeyConfig {
   AUTH_DB: D1Database;
-  MEDIA: R2Bucket;
   SCREENSHOT_SEND_ENABLED?: string;
   PROOF_DATA_SOURCE_ID?: string;
   PROOF_WORKSPACE_ID?: string;

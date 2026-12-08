@@ -1,12 +1,18 @@
 # Handoff
 
-_Last updated: 2026-12-08 by Codex (staging Notion/D1 prepared; R2 activation and live P0-D open)_
+_Last updated: 2026-12-09 by Codex (direct Notion relay verified locally; company staging/live P0-D open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
 belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
+
+- **Living case study:** [repository story and screenshot archive](CASE-STUDY.md) and
+  [Notion edition](https://app.notion.com/p/430d8c3ba7158135bb89cc4bf905d3b0). Umer requests an update
+  after every step. Follow WORKFLOW; include real screenshots for visual milestones and explicit limits.
+  Axel account access is verified (2026-12-09), with R2 already enabled. Direct Notion relay
+  now removes the screenshot R2 requirement; existing staging D1 remains in the old account.
 
 - **v1.6.0 is the latest release** (2026-11-04) and is used by the team as an unpacked extension.
 - **Team OAuth:** verified end to end on 2026-12-08, including a real annotated screenshot sent
@@ -58,35 +64,32 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Concrete isolated staging setup | Codex | docs/notion-project-context | 2026-12-08 | R2 activation approved; checkout requires user card/billing address. Shared browser left open. Resume private bucket/lifecycle after activation; no Worker deployment/push |
+| Concrete isolated staging setup | Codex | docs/notion-project-context | 2026-12-08 | Deployment and exact company host grant approved by Umer; committing verified preparation, then authenticating/deploying/testing. Review: docs/staging/COMPANY-DEPLOYMENT-REVIEW.md; no Worker deployment/push |
 
 ## Next steps
 
-Prepared foundation/auth/screenshot checkpoint committed as6576f08. Umer approved the exact isolated
-v2 test grants ("commit and go ahead"): activeTab/storage/identity and the proposed staging host.
-The generated toolbar action now opens proof.html; WXT's late manifest hook preserves that action.
-[Native screenshot proof](SCREENSHOT-PROOF.md) passes: real activeTab refusal before action, capture
-with fixture pixels, native trusted storage/identity redirect getter, real IndexedDB PNG retention,
-actual extension reload and exact-byte/Chirp-ID retry. Root check passes75 tests, types/builds;
-no observed console/page errors. Owned profile/browser/server cleaned up. Fixed captured-height
-metadata from PNG pixels after Chrome reported a different Tab.height. Production v1/SPEC unchanged.
-The native test seeds a synthetic session and mocks staging HTTP; it is not live OAuth or a deployed
-Worker/Notion send. **Next: prepare concrete staging OAuth integration, workspace/Bugs database,
-D1/R2 IDs and lifecycle configuration, then request deployment approval on that reviewed diff.**
-Concrete staging setup now has a separate Notion OAuth connection and verified12-property Bugs
-schema, plus new D1 database and both remote migrations. Ignored private config dry-run passes;
-secrets remain only in ignored local files. R2 API rejects access until dashboard activation
-(code10042); Umer approved R2 activation. Subscription button led to mandatory card/billing-address checkout,
-left open for Umer in the shared browser. R2 is not activated; no bucket/lifecycle yet.
-[Actual inventory and resume steps](STAGING-SETUP.md). No deployment/push. Worker sender flag remains unset (default501).
-Unknown creates with no visible match stay pending; full S-8 recovery and live P0-D remain open.
-Capture collector integration remains held.
-[Three actual Figma previews](design/README.md) recovered; editor/prototype still stalled, so layer
-metadata/measurements/interactions are not fully crawled. UI work remains deferred to Phase1. The [design implementation handoff](design/README.md#implementation-handoff-after-preview-review)
-now maps a shared shell/composer, early visual review and screenshot/send states to Phase1, with
-video controls in Phase3; SPEC/D20 field semantics remain unchanged.
-Prepared work is committed as6576f08; this handoff accompanies the approved activation/native-proof
-commit. No push/deploy; last pushed d02a9c3.
+The Phase0 screenshot proof now relays PNG bytes from Chrome through the Worker directly to
+Notion, with no R2 binding. D1 retains only immutable ownership/hash/file-ID/expiry and the send
+ledger; Chrome retains draft bytes. D27 supersedes D26’s temporary-R2 choice for this narrow proof.
+[Result and tradeoffs](DIRECT-UPLOAD.md). Full check passes82 tests/types/builds (10 root,20 extension,
+50 actual no-R2 workerd/D1 and2 native Chromium). Native capture/reload/exact-byte retry passes;
+Notion responses/session remain synthetic in those tests. No live v2 card or free-plan CPU proof.
+
+**Next:** concrete company-account staging D1/Workers hostname/callback and extension host review,
+then required deployment/host approval, followed by real OAuth/capture/send and independent receipt
+verification. Axel account5ece423fd08e9afa3c6641223740cd57 is accessible, Workers Free/R2 enabled.
+Company D1 f6a863d2-65ce-4968-9515-0a23e8b9fd77 now has all3 migrations; old D1 remains untouched.
+Company hostname/callback are verified. [Deployment review](staging/COMPANY-DEPLOYMENT-REVIEW.md)
+contains the proposed live config and unapplied new-host patch. Private default config has no R2,
+routing/previews off and sender disabled; no deployment, cloud migration or permission change.
+No bucket/lifecycle is needed for the screenshot gate. Unknown creates with no visible match stay
+pending; full S-8 recovery remains open. Current edits (including the case study) are uncommitted;
+last committedc1a3400, last pushedd02a9c3. No commit/push requested in this slice.
+
+**Frontend redesign starts after the live P0-D screenshot gate.** The recovered Figma references
+map Phase1 to the shared in-page shell/composer, screenshot tools and send/error/restored states.
+Video is Phase3, and the context collector remains held by its separate Inconclusive result.
+[Design handoff](design/README.md#implementation-handoff-after-preview-review).
 
 [SPEC.md](SPEC.md) v1.0 is signed off (2026-11-16) and frozen. D9–D21 settle the product and
 codebase decisions; D22 consolidates the process. No Created by test or new spec sign-off is pending.
@@ -94,7 +97,7 @@ codebase decisions; D22 consolidates the process. No Created by test or new spec
 ## Watch out for
 
 - **Worker deploys go live for everyone.** The extension calls the deployed URL directly; there is no
-  staging Worker yet. D1 and Notion staging objects now exist; R2 activation remains pending.
+  staging Worker yet. Company D1 and Notion staging objects exist; deployment/new-host approval is pending.
 - **Don't create Notion databases from the sidebar** ("+ New page → Table"). They can come back with
   no data source. Use Settings → Create one, or an inline table inside a page.
 - **Keep `manifest.json`'s `"key"`.** It pins the extension ID, and the OAuth redirect URI depends

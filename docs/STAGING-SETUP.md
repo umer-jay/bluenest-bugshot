@@ -1,6 +1,29 @@
 # Concrete staging setup — 2026-12-08
 
-Status: partially provisioned; R2 account activation blocks the remaining setup. No Worker deployment or push.
+Status as of 2026-12-09: original staging resources remain in Umer’s account. Access to Axel’s company account (`5ece423fd08e9afa3c6641223740cd57`) is verified and R2 is already enabled there. Review direct-to-Notion upload without R2 before more provisioning. No migration, Worker deployment or push. The inventory below records the original setup.
+
+## Company setup ready for review — 2026-12-09
+
+The company staging D1 now exists: `f6a863d2-65ce-4968-9515-0a23e8b9fd77` in account
+`5ece423fd08e9afa3c6641223740cd57`. All3 migrations and ledger names were applied/verified through
+the dashboard console. Workers suffix `axel-ece.workers.dev` is verified. The company callback was
+added to the separate Notion staging connection. No existing resource was migrated or deleted.
+The old-account D1 remains separate; the previous inventory below is retained as history.
+
+[Concrete deployment and host approval review](staging/COMPANY-DEPLOYMENT-REVIEW.md) includes
+public config and an unapplied host patch. Company dry-run passes824.05 KiB/131.83 KiB gzip.
+Private staging config now targets the company D1 and keeps routing/sender disabled. No R2 binding.
+Worker secrets remain local; company deployment credentials and explicit deployment/host approval
+are pending. Live consent/card/free-plan CPU remain unverified. No billing/deploy/permission change.
+
+## Current design — 2026-12-09
+
+[Direct Notion relay](DIRECT-UPLOAD.md) is implemented locally and passes82 checks/types/builds.
+No R2 bucket or lifecycle is needed for this screenshot proof. The private config now
+has company D1 only and remains closed; the separate review config proposes activation. Migration0003
+is applied in the new company D1, while the old-account database remains unchanged. Company D1/Workers hostname/callback and exact extension host access still
+need a concrete review before deployment. The inventory and original resume list below are historical;
+R2 activation and bucket setup are no longer prerequisites.
 
 ## Resource inventory
 

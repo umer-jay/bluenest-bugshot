@@ -1,0 +1,32 @@
+// REVIEW ONLY: do not deploy before explicit approval. Secret values are supplied separately.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "chirp-v2-staging",
+  "account_id": "5ece423fd08e9afa3c6641223740cd57",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [],
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    "EXTENSION_ORIGIN": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj",
+    "TOKEN_ENCRYPTION_KEY_ID": "staging-v1",
+    "NOTION_CLIENT_ID": "430d872b-594c-8180-8c19-0037b199361d",
+    "NOTION_OAUTH_CALLBACK": "https://chirp-v2-staging.axel-ece.workers.dev/v1/auth/notion/callback",
+    "PROOF_DATA_SOURCE_ID": "430d8c3b-a715-8107-8800-000b3681e3c8",
+    "PROOF_WORKSPACE_ID": "d6caf3b2-2c7d-453e-a7b3-091050cda9ac",
+    "PROOF_PROJECT": "Chirp proof",
+    "SCREENSHOT_SEND_ENABLED": "phase0-proof"
+  },
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "chirp-v2-staging-auth",
+      "database_id": "f6a863d2-65ce-4968-9515-0a23e8b9fd77",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

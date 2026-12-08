@@ -117,7 +117,7 @@ interface PageBody {
 function provider() {
   let creates = 0;
   let files = 0;
-  let mode: 'normal' | 'save503' | 'empty503' | 'file503' = 'normal';
+  let mode: 'normal' | 'save503' | 'empty503' | 'file503' | 'send503' | 'badExpiry' = 'normal';
   let pages: unknown[] = [];
   const bodies: PageBody[] = [];
   const uploads = new Map<string, Uint8Array>();
@@ -141,9 +141,10 @@ function provider() {
         files++;
         if (mode === 'file503')
           return new Response('private-file-error', { status: 503 });
-        return Response.json({ id: crypto.randomUUID() });
+        return Response.json({ id: crypto.randomUUID(), expiry_time: mode === 'badExpiry' ? 'invalid' : new Date(Date.now() + 3600_000).toISOString() });
       }
       if (path.endsWith('/send')) {
+        if (mode === 'send503') return new Response('private-binary-error', { status: 503 });
         const file = (init!.body as FormData).get('file') as File;
         uploads.set(file.name, new Uint8Array(await file.arrayBuffer()));
         return Response.json({ id: path.split('/')[3], status: 'uploaded' });
@@ -198,24 +199,44 @@ beforeEach(async () => {
     )
     .run();
 });
-it('captures upload bytes into R2 idempotently before any Notion file upload', async () => {
+it('relays original PNG directly to Notion and reuses its upload ID without any R2 binding', async () => {
   const outgoing = provider();
   const first = await upload();
   expect(first.status).toBe(200);
-  expect(await first.json()).toMatchObject({
-    ok: true,
-    bytes: png.length,
-    digest: await sha256(png),
-  });
+  expect(await first.json()).toMatchObject({ ok: true, bytes: png.length, digest: await sha256(png) });
+  expect(outgoing.uploads.get('screenshot.png')).toEqual(png);
   expect((await upload()).status).toBe(200);
-  expect(outgoing.spy).not.toHaveBeenCalled();
+  expect(outgoing.files).toBe(1);
   const changed = png.slice();
   changed[changed.length - 1] = changed[changed.length - 1]! ^ 1;
   expect((await upload(changed)).status).toBe(409);
-  const object = await bindings.MEDIA.get(
-    `proof/${connectionId}/${report.screenshot.assetId}`,
-  );
-  expect(new Uint8Array(await object!.arrayBuffer())).toEqual(png);
+  expect(outgoing.files).toBe(1);
+  const asset = await bindings.AUTH_DB.prepare('SELECT * FROM screenshot_assets').first();
+  expect(asset).toMatchObject({ connection_id: connectionId, digest: await sha256(png), bytes: png.length });
+  expect(asset!.notion_upload_id).toMatch(/^[0-9a-f-]{36}$/);
+  expect(env).not.toHaveProperty('MEDIA');
+});
+it('retains the immutable binding after an upload failure and retries the same bytes', async () => {
+  const outgoing = provider();
+  outgoing.setMode('file503');
+  expect((await upload()).status).toBe(503);
+  expect(outgoing.creates).toBe(0);
+  const changed = png.slice();
+  changed[changed.length - 1] = changed[changed.length - 1]! ^ 1;
+  expect((await upload(changed)).status).toBe(409);
+  outgoing.setMode('normal');
+  expect((await upload()).status).toBe(200);
+  expect(outgoing.uploads.get('screenshot.png')).toEqual(png);
+  expect((await send()).status).toBe(200);
+});
+it('concurrent asset relays preserve one immutable ID and one card', async () => {
+  const outgoing = provider();
+  const responses = await Promise.all([upload(), upload()]);
+  expect(responses.every(r => r.status === 200)).toBe(true);
+  expect((await send()).status).toBe(200);
+  expect(outgoing.creates).toBe(1);
+  // Concurrent relays may leave an extra unattached Notion file, never an extra card.
+  expect(outgoing.files).toBeLessThanOrEqual(3);
 });
 it('sends one complete proof card with server identity, original bytes and truthful context', async () => {
   const outgoing = provider();
@@ -258,7 +279,6 @@ it('sends one complete proof card with server identity, original bytes and truth
       [...outgoing.uploads.values()].map((v) => new TextDecoder().decode(v)),
     ) + JSON.stringify(body),
   ).not.toMatch(/synthetic-private-marker|secret-marker/);
-  expect((await bindings.MEDIA.list()).objects).toHaveLength(0);
 });
 it('a retry returns the same stored receipt without another page creation', async () => {
   const outgoing = provider();
@@ -301,8 +321,8 @@ it('an unknown create outcome with no visible match stays uncertain instead of r
 });
 it('a failure before create releases its lease and safely retries', async () => {
   const outgoing = provider();
-  outgoing.setMode('file503');
   await upload();
+  outgoing.setMode('file503');
   expect((await send()).status).toBe(503);
   expect(outgoing.creates).toBe(0);
   expect(
@@ -354,7 +374,7 @@ it('refuses a changed report for the same ID, wrong destination and different wo
   ).toBe(403);
   expect(outgoing.spy).not.toHaveBeenCalled();
 });
-it('refuses expired, missing, corrupt or differently-owned screenshot data before creating', async () => {
+it('refuses expired, missing, legacy or differently-owned screenshot references before creating', async () => {
   const outgoing = provider();
   expect((await send()).status).toBe(422);
   await upload();
@@ -372,13 +392,11 @@ it('refuses expired, missing, corrupt or differently-owned screenshot data befor
     "UPDATE screenshot_assets SET connection_id='foreign-connection'",
   ).run();
   expect((await send()).status).toBe(422);
+  expect((await upload()).status).toBe(409);
   await bindings.AUTH_DB.prepare('UPDATE screenshot_assets SET connection_id=?')
     .bind(connectionId)
     .run();
-  await bindings.MEDIA.put(
-    `proof/${connectionId}/${report.screenshot.assetId}`,
-    new Uint8Array([1, 2, 3]),
-  );
+  await bindings.AUTH_DB.prepare("UPDATE screenshot_assets SET notion_upload_id='legacy-r2-key'").run();
   expect((await send()).status).toBe(422);
   expect(outgoing.creates).toBe(0);
 });
@@ -428,4 +446,61 @@ it('rejects invalid PNG and missing schema without creating or sending files', a
   expect((await send()).status).toBe(422);
   expect(outgoing.creates).toBe(0);
   expect(outgoing.files).toBe(0);
+});
+
+it('reuploads an expired Notion file from the original local bytes', async () => {
+  const outgoing = provider();
+  expect((await upload()).status).toBe(200);
+  const before = await bindings.AUTH_DB.prepare('SELECT notion_upload_id FROM screenshot_assets').first();
+  await bindings.AUTH_DB.prepare('UPDATE screenshot_assets SET expires_at=?').bind(Date.now() - 1).run();
+  expect((await upload()).status).toBe(200);
+  const after = await bindings.AUTH_DB.prepare('SELECT notion_upload_id FROM screenshot_assets').first();
+  expect(after!.notion_upload_id).not.toBe(before!.notion_upload_id);
+  expect(outgoing.uploads.get('screenshot.png')).toEqual(png);
+  expect(outgoing.files).toBe(2);
+  expect((await send()).status).toBe(200);
+});
+
+it('rejects oversized bodies before any Notion upload', async () => {
+  const outgoing = provider();
+  const bytes = new Uint8Array(5 * 1024 * 1024 + 1);
+  bytes.set(png);
+  expect((await upload(bytes)).status).toBe(413);
+  expect(outgoing.spy).not.toHaveBeenCalled();
+});
+it('a failed binary forward never creates a card and retries from the same local bytes', async () => {
+  const outgoing = provider();
+  outgoing.setMode('send503');
+  const failed = await upload();
+  expect(failed.status).toBe(503);
+  expect(await failed.text()).not.toContain('private-binary-error');
+  expect(outgoing.creates).toBe(0);
+  outgoing.setMode('normal');
+  expect((await upload()).status).toBe(200);
+  expect(outgoing.uploads.get('screenshot.png')).toEqual(png);
+  expect((await send()).status).toBe(200);
+  expect(outgoing.creates).toBe(1);
+});
+it('refuses malformed upstream expiry rather than retaining a usable-looking upload reference', async () => {
+  const outgoing = provider();
+  outgoing.setMode('badExpiry');
+  expect((await upload()).status).toBe(503);
+  const row = await bindings.AUTH_DB.prepare('SELECT expires_at,notion_upload_id FROM screenshot_assets').first();
+  expect(row).toMatchObject({ expires_at: 0, notion_upload_id: '' });
+  expect(outgoing.creates).toBe(0);
+});
+it('recovers from lost upload-reference persistence using the retained local draft', async () => {
+  const outgoing = provider();
+  await bindings.AUTH_DB.exec("CREATE TRIGGER fail_asset BEFORE UPDATE ON screenshot_assets BEGIN SELECT RAISE(ABORT,'private-store-error'); END;");
+  try {
+    const response = await upload();
+    expect(response.status).toBe(503);
+    expect(await response.text()).not.toContain('private-store-error');
+  } finally {
+    await bindings.AUTH_DB.exec('DROP TRIGGER fail_asset;');
+  }
+  expect(outgoing.creates).toBe(0);
+  expect((await upload()).status).toBe(200);
+  expect((await send()).status).toBe(200);
+  expect(outgoing.creates).toBe(1);
 });

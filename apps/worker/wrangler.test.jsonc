@@ -19,6 +19,4 @@
       "migrations_dir": "migrations"
     }
   ]
-,
-  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "chirp-proof-local-tests" }]
 }

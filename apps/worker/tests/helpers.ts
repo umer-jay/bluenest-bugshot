@@ -14,8 +14,6 @@ export function databaseHooks() {
   beforeAll(async () => { await applyD1Migrations(bindings.AUTH_DB, bindings.AUTH_MIGRATIONS); });
   beforeEach(async () => {
     vi.restoreAllMocks();
-    const objects=await bindings.MEDIA.list();
-    if(objects.objects.length)await bindings.MEDIA.delete(objects.objects.map(object=>object.key));
     await bindings.AUTH_DB.batch(['chirp_sends','screenshot_assets','notion_queue','sessions','connections','handoffs','oauth_attempts','login_limits'].map(table => bindings.AUTH_DB.prepare(`DELETE FROM ${table}`)));
   });
 }

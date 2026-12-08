@@ -3,6 +3,72 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Deployment/host approved; commit each step
+
+- Umer explicitly approved the concrete company staging deployment and exact replacement host grant.
+  Authorization covers the two staging secrets and owned-fixture real send test in the reviewed plan.
+- Umer requests committing every completed project step from now on; recorded as a standing
+  preference. Push still requires a request. Commit verified pending preparation before activation.
+
+## 2026-12-09: Company staging D1/callback prepared for deployment review
+
+- Verified company Workers suffix axel-ece.workers.dev. Created company-only staging D1
+  f6a863d2-65ce-4968-9515-0a23e8b9fd77; applied0001/0002/0003 plus migration ledger via dashboard.
+  Readback confirms all3 migration names,8 application tables and notion_upload_id column.
+- Added the company callback to the existing separate staging Notion connection. Prepared public
+  company deployment proposal and unapplied exact test-host replacement patch. Private default
+  staging config remains closed. No production/old-account migration or billing/R2 change.
+- Company dry-run passes824.05 KiB/131.83 KiB gzip; host patch apply-check passes. Initial dry-run
+  used the wrong working directory and failed before any deployment; corrected rerun succeeded.
+  Last full runtime check remains82. Screenshot frame capture unavailable; no image fabricated.
+- Next explicit Worker deployment/new-host approval and company deployment authentication, then
+  live owned-fixture send/receipt and free-plan CPU check. Case study updated. No commit/push.
+
+## 2026-12-09: Direct Notion screenshot relay removes R2 requirement
+
+- Replaced temporary R2 media with Worker→Notion forwarding, immutable D1 owner/hash/file-ID/expiry,
+  and original Chrome draft retention. Migration0003 preserves metadata while renaming the legacy
+  key column. Removed R2 runtime/type/test/staging bindings; remote migration not applied.
+- Added recovery/expiry/concurrency/oversize/provider-error/persistence checks. Full check passes82
+  tests, types/builds:10 root,20 extension,50 actual no-R2 workerd/D1,2 native Chromium (3.6s, no
+  observed console/page errors). Notion/session responses synthetic; live card/CPU not claimed.
+- D27 records the architecture simplification and unattached-Notion-file tradeoff. Case study/docs
+  refreshed; no new UI screenshot for backend-only work. Product uploader/video remain separate.
+- Next concrete company-account D1/hostname/callback/host review and required approvals, then live
+  P0-D/free-plan runtime check. Frontend Figma redesign follows in Phase1. No cloud migration,
+  deployment, permission, billing change, commit or push. [Result](DIRECT-UPLOAD.md).
+
+## 2026-12-09: Company free plan and current storage billing checked
+
+- Dashboard marks Workers Free as Current plan ($0); R2 shows146.58 MB stored and $0 billable usage.
+  Published Workers/D1/R2 allowances reviewed; expected screenshot usage appears to fit, subject to
+  live10-ms CPU verification and shared account usage. No promise of guaranteed zero future cost.
+- Added the estimate, limits and sources to the living case study. No billing/plan/deployment changes.
+  Screenshot archival failed because the inspected plan tab was no longer present. No runtime tests.
+
+## 2026-12-09: Axel Cloudflare access and existing R2 confirmed
+
+- Invitation landing URL opened the original Umer account; switched through the visible account
+  menu to Axel’s company account, 5ece423fd08e9afa3c6641223740cd57. R2 overview loads with existing
+  buckets: R2 is already enabled there. No billing, bucket, migration or deployment changes.
+- Corrected the next step to review direct-to-Notion relay without R2 before further provisioning.
+  Original staging D1/config/callback target the old account; no transparent migration is assumed.
+- Updated living case study and staging/handoff notes. No screenshot archived because this dashboard
+  contains unrelated project inventory. Read-only browser verification; no runtime tests/commit/push.
+
+## 2026-12-08: Living case study and screenshot maintenance established
+
+- Created docs/CASE-STUDY.md and its Notion counterpart under the private project hub. Covered v1,
+  the specification/design, capture’s Inconclusive gate, video research, native screenshot proof and
+  staging blocker. Included three real Figma screenshots, labeled as design references.
+- Recorded Umer’s request to update the case study after every step in PREFERENCES and WORKFLOW.
+  Future visual milestones require safe genuine screenshots; code-only steps link verification
+  evidence and explicitly state when no new visual exists. No invented historical screenshots.
+- Current next step is Axel’s Cloudflare account direction before billing/setup proceeds. Prior R2
+  approval remains recorded, but no payment/subscription/bucket/deployment was completed.
+- Checked local links/image assets and documentation diff. Runtime tests not run: docs-only change.
+  No commit or push requested for this documentation step.
+
 ## 2026-12-08: R2 activation approved; payment setup required
 
 - Umer explicitly approved the $0-now R2 subscription with metered overage and auto-renewal.

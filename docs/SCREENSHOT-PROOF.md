@@ -2,6 +2,10 @@
 
 _2026-12-08. Approved isolated grants and native capture/storage/retry verified; live Notion consent and staging send remain unverified._
 
+**2026-12-09 update:** [direct Notion relay](DIRECT-UPLOAD.md) replaces R2. Full checks now pass82
+tests/types/builds, with no media bucket binding. Live v2 consent/card and free-plan CPU remain open.
+Earlier dated activation/resource statements below describe the2026-12-08 checkpoint.
+
 This is a narrow developer proof of one screenshot through the new extension and Worker. It does
 not implement the final Figma editor, Phase1 annotation/settings flows or the held context collector.
 Umer approved the exact isolated-test grants with "commit and go ahead" after reviewing the patch.
@@ -30,8 +34,9 @@ Prepared foundation checkpoint:6576f08; this activation is committed separately.
   loopback port4173. It was not started for a live capture in this slice.
 - `PUT /v1/assets/{id}` authenticates and checks the configured workspace, PNG type/signature/dimensions
   and5-MiB byte limit. Immutable owner/Chirp ID/hash bindings prevent replacement with another image.
-  A private staging-only R2 object temporarily holds the PNG; D1 holds its metadata. R2 is used so
-  Notion file uploads happen after the duplicate check and screenshot bytes do not occupy D1 rows.
+  The Worker forwards PNG bytes directly to Notion; D1 holds only immutable metadata and the
+  verified file-upload ID/expiry. No R2 bucket is needed. Repeated PUT reuses an unexpired ID;
+  expired references re-upload from the Chrome draft. Notion upload happens before card duplicate checking.
 - Gated `GET /v1/proof/config` and `POST /v1/chirps` accept only the configured staging workspace,
   data source/project and owned fixture. The sender checks Notion access, the complete SPEC §4.1
   property types, project/priority/required status options and provider-person identity. It uploads
@@ -41,8 +46,8 @@ Prepared foundation checkpoint:6576f08; this activation is committed separately.
 - A D1 send ledger binds the request to its owner/destination/Chirp ID. A lease permits one create
   attempt. Known failures before creation safely release the lease. Unknown create outcomes query
   by Chirp ID on retry; they never blindly create another page. Matching saved receipts return the
-  same URL. Original PNG bytes remain local on failure, and successful sends delete the temporary
-  R2 object. Recovery via a duplicate query may retain an object until the bucket lifecycle removes it.
+  same URL. Original PNG bytes remain local on failure. Unattached Notion uploads can remain until provider
+  expiry after interruptions or concurrent uploads; the Worker has no durable screenshot store.
 - All Notion operations use the person's encrypted Worker-side OAuth token and fixed Notion paths.
   A D1 integration-wide queue reserves400-ms request slots and persists Retry-After blocks on429.
   No access token or arbitrary upstream error is returned. This is the first screenshot slice, not

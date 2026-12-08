@@ -1,0 +1,30 @@
+--- a/apps/extension/wxt.config.ts
++++ b/apps/extension/wxt.config.ts
+@@ -20,7 +20,7 @@
+     key: legacy.key,
+     version: legacy.version,
+     permissions: ['activeTab', 'storage', 'identity'],
+-    host_permissions: ['https://chirp-v2-staging.umer-626.workers.dev/*'],
++    host_permissions: ['https://chirp-v2-staging.axel-ece.workers.dev/*'],
+     content_security_policy: {
+       extension_pages: "script-src 'self'; object-src 'self'",
+     },
+--- a/apps/extension/src/proof-config.ts
++++ b/apps/extension/src/proof-config.ts
+@@ -1,4 +1,4 @@
+ // Public, fixed staging proposal. No request parameter can select another API or capture target.
+ // Permission/host approval is still required; this module grants nothing.
+-export const PROOF_API = 'https://chirp-v2-staging.umer-626.workers.dev';
++export const PROOF_API = 'https://chirp-v2-staging.axel-ece.workers.dev';
+ export const PROOF_FIXTURE = 'http://127.0.0.1:4173/fixture.html';
+--- a/tests/e2e/proof.spec.ts
++++ b/tests/e2e/proof.spec.ts
+@@ -24,7 +24,7 @@
+   >;
+   identity: { getRedirectURL(path: string): string };
+ };
+-const api = 'https://chirp-v2-staging.umer-626.workers.dev';
++const api = 'https://chirp-v2-staging.axel-ece.workers.dev';
+ const identity = {
+   workspaceId: '55555555-5555-4555-8555-555555555555',
+   notionUserId: '44444444-4444-4444-8444-444444444444',
