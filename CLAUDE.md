@@ -56,11 +56,13 @@ listing yet. The original MVP scope in `plan.md` is historical.
 manifest policy tests and isolated Chromium reload smoke pass locally. P0-B now adds local shared validation, mock-tested draft recovery and actual workerd/KV boundary tests.
 Credential-free CI and a closed staging dry-run template are prepared locally; GitHub execution,
 [local OAuth/session lifecycle](docs/AUTH-RESULTS.md) is verified with D1 and mocked provider responses;
-[extension auth/screenshot path](docs/SCREENSHOT-PROOF.md) is prepared with73 local tests; privileged
-browser APIs, live consent/send, deployed staging and a real v2 chirp remain unverified.
+[extension auth/screenshot path](docs/SCREENSHOT-PROOF.md) passes75 tests with approved isolated-test
+grants and real Chromium capture/storage/reload/retry. Live Notion consent/send, deployed staging
+and a real v2 chirp remain unverified.
 [Staging/auth preparation](docs/STAGING-PREP.md). Setup and evidence:
 [ONBOARDING](docs/ONBOARDING.md#v2-foundation-development), [workspace result](docs/FOUNDATION-RESULTS.md), [backend result](docs/BACKEND-FOUNDATION.md).
-The temporary toolbar preview is not the Figma in-page popup. v1 remains the team build below.
+The toolbar now opens the isolated Phase0 proof screen; the old readiness page remains at popup.html.
+Neither is the final Figma in-page editor. v1 remains the team build below.
 
 
 - v1 has no build step. Vanilla JS with ES modules, loaded unpacked via `chrome://extensions` (enable Developer

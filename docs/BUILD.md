@@ -29,8 +29,9 @@ Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF
   ([scope](BACKEND-FOUNDATION.md)). [P0-C CI/staging preparation](STAGING-PREP.md) is ready locally:
   workflow lint and staging dry-run pass; GitHub execution/deployment remain unverified.
   [Local OAuth/session lifecycle](AUTH-RESULTS.md) and [screenshot proof preparation](SCREENSHOT-PROOF.md)
-  now pass73 local tests. Next review isolated test-build grants, verify privileged capture/identity
-  and prepare the concrete staging deployment review. P0-D remains incomplete until the real card is verified.
+  now pass75 tests. Isolated test grants approved; native capture/storage/reload/retry verified.
+  Next prepare concrete staging OAuth/resources/database configuration for deployment review. Live
+  consent and P0-D remain incomplete until the real deployed card is independently verified.
   Continue the WXT + TypeScript monorepo from D21, shared
   contracts, CI, Vitest/Playwright and Worker tests, a staging Worker and test database. Establish the
   real end-to-end chirp test required by SPEC §6. CI/staging/live-send infrastructure remains Planned.

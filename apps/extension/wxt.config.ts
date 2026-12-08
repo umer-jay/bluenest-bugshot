@@ -3,7 +3,12 @@ import preact from '@preact/preset-vite';
 import { defineConfig } from 'wxt';
 
 // The public key and release version have one source; v2 must remain the same extension.
-const legacy = JSON.parse(readFileSync(new URL('../../bluenest-bugshot/manifest.json', import.meta.url), 'utf8')) as {
+const legacy = JSON.parse(
+  readFileSync(
+    new URL('../../bluenest-bugshot/manifest.json', import.meta.url),
+    'utf8',
+  ),
+) as {
   key: string;
   version: string;
 };
@@ -14,10 +19,23 @@ export default defineConfig({
     description: 'Capture a bug and help your team fix it.',
     key: legacy.key,
     version: legacy.version,
-    permissions: [],
-    host_permissions: [],
-    content_security_policy: { extension_pages: "script-src 'self'; object-src 'self'" },
-    action: { default_title: 'Open Chirp' },
+    permissions: ['activeTab', 'storage', 'identity'],
+    host_permissions: ['https://chirp-v2-staging.umer-626.workers.dev/*'],
+    content_security_policy: {
+      extension_pages: "script-src 'self'; object-src 'self'",
+    },
+    action: { default_title: 'Open Chirp', default_popup: 'proof.html' },
+  },
+  hooks: {
+    // WXT's popup entrypoint metadata overrides manifest.action during generation.
+    // Apply the approved proof action after that automatic metadata has been assembled.
+    'build:manifestGenerated': (_wxt, manifest) => {
+      manifest.action = {
+        ...manifest.action,
+        default_title: 'Open Chirp',
+        default_popup: 'proof.html',
+      };
+    },
   },
   vite: () => ({ plugins: [preact()] }),
 });

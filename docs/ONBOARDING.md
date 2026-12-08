@@ -75,8 +75,9 @@ extension reload. It does not use your normal Chrome profile or connect to Notio
 The Worker now has strict send-envelope/auth validation and a local workerd test suite.
 `wrangler.test.jsonc` is test-only with a dummy D1 ID and synthetic test-only OAuth/key values; it is not a deployment target. Valid send
 requests return501 until real sending exists. The credential-free PR workflow and staging dry-run are prepared locally; GitHub execution, live
-privileged extension capture/identity tests, live OAuth consent, deployed staging and live sends remain open.
-The [screenshot proof path and unapplied permission proposal](SCREENSHOT-PROOF.md) are prepared locally.
+native extension capture/storage/reload/retry tests now pass under the approved isolated-test grants;
+live Notion consent, deployed staging and live sends remain open. The toolbar opens the developer
+proof screen. [Current proof evidence and approval scope](SCREENSHOT-PROOF.md).
 [Local OAuth/session evidence](AUTH-RESULTS.md). Run
 `npx --yes pnpm@10.23.0 --filter @chirp/worker staging:dry-run` to bundle the closed template without
 deploying. [Staging/auth preparation](STAGING-PREP.md). [Workspace results](FOUNDATION-RESULTS.md), [backend scope](BACKEND-FOUNDATION.md).

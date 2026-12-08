@@ -1,16 +1,18 @@
 # P0-D screenshot path: local preparation and activation review
 
-_2026-12-08. Implemented and tested locally; real extension capture/sign-in/staging send are not verified._
+_2026-12-08. Approved isolated grants and native capture/storage/retry verified; live Notion consent and staging send remain unverified._
 
 This is a narrow developer proof of one screenshot through the new extension and Worker. It does
 not implement the final Figma editor, Phase1 annotation/settings flows or the held context collector.
-The default build still has zero permissions/hosts; its proof buttons are disabled. No permission
-patch was applied, resource provisioned, credential entered, Worker deployed, commit made or push performed.
+Umer approved the exact isolated-test grants with "commit and go ahead" after reviewing the patch.
+The v2 test build now has activeTab/storage/identity and only the proposed staging host, and its
+toolbar opens the proof screen. Production v1, extension identity/version and SPEC are unchanged.
+No cloud resource was provisioned, real credential entered, Worker deployed or push performed.
+Prepared foundation checkpoint:6576f08; this activation is committed separately.
 
 ## Prepared path
 
-- `apps/extension/entrypoints/proof/` is the developer screen; the toolbar still opens the existing
-  readiness preview. The background accepts proof commands only from that exact extension page,
+- `apps/extension/entrypoints/proof/` is the developer screen; the toolbar opens it after the approved activation; the existing readiness page remains at popup.html. The background accepts proof commands only from that exact extension page,
   rejects content-script senders and extra message fields, and serializes operations with Web Locks.
   No flow or credential state lives in worker globals; UI replies contain status, not bearer tokens.
 - `src/auth.ts` restricts local/session storage to trusted contexts, saves the verifier/state before
@@ -46,7 +48,36 @@ patch was applied, resource provisioned, credential entered, Worker deployed, co
   No access token or arbitrary upstream error is returned. This is the first screenshot slice, not
   a general Worker proxy, video uploader or Slack implementation.
 
-## Verification and limits
+## Current native verification after approval
+
+`pnpm check` passes types/builds and75 tests:10 root,20 extension,43 workerd/D1/R2 and2 actual
+Chromium tests. The native proof uses the new extension in a disposable profile, an owned loopback
+fixture server and mocked staging HTTP responses. It verifies capture is refused before invoking
+Chrome's action, then succeeds after the native action on the tab target. The resulting PNG has
+fixture background pixels, correct dimensions and a retained SHA256. Real IndexedDB stores the
+bytes; a failed upload preserves them, an actual extension reload restores them, and explicit retry
+uploads exactly the same PNG and Chirp ID. Query/fragment/input marker strings are absent from the
+serialized report. No observed console/page errors; owned browsers, server and profile are cleaned up.
+
+Chrome's native storage access-level setters and `identity.getRedirectURL` run in this test. The
+opaque session is synthetic and seeded only in that disposable profile; Notion consent, provider
+sessions and Worker send responses are not live. The earlier workerd sender tests remain separate;
+this does not prove the complete deployed new-extension→Worker→Notion flow or P0-D acceptance.
+
+The first native runs exposed harness/action routing issues: use the CDP **tab** target, include
+Chrome's popup `other` targets in the owned Playwright driver and set the final generated action via
+WXT's late manifest hook. WXT's popup metadata had overridden the configured proof action. The
+real capture then exposed Tab.height693 vs PNG height780 under the test viewport. Logical capture
+height now derives from PNG pixels and the measured horizontal scale; a regression test covers it.
+No new scripting or all-sites grant was needed. The final two browser tests pass in3.7s.
+
+The generated manifest and policy tests enforce exactly the three approved permissions, the one
+staging host and proof.html action. Bundle size is219.47 kB; no S-11 latency/memory claim. Native
+capture APIs/IndexedDB are now verified for this owned fixture; full form, privacy, zoom/retina,
+real consent/reconnect, provider API behavior, live card bytes and lifecycle breadth remain open.
+
+## Preparation evidence before approval (checkpoint6576f08)
+
 
 `npx --yes pnpm@10.23.0 check` passes types, builds and73 tests:10 root (2 manifest +8 shared),
 19 extension (5 prior draft +8 auth +6 proof),43 workerd/D1/R2 (30 prior +13 screenshot), and1
@@ -72,9 +103,10 @@ risking a duplicate. This conservative behavior is not full automatic recovery a
 Real Notion body/media bytes, API-version behavior, fresh consent/reconnect and the P0-D receipt still
 need independent live verification. Full form/annotation/context/privacy acceptance remains in its phase.
 
-## Exact extension activation proposal (not applied)
+## Approved isolated extension activation
 
-The [permission patch](approvals/phase0-proof-permissions.patch) is checked with `git apply --check`:
+The [reviewed permission patch](approvals/phase0-proof-permissions.patch) records the approved intent.
+It has been applied, with a late WXT manifest hook to preserve the generated proof action:
 
 | Change | Reason |
 |---|---|
@@ -87,9 +119,9 @@ The [permission patch](approvals/phase0-proof-permissions.patch) is checked with
 The hostname is proposed from the existing account's public workers.dev suffix, not a verified
 staging deployment. Use only a disposable Chrome profile with this v2 build; the shared key/version
 remain unchanged. This approval concerns the isolated test build, not distribution or Worker deployment.
-[AGENTS.md](../AGENTS.md) explicitly requires approval before adding permissions. After approval,
-update manifest-policy/Chromium expectations to that exact allowlist, reload and verify grants,
-identity/storage APIs, capture bytes, service-worker console and interruption/retry behavior.
+[AGENTS.md](../AGENTS.md) required the explicit permission approval; it is now recorded. Exact
+manifest-policy/Chromium expectations were updated and native capture/storage/reload/retry verified.
+Real identity consent remains part of the live staging check.
 
 ## Staging prerequisites before deployment approval
 

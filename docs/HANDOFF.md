@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-08 by Codex (screenshot/auth path prepared; test grants and live P0-D open)_
+_Last updated: 2026-12-08 by Codex (approved test grants and native capture verified; live P0-D open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -58,29 +58,29 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Commit checkpoint and activate approved isolated proof grants | Codex | docs/notion-project-context | 2026-12-08 | apps/extension/wxt.config.ts, proof browser tests/policy, fixture harness, docs; no deploy/push |
 
 ## Next steps
 
-Local foundation/auth and the [narrow screenshot proof path](SCREENSHOT-PROOF.md) are prepared.
-Extension auth, IndexedDB PNG drafts and transport, plus gated Worker R2 upload, destination/schema
-checks, full proof-card formatter, Notion queue and durable create ledger are implemented. Root
-check passes73 tests, types/builds; staging dry-run passes. Actual Chromium reload/proof-disabled UI
-has no observed console/page errors. Capture/identity/IndexedDB and provider responses are mocked
-in focused tests; real new-extension screenshot/consent/send are not verified.
-**User approved the exact isolated test-build permission patch on 2026-12-08** ("commit and go ahead").
-Next apply it and verify privileged browser APIs
-and prepare concrete staging OAuth/resources/database configuration before deployment approval.
-The patch is unapplied; default grants remain empty and the sender flag unset (valid sends501).
-Unknown create outcomes with no visible match remain pending to prevent duplicate cards; full S-8
-recovery remains open. GitHub execution/live staging/dedicated Bugs database/P0-D proof still open.
-No production resource/grant/deploy/commit/push changes. Capture collector integration remains held.
+Prepared foundation/auth/screenshot checkpoint committed as6576f08. Umer approved the exact isolated
+v2 test grants ("commit and go ahead"): activeTab/storage/identity and the proposed staging host.
+The generated toolbar action now opens proof.html; WXT's late manifest hook preserves that action.
+[Native screenshot proof](SCREENSHOT-PROOF.md) passes: real activeTab refusal before action, capture
+with fixture pixels, native trusted storage/identity redirect getter, real IndexedDB PNG retention,
+actual extension reload and exact-byte/Chirp-ID retry. Root check passes75 tests, types/builds;
+no observed console/page errors. Owned profile/browser/server cleaned up. Fixed captured-height
+metadata from PNG pixels after Chrome reported a different Tab.height. Production v1/SPEC unchanged.
+The native test seeds a synthetic session and mocks staging HTTP; it is not live OAuth or a deployed
+Worker/Notion send. **Next: prepare concrete staging OAuth integration, workspace/Bugs database,
+D1/R2 IDs and lifecycle configuration, then request deployment approval on that reviewed diff.**
+No deployment/push or new cloud resources/credentials. Worker sender flag remains unset (default501).
+Unknown creates with no visible match stay pending; full S-8 recovery and live P0-D remain open.
+Capture collector integration remains held.
 [Three actual Figma previews](design/README.md) recovered; editor/prototype still stalled, so layer
 metadata/measurements/interactions are not fully crawled. UI work remains deferred to Phase1. The [design implementation handoff](design/README.md#implementation-handoff-after-preview-review)
 now maps a shared shell/composer, early visual review and screenshot/send states to Phase1, with
 video controls in Phase3; SPEC/D20 field semantics remain unchanged.
-Workspace/plan/docs are uncommitted; no commit/deploy/push/new grants. Last local checkpoint16aa3a9,
-last pushed d02a9c3.
+Prepared work is committed as6576f08; this handoff accompanies the approved activation/native-proof
+commit. No push/deploy; last pushed d02a9c3.
 
 [SPEC.md](SPEC.md) v1.0 is signed off (2026-11-16) and frozen. D9–D21 settle the product and
 codebase decisions; D22 consolidates the process. No Created by test or new spec sign-off is pending.

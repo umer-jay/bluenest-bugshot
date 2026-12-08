@@ -68,8 +68,8 @@ icon / shortcut / right-click menu
   lifecycle with encrypted tokens and D1; `migrations/0001_auth.sql` owns the local auth schema.
   [Evidence and live gaps](AUTH-RESULTS.md).
 - `apps/extension/src/auth.ts`, `proof.ts` and `proof-store.ts` prepare background-owned login,
-  owned-fixture capture, IndexedDB draft/bytes and transport; `entrypoints/proof/` is disabled with
-  the current manifest. Activation patch is in `docs/approvals/`; it is not applied.
+  owned-fixture capture, IndexedDB draft/bytes and transport; `entrypoints/proof/` is the approved isolated-test toolbar screen, enforced through the final
+  WXT manifest hook. The applied review artifact is in `docs/approvals/`.
 - `apps/worker/src/notion.ts` and `screenshot-send.ts`, plus `migrations/0002_screenshot.sql`,
   prepare gated authorized uploads, proof formatting, request queue and durable send recovery.
   `tests/fixtures/fixture.html` and `scripts/proof-fixture.mjs` provide only the owned local test page.

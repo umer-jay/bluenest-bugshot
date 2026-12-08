@@ -3,6 +3,23 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-08: Approved grants and native screenshot/reload/retry verified
+
+- Committed prepared foundation/auth/screenshot/design work as6576f08. Applied Umer's exact isolated
+  activeTab/storage/identity/staging-host approval; identity/version, production v1/Worker and SPEC unchanged.
+- Native Chromium test verifies pre-action capture denial, actual action/capture with fixture pixels,
+  trusted storage and identity redirect getter, native IndexedDB PNG retention, failed upload, actual
+  extension reload and retry of identical bytes/Chirp ID. Staging HTTP and the session are synthetic;
+  no real Notion consent or deployed Worker/card proof. No observed console/page errors; owned cleanup done.
+- Fixed harness tab-vs-page targeting/popup attachment and WXT overriding default_popup. A late
+  manifest hook now enforces proof.html. Native test exposed Tab.height693 vs captured PNG780;
+  derive logical capture height from PNG pixels/scale and cover it with a regression test.
+- Full check passes75 tests/types/builds:10 root,20 extension,43 workerd and2 actual Chromium tests
+  (3.7s browser run). Generated manifest strictly matches approved grants/host/action. Changes in
+  this activation commit include the docs/Notion evidence. No push, deployment, cloud resources or real secrets.
+- Next concrete staging OAuth integration, dedicated Bugs database, D1/R2 IDs/retention and reviewed
+  deployment diff. Live P0-D and full S-8 recovery remain open. [Current proof](SCREENSHOT-PROOF.md).
+
 ## 2026-12-08: Prepared checkpoint requested; isolated proof grants approved
 
 - Umer requested "commit and go ahead" in direct response to the exact permission review. This

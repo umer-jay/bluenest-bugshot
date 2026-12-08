@@ -1,7 +1,8 @@
 # Local OAuth and session lifecycle
 
 **Follow-up:** [screenshot proof preparation](SCREENSHOT-PROOF.md) now implements the extension auth
-path and gated sender locally. Privileged browser APIs, consent and live send remain unverified.
+path and gated sender locally. Native capture/storage/identity redirect/reload/retry now pass under approved test grants; real
+Notion consent and live send remain unverified.
 The evidence below preserves the earlier Worker-only slice.
 
 _2026-12-08. Worker implementation verified locally; Notion consent and extension sign-in remain unverified._

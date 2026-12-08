@@ -1,5 +1,8 @@
 import { defineConfig } from '@playwright/test';
 
+// Action popups use Chrome's 'other' target type. Include them in the owned test driver.
+process.env.PW_CHROMIUM_ATTACH_TO_OTHER = '1';
+
 export default defineConfig({
   testDir: './tests/e2e',
   workers: 1,

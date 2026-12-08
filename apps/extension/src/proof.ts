@@ -62,9 +62,13 @@ export async function captureProof(): Promise<void> {
   url.hash = '';
   url.username = '';
   url.password = '';
-  if (!tab.width || !tab.height || bytes.length < 24)
+  if (!tab.width || bytes.length < 24)
     throw Error('Could not measure the screenshot viewport.');
-  const pixelRatio = new DataView(bytes.buffer).getUint32(16) / tab.width;
+  const image = new DataView(bytes.buffer);
+  const pixelRatio = image.getUint32(16) / tab.width;
+  // Chrome tabs.Tab.height can differ from the visible capture surface (observed in native
+  // Chromium). Derive its logical height from PNG pixels using the measured horizontal scale.
+  const capturedHeight = Math.round(image.getUint32(20) / pixelRatio);
   const ua = navigator.userAgent;
   const capture = captureSchema.parse({
     capturedAt: new Date().toISOString(),
@@ -78,7 +82,7 @@ export async function captureProof(): Promise<void> {
           ? 'Linux'
           : 'Unknown OS',
     width: tab.width,
-    height: tab.height,
+    height: capturedHeight,
     pixelRatio,
     locale: navigator.language,
   });

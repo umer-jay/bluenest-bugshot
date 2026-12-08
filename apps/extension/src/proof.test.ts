@@ -182,3 +182,17 @@ it('retains the draft after an invalid upload hash or mismatched receipt', async
 it('does not enable the proof when the actual manifest has no grants', () => {
   expect(proofAvailable()).toBe(false);
 });
+it('records the captured surface height when Chrome reports a different tab height', async () => {
+  const tab = (
+    await fakeBrowser.tabs.query({ active: true, currentWindow: true })
+  )[0]!;
+  vi.mocked(fakeBrowser.tabs.query).mockImplementation(async () => [
+    { ...tab, height: 693 },
+  ]);
+  await captureProof();
+  expect((await readProof(9))?.request.capture).toMatchObject({
+    width: 1,
+    height: 1,
+    pixelRatio: 1,
+  });
+});
