@@ -23,6 +23,7 @@ Read the relevant [SPEC.md](SPEC.md) checks when implementing a slice.
 | [STRUCTURE.md](STRUCTURE.md) | Repo layout, what each file does, data flow, where to put things | Files are added, moved, or change role |
 | [SCREENSHOT-PROOF.md](SCREENSHOT-PROOF.md) | Local extension/Worker screenshot path, test evidence, exact pending grants and live gates | Screenshot proof or activation changes |
 | [AUTH-RESULTS.md](AUTH-RESULTS.md) | Local transactional OAuth/session implementation, replay/refresh/expiry evidence and live gaps | Auth lifecycle or verification changes |
+| [STAGING-SETUP.md](STAGING-SETUP.md) | Actual staging resource IDs, OAuth/schema setup, verification and remaining R2/deploy gates | Staging provisioning or live readiness changes |
 | [STAGING-PREP.md](STAGING-PREP.md) | P0-C credential-free CI, closed staging template, local evidence and proposed OAuth/session lifecycle | CI/staging/auth preparation changes |
 | [BACKEND-FOUNDATION.md](BACKEND-FOUNDATION.md) | P0-B contracts, draft preservation, local auth/Worker validation tests and open live-send gates | Backend boundary changes |
 | [design/README.md](design/README.md) | Recovered actual Figma frame previews, sources and crawl limitations | Design access or reference changes |

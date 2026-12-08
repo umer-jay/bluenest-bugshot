@@ -2,6 +2,9 @@
 
 _2026-12-08. CI/staging prepared and OAuth implemented locally; GitHub execution, provisioning and live sign-in/send are unverified._
 
+Current concrete provisioning status: [STAGING-SETUP](STAGING-SETUP.md). R2 activation is blocked;
+the resource table below is the earlier preparation baseline.
+
 Current auth and sender implementation/evidence: [AUTH-RESULTS](AUTH-RESULTS.md),
 [SCREENSHOT-PROOF](SCREENSHOT-PROOF.md). The latter supersedes the earlier next-slice/status notes below.
 

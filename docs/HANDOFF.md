@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-08 by Codex (approved test grants and native capture verified; live P0-D open)_
+_Last updated: 2026-12-08 by Codex (staging Notion/D1 prepared; R2 activation and live P0-D open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -58,6 +58,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
+| Concrete isolated staging setup | Codex | docs/notion-project-context | 2026-12-08 | Paused at final R2 subscription activation; awaiting Umer approval. Notion/D1 setup and private-config dry-run complete; no Worker deployment/push |
 
 ## Next steps
 
@@ -72,7 +73,11 @@ metadata from PNG pixels after Chrome reported a different Tab.height. Productio
 The native test seeds a synthetic session and mocks staging HTTP; it is not live OAuth or a deployed
 Worker/Notion send. **Next: prepare concrete staging OAuth integration, workspace/Bugs database,
 D1/R2 IDs and lifecycle configuration, then request deployment approval on that reviewed diff.**
-No deployment/push or new cloud resources/credentials. Worker sender flag remains unset (default501).
+Concrete staging setup now has a separate Notion OAuth connection and verified12-property Bugs
+schema, plus new D1 database and both remote migrations. Ignored private config dry-run passes;
+secrets remain only in ignored local files. R2 API rejects access until dashboard activation
+(code10042); browser assistance reached the final R2 subscription button ($0 now, metered overage/auto-renewal); awaiting Umer’s activation approval. No bucket/lifecycle yet.
+[Actual inventory and resume steps](STAGING-SETUP.md). No deployment/push. Worker sender flag remains unset (default501).
 Unknown creates with no visible match stay pending; full S-8 recovery and live P0-D remain open.
 Capture collector integration remains held.
 [Three actual Figma previews](design/README.md) recovered; editor/prototype still stalled, so layer
@@ -88,7 +93,7 @@ codebase decisions; D22 consolidates the process. No Created by test or new spec
 ## Watch out for
 
 - **Worker deploys go live for everyone.** The extension calls the deployed URL directly; there is no
-  staging Worker yet.
+  staging Worker yet. D1 and Notion staging objects now exist; R2 activation remains pending.
 - **Don't create Notion databases from the sidebar** ("+ New page → Table"). They can come back with
   no data source. Use Settings → Create one, or an inline table inside a page.
 - **Keep `manifest.json`'s `"key"`.** It pins the extension ID, and the OAuth redirect URI depends

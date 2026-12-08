@@ -30,7 +30,7 @@ Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF
   workflow lint and staging dry-run pass; GitHub execution/deployment remain unverified.
   [Local OAuth/session lifecycle](AUTH-RESULTS.md) and [screenshot proof preparation](SCREENSHOT-PROOF.md)
   now pass75 tests. Isolated test grants approved; native capture/storage/reload/retry verified.
-  Next prepare concrete staging OAuth/resources/database configuration for deployment review. Live
+  Concrete Notion OAuth/schema and D1/migrations are ready; R2 account activation blocks bucket/retention setup. See [staging inventory](STAGING-SETUP.md), then complete the deployment review. Live
   consent and P0-D remain incomplete until the real deployed card is independently verified.
   Continue the WXT + TypeScript monorepo from D21, shared
   contracts, CI, Vitest/Playwright and Worker tests, a staging Worker and test database. Establish the

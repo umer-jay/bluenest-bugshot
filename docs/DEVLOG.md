@@ -3,6 +3,20 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-08: Concrete staging Notion and D1 setup; R2 activation blocked
+
+- Created dedicated private staging parent/Bugs database; verified all12 schema fields/options.
+  Created BlueNest-only Chirp staging OAuth connection and registered the exact callback. Persisted
+  Read/Insert content and user information without email; no Update/comments capabilities.
+- Received Cloudflare token through secure prompt. Verified account; created staging D1 and applied
+  0001_auth/0002_screenshot remotely. Stored credentials only in ignored private local files.
+- Actual ignored config dry-run passes824.21 KiB/131.90 KiB gzip; routes/previews off, sender disabled.
+  No runtime/manifest change; previous75-test run remains last full result. No live v2 card or consent.
+- R2 API403/code10042 requires account activation. No bucket or lifecycle created. Restricted token
+  cannot read Workers subdomain; proposed suffix still needs dashboard verification. Umer requested
+  browser assistance with activation; existing Google session reached the final subscription button.
+  Awaiting approval for $0-now/metered-overage auto-renewing R2 activation. No Worker deployment/push. [Inventory](STAGING-SETUP.md).
+
 ## 2026-12-08: Approved grants and native screenshot/reload/retry verified
 
 - Committed prepared foundation/auth/screenshot/design work as6576f08. Applied Umer's exact isolated
