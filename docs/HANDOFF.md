@@ -64,7 +64,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Concrete isolated staging setup | Codex | docs/notion-project-context | 2026-12-08 | Approved activation: extension config/proof URL, e2e and scripts/manifest-policy.test.ts, company Worker deploy/auth/live proof and docs. Preparation committed50c5487. Review: docs/staging/COMPANY-DEPLOYMENT-REVIEW.md; staging deployed; live proof in progress; no push |
+| Concrete isolated staging setup | Codex | docs/notion-project-context | 2026-12-08 | Approved activation: extension config/proof URL, e2e and scripts/manifest-policy.test.ts, company Worker deploy/auth/live proof and docs. Preparation committed50c5487. Review: docs/staging/COMPANY-DEPLOYMENT-REVIEW.md; staging deployed; live attempt blocked at Chrome auth/start connection reset. See docs/staging/LIVE-RESULT.md. No push |
 
 ## Next steps
 
@@ -82,10 +82,12 @@ Company D1 f6a863d2-65ce-4968-9515-0a23e8b9fd77 now has all3 migrations; old D1 
 Company hostname/callback are verified. [Deployment review](staging/COMPANY-DEPLOYMENT-REVIEW.md)
 contains the proposed live config and unapplied new-host patch. Private default config has no R2,
 company Worker is now deployed with the approved host/secrets/proof gate (version726bb56e-4696-4566-9505-37537c3ced8e).
-HTTP/1.1 health/auth-start pass; live extension OAuth/card/CPU remain in progress. No production or push change.
+HTTP/1.1 health/auth-start pass; native Chrome auth/start fails ERR_CONNECTION_RESET before consent.
+[Live attempt and screenshot](staging/LIVE-RESULT.md). No live session/card/CPU acceptance.
+Owned browser/profile/server cleanup complete; next diagnose direct browser transport. No production or push change.
 No bucket/lifecycle is needed for the screenshot gate. Unknown creates with no visible match stay
-pending; full S-8 recovery remains open. Current edits (including the case study) are uncommitted;
-last committedc1a3400, last pushedd02a9c3. No commit/push requested in this slice.
+pending; full S-8 recovery remains open. Preparation50c5487, host activationc09c9bb and deployment1e2dc81 are committed. The live diagnostic
+checkpoint is committed separately under Umer’s new every-step preference. Last pushedd02a9c3; no push requested.
 
 **Frontend redesign starts after the live P0-D screenshot gate.** The recovered Figma references
 map Phase1 to the shared in-page shell/composer, screenshot tools and send/error/restored states.

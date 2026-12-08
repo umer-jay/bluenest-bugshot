@@ -31,8 +31,9 @@ Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF
   [Local OAuth/session lifecycle](AUTH-RESULTS.md) and [screenshot proof preparation](SCREENSHOT-PROOF.md)
   now pass82 tests. Isolated test grants approved; native capture/storage/reload/retry verified.
   The [direct Notion relay](DIRECT-UPLOAD.md) removes the R2 gate. Axel account/R2 access is verified;
-  prepare company-account D1/hostname/callback configuration and the deployment/host review. Existing
-  D1 resources remain in Umer’s account. See [staging inventory](STAGING-SETUP.md). Live
+  company D1/schema/callback are prepared and the approved staging Worker/host are deployed.
+  The [real native attempt](staging/LIVE-RESULT.md) is blocked before consent by a connection reset;
+  diagnose direct browser transport next. Original D1 remains in Umer’s account. See [staging inventory](STAGING-SETUP.md). Live
   consent and P0-D remain incomplete until the real deployed card is independently verified.
   Continue the WXT + TypeScript monorepo from D21, shared
   contracts, CI, Vitest/Playwright and Worker tests, a staging Worker and test database. Establish the

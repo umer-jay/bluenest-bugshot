@@ -4,6 +4,10 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
+**Current checkpoint:** company staging is deployed; the real Chrome sign-in attempt is blocked
+by a connection reset before Notion consent. No live v2 card yet. See the dated attempt and actual
+error screenshot below. Local82 checks pass; frontend redesign remains Phase1.
+
 ## Turning a screenshot into a useful bug report
 
 Chirp is BlueNest’s Chrome extension for reporting website bugs to Notion. The goal is to let a tester capture a problem, annotate it and create a useful bug card without repeatedly copying page details. The target is a report in under 30 seconds; that timing is a product goal, not a measured result yet.
@@ -58,7 +62,7 @@ A separate Notion staging parent, full 12-property Bugs schema and workspace-lim
 
 Cloudflare R2 is intended to hold screenshots temporarily while they are uploaded to Notion. Activation requires a payment card and billing address, even with the free allowance. Umer approved activation, but payment setup was not completed. On 2026-12-09, access to Axel’s company account was confirmed in the dashboard; R2 is already enabled there. No new subscription is needed for that account. The earlier resources remain in Umer’s separate account; nothing has been migrated. The narrow screenshot relay now forwards directly to Notion and passes local checks without R2.
 
-No staging bucket or one-day cleanup rule is required by the current screenshot design. No v2 Worker has been deployed, and no live v2 card has been verified. The existing production Worker and team build remain available.
+No staging bucket or one-day cleanup rule is required by the current screenshot design. The v2 staging Worker has now been deployed, but no live v2 card has been verified. The existing production Worker and team build remain available.
 
 [Staging setup and test database](https://app.notion.com/p/430d8c3ba715818f8aaac45e0e74145d)
 
@@ -204,3 +208,17 @@ transport errors occurred despite successful HTTP/1.1 endpoint checks; diagnosin
 claiming live sign-in/card success. Last local check remains82. No new screenshot: browser transport
 has not reached a useful proof state yet. Deployment is a separate committed checkpoint; live test
 and free-plan CPU acceptance remain open.
+
+### 2026-12-09 — Real browser attempt exposed a transport blocker
+
+The live endpoint answers health and sign-in-start over HTTP/1.1. The actual isolated Chrome
+extension, with no seeded session or mocked provider, instead gets ERR_CONNECTION_RESET before
+Notion consent opens. Headed and headless attempts and transport-flag changes did not resolve it.
+No live report or draft was created; free-plan CPU suitability is still unverified.
+
+![Actual developer proof UI after live sign-in failed, 2026-12-09. This is the temporary Phase0 screen, not the Figma redesign or a successful card receipt.](case-study/assets/2026-12-09-native-signin-transport-error.png)
+
+Archived a safe real screenshot and the [detailed observed result](staging/LIVE-RESULT.md), including
+successful terminal checks and failed browser checks. Cleaned up all owned native profiles/servers.
+Next: diagnose direct Chromium transport, then complete real consent/capture/send. No billing
+upgrade or simulated success was substituted. Each completed checkpoint is committed as requested.

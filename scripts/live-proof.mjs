@@ -1,0 +1,95 @@
+// Interactive owned-fixture diagnostic. Real extension APIs and live staging; no seeded session.
+// JSON-line commands over private process stdin. Callback URLs are never logged.
+import { chromium } from '@playwright/test';
+import { createServer } from 'node:http';
+import { mkdtemp, readFile, rm, mkdir, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { createInterface } from 'node:readline';
+process.env.PW_CHROMIUM_ATTACH_TO_OTHER = '1';
+const profile = await mkdtemp(join(tmpdir(), 'chirp-live-owned-'));
+const output = resolve('secrets/chirp-staging/live-proof');
+await mkdir(output, { recursive: true, mode: 0o700 });
+const html = await readFile('tests/fixtures/fixture.html');
+const server = createServer((req, res) => {
+  if (req.url !== '/fixture.html') { res.writeHead(404).end(); return; }
+  res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' }).end(html);
+});
+let context, popup, worker, debug, fixture, id, authUrl = '';
+const errors = [];
+let closed = false;
+async function cleanup() {
+  if (closed) return; closed = true;
+  await context?.close(); server.close(); await rm(profile, { recursive: true, force: true });
+}
+process.once('SIGINT', () => { void cleanup().finally(() => process.exit(130)); });
+process.once('SIGTERM', () => { void cleanup().finally(() => process.exit(143)); });
+async function saved() {
+  return worker.evaluate(async () => {
+    if (!(await indexedDB.databases()).some(d => d.name === 'chirp-proof')) return null;
+    const db = await new Promise((ok, bad) => { const q = indexedDB.open('chirp-proof'); q.onsuccess = () => ok(q.result); q.onerror = () => bad(q.error); });
+    try {
+      const rows = await new Promise((ok, bad) => { const q = db.transaction('drafts').objectStore('drafts').getAll(); q.onsuccess = () => ok(q.result); q.onerror = () => bad(q.error); });
+      const row = rows[0]; if (!row) return null;
+      const bytes = new Uint8Array(await row.screenshot.arrayBuffer());
+      const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+      return { state: row.state, request: row.request, pageUrl: row.pageUrl || '', bytes: bytes.length, digest: Array.from(hash, v => v.toString(16).padStart(2, '0')).join('') };
+    } finally { db.close(); }
+  });
+}
+async function openAction() {
+  await fixture.bringToFront();
+  const targets = await debug.send('Target.getTargets', { filter: [{ type: 'tab' }, { exclude: true }] });
+  const target = targets.targetInfos.find(t => t.type === 'tab' && t.url === fixture.url());
+  if (!target) throw Error('Owned fixture tab missing');
+  const opened = context.waitForEvent('page', { timeout: 10000 });
+  await debug.send('Extensions.triggerAction', { id, targetId: target.targetId });
+  popup = await opened;
+  await popup.waitForURL(`chrome-extension://${id}/proof.html`);
+}
+try {
+  await new Promise((ok, bad) => { server.once('error', bad); server.listen(4173, '127.0.0.1', ok); });
+  context = await chromium.launchPersistentContext(profile, { channel: 'chromium', headless: process.env.CHIRP_HEADED !== '1', viewport: { width: 1100, height: 780 }, ignoreDefaultArgs: ['--disable-extensions'], args: ['--enable-unsafe-extension-debugging', '--disable-quic', '--disable-http2'] });
+  context.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text().slice(0, 200)); });
+  context.on('weberror', error => errors.push(error.error().message.slice(0, 200)));
+  context.on('requestfailed', req => errors.push(new URL(req.url()).origin + new URL(req.url()).pathname + ': ' + req.failure()?.errorText));
+  context.on('request', req => { const u = new URL(req.url()); if (u.origin + u.pathname === 'https://api.notion.com/v1/oauth/authorize') authUrl = req.url(); });
+  const setup = await context.newPage(); await setup.goto('chrome://extensions/');
+  await setup.evaluate('chrome.developerPrivate.updateProfileConfiguration({inDeveloperMode:true})'); await setup.close();
+  debug = await context.browser().newBrowserCDPSession();
+  ({ id } = await debug.send('Extensions.loadUnpacked', { path: resolve('apps/extension/.output/chrome-mv3') }));
+  worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker');
+  fixture = await context.newPage(); await fixture.goto('http://127.0.0.1:4173/fixture.html');
+  await openAction(); console.log(JSON.stringify({ ready: true, extensionId: id }));
+  for await (const line of createInterface({ input: process.stdin })) {
+    if (!line.trim()) continue;
+    try {
+      const cmd = JSON.parse(line); let result;
+      if (cmd.action === 'connect') { await popup.getByRole('button', { name: 'connect', exact: true }).click(); result = { started: true }; }
+      else if (cmd.action === 'auth-url') result = { authorizationUrl: authUrl, pages: context.pages().filter(p => p !== fixture && p !== popup).map(p => ({ host: (() => { try { return new URL(p.url()).hostname; } catch { return ''; } })() })) };
+      else if (cmd.action === 'callback') {
+        const u = new URL(cmd.url); if (u.origin !== `https://${id}.chromiumapp.org` || u.pathname !== '/chirp-auth') throw Error('Wrong callback');
+        const auth = context.pages().find(p => /notion\.(com|so)/.test(p.url()) && p !== popup);
+        if (!auth) throw Error('Native auth window missing');
+        await auth.goto(u.href).catch(() => {}); result = { redirected: true };
+      }
+      else if (cmd.action === 'capture' || cmd.action === 'send') {
+        if (popup.isClosed()) await openAction();
+        await popup.getByRole('button', { name: cmd.action === 'send' ? 'Send / Retry' : 'capture', exact: true }).click(); result = { started: true };
+      }
+      else if (cmd.action === 'status') {
+        const session = await worker.evaluate(async () => { const v = (await chrome.storage.local.get('chirp:connection'))['chirp:connection']; return v ? v.session : null; });
+        result = { session, draft: await saved(), ui: popup.isClosed() ? 'closed' : await popup.locator('main').innerText(), errorCount: errors.length, errors: errors.map(e => e.replace(/https?:\/\/[^\s]+/g, u => { try { const p = new URL(u); return p.origin + p.pathname; } catch { return '[URL]'; } })) };
+        await writeFile(join(output, 'status.json'), JSON.stringify(result, null, 2), { mode: 0o600 });
+      }
+      else if (cmd.action === 'screenshot') {
+        await fixture.screenshot({ path: join(output, 'owned-fixture.png') });
+        if (!popup.isClosed()) await popup.screenshot({ path: join(output, 'proof-screen.png') });
+        result = { saved: true };
+      }
+      else if (cmd.action === 'stop') { await cleanup(); console.log(JSON.stringify({ stopped: true })); process.exit(0); }
+      else throw Error('Unknown action');
+      console.log(JSON.stringify({ action: cmd.action, result }));
+    } catch { console.log(JSON.stringify({ error: 'Live diagnostic command failed; callback/credentials withheld.' })); }
+  }
+} finally { await cleanup(); }

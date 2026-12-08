@@ -3,6 +3,17 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Real native sign-in attempt blocked; diagnostic and screenshot saved
+
+- Actual isolated extension/action/background, no seeded session/provider mocks, fails auth/start
+  with ERR_CONNECTION_RESET before Notion consent. Headless/headed and QUIC/HTTP2-disabled attempts
+  still fail. Terminal HTTP/1.1 health/auth-start succeed; Python1010 and preview QUIC failures retained.
+- Added interactive live diagnostic and actual safe error-screen screenshot to the case study.
+  No real session/draft/capture/card or CPU proof. Native profiles/browser/fixture cleaned up.
+- Last full82-check run after host activation passed. Live diagnostic syntax and doc links checked.
+  Next diagnose browser transport, then real consent/card/CPU gate before Phase1 UI. No push/paid upgrade.
+  Commit this completed failed-check checkpoint, preserving exact limitations in staging/LIVE-RESULT.md.
+
 ## 2026-12-09: Company staging deployed with approved secrets
 
 - Published the isolated staging Worker in Axel’s account, then installed the2 secrets and enabled
