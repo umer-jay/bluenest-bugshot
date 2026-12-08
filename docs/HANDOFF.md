@@ -84,7 +84,9 @@ contains the proposed live config and unapplied new-host patch. Private default 
 company Worker is now deployed with the approved host/secrets/proof gate (version726bb56e-4696-4566-9505-37537c3ced8e).
 HTTP/1.1 health/auth-start pass; native Chrome auth/start fails ERR_CONNECTION_RESET before consent.
 [Live attempt and screenshot](staging/LIVE-RESULT.md). No live session/card/CPU acceptance.
-Owned browser/profile/server cleanup complete; next diagnose direct browser transport. No production or push change.
+Owned browser/profile/server cleanup complete; IPv4-only disposable-browser diagnostic unblocks the native path; general IPv6 compatibility remains open.
+Redirect compatibility flag fix4c0baa1 is deployed as0d04837d-c140-42da-aeca-f3c8673321c1 (83 checks pass).
+Umer signed in inside the current native test window; waiting for staging-only page consent, then capture/send. No production or push change.
 No bucket/lifecycle is needed for the screenshot gate. Unknown creates with no visible match stay
 pending; full S-8 recovery remains open. Preparation50c5487, host activationc09c9bb and deployment1e2dc81 are committed. The live diagnostic
 checkpoint is committedfa07868 under Umer’s new every-step preference. Last pushedd02a9c3; no push requested.

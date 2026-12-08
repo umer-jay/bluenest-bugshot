@@ -4,9 +4,10 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** company staging is deployed; the real Chrome sign-in attempt is blocked
-by a connection reset before Notion consent. No live v2 card yet. See the dated attempt and actual
-error screenshot below. Local82 checks pass; frontend redesign remains Phase1.
+**Current checkpoint:** company staging is deployed. An isolated IPv4 diagnostic unblocks the
+browser path, and a real Worker redirect-compatibility bug is fixed. Umer has signed in inside the
+native extension test window; page consent and live card verification remain. All83 local checks pass.
+General IPv6 compatibility is still open; frontend redesign remains Phase1.
 
 ## Turning a screenshot into a useful bug report
 
@@ -240,3 +241,12 @@ Mocked provider responses had hidden it. Added a native Worker Request regressio
 required fetch_redirect_error flag instead of weakening redirect safety. All83 tests/types/builds
 pass, including51 real workerd checks and2 native browser checks (2.7s). Committed the fix before
 staging redeployment. No new UI screenshot for this runtime configuration change.
+
+### 2026-12-09 — Native sign-in restored; page consent pending
+
+The runtime fix is deployed (0d04837d-c140-42da-aeca-f3c8673321c1). A real callback now issues its
+verifier-bound handoff. The test now uses the actual native extension auth window throughout;
+Umer signed in there. Next select only the staging parent, then capture/send and independently
+verify the receipt. No session is seeded and no provider is mocked. Trace samples show3 ms CPU
+for start and8 ms for a successful callback, below10 ms for those requests only. Screenshot/video
+CPU acceptance is still open. [Detailed follow-up](staging/TRANSPORT-FOLLOWUP.md).

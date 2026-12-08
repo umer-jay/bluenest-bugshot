@@ -3,6 +3,17 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Fixed deployment reaches real OAuth; native page consent next
+
+- Deployed4c0baa1 as0d04837d-c140-42da-aeca-f3c8673321c1. Actual callback succeeds and issues a
+  verifier-bound handoff; no session was seeded. Cross-browser error-page metadata lost a fragment,
+  so subsequent testing remains in the actual extension auth window. Umer signed in there.
+- Added bounded native auth inspection/email/code helpers; values are not logged. Code prompt no
+  longer needed after manual sign-in. Await staging-only page consent before real capture/send.
+- Trace samples: auth/start3 ms CPU, callback8 ms; screenshot/video CPU acceptance not inferred.
+  General native IPv6 path still unresolved; optional IPv4 resolver change affects only the owned
+  test browser. Follow-up record added; last full check83 passes. Commit this diagnostic step.
+
 ## 2026-12-09: Real Worker redirect compatibility bug fixed
 
 - IPv4 diagnostic reached consent; live callback failed at token exchange with TypeError. Sanitized

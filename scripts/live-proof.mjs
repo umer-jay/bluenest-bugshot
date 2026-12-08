@@ -74,6 +74,25 @@ try {
           if (state) { const u = new URL('https://api.notion.com/v1/oauth/authorize'); u.search = new URLSearchParams({ client_id: '430d872b-594c-8180-8c19-0037b199361d', redirect_uri: 'https://chirp-v2-staging.axel-ece.workers.dev/v1/auth/notion/callback', response_type: 'code', owner: 'user', state }).toString(); authUrl = u.href; }
         }
         result = { authorizationUrl: authUrl, pages: context.pages().filter(p => p !== fixture && p !== popup).map(p => ({ host: (() => { try { return new URL(p.url()).hostname; } catch { return ''; } })() })) }; }
+      else if (cmd.action === 'auth-inspect') {
+        const auth = context.pages().find(p => /notion\.(com|so)/.test(p.url()) && p !== popup);
+        if (!auth) throw Error('Native auth window missing');
+        result = await auth.evaluate(() => ({ text: document.body.innerText.slice(-4500), inputs: [...document.querySelectorAll('input')].map(e => ({ type: e.type, placeholder: e.placeholder, autocomplete: e.autocomplete, name: e.name })) }));
+      }
+      else if (cmd.action === 'auth-email') {
+        const auth = context.pages().find(p => /notion\.(com|so)/.test(p.url()) && p !== popup);
+        if (!auth || cmd.email !== 'umer@bluenestagency.com') throw Error('Unexpected test identity');
+        await auth.locator('input[type="email"]').fill(cmd.email);
+        await auth.getByRole('button', { name: /^Continue$/i }).click();
+        result = { emailSubmitted: true };
+      }
+      else if (cmd.action === 'auth-code') {
+        const auth = context.pages().find(p => /notion\.(com|so)/.test(p.url()) && p !== popup);
+        if (!auth || typeof cmd.code !== 'string' || cmd.code.length > 128) throw Error('Invalid login code');
+        await auth.locator('input[autocomplete="one-time-code"]').fill(cmd.code);
+        await auth.getByRole('button', { name: /Continue|Log in|Verify/i }).click();
+        result = { codeSubmitted: true };
+      }
       else if (cmd.action === 'callback') {
         const u = new URL(cmd.url); if (u.origin !== `https://${id}.chromiumapp.org` || u.pathname !== '/chirp-auth') throw Error('Wrong callback');
         const auth = context.pages().find(p => /notion\.(com|so)/.test(p.url()) && p !== popup);
