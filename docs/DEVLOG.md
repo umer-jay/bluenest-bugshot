@@ -3,6 +3,17 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Real Worker redirect compatibility bug fixed
+
+- IPv4 diagnostic reached consent; live callback failed at token exchange with TypeError. Sanitized
+  phase/name-only tail diagnostics contain no codes/tokens or arbitrary error messages.
+- Actual workerd Request construction reproduces: redirect:error requires fetch_redirect_error for
+  the pinned compatibility date. Mocked provider spies never built a native Request, hiding it.
+- Enabled that flag in test/example/company/private configs, preserving strict redirect rejection.
+  Added a real-runtime regression. Full check passes83/types/builds (51 Worker,2 native in2.7s).
+- Commit this tested fix before redeploying the already-approved staging Worker. No product UI,
+  permission, R2, paid upgrade, production or push change. IPv6 transport remains a separate issue.
+
 ## 2026-12-09: Browser reset narrowed to native IPv6 TLS path
 
 - Private Chrome netlog shows -101 reset during SSL handshake to the resolved IPv6 endpoint before

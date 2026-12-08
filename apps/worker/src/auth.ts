@@ -107,6 +107,7 @@ async function callback(request: Request, env: Env): Promise<Response> {
     WHERE state_hash=? AND status='pending' AND expires_at>? RETURNING challenge,expires_at,expected_workspace,expected_user`)
     .bind(hash, now).first<Attempt>();
   if (!attempt) throw invalid();
+  let phase = 'token_exchange';
   try {
     if (url.searchParams.has('error')) {
       await env.AUTH_DB.prepare("UPDATE oauth_attempts SET status='denied' WHERE state_hash=?").bind(hash).run();
@@ -118,9 +119,11 @@ async function callback(request: Request, env: Env): Promise<Response> {
     if (!parsed.success) throw reconnect();
     const person = parsed.data.owner.user; const workspace = parsed.data.workspace_id;
     if (attempt.expected_workspace && (attempt.expected_workspace !== workspace || attempt.expected_user !== person.id)) throw reconnect();
+    phase = 'encrypt';
     const connection = await digest(`notion:${workspace}:${person.id}`); const generation = crypto.randomUUID();
     const encrypted = await encryptTokens(parsed.data, `${connection}:${generation}`, env);
     const handoff = randomCredential();
+    phase = 'persist_handoff';
     await env.AUTH_DB.batch([
       env.AUTH_DB.prepare(`INSERT INTO handoffs(code_hash,state_hash,challenge,connection_id,generation,
         workspace_id,notion_user_id,workspace_name,person_name,token_pair,expires_at)
@@ -130,6 +133,7 @@ async function callback(request: Request, env: Env): Promise<Response> {
     ]);
     return returnToExtension(env, { state: state.data, handoff });
   } catch (error) {
+    if (!(error instanceof AuthFailure)) console.warn('[chirp] OAuth callback failure', { phase, name: error instanceof Error ? error.name : 'unknown' });
     await env.AUTH_DB.prepare("UPDATE oauth_attempts SET status='failed' WHERE state_hash=? AND status='claimed'").bind(hash).run();
     throw error;
   }

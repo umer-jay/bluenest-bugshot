@@ -231,3 +231,12 @@ return200 and allows the real extension to open Notion sign-in. No system networ
 production logic was changed. The override enables diagnosis; native IPv6 compatibility remains
 unresolved. Next complete real consent and send, with that transport condition disclosed. No new
 visual milestone screenshot yet; private network logs are not published.
+
+### 2026-12-09 — Live consent exposed a runtime compatibility gap
+
+After the IPv4 diagnostic unblocked Chrome, Notion consent reached the deployed Worker and exposed
+an actual runtime bug: redirect:error was unsupported under the pinned compatibility settings.
+Mocked provider responses had hidden it. Added a native Worker Request regression and enabled the
+required fetch_redirect_error flag instead of weakening redirect safety. All83 tests/types/builds
+pass, including51 real workerd checks and2 native browser checks (2.7s). Committed the fix before
+staging redeployment. No new UI screenshot for this runtime configuration change.

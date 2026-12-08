@@ -5,6 +5,7 @@
   "account_id": "5ece423fd08e9afa3c6641223740cd57",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-03",
+  "compatibility_flags": ["fetch_redirect_error"],
   "workers_dev": true,
   "preview_urls": false,
   "routes": [],
