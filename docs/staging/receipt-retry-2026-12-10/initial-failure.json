@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-09T23:15:20.867Z",
+  "networkMode": "ordinary",
+  "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+  "ownedStagingOnly": true,
+  "realProvider": true,
+  "modes": [
+    {
+      "mode": "fullPage",
+      "tabId": 914620038,
+      "before": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "frameBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1024
+      },
+      "afterCapture": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "restored": true,
+      "chirpId": "3353d0de4abc48eeb50238b892579c7d",
+      "rawCapture": {
+        "bytes": 3340711,
+        "width": 1440,
+        "height": 3972,
+        "sha256": "006294ca90eacc78b427fd1ce77a0e8bd3ebf576dca057d2e207506ab491a8ab"
+      },
+      "draftBeforeRestart": {
+        "fields": {
+          "title": "[TEST] Pastael fullPage capture acceptance",
+          "description": "Real public Pastael storefront, v2 staging only. Capture mode fullPage. No Shopify writes, personal inputs, checkout or collector.",
+          "priority": "Medium",
+          "assigneeId": "401d872b-594c-81a8-93a1-00029135b518"
+        },
+        "captureImage": {
+          "bytes": 3340711,
+          "width": 1440,
+          "height": 3972,
+          "sha256": "006294ca90eacc78b427fd1ce77a0e8bd3ebf576dca057d2e207506ab491a8ab"
+        },
+        "originalImage": {
+          "bytes": 3340711,
+          "width": 1440,
+          "height": 3972,
+          "sha256": "006294ca90eacc78b427fd1ce77a0e8bd3ebf576dca057d2e207506ab491a8ab"
+        }
+      },
+      "workerStopObserved": true,
+      "workerInstanceChanged": true,
+      "workerRestartPreservesDraft": true,
+      "editorBounds": {
+        "x": 135,
+        "y": 174,
+        "width": 1153,
+        "height": 679
+      },
+      "receiptLoss": {
+        "dropped": 1,
+        "serverStatus": 200,
+        "pageUrl": "https://app.notion.com/p/TEST-Pastael-fullPage-capture-acceptance-431d8c3ba7158181b786ce5b512b891e",
+        "error": null
+      },
+      "failedDraftPreserved": true,
+      "reopenedFailedReport": true
+    }
+  ],
+  "extensionErrors": [],
+  "siteErrors": [
+    "Access to XMLHttpRequest at '[URL] from origin '[URL] has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "startupReloadVerified": true,
+  "loginReused": true,
+  "originalReportsCompared": 29,
+  "complete": false,
+  "failure": "locator.waitFor: Timeout 180000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('heading', { name: 'Card created', exact: true }) to be visible\u001b[22m\n"
+}

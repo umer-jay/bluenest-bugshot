@@ -8,6 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Concrete Retry bug found:** [native lost-receipt evidence](staging/receipt-retry-2026-12-10/README.md).
+  Report3353d0de4abc48eeb50238b892579c7d/tab914620038/card431d8c3b-a715-8181-b786-ce5b512b891e
+  exists exactly once; response lost after200, draft kept, Retry fails. Real default query returns
+  Name only; explicit identity projection succeeds. Next fix bounded shared query/client guards,
+  test, rebuild/reload and recover THIS report. Do not create another ID or waive validation.
+
 - **Phase1 acceptance reconciled:** [matrix/hosted CI proof](staging/phase1-acceptance-2026-12-10/README.md).
   GitHub6d29c14 foundation pnpm check/staging dry-run pass; stale unverified execution gate corrected.
   Slack setup adapter, three real themes, beta/performance and exact Figma remain open. Automated

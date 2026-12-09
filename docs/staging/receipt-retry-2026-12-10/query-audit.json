@@ -1,0 +1,33 @@
+[
+  {
+    "projected": false,
+    "status": 200,
+    "count": 1,
+    "hasMore": false,
+    "rows": [
+      {
+        "keys": [
+          "Name"
+        ],
+        "reporterMatches": false,
+        "chirpIdMatches": false
+      }
+    ]
+  },
+  {
+    "projected": true,
+    "status": 200,
+    "count": 1,
+    "hasMore": false,
+    "rows": [
+      {
+        "keys": [
+          "Reported by",
+          "Chirp ID"
+        ],
+        "reporterMatches": true,
+        "chirpIdMatches": true
+      }
+    ]
+  }
+]

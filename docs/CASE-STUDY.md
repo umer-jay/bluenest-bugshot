@@ -8,6 +8,14 @@ Last updated: 2026-12-10. Living case study; v2 is in development.
 reference now exists and the original is unchanged. Native button-paint fixes reproduce in the
 production build; exact aligned matching remains failed at16,913 pixels, without masks or tolerance.
 
+## A real failure test finds a Retry bug — 2026-12-10
+
+Losing the receipt response after a successful send preserves the draft and exposes Retry, but
+Retry cannot finish. A same-ID audit proves one existing card: Notion's default query returns only
+Name, while explicit Reported by/Chirp ID projection returns the identity required by our validator.
+The duplicate guard remains intact. [Actual failed UI and query evidence](staging/receipt-retry-2026-12-10/README.md).
+A narrow query-projection fix and recovery of this same report come next; this test is not passed.
+
 ## Separating proven behavior from remaining acceptance — 2026-12-10
 
 The Phase1 audit ties each requirement to local tests and real-provider evidence, keeping the two

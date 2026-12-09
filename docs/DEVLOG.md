@@ -1,5 +1,15 @@
 # Dev log
 
+## 2026-12-10: Real receipt-loss test exposes incomplete Notion query projection
+
+- Drop exactly1successful receipt response using native CDP; report hashes/fields survive and
+  reopen shows Retry, but actual Retry fails. Same-ID diagnostic confirms200through query, then
+  validation stops. Actual owned query returns only Name by default; projecting Reported by/Chirp ID
+  returns both valid identities and exactly1card. [Failure/projection evidence](staging/receipt-retry-2026-12-10/README.md).
+- No duplicate/new test ID used for recovery. Product guards unchanged; browser closed, draft/login
+  kept. Case study records failure with actual screenshot. Next separate narrow projection fix and
+  real same-report recovery; current native failure is not marked passed.
+
 ## 2026-12-10: Reconcile Phase1 acceptance and verify hosted foundation CI
 
 - Read SPEC/code/existing local/live evidence and created [current matrix](staging/phase1-acceptance-2026-12-10/README.md).

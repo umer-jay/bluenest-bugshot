@@ -45,6 +45,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - 04:12 PKT: Reconciled Phase1 evidence; confirmed hosted foundation pnpm check/staging dry-run success at6d29c14. [Matrix/CI proof](staging/phase1-acceptance-2026-12-10/README.md). Next native direct lost-receipt response and Retry with exactly1card. No new provider send this audit.
 
+- 04:22 PKT: Real lost-receipt response exposes Retry bug. Default Notion query returns Name only; explicit identity projection succeeds with1card. [Failure evidence](staging/receipt-retry-2026-12-10/README.md). Resume report3353d0de4abc48eeb50238b892579c7d/tab914620038 after narrow shared/client projection fix. Do not generate another ID.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.
