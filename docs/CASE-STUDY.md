@@ -8,6 +8,15 @@ Last updated: 2026-12-10. Living case study; v2 is in development.
 reference now exists and the original is unchanged. Native button-paint fixes reproduce in the
 production build; exact aligned matching remains failed at16,913 pixels, without masks or tolerance.
 
+## Overnight acceptance run started — 2026-12-10
+
+Umer approved unattended work, then extended the finish to noon Pakistan time. Automatic
+continuations run every ten minutes. Further visual investigation is capped at 30 minutes, after
+which unresolved strict differences are recorded and screenshot-to-Notion checks continue.
+This changes work order only; matching is not waived. Existing actual screenshots below remain
+current evidence. Verified steps are committed/pushed and the morning report records all failures.
+[Run plan, deadline and progress](overnight-run-2026-12-10.md). Notion edition updated.
+
 ## Keeping production paint values faithful — 2026-12-10
 
 Comparing the aligned design exposed fractional button colours being rounded by the production

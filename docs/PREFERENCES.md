@@ -26,6 +26,7 @@ when someone states one.
 | Keep Chirp on Workers Free. Revise architecture around the Free limits; do not upgrade or silently weaken safety/feature requirements. | Umer, 2026-12-09 |
 | Fix timed-out file verification, repeated full-page sticky headers and remaining Figma matching before advancing unrelated work. | Umer, 2026-12-09 |
 | Create a separate editable Figma frame reflecting the approved labels, Medium default, destination model and Phase2 Copy scope. Preserve the original and continue strict comparisons; this does not waive rendering differences. | Umer explicitly approved, 2026-12-10 |
+| Unattended run approved on 2026-12-10, extended to noon Pakistan time when Umer wakes: focused visual investigation, then record unresolved strict differences and continue screenshot-to-Notion checks. Commit/push verified steps, update case study, and leave a morning report. No paid upgrades, new permissions, production deployment or main pushes. This changes work order only, without waiving parity. | Umer explicitly selected both options, 2026-12-10 |
 | Short, direct communication | Observed |
 | Keep one current workflow and a short build checklist; link to the signed-off spec for detail. | Umer, 2026-12-08 |
 | Plan the capture measurement redesign before proceeding to video/upload work. | Umer, 2026-12-08 |

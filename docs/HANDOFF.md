@@ -305,13 +305,16 @@ See [AGENTS.md](../AGENTS.md).
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
 
+
 ## Next steps
 
 1. Continue native rendering work against approved frame44:14; keep and report the original source
    comparison. Current aligned16,913 and original18,702 gates still fail; no pixel waiver.
 2. Work through remaining text/icon/thumbnail/effect/control sampling. The reference is now consistent
    with approved semantics, so do not ask again to change those semantics or create another clone.
-3. Keep broader theme/context/privacy/timing/network/CI/recovery/beta/Slack behind matching priority.
+3. Overnight user approval changes work order: cap further visual investigation at 30 minutes from
+   02:48:48 PKT, record unresolved differences, then continue screenshot-to-Notion functional checks.
+   This does not waive pixel differences. See [run plan](overnight-run-2026-12-10.md).
    Download and sticky blockers are independently fixed; research collector stays off/Workers Free.
 
 Historical pre-optimization two-image run: actual native OAuth/Notion, revision17 and both exact PNG/context checks.

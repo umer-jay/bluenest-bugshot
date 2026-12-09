@@ -1,0 +1,32 @@
+# Chirp overnight run — 2026-12-10
+
+Status: In progress. User explicitly approved starting now, extended the finish to noon Pakistan time, and continuing functional screenshot-to-Notion checks after a focused visual investigation. No exact-match waiver.
+
+- Start: 2026-12-09 21:48:48 UTC / 2026-12-10 02:48:48 Pakistan time.
+- Stop new work: 2026-12-10 07:00:00 UTC / 12:00:00 Pakistan time.
+- Visual cap: 2026-12-09 22:18:48 UTC / 03:18:48 Pakistan time; finish sooner if further hypotheses add no useful evidence.
+- Automatic continuation every ten minutes, bound to this thread, same session.
+- First continuation: 2026-12-09 21:58:59 UTC / 02:58:59 Pakistan time.
+- Schedule ID: `scheduled-task:command:mcp:6b2dac27-60a7-4a31-bd41-d74ea57fc3e6:schedule-task:chirp-overnight-2026-12-10`.
+- At deadline disable this schedule using schedule_task with scheduledTaskId and enabled=false; do not start further tasks. Leave the morning report and final Git state here.
+
+## Authorized scope and limits
+
+Own worktree `/Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context`, branch `docs/notion-project-context`. Claim small slices in HANDOFF, verify each change, commit and push each completed step, update repo and Notion case studies with actual screenshots. Preserve login/drafts and customer data. Workers Free, research collector off. No new permissions, paid upgrades, production deployment, main pushes, history rewrite, secrets or version bump. Routine staging deploys retain existing checks/account/rollback conditions. Skip dependent work if login or external access is blocked and continue independent checks. No repeated permission prompts for already authorized actions.
+
+## Work queue
+
+1. Inspect current strict residuals and only test new defensible native rendering hypotheses. Retain full-frame raw comparisons; reject flattening/masks/tolerances/reference changes. Baseline aligned16,913 / original18,702 changed pixels.
+2. Audit Phase1 SPEC acceptance against existing evidence; avoid rerunning completed receipts without a reason. Prioritize ordinary-network reliability, error/retry/recovery and screenshot-to-Notion gaps.
+3. Fix concrete failures within approved scope. Use owned staging sources and retained profile, independent provider/file receipts, console checks and bounded deadlines. Close owned browsers after each slice.
+4. Update living case study, acceptance matrix and final morning report. Distinguish product features, local tests and actual provider evidence. Later phases remain separate.
+
+Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
+
+## Progress
+
+- 02:48 PKT: Started; recurring continuation created and enabled. Existing branch clean and fully pushed at eedb3c8. Download/sticky fixes already verified; strict parity still fails.
+
+## Morning report
+
+Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

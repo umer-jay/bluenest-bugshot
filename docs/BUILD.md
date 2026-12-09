@@ -23,7 +23,9 @@ Downloads and once-only full-page captures are verified. User-approved editable 
 original tree/export preserved exactly. RGB precision survives bundling. Full238 checks valid;
 follow-up build/native editor+proof2 pass. Strict aligned16,913/error357,843 and original18,702
 comparisons still fail. No masks/tolerance/reference waiver; remaining native rendering comes next.
-Do not advance unrelated feature gates or ask for the same semantic/reference approval again.
+The 2026-12-10 [overnight run](overnight-run-2026-12-10.md) is now explicitly authorized to time-box
+remaining visual investigation and continue screenshot-to-Notion checks with failures recorded.
+Pixel requirements remain unchanged. Do not ask for the same semantic/reference approval again.
 Older phase/CPU results below remain historical checkpoints, not waivers of the spec.
 
 - [x] **1. Verify the existing OAuth send.** Verified on 2026-12-08 after reloading the local build:

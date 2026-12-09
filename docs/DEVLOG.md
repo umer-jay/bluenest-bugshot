@@ -1,5 +1,15 @@
 # Dev log
 
+## 2026-12-10: Start the approved unattended run until noon Pakistan time
+
+- User approved a six-hour run, then extended the finish to noon Pakistan time. Created an enabled
+  ten-minute continuation bound to this thread, with exact deadline and self-disable instructions.
+  Kept the visual investigation cap at30 minutes; subsequent screenshot-to-Notion checks are now
+  authorized without a pixel waiver. No product or design change in this scheduling step.
+- Recorded approvals, queue and limits in [run plan](overnight-run-2026-12-10.md), preferences/build/
+  handoff and repo/Notion case study. Verified schedule enabled/next run; initial Git clean/pushed.
+  Caffeinate keeps the Mac awake within the window. No deployment, permissions, billing or main push.
+
 ## 2026-12-10: Preserve aligned button paints through production minification
 
 - Source fractional gradient/stroke, border-box origin and native inset highlight improve both
