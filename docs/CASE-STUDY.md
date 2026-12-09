@@ -8,6 +8,18 @@ Last updated: 2026-12-09. Living case study; v2 is in development.
 a 22 MB PDF sent in3 parts and exact downloads of all 5 files.161 source checks pass. Large-upload CPU
 and strict Figma matching remain open; this is not beta/production acceptance.
 
+## Testing direct browser sending — 2026-12-09
+
+Umer approved an isolated proof. The new sender hashes locally, saves progress in separate browser
+storage and sends files/cards straight to Notion. A default-off staging bridge handles the saved
+identity and rate queue; it releases only that person’s access token to trusted background code.
+The refresh/application secrets stay server-side.169 checks/types/builds pass, including exact large
+parts and lost-create/unknown-part/429 recovery guards. No new product UI screenshot applies.
+
+A full provider access token has broader access than a file-only permit. The editor is unchanged;
+this is not production credential/revocation or full retry acceptance. Real upload/download and
+remaining bridge CPU measurements are next. [Proof scope and limits](../spikes/direct-notion/README.md).
+
 ## Keeping Chirp free — 2026-12-09
 
 The user’s dashboard screenshot resolves the plan check: Axel’s account is on Workers Free,

@@ -1,5 +1,22 @@
 # Dev log
 
+## 2026-12-09: Isolated direct-Notion sender prepared
+
+- Umer approved the direct-send feasibility test while keeping Workers Free. Add default-off
+  staging broker with explicit extension origin/session/workspace gates, integration queue and
+  post-wait primary revocation check. Release access token only; no refresh/application secret.
+- New research-only browser sender persists blobs/progress in separate IDB, exact local hashes,
+  unknown-part generation recovery, completion reconciliation, Retry-After and conservative
+  uncertain-create handling. Not imported by the product editor. Temporary built-only Notion host
+  and background bundle are restored/reloaded by the private-login native driver.
+- All169 checks/types/builds pass:26 root/47 extension/93 Worker/3 Chromium. Separate research
+  TypeScript and driver syntax checks pass. No new product UI/Figma screenshot applies.
+- Full provider bearer is not an upload-only token; direct client still changes credential/revocation
+  semantics. No automatic401 refresh, production architecture/spec switch or broader S-8 acceptance.
+  Next pre-approved isolated staging activation, real >20MiB upload/download proof and broker CPU
+  measurement, then disable export flag. [Scope](../spikes/direct-notion/README.md).
+
+
 ## 2026-12-09: Confirm Free and revise the architecture work order
 
 - User dashboard marks Workers Free as Current plan; archive supplied screenshot and resolve the

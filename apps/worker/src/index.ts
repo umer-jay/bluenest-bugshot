@@ -1,3 +1,4 @@
+import { directProofAccess } from './direct-proof';
 import { startAttachment, uploadAttachmentPart, completeAttachment } from './attachment-assets';
 import { attachmentDescriptorSchema,attachmentCapabilitySchema,ATTACHMENT_PART_BYTES,ATTACHMENT_MAX_BYTES,ATTACHMENT_MAX_FILES } from '@chirp/shared/attachments';
 import { APP_NAME } from '@chirp/shared';
@@ -48,6 +49,7 @@ export default {
         { service: APP_NAME, stage: 'foundation', sendingAvailable: false },
         { headers },
       );
+    const directProofRoute = path === '/v1/direct-proof/access';
     const attachmentConfig=path==='/v1/attachments/config';
     const attachmentMatch=path.match(/^\/v1\/attachments\/([a-fA-F0-9-]{36})(?:\/(parts)\/(\d+)|\/(complete))?$/);
     const assetMatch = path.match(/^\/v1\/assets\/([a-fA-F0-9-]{36})$/);
@@ -55,7 +57,7 @@ export default {
     const destinationMatch=path.match(/^\/v1\/destinations\/([a-fA-F0-9-]{36})(\/fields)?$/);
     const fieldsRoute = path === '/v1/proof/fields';
     const configRoute = attachmentConfig || destinationsRoute || Boolean(destinationMatch) || fieldsRoute || path === '/v1/proof/config' || path === '/v1/proof/outputs';
-    if (path !== '/v1/chirps' && !assetMatch && !attachmentMatch && !configRoute)
+    if (!directProofRoute && path !== '/v1/chirps' && !assetMatch && !attachmentMatch && !configRoute)
       return fail('INVALID_REQUEST', 'Route not found.', 404);
     if (
       !env.AUTH_DB ||
@@ -85,6 +87,7 @@ export default {
           'Reconnect to Notion. Your draft is saved.',
           401,
         );
+      if (directProofRoute) return await directProofAccess(request, env, session, headers);
       if(attachmentConfig){proofDestination(env,session);return Response.json(attachmentCapabilitySchema.parse({attachmentVersion:1,partBytes:ATTACHMENT_PART_BYTES,maxBytes:ATTACHMENT_MAX_BYTES,maxFiles:ATTACHMENT_MAX_FILES}),{headers});}
       if(attachmentMatch){
         proofDestination(env,session);

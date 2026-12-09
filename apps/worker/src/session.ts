@@ -4,6 +4,7 @@ import { digest } from './auth-crypto';
 export interface Env extends KeyConfig {
   AUTH_DB: D1Database;
   SCREENSHOT_SEND_ENABLED?: string;
+  DIRECT_NOTION_PROOF_ENABLED?: string;
   PROOF_DATA_SOURCE_ID?: string;
   PROOF_WORKSPACE_ID?: string;
   PROOF_PROJECT?: string;

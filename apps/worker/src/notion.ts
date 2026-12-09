@@ -9,7 +9,7 @@ export class NotionFailure extends Error {
     super('Notion request failed. Your screenshot is saved. Retry.');
   }
 }
-function tokenReader(env: Env, session: Session): () => Promise<string> {
+export function tokenReader(env: Env, session: Session): () => Promise<string> {
   // Request-local only. Authorization remains a fresh primary-D1 read after every queue wait.
   let cached: { envelope: string; key: string; keyId: string; access: string } | undefined;
   return async () => {
@@ -48,7 +48,7 @@ function tokenReader(env: Env, session: Session): () => Promise<string> {
     }
   };
 }
-async function queue(env: Env): Promise<void> {
+export async function queue(env: Env): Promise<void> {
   const now = Date.now();
   const row = await env.AUTH_DB.prepare(
     `INSERT INTO notion_queue(integration_id,next_at) VALUES(?,?)

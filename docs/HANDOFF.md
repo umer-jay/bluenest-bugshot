@@ -11,8 +11,10 @@ belongs in [DEVLOG.md](DEVLOG.md).
 - **Free is mandatory:** user dashboard confirms Workers Free,10ms CPU/request. Umer chose to
   stay Free. [Revised architecture plan](staging/cpu-plan-2026-12-09/README.md) takes priority:
   evaluate bounded relay/send work versus direct Chrome-to-Notion with minimal OAuth backend.
-  Direct sending remains a proposal: credential storage, host permission, SPEC/retry changes need
-  review before implementation. No upgrade, runtime edit or new CPU acceptance; existing baseline
+  Umer approved an isolated direct-send proof; [local proof](../spikes/direct-notion/README.md)
+  passes169 checks plus research types. Default-off broker, original editor/manifest unchanged.
+  Real staging upload/download/remaining broker CPU next, then disable export. No product switch
+  or new CPU acceptance; existing baseline
  158/163ms parts and30ms send remains failing. Real dashboard screenshot archived.
 
 - **Latest deployed attachments:** [actual multi-file receipt](staging/attachments-live-2026-12-09/README.md).
@@ -152,6 +154,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
+| Isolated direct Notion proof | Codex | docs/notion-project-context | 2026-12-09 | Own spikes/direct-notion, new direct proof broker/Worker routing/tests, isolated browser script and related docs. No production switch; token exchange only in trusted test context, minimal Notion host for disposable proof. |
 
 ## Next steps
 
