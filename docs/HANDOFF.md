@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (request-scoped token reuse verified locally; deployment/CPU/fidelity gates remain open; general product gates remain open)_
+_Last updated: 2026-12-09 by Codex (CPU optimization deployed; native sign-in/live CPU verification in flight; general product gates remain open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -11,7 +11,9 @@ belongs in [DEVLOG.md](DEVLOG.md).
 - **Send optimization prepared:** [local result and concrete staging action](staging/CPU-OPTIMIZATION.md).
   Fresh send uses1 token decryption instead of6 while retaining6 provider calls and all per-call
   primary-D1 authorization checks.118 checks/types/builds pass; company dry-run826.27 KiB/132.53 KiB
-  gzip. Not deployed; last real send CPU21ms remains the evidence. Explicit staging approval is next.
+  gzip. Umer approved; source3c113d7 deployed as73e90a8f, settings readback unchanged.
+  Owned native health200/tail active; fresh Notion sign-in pending. Last real send CPU21ms remains
+  the evidence. Active live helper/profile/server/tail belong to this claim; stop/clean when finished.
 
 - **Latest fidelity audit:** [fresh official Figma review](design/fidelity-review-2026-12-09/README.md)
   confirms source geometry and adds grayscale font smoothing.107 checks/types/builds pass.
@@ -98,6 +100,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
+| CPU staging deployment and live measurement | Codex | docs/notion-project-context | 2026-12-09 | Umer approved deployment of3c113d7. Own staging deployment/readback/tail, owned native live helper and CPU/case-study docs. Preserve settings and rollback; no new permissions or paid plan. |
 
 ## Next steps
 
@@ -105,7 +108,7 @@ See [AGENTS.md](../AGENTS.md).
    Figma fidelity and general destination/schema/field/file support, then in-page/client capture.
    General product acceptance remains open. Copy for agent stays Phase2. Keep
    [remaining pixel differences](design/annotation-review-2026-12-09/README.md).
-2. Approve/deploy the [prepared token-reuse optimization](staging/CPU-OPTIMIZATION.md), then measure real cold/warm CPU before guaranteeing Workers Free. Latest two-image PUT/PUT/POST used10/7/21ms. Upload/send used12/22 ms first and9/16 ms
+2. Complete native sign-in for the [deployed token-reuse optimization](staging/CPU-OPTIMIZATION.md), then measure real cold/warm CPU before guaranteeing Workers Free. Latest two-image PUT/PUT/POST used10/7/21ms. Upload/send used12/22 ms first and9/16 ms
    warm against the documented10-ms budget. No upgrade authorized or made. Native IPv6 TLS remains
    unresolved; the successful owned test browser had an IPv4-only diagnostic resolver override.
 3. Keep GitHub CI execution, full S-8 uncertain-create recovery, final capture/DPI/performance and beta

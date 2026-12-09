@@ -8,7 +8,7 @@ import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 process.env.PW_CHROMIUM_ATTACH_TO_OTHER = '1';
 const profile = await mkdtemp(join(tmpdir(), 'chirp-live-owned-'));
-const output = resolve('secrets/chirp-staging', process.env.CHIRP_LIVE_KIND === 'dual' ? 'live-dual' : process.env.CHIRP_LIVE_KIND === 'editor' ? 'live-editor' : 'live-proof');
+const output = resolve('secrets/chirp-staging', process.env.CHIRP_LIVE_KIND === 'cpu' ? 'live-cpu' : process.env.CHIRP_LIVE_KIND === 'dual' ? 'live-dual' : process.env.CHIRP_LIVE_KIND === 'editor' ? 'live-editor' : 'live-proof');
 await mkdir(output, { recursive: true, mode: 0o700 });
 const html = await readFile('tests/fixtures/fixture.html');
 const server = createServer((req, res) => {

@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-09",
+  "sourceCommit": "3c113d7",
+  "status": "deployed-live-send-pending-native-sign-in",
+  "deploymentId": "a7bfceb9-3b20-40a4-8912-d8209a6bf653",
+  "activeVersions": [
+    {
+      "version_id": "73e90a8f-e267-47c8-ac34-2047129ca779",
+      "percentage": 100
+    }
+  ],
+  "rollbackVersion": "e3255be8-84e4-485f-a98e-f4f417944786",
+  "settingsReadbackUnchanged": true,
+  "usageModel": "standard",
+  "compatibilityDate": "2026-12-03",
+  "startupMs": 22,
+  "startupIsRequestCpu": false,
+  "newLiveSendCpuMs": null,
+  "previousSendCpuMs": 21,
+  "freeBudgetAccepted": false
+}

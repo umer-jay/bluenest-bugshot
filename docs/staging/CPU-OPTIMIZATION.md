@@ -1,6 +1,12 @@
 # Send CPU optimization prepared — 2026-12-09
 
-**Local change verified; staging deployment and live CPU measurement pending.**
+**Approved and deployed; live send CPU measurement pending native sign-in.**
+Source3c113d7 is active as`73e90a8f-e267-47c8-ac34-2047129ca779`, deployment
+`a7bfceb9-3b20-40a4-8912-d8209a6bf653`. Direct settings readback matches before deployment;
+previous version`e3255be8-84e4-485f-a98e-f4f417944786` is retained as rollback reference.
+[Sanitized deployment evidence](cpu-deployment-evidence.json). Wrangler reports22ms startup;
+this is not request CPU. Native extension health200 and tail started. Fresh owned Notion login
+is pending; no new live send or CPU acceptance is claimed. The prepared review below is historical.
 The last real send used21ms CPU. Removing repeated cryptographic work does not establish a new
 CPU value or pass the recorded10-ms project budget.
 
@@ -62,4 +68,4 @@ reliability. Do not change the recorded budget or declare acceptance without act
 Keep synthetic local operation counts distinct from live CPU evidence.
 
 AGENTS.md: “Never do any of these without the user's explicit approval: … deploy the Worker.”
-Deployment has not occurred in this step. Production v1 remains separate.
+Deployment was subsequently approved and completed as recorded above. Production v1 remains separate.

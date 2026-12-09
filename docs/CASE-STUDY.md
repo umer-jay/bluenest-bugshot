@@ -9,6 +9,14 @@ Notion. The real two-file downloads match exactly, and live pixelation/crop/all 
 on the owned fixture.107 local checks remain the source gate. Send CPU exceeds the recorded budget;
 Figma fidelity and broader product/infrastructure acceptance remain open.
 
+## CPU optimization deployed to staging — 2026-12-09
+
+After approval, source3c113d7 was deployed as73e90a8f. Readback confirms the existing settings,
+D1 bindings, secret names, compatibility and usage model are unchanged. The prior version is the
+rollback reference. Native extension health returns200; the owned live test is waiting for fresh
+Notion sign-in. No new send CPU result is available yet;22ms startup is a separate metric.
+[Deployment evidence](staging/cpu-deployment-evidence.json). No frontend change/new screenshot.
+
 ## Reducing repeated work in the send path — 2026-12-09
 
 The last real send used21ms CPU, above the recorded10-ms budget. Local workerd instrumentation

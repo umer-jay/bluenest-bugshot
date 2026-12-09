@@ -92,7 +92,7 @@ No1:1 pass: latest [exact comparison](docs/design/annotation-review-2026-12-09/r
 The [request-scoped Notion client](docs/staging/CPU-OPTIMIZATION.md) is locally verified with118
 checks. It reuses decrypted tokens only within an incoming upload/send; every provider attempt
 still checks primary D1 after queuing. Never share that client across requests/sessions or bypass
-those authorization reads. Staging deployment and CPU improvement are not yet verified.
+those authorization reads. Staging deployment73e90a8f is verified; a new real send CPU measurement is pending native sign-in.
 
 ## Architecture
 

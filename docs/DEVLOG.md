@@ -3,6 +3,18 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Approved CPU optimization deployed to staging
+
+- Umer approved. Remote settings match the previous deployment; rollbacke3255be8 retained.
+  Source3c113d7 deployed as73e90a8f-e267-47c8-ac34-2047129ca779, deploymenta7bfceb9.
+  Direct readback confirms unchanged settings/bindings/secrets names/compatibility/usage model.
+- Wrangler startup22ms is not request CPU. Owned native extension health200; diagnostic IPv4
+  reverified104.21.90.161. Tail and disposable browser/profile/fixture running under the claim.
+  Fresh native Notion sign-in requested; no new real send or CPU acceptance yet.
+- Helper adds a separate private live-cpu output folder (syntax checked).118 source checks remain
+  valid; no runtime-source change. Update case study, commit/push this deployment step while login
+  is pending. Next real two-image receipts/independent files and cold/warm deployed CPU.
+
 ## 2026-12-09: Remove repeated token decryption within upload/send requests
 
 - Baseline actual-workerd operation count confirms2 decryptions/new upload and6/fresh send.
