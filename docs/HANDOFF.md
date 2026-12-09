@@ -186,6 +186,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
+| Guest assignees and teammate setup check | Codex | docs/notion-project-context | 2026-12-09 | Shared people discovery/validation, trusted direct metadata and editor integration, tests, owned staging proof and docs/case study. No invitations or production changes. |
 
 ## Next steps
 

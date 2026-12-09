@@ -64,3 +64,15 @@ it('restarts an unknown upload generation and reconciles a lost multipart comple
 it('persists429 and refuses a changed person before any provider request',async()=>{
  const p=provider();p.limit();await expect(sendSavedProof(9)).rejects.toThrow();const db=await new Promise<IDBDatabase>((ok,bad)=>{const r=indexedDB.open('chirp-proof');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error);});const row=await new Promise<any>(ok=>{const r=db.transaction('direct').objectStore('direct').get(draft.request.chirpId);r.onsuccess=()=>ok(r.result);});db.close();expect(row.retryAt).toBeGreaterThan(Date.now());await fakeBrowser.storage.local.set({'chirp:connection':{credential:'a'.repeat(43),session:{...identity,notionUserId:crypto.randomUUID()}}});const calls=p.fetcher.mock.calls.length;await expect(sendSavedProof(9)).rejects.toThrow('person');expect(p.fetcher).toHaveBeenCalledTimes(calls);
 });
+it('keeps a known guest selectable after reopening and sends that guest without listing all workspace members',async()=>{
+ const guest='77777777-7777-4777-8777-777777777777';draft={...draft,request:{...draft.request,assigneeId:guest}};await writeProof(draft);const p=provider(),base=p.fetcher.getMockImplementation()!;
+ p.fetcher.mockImplementation(async(url,init)=>new URL(String(url)).pathname==='/v1/users/'+guest?Response.json({id:guest,type:'person',name:'Synthetic guest',person:{email:'private@example.test'}}):base(url,init));
+ const {editorApi}=await import('./direct-metadata');const options=await (await editorApi(draft,'/v1/destinations/'+sourceId+'/fields','a'.repeat(43))).json();expect(options.people).toContainEqual({id:guest,name:'Synthetic guest'});expect(JSON.stringify(options)).not.toContain('private@example.test');
+ const before=p.fetcher.mock.calls.length;await sendSavedProof(9);expect(p.body.properties.Assignee.people).toEqual([{id:guest}]);expect(p.body.properties['Reported by'].people).toEqual([{id:identity.notionUserId}]);expect(p.fetcher.mock.calls.slice(before).some(([url])=>String(url).includes('/users?'))).toBe(false);
+});
+it('rejects an inaccessible guest or bot before uploading anything, preserving the saved report',async()=>{
+ const guest='77777777-7777-4777-8777-777777777777';draft={...draft,request:{...draft.request,assigneeId:guest}};await writeProof(draft);const p=provider(),base=p.fetcher.getMockImplementation()!;
+ p.fetcher.mockImplementation(async(url,init)=>new URL(String(url)).pathname==='/v1/users/'+guest?Response.json({id:guest,type:'bot'}):base(url,init));
+ const {editorApi}=await import('./direct-metadata');const options=await(await editorApi(draft,'/v1/destinations/'+sourceId+'/fields','a'.repeat(43))).json();expect(options.editable).toContain('assignee');expect(options.people.some((v:any)=>v.id===guest)).toBe(false);
+ await expect(sendSavedProof(9)).rejects.toThrow('verify');expect(p.files.size).toBe(0);expect((await readProof(9))?.request.assigneeId).toBe(guest);expect((await readProof(9))?.state).not.toBe('sent');
+});

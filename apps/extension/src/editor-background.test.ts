@@ -244,3 +244,8 @@ it('keeps attachments editable and never forwards images when the Worker lacks f
  const {stageAttachment}=await import('./local-attachments');const assetId=crypto.randomUUID();await stageAttachment(tabId,chirpId,assetId,new File(['saved'],'kept.txt',{type:'text/plain'}));await handleEditorMessage({type:'EDITOR_ATTACH',tabId,chirpId,revision:0,assetId});
  const fetcher=vi.mocked(fetch).mockResolvedValue(new Response('',{status:404}));expect(await handleEditorMessage(send)).toMatchObject({ok:false});const kept=(await readProof(tabId))!;expect(kept.state).toBe('draft');expect(kept.requestFrozen).not.toBe(true);expect(kept.attachments).toHaveLength(1);expect(fetcher.mock.calls.some(([,init])=>init?.method==='PUT'||init?.method==='POST')).toBe(false);
 });
+
+it('accepts bounded database-people requests only for a pinned report and rejects disconnected accounts',async()=>{
+ const message={type:'EDITOR_DATABASE_PEOPLE',tabId,chirpId,cursor:'abc_DEF-123'};expect(parseEditorMessage(message)).toEqual(message);expect(parseEditorMessage({...message,cursor:'x'.repeat(2049)})).toBeNull();expect(parseEditorMessage({...message,sourceId:crypto.randomUUID()})).toBeNull();
+ await fakeBrowser.storage.local.remove('chirp:connection');expect((await handleEditorMessage({type:'EDITOR_DATABASE_PEOPLE',tabId,chirpId})).ok).toBe(false);expect(fetch).not.toHaveBeenCalled();
+});

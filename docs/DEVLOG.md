@@ -1,5 +1,15 @@
 # Dev log
 
+## 2026-12-09: Guest discovery and validation prepared
+
+- Explicit selected-source Assignee discovery, source-bound row/property cursors and partial-user
+  resolution; no broad content scan/invite/permission. Preserve known guest on reopen; direct send
+  checks user membership before upload, separate from reporter. Old frozen relay flow unchanged.
+-209 checks valid (39root/64extension/103Worker/3Chromium), types/builds pass. Actual read-only audit
+  finds11 members/0guest assignees across4owned sources. Umer chose automated guest tests for now.
+- Fresh official Figma context; strict static demo diff21,194 remains failed, no1:1/helper reference.
+  Live mapping/capture/member discovery/send check in progress. [Scope](staging/guest-assignees-2026-12-09/README.md).
+
 ## 2026-12-09: Actual shared mapping capture/restart verified
 
 - Active2b4873cb, runtimeedfd4c5; additive0005 applied, all bindings unchanged, rollback025ced5f.

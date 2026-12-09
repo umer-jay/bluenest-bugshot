@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { sha256 } from '@chirp/shared/auth';
 import { type NotionClient, AuthFailure, NotionFailure } from '@chirp/shared/notion';
 import { readDestination, assertDestination } from '@chirp/shared/notion-destinations';
-import { assertWorkspaceAssignee } from '@chirp/shared/notion-composer-fields';
+import { workspacePerson } from '@chirp/shared/database-people';
 import { existingPage, receipt, pageBody, contextFile } from '@chirp/shared/notion-report';
 import { ATTACHMENT_PART_BYTES,ATTACHMENT_SINGLE_BYTES,attachmentManifest } from '@chirp/shared/attachments';
 import { readAttachment,openProofDatabase } from './local-attachments';
@@ -38,7 +38,7 @@ export async function sendDirect(draft:ProofDraft):Promise<string>{
  const notion=directNotion(identity,clock);
  const info=await readDestination(notion,report.destination.dataSourceId);assertDestination(info,report.destination.project,report);
  const user=z.object({id:z.uuid(),type:z.literal('person')}).parse(await notion('/users/'+identity.notionUserId));if(user.id!==identity.notionUserId)throw Error('Could not verify the reporting person.');
- if(report.assigneeId)await assertWorkspaceAssignee(notion,report.assigneeId);
+ if(report.assigneeId)await workspacePerson(notion,report.assigneeId);
  const slot=await directControl('reserve',reservation,identity);
  const finish=async(result:any)=>{if(!result.ok)throw Error('Could not confirm this card.');await directControl('receipt',{reservation,result},identity);return result.pageUrl as string;};
  const found=await existingPage(notion,identity,report);if(found)return finish(found);

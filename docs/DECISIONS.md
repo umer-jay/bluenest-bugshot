@@ -3,6 +3,19 @@
 Each record gives the decision, its date, why it was made, and what was rejected. Don't edit a past
 decision; add a new one that replaces it, and mark the old one `Superseded by Dn`.
 
+## D30: Discover existing database assignees; verify known guests directly (2026-12-09)
+
+- Notion List users excludes guests; Retrieve user includes known guests of the connected workspace.
+  Use selected-source Assignee values for explicit discovery, then the existing person dropdown.
+  Do not ask for user IDs, invite people or imply a complete guest directory. A new guest must first
+  appear in this database's Assignee field in Notion. No email/body collection or shared guest cache.
+- Preserve known saved assignees through direct user lookup and validate the exact person before
+  new direct uploads. Removed/bot choices stay replaceable; transient failures preserve draft/retry.
+  Existing frozen relay reports keep their original path. No broader permission is required.
+- Audit found no guest fixture in the4owned staging sources. Umer explicitly chose automated guest
+  testing for now; real guest/second-teammate acceptance is not claimed.
+  [Implementation and limits](staging/guest-assignees-2026-12-09/README.md).
+
 ## D29: Database setup uses additive repair and durable creation intent (2026-12-09)
 
 - Implement approved S-1.1–3 with full inline Bugs creation, schema inspection and one-action

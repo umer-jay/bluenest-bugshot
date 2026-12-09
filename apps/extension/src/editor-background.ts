@@ -1,3 +1,5 @@
+import { databasePeople } from '@chirp/shared/database-people';
+import { metadataNotion } from './direct-metadata';
 import { editorApi } from './direct-metadata';
 import { readAttachment,deleteAttachment } from './local-attachments';
 import { attachmentListSchema,attachmentReferenceSchema } from '@chirp/shared/attachments';
@@ -40,6 +42,7 @@ function view(draft: ProofDraft): SavedEditorView {
     fields: draft.editor?.fields ?? { title: draft.request.title, description: draft.request.description, priority: draft.request.priority, ...(draft.request.deadline?{deadline:draft.request.deadline}:{}), ...(draft.request.assigneeId?{assigneeId:draft.request.assigneeId}:{}) },
     destination: draft.request.destination,
     ...(draft.request.destinationVersion===1?{destinationVersion:1 as const}:{}),
+    databasePeopleAvailable:draft.delivery==='direct'&&draft.state!=='sent',
     attachments:draft.attachments??draft.request.attachments??[],
     reporter: { id: draft.identity.notionUserId, name: draft.identity.personName },
     locked: Boolean(draft.requestFrozen || draft.state !== 'draft'),
@@ -53,6 +56,10 @@ function view(draft: ProofDraft): SavedEditorView {
 export async function handleEditorMessage(message: EditorMessage): Promise<EditorReply> {
   try {
     let draft = await ownedDraft(message);
+    if(message.type==='EDITOR_DATABASE_PEOPLE'){
+      if(draft.delivery!=='direct'||draft.state==='sent')throw new EditorFailure('Database people are available for active direct reports only.');
+      return {ok:true,view:{...view(draft),databasePeople:await databasePeople(await metadataNotion(draft.identity),draft.request.destination.dataSourceId,message.cursor)}};
+    }
     if(message.type==='EDITOR_DESTINATIONS'){
       const connection=await getConnection();if(!connection)throw new EditorFailure('Reconnect to load databases.');
       const response=await editorApi(draft,'/v1/destinations',connection.credential,message.cursor);

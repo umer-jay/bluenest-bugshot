@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Support existing database guest assignees for direct reports, saved-person lookup and exact
+  person validation before upload.209 checks valid; live guest acceptance explicitly deferred.
+
 - Verify shared mapping save/read/restart/native capture in staging, pinned drafts after removal,
   unchanged reports and16 observed controls1–8ms CPU.202 checks valid; guests/Slack remain.
 

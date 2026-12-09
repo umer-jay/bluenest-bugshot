@@ -13,8 +13,9 @@ export async function directControl(path:string,input:unknown,identity:Identity)
 export function directNotion(identity:Identity,clock:DirectClock):NotionClient{
  return async(path,method='GET',body)=>{
   const people=method==='GET'&&/^\/users\?page_size=100(?:&start_cursor=[A-Za-z0-9%_.!~*'()-]+)?$/.test(path)&&path.length<=1100;
+  const databasePeople=method==='POST'&&/^\/data_sources\/[a-fA-F0-9-]{36}\/query\?filter_properties=Assignee$/.test(path)||method==='GET'&&(/^\/pages\/[a-fA-F0-9-]{36}\?filter_properties=Assignee$/.test(path)||/^\/pages\/[a-fA-F0-9-]{36}\/properties\/[A-Za-z0-9%_.!~*'()-]+\?page_size=20(?:&start_cursor=[A-Za-z0-9%_.!~*'()-]+)?$/.test(path))&&path.length<=1500;
   const setup=method==='POST'&&path==='/databases'||method==='GET'&&/^\/databases\/[a-fA-F0-9-]{36}$/.test(path);
-  if(!setup&&!(path==='/search'&&method==='POST')&&!people&&!/^\/(?:data_sources|file_uploads|pages|users)(?:\/[a-fA-F0-9-]{36})?(?:\/(?:query|send|complete))?$/.test(path))throw new NotionFailure(400);
+  if(!databasePeople&&!setup&&!(path==='/search'&&method==='POST')&&!people&&!/^\/(?:data_sources|file_uploads|pages|users)(?:\/[a-fA-F0-9-]{36})?(?:\/(?:query|send|complete))?$/.test(path))throw new NotionFailure(400);
   async function run(){
    while(clock.retryAt>Date.now())await new Promise(r=>setTimeout(r,Math.min(30000,clock.retryAt-Date.now())));
    await restrictStorage();

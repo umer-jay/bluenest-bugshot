@@ -15,7 +15,8 @@
     "./notion-composer-fields": "./src/notion-composer-fields.ts",
     "./notion-report": "./src/notion-report.ts",
     "./setup": "./src/setup.ts",
-    "./site-mappings": "./src/site-mappings.ts"
+    "./site-mappings": "./src/site-mappings.ts",
+    "./database-people": "./src/database-people.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

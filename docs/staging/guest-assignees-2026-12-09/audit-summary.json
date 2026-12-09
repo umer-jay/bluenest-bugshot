@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-09",
+  "readOnly": true,
+  "loginReused": true,
+  "members": 11,
+  "sources": [
+    {
+      "id": "430d8c3b-a715-8107-8800-000b3681e3c8",
+      "assignedRows": 1,
+      "hasMore": false,
+      "uniquePeople": 1,
+      "notInMemberList": 0
+    },
+    {
+      "id": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+      "assignedRows": 3,
+      "hasMore": false,
+      "uniquePeople": 1,
+      "notInMemberList": 0
+    },
+    {
+      "id": "431d8c3b-a715-81c8-9d1a-000b9d79f14f",
+      "assignedRows": 0,
+      "hasMore": false,
+      "uniquePeople": 0,
+      "notInMemberList": 0
+    },
+    {
+      "id": "431d8c3b-a715-81b1-97ec-000bd8ed0713",
+      "assignedRows": 0,
+      "hasMore": false,
+      "uniquePeople": 0,
+      "notInMemberList": 0
+    }
+  ],
+  "userChoice": "Finish with automated guest tests for now"
+}

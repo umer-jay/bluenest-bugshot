@@ -1,3 +1,4 @@
+import { databasePeoplePageSchema } from '@chirp/shared/database-people';
 import { attachmentFiles,stageAttachment } from '../local-attachments';
 import { ATTACHMENT_MAX_BYTES,ATTACHMENT_MAX_FILES } from '@chirp/shared/attachments';
 import { destinationPageSchema,type DestinationInfo } from '@chirp/shared/destinations';
@@ -54,8 +55,15 @@ export function SavedEditor({ target }: { target: Target | null }) {
   const [fieldError,setFieldError]=useState('');
   const [loadingFields,setLoadingFields]=useState(false);
   const optionsEpoch=useRef(0);
+  const [databasePeopleCursor,setDatabasePeopleCursor]=useState<string|null|undefined>(undefined),[databasePeopleBusy,setDatabasePeopleBusy]=useState(false),[databasePeopleMessage,setDatabasePeopleMessage]=useState('');
+  async function loadDatabasePeople(){
+   if(!target||!current.current||!fieldOptions)return;const epoch=optionsEpoch.current,source=current.current.destination.dataSourceId;setDatabasePeopleBusy(true);setDatabasePeopleMessage('');
+   try{const next=await request({type:'EDITOR_DATABASE_PEOPLE',...target,...(databasePeopleCursor?{cursor:databasePeopleCursor}:{})}),data=databasePeoplePageSchema.parse(next.databasePeople);if(!alive.current||epoch!==optionsEpoch.current||source!==current.current?.destination.dataSourceId)return;if(data.dataSourceId!==source||data.nextCursor&&data.nextCursor===databasePeopleCursor)throw Error();
+    setFieldOptions(old=>old?{...old,people:[...new Map([...old.people,...data.people].map(p=>[p.id,p])).values()]}:old);setDatabasePeopleCursor(data.nextCursor);setDatabasePeopleMessage(data.nextCursor?'People added. Load more to check the next assignments.':'All existing database assignees checked. Guests must already appear in this database’s Assignee field to be discovered.');
+   }catch{if(alive.current&&epoch===optionsEpoch.current)setDatabasePeopleMessage('Could not load database people. Your choices are kept. Retry.');}finally{if(alive.current&&epoch===optionsEpoch.current)setDatabasePeopleBusy(false);}
+  }
   async function loadFields(){
-    if(!target)return;const epoch=++optionsEpoch.current;setFieldOptions(null);setFieldError('');setLoadingFields(true);
+    if(!target)return;const epoch=++optionsEpoch.current;setDatabasePeopleCursor(undefined);setDatabasePeopleBusy(false);setDatabasePeopleMessage('');setFieldOptions(null);setFieldError('');setLoadingFields(true);
     try {
       let cursor:string|undefined;const seen=new Set<string>();const people=new Map<string,ProofFieldOptions['people'][number]>();let first:ProofFieldOptions|undefined;
       for(let page=0;page<20;page++){
@@ -203,6 +211,7 @@ export function SavedEditor({ target }: { target: Target | null }) {
       {loadingFields&&<p role="status">Loading report fields…</p>}
       {fieldError&&<p role="status">{fieldError}</p>}
       {fieldError&&<button onClick={()=>void loadFields()}>Retry loading fields</button>}
+      {view.databasePeopleAvailable&&fieldOptions?.editable.includes('assignee')&&<><p>Missing a guest? Include people already assigned in this database.</p><button disabled={databasePeopleBusy||loadingFields||transmitting||view.locked||databasePeopleCursor===null} onClick={()=>void loadDatabasePeople()}>{databasePeopleBusy?'Checking database people…':databasePeopleCursor?'Load more database people':'Include database assignees'}</button>{databasePeopleMessage&&<p role="status">{databasePeopleMessage}</p>}</>}
       {draft.assigneeId&&fieldOptions&&!fieldOptions.people.some(person=>person.id===draft.assigneeId)&&<p role="status">Choose another assignee or clear the saved choice.</p>}
       {saveError && <button disabled={saving || transmitting} onClick={() => void reloadSaved()}>Discard local edits and reload saved draft</button>}
     </aside>

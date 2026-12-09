@@ -1,0 +1,50 @@
+{
+  "name": "current-source",
+  "css": "",
+  "pass": false,
+  "width": 1440,
+  "height": 1024,
+  "totalPixels": 1474560,
+  "changedPixels": 21194,
+  "changedPercent": 1.437310112847222,
+  "absoluteChannelError": 3245210,
+  "meanAbsoluteChannelError": 0.5501997205946181,
+  "maxChannelError": 255,
+  "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+  "actualSha256": "bcaeffb296f8fe7f400f2eec53305fa492d1d810cfcb21bf52f8ff9ae69521fc",
+  "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+  "regions": {
+    "media": {
+      "changed": 4775,
+      "error": 48874
+    },
+    "close": {
+      "changed": 782,
+      "error": 3923
+    },
+    "toolbar": {
+      "changed": 3923,
+      "error": 43737
+    },
+    "title": {
+      "changed": 216,
+      "error": 2730
+    },
+    "description": {
+      "changed": 1260,
+      "error": 39033
+    },
+    "attachments": {
+      "changed": 1795,
+      "error": 75958
+    },
+    "project": {
+      "changed": 495,
+      "error": 31132
+    },
+    "deadline": {
+      "changed": 888,
+      "error": 70079
+    }
+  }
+}
