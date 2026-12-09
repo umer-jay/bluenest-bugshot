@@ -1,0 +1,414 @@
+{
+  "date": "2026-12-09",
+  "researchOnly": true,
+  "productManifestUnchanged": true,
+  "sourceSession": "real retained staging OAuth",
+  "id": "cd61871921dd4b0f988e720d41d35b43",
+  "retainedConnection": true,
+  "restartedFilesPreserved": true,
+  "receipt": {
+    "pageId": "431d8c3b-a715-81a9-aef0-fce62e99b538",
+    "pageUrl": "https://app.notion.com/p/TEST-Chirp-direct-browser-upload-431d8c3ba71581a9aef0fce62e99b538"
+  },
+  "sent": {
+    "id": "cd61871921dd4b0f988e720d41d35b43",
+    "state": "sent",
+    "pageId": "431d8c3b-a715-81a9-aef0-fce62e99b538",
+    "pageUrl": "https://app.notion.com/p/TEST-Chirp-direct-browser-upload-431d8c3ba71581a9aef0fce62e99b538",
+    "files": [
+      {
+        "name": "direct-screenshot.png",
+        "type": "image/png",
+        "bytes": 18283,
+        "digest": "e7a5e33f152290849ca1fc6c48f75c74ccf10d91def0b86ce3e9e22815eebc6c",
+        "uploadId": "431d8c3b-a715-81c3-bba1-00b28cc949c3",
+        "parts": [
+          1
+        ],
+        "complete": true,
+        "inflight": null
+      },
+      {
+        "name": "direct-large.pdf",
+        "type": "application/pdf",
+        "bytes": 22020523,
+        "digest": "855aad71012178db3be314b3ef3727c2bc503aaa7179749f12b9395c73a26832",
+        "uploadId": "431d8c3b-a715-8107-9f56-00b230f297ff",
+        "parts": [
+          1,
+          2,
+          3
+        ],
+        "complete": true,
+        "inflight": null
+      }
+    ],
+    "retryAt": 0
+  },
+  "repeat": {
+    "pageId": "431d8c3b-a715-81a9-aef0-fce62e99b538",
+    "pageUrl": "https://app.notion.com/p/TEST-Chirp-direct-browser-upload-431d8c3ba71581a9aef0fce62e99b538"
+  },
+  "repeatProviderRequests": 0,
+  "independent": {
+    "pageId": "431d8c3b-a715-81a9-aef0-fce62e99b538",
+    "dataSourceId": "430d8c3b-a715-8107-8800-000b3681e3c8",
+    "reporter": [
+      "401d872b-594c-81a8-93a1-00029135b518"
+    ],
+    "chirpId": "cd61871921dd4b0f988e720d41d35b43",
+    "count": 1,
+    "hasMore": false,
+    "downloads": [
+      {
+        "name": "direct-screenshot.png",
+        "bytes": 18283,
+        "digest": "e7a5e33f152290849ca1fc6c48f75c74ccf10d91def0b86ce3e9e22815eebc6c",
+        "match": true
+      },
+      {
+        "name": "direct-large.pdf",
+        "bytes": 22020523,
+        "digest": "855aad71012178db3be314b3ef3727c2bc503aaa7179749f12b9395c73a26832",
+        "match": true
+      }
+    ]
+  },
+  "completed": true,
+  "originalBuildReloaded": true,
+  "errors": [],
+  "metrics": [
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "path": "/v1/direct-proof/access",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 623
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "path": "/v1/direct-proof/access",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 402
+    },
+    {
+      "host": "api.notion.com",
+      "path": "/v1/data_sources/430d8c3b-a715-8107-8800-000b3681e3c8/query",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 556
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "path": "/v1/direct-proof/access",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 407
+    },
+    {
+      "host": "api.notion.com",
+      "path": "/v1/file_uploads",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 358
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "path": "/v1/direct-proof/access",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 384
+    },
+    {
+      "host": "api.notion.com",
+      "path": "/v1/file_uploads/431d8c3b-a715-81c3-bba1-00b28cc949c3/send",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 466
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "path": "/v1/direct-proof/access",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 381
+    },
+    {
+      "host": "api.notion.com",
+      "path": "/v1/file_uploads",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 444
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "path": "/v1/direct-proof/access",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 416
+    },
+    {
+      "host": "api.notion.com",
+      "path": "/v1/file_uploads/431d8c3b-a715-8107-9f56-00b230f297ff/send",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 2502
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "path": "/v1/direct-proof/access",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 378
+    },
+    {
+      "host": "api.notion.com",
+      "path": "/v1/file_uploads/431d8c3b-a715-8107-9f56-00b230f297ff/send",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 2577
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "path": "/v1/direct-proof/access",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 427
+    },
+    {
+      "host": "api.notion.com",
+      "path": "/v1/file_uploads/431d8c3b-a715-8107-9f56-00b230f297ff/send",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 1543
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "path": "/v1/direct-proof/access",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 460
+    },
+    {
+      "host": "api.notion.com",
+      "path": "/v1/file_uploads/431d8c3b-a715-8107-9f56-00b230f297ff",
+      "method": "GET",
+      "status": 200,
+      "wallMs": 662
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "path": "/v1/direct-proof/access",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 365
+    },
+    {
+      "host": "api.notion.com",
+      "path": "/v1/file_uploads/431d8c3b-a715-8107-9f56-00b230f297ff/complete",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 555
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "path": "/v1/direct-proof/access",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 378
+    },
+    {
+      "host": "api.notion.com",
+      "path": "/v1/data_sources/430d8c3b-a715-8107-8800-000b3681e3c8/query",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 1189
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "path": "/v1/direct-proof/access",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 360
+    },
+    {
+      "host": "api.notion.com",
+      "path": "/v1/pages",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 429
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "path": "/v1/direct-proof/access",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 421
+    },
+    {
+      "host": "api.notion.com",
+      "path": "/v1/pages/431d8c3b-a715-81a9-aef0-fce62e99b538",
+      "method": "GET",
+      "status": 200,
+      "wallMs": 626
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "path": "/v1/direct-proof/access",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 363
+    },
+    {
+      "host": "api.notion.com",
+      "path": "/v1/blocks/431d8c3b-a715-81a9-aef0-fce62e99b538/children",
+      "method": "GET",
+      "status": 200,
+      "wallMs": 678
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "path": "/v1/direct-proof/access",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 369
+    },
+    {
+      "host": "api.notion.com",
+      "path": "/v1/data_sources/430d8c3b-a715-8107-8800-000b3681e3c8/query",
+      "method": "POST",
+      "status": 200,
+      "wallMs": 390
+    }
+  ],
+  "cpuSamples": [
+    {
+      "status": 200,
+      "cpuMs": 8,
+      "wallMs": 476,
+      "outcome": "ok"
+    },
+    {
+      "status": 200,
+      "cpuMs": 4,
+      "wallMs": 362,
+      "outcome": "ok"
+    },
+    {
+      "status": 200,
+      "cpuMs": 4,
+      "wallMs": 354,
+      "outcome": "ok"
+    },
+    {
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 350,
+      "outcome": "ok"
+    },
+    {
+      "status": 200,
+      "cpuMs": 3,
+      "wallMs": 365,
+      "outcome": "ok"
+    },
+    {
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 357,
+      "outcome": "ok"
+    },
+    {
+      "status": 200,
+      "cpuMs": 3,
+      "wallMs": 361,
+      "outcome": "ok"
+    },
+    {
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 348,
+      "outcome": "ok"
+    },
+    {
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 346,
+      "outcome": "ok"
+    },
+    {
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 350,
+      "outcome": "ok"
+    },
+    {
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 350,
+      "outcome": "ok"
+    },
+    {
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 346,
+      "outcome": "ok"
+    },
+    {
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 352,
+      "outcome": "ok"
+    },
+    {
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 350,
+      "outcome": "ok"
+    },
+    {
+      "status": 200,
+      "cpuMs": 3,
+      "wallMs": 354,
+      "outcome": "ok"
+    }
+  ],
+  "cpuInterpretation": "15 successful broker requests only, 2\u20138 ms CPU. File bytes and card API calls went Chrome to Notion. OAuth consent/refresh and wider traffic not measured; not a full Free-plan guarantee.",
+  "source": "5a7757f",
+  "proofVersion": "a9cd4a4a-373d-4653-a8db-175bfc8dcff5",
+  "finalVersion": "def1306f-6636-48c7-a0d7-309e9ca43ddf",
+  "rollbackVersion": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1",
+  "settingsBindingsRestored": true,
+  "cleanup": {
+    "status": 404,
+    "researchBundleAbsent": true,
+    "grants": [
+      "https://chirp-v2-staging.axel-ece.workers.dev/*"
+    ]
+  },
+  "firstAttempt": {
+    "result": "400 at empty network POST guard, no provider request",
+    "rejectedCpuMs": 5,
+    "fixedBy": "5a7757f"
+  },
+  "checks": {
+    "root": 27,
+    "extension": 47,
+    "worker": 94,
+    "chromium": 3,
+    "total": 171,
+    "basis": "Full169 suite passed before empty-body fix; Worker94 and targeted sender6 rerun after follow-up regression additions. Unchanged suites retain prior checks."
+  },
+  "notAccepted": [
+    "product editor migration",
+    "production credential/revocation design",
+    "automatic401 refresh",
+    "full S-8 recovery",
+    "full schema/context",
+    "cross-device coordination",
+    "normal IPv6",
+    "Figma parity",
+    "general Free reliability"
+  ]
+}

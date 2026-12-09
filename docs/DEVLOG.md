@@ -1,5 +1,23 @@
 # Dev log
 
+## 2026-12-09: Real direct-browser receipt and Free broker samples verified
+
+- Source5a7757f temporarily enabled asa9cd4a4a. Retained actual login; generated owned PNG and
+  22,020,523-byte PDF survive extension reload, upload directly from Chrome and create1 Notion card.
+  Independent person/ID/query and both downloaded hashes/lengths match; PDF3parts complete.
+  Reload/repeat makes0 provider calls.0 new browser errors; screenshot and sanitized trace archived.
+- All15 successful broker requests2–8ms CPU; media/card requests bypass Worker. Not equivalent to
+  speeding the old relay; OAuth/refresh/wider traffic CPU and full Free reliability remain unproved.
+- Add lost-completion and definitive-page429 sender regression.171 checks valid: full169 before
+  follow-ups, Worker94/sender6/types/restored manifest rechecked afterward. No Figma/UI code change.
+- Disable export by final deploydef1306f; all bindings match precheck, authenticated404, original
+  installed staging-only host/background restored. Rollback9e5a892b retained. Browser/tail stopped;
+  private saved profile/owned fixture retained. No production, billing, tracked grant/key/version change.
+- Update repository/Notion case study with actual screenshot. Next product credential/revocation/
+  refresh + SPEC/host-policy review and saved-editor migration; no automatic401/full S-8 acceptance.
+  [Evidence](staging/direct-notion-live-2026-12-09/README.md).
+
+
 ## 2026-12-09: Correct empty network POST guard in direct proof
 
 - First real broker attempt returned400 before any provider upload/card or prepared draft. The

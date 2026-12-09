@@ -8,11 +8,12 @@ Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF
 
 ## Immediate priority: stay on Free
 
-Axel’s dashboard confirms Workers Free; Umer requires staying on it. Before more backend feature
-work, follow the [Free architecture comparison](staging/cpu-plan-2026-12-09/README.md): evaluate
-bounded relay/send work versus Chrome-to-Notion sending with a minimal OAuth service. Direct calls
-change credential storage, host policy and SPEC S-8, so remain a proposal until reviewed/approved.
-The158/163ms parts and30ms send are not accepted. No upgrade or feature/safety waiver.
+Axel’s dashboard confirms Workers Free; Umer requires staying on it. The
+[isolated direct Chrome→Notion proof](staging/direct-notion-live-2026-12-09/README.md) succeeds with
+exact PNG/22MB PDF downloads and15remaining broker requests2–8ms CPU. The product editor still
+uses the relay. Next prepare the provider credential/revocation/refresh and SPEC/host-policy change,
+then migrate saved-editor sends before more backend feature work. Keep the research export disabled.
+No general Free guarantee, upgrade or feature/safety waiver; broader OAuth/refresh CPU is unmeasured.
 
 ## Work in this order
 

@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (extra attachments deployed; real multipart receipt verified; CPU/fidelity open)_
+_Last updated: 2026-12-09 by Codex (direct sending proof passes; temporary token export disabled; product migration open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -8,14 +8,15 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Free is mandatory:** user dashboard confirms Workers Free,10ms CPU/request. Umer chose to
-  stay Free. [Revised architecture plan](staging/cpu-plan-2026-12-09/README.md) takes priority:
-  evaluate bounded relay/send work versus direct Chrome-to-Notion with minimal OAuth backend.
-  Umer approved an isolated direct-send proof; [local proof](../spikes/direct-notion/README.md)
-  passes169 checks plus research types. Default-off broker, original editor/manifest unchanged.
-  Real staging upload/download/remaining broker CPU next, then disable export. No product switch
-  or new CPU acceptance; existing baseline
- 158/163ms parts and30ms send remains failing. Real dashboard screenshot archived.
+- **Direct sending feasibility verified:** [real Chrome→Notion result](staging/direct-notion-live-2026-12-09/README.md).
+  Umer requires Workers Free and approved this isolated test. Saved real login, exact synthetic PNG/
+  22MB PDF,1 actual card, same reporter, reload before send and reload/repeat with0 provider calls.
+ 15 broker requests2–8ms CPU,0 browser errors; no general Free guarantee or full product acceptance.
+  Research export disabled; active default-offdef1306f, all bindings restored, authenticated404,
+  original installed manifest/background restored, no additional host retained. Rollback9e5a892b.
+ 171 checks valid (full169 plus relevant follow-ups). Browser/tail stopped; private profile preserved.
+  Next product credential/revocation/refresh + SPEC/host policy review, then saved-editor migration;
+  the editor still uses the old relay. No billing, production, tracked permission or version change.
 
 - **Latest deployed attachments:** [actual multi-file receipt](staging/attachments-live-2026-12-09/README.md).
   Runtime24ba735 active as9e5a892b; additive0004 applied, no migrations pending, settings unchanged,
@@ -154,12 +155,12 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Isolated direct Notion proof | Codex | docs/notion-project-context | 2026-12-09 | Own spikes/direct-notion, new direct proof broker/Worker routing/tests, isolated browser script and related docs. No production switch; token exchange only in trusted test context, minimal Notion host for disposable proof. |
 
 ## Next steps
 
-1. Complete the [Free architecture comparison and smallest feasibility proof](staging/cpu-plan-2026-12-09/README.md).
-   Umer’s direct-Notion suggestion is under evaluation; no token/permission/spec changes yet.
+1. Continue from the [successful direct proof](staging/direct-notion-live-2026-12-09/README.md):
+   prepare product credential/revocation/refresh + SPEC/host-policy change, then migrate saved editor.
+   Research export stays disabled until needed; current editor remains on the relay.
 2. Resume Settings/schema repair/site mappings/guests and in-page capture after the send architecture
    is resolved. General acceptance/Figma remain open; Copy for agent stays Phase2.
 3. Keep CI, S-8 recovery, final capture/DPI/performance and beta checks open. Native IPv6 remains

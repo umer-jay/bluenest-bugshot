@@ -107,6 +107,18 @@ fresh send reservation uses RETURNING and both assets share one read, with per-r
 retained.121 checks pass; approved4e1ac6d is deployed as7fba9d17; real receipts and saved-profile session reuse pass, but send CPU34/24ms still exceeds the recorded budget. Lost pointer capture must keep cancelling
 unfinished marks; driver focus checks/send guards do not justify removing that product protection.
 
+## Direct-send research (isolated, not the product architecture)
+
+Umer requires Workers Free. [Direct Chrome→Notion proof](docs/staging/direct-notion-live-2026-12-09/README.md)
+verified real PNG/22MB PDF bytes, one card and15broker samples2–8ms CPU. `spikes/direct-notion` is
+not imported by the editor. `/v1/direct-proof/access` is disabled unless the temporary flag is1;
+leave it off. It deliberately exports the full personal provider access token to trusted background
+request memory only, never refresh/client secrets. This changes the credential boundary and needs
+product revocation/refresh/SPEC/host-policy review before general adoption. Disabling this broker or
+Worker session does not invalidate a copied provider token at Notion. The research driver temporarily
+adds only the Notion host to the ignored build and restores/reloads it. No tracked grant/version/key
+change. Current editor still uses the existing relay; broad Free/OAuth/refresh CPU is not accepted.
+
 ## Architecture
 
 ```

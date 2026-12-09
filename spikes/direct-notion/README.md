@@ -40,8 +40,8 @@ The screenshot of the owned Notion card is evidence of the receipt, not a Figma 
 
 `pnpm check`; `pnpm exec tsc -p spikes/direct-notion/tsconfig.json`;
 `node --check scripts/direct-notion-live.mjs`.
-Five root sender tests cover multipart bytes, lost-create/empty-query safety, unknown parts, durable429,
-identity/revocation and frozen-file guards. Three real-workerd broker tests cover default-off/explicit
+Six root sender tests cover multipart bytes, lost-create/empty-query safety, unknown parts, durable429,
+identity/revocation and frozen-file guards. Four real-workerd broker tests cover default-off/explicit
 origin/auth/workspace/input gates, no refresh/client-secret export, post-queue revocation and errors.
 
 Before running live: verify company target/settings and retain rollback; deploy with the temporary
@@ -62,3 +62,9 @@ of Worker file traffic is not evidence that all remaining auth routes meet10ms.
 
 Sources: [Notion OAuth](https://developers.notion.com/guides/authorization/overview),
 [authenticated file upload](https://developers.notion.com/reference/upload-file).
+
+## Verified live result
+
+[Real receipt and remaining limits](../../docs/staging/direct-notion-live-2026-12-09/README.md):
+exact PNG/22MB PDF, one card, reload/repeat safety and15successful broker samples2–8ms.
+Temporary export disabled and original installed build restored; product integration remains next.

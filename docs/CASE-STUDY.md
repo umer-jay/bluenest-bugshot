@@ -4,9 +4,26 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** Extra attachments are deployed and verified in a real Notion report, including
-a 22 MB PDF sent in3 parts and exact downloads of all 5 files.161 source checks pass. Large-upload CPU
-and strict Figma matching remain open; this is not beta/production acceptance.
+**Current checkpoint:** Direct browser-to-Notion feasibility is verified with a real screenshot/22MB
+PDF receipt and15small backend requests at2–8ms CPU. Temporary token export is disabled and the
+original extension restored. Product editor migration, security/revocation/refresh and Figma remain open.
+
+## A real direct browser-to-Notion report — 2026-12-09
+
+Chrome sent an owned synthetic PNG and22MB PDF directly to Notion using the saved person’s login.
+Independent downloads match both files exactly. We found one card with matching reporter/Chirp ID.
+Reloading before send kept files; reloading after success and repeating made no provider request.
+No new browser errors.15small backend authorization requests measured2–8ms CPU; the heavy file
+processing ran in Chrome, so these are different operations from the old158/163ms upload relay.
+
+![Actual Notion card created through the isolated direct browser proof.](staging/direct-notion-live-2026-12-09/notion-card.png)
+
+The first attempt exposed an overly strict empty-POST guard and stopped before uploading. Corrected,
+regression-tested and repeated successfully.171 checks remain valid. The research bridge is now
+disabled, settings restored and the installed extension has its original grants/background. No upgrade.
+This proves a possible Free-compatible media path, not production token security, refresh, full card
+schema or universal10ms reliability. The current editor still uses the relay; product migration is next.
+[Receipt, trace and limits](staging/direct-notion-live-2026-12-09/README.md).
 
 ## Testing direct browser sending — 2026-12-09
 
