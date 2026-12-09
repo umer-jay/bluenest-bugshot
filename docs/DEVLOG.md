@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-10: Observe native IPv6/HTTP transport without overriding the network
+
+- Added a service-worker CDP observer selecting only known staging path/method, response status,
+  protocol, public remote address/port and transport flags/errors. No headers, bodies, queries,
+  tokens or provider URLs persist. No production debugger permission or network setting change.
+- Two cold native launches pass health/capability/owned-schema reads using observed IPv6 h2/h3.
+  Earlier TypeError does not reproduce; no captured failure code/root cause or product fix claim.
+  [Both reports and limits](staging/network-transport-2026-12-10/README.md). Browsers closed; login
+  reused,0captured extension errors. Node syntax/diff checks pass; no product regression rerun.
+- No new card/upload/schema/mapping/login/deployment/paid change. Case study updated; next actual
+  ordinary-network screenshot-to-Notion receipt. Strict Figma16,913 remains failed.
+
 ## 2026-12-10: Check ordinary native staging connectivity without forcing IPv4
 
 - Visual time-box ended; kept aligned16,913/original18,702 failures and used approved functional

@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-09T22:51:33.509Z",
+  "nativeExtension": true,
+  "retainedProfile": true,
+  "newCards": 0,
+  "mappingOrSchemaWrites": 0,
+  "results": [
+    {
+      "mode": "ordinary-network",
+      "startedAt": "2026-12-09T22:51:31.493Z",
+      "dnsOverride": false,
+      "protocolsDisabled": false,
+      "checks": [
+        {
+          "path": "/health",
+          "status": 200,
+          "expectedStatus": 200,
+          "valid": true,
+          "elapsedMs": 39
+        },
+        {
+          "path": "/v1/auth/session",
+          "status": 403,
+          "expectedStatus": 403,
+          "valid": true,
+          "elapsedMs": 125
+        },
+        {
+          "path": "/v1/proof/outputs",
+          "status": 200,
+          "expectedStatus": 200,
+          "valid": true,
+          "elapsedMs": 243
+        }
+      ],
+      "consoleErrors": 0,
+      "retainedConnection": true,
+      "ownedSourceInspection": {
+        "ok": true,
+        "compatible": true,
+        "correctSource": true,
+        "elapsedMs": 1006
+      },
+      "pass": true,
+      "transport": [
+        {
+          "path": "/health",
+          "method": "GET",
+          "status": 200,
+          "protocol": "h3",
+          "remoteAddress": "[2606:4700:3031::ac43:ca72]",
+          "remotePort": 443,
+          "connectionReused": false,
+          "fromDiskCache": false,
+          "complete": true
+        },
+        {
+          "path": "/v1/auth/session",
+          "method": "GET",
+          "status": 403,
+          "protocol": "h3",
+          "remoteAddress": "[2606:4700:3031::ac43:ca72]",
+          "remotePort": 443,
+          "connectionReused": true,
+          "fromDiskCache": false,
+          "complete": true
+        },
+        {
+          "path": "/v1/proof/outputs",
+          "method": "GET",
+          "status": 200,
+          "protocol": "h3",
+          "remoteAddress": "[2606:4700:3031::ac43:ca72]",
+          "remotePort": 443,
+          "connectionReused": true,
+          "fromDiskCache": false,
+          "complete": true
+        },
+        {
+          "path": "/v1/direct/access",
+          "method": "POST",
+          "status": 200,
+          "protocol": "h3",
+          "remoteAddress": "[2606:4700:3031::ac43:ca72]",
+          "remotePort": 443,
+          "connectionReused": true,
+          "fromDiskCache": false,
+          "complete": true
+        }
+      ],
+      "finishedAt": "2026-12-09T22:51:33.509Z"
+    }
+  ],
+  "limit": "Connectivity and owned schema reads only. Auth-session native GET must be origin-denied. No ordinary-network upload/receipt, IPv6-family proof, new OAuth or broad reliability claim."
+}

@@ -8,6 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Native IPv6 follow-up:** [two cold launches](staging/network-transport-2026-12-10/README.md)
+  pass health/capability/owned schema with normal DNS and h2/h3 over observed IPv6. No root cause
+  or fix claimed: prior intermittent TypeError did not reproduce. Safe observer stores no headers/
+  bodies/credentials/provider URLs.0captured extension errors, browsers closed/login retained.
+  Next one ordinary-network screenshot-to-Notion receipt with existing-draft preservation.
+
 - **Overnight functional slice:** [normal-network diagnostic](staging/network-check-2026-12-10/README.md)
   authenticates capability and inspects owned schema without overrides, but health intermittently
   fails TypeError. IPv4 comparison passes. Networking remains open; no new cards or login prompts.

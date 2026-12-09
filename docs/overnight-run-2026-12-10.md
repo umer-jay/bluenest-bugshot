@@ -39,6 +39,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - 03:23 PKT: Native ordinary-network capability and owned schema read pass with retained login; health intermittently fails TypeError. IPv4 comparison passes. No new cards. [Evidence](staging/network-check-2026-12-10/README.md). Next safe transport diagnosis, then one ordinary-network receipt. Strict Figma16,913 remains open.
 
+- 03:52 PKT: Two cold native launches pass reads with observed IPv6/h2/h3 and no network overrides. Prior failure not reproduced; no fix claimed. [Safe transport reports](staging/network-transport-2026-12-10/README.md). No new card; next ordinary-network screenshot-to-Notion receipt.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

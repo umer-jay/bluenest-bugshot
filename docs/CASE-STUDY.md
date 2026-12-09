@@ -8,6 +8,14 @@ Last updated: 2026-12-10. Living case study; v2 is in development.
 reference now exists and the original is unchanged. Native button-paint fixes reproduce in the
 production build; exact aligned matching remains failed at16,913 pixels, without masks or tolerance.
 
+## Observing the real browser transport — 2026-12-10
+
+Two fresh native browser launches complete health, authenticated capability and owned schema reads
+without a workaround. Safe transport metadata confirms IPv6 with HTTP/2 and HTTP/3. The earlier
+intermittent failure does not reproduce; this is successful current evidence, not a claimed fix or
+general network acceptance. No new card or UI change. [Both raw safe reports and limits](staging/network-transport-2026-12-10/README.md).
+Next is an ordinary-network screenshot-to-Notion receipt; the strict visual failure stays open.
+
 ## Testing without the network workaround — 2026-12-10
 
 The unattended run continues with functional checks while strict pixel differences stay open.
