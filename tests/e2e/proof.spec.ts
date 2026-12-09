@@ -274,7 +274,7 @@ test('native saved editor retains edited fields and retries the same capture aft
       await worker.evaluate(
         'chrome.runtime.getManifest().action.default_popup',
       ),
-    ).toBe('proof.html');
+    ).toBe('launch.html');
     const fixture = await context.newPage();
     await fixture.goto(
       'http://127.0.0.1:4173/fixture.html?email=synthetic-private-marker#token=synthetic-secret-marker',
@@ -322,6 +322,8 @@ test('native saved editor retains edited fields and retries the same capture aft
           ),
       );
     async function openAction(): Promise<Page> {
+      worker=context!.serviceWorkers().find((w:Worker)=>w.url().startsWith(`chrome-extension://${loaded.id}/`))??await context!.waitForEvent('serviceworker',{timeout:5000});
+      await worker.evaluate("chrome.action.setPopup({popup:'proof.html'})");
       await fixture.bringToFront();
       const popup = context!
         .waitForEvent('page', { timeout: 10000 })

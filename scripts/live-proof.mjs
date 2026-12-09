@@ -29,6 +29,7 @@ const errors = [];
 let closed = false;
 async function cleanup() {
   if (closed) return; closed = true;
+  await worker?.evaluate("chrome.action.setPopup({popup:'launch.html'})").catch(()=>undefined);
   await context?.close(); server.close(); if (disposable) await rm(profile, { recursive: true, force: true });
 }
 process.once('SIGINT', () => { void cleanup().finally(() => process.exit(130)); });
@@ -47,6 +48,7 @@ async function saved() {
   },fixtureTabId);
 }
 async function openAction() {
+  await worker.evaluate("chrome.action.setPopup({popup:'proof.html'})");
   await fixture.bringToFront();
   const targets = await debug.send('Target.getTargets', { filter: [{ type: 'tab' }, { exclude: true }] });
   const target = targets.targetInfos.find(t => t.type === 'tab' && t.url === fixture.url());

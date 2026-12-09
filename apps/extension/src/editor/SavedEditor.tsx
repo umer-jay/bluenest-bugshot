@@ -34,7 +34,7 @@ async function formDraft(view: SavedEditorView): Promise<EditorDraft> {
 }
 const safeError = (error: unknown) => error instanceof Error ? error.message : 'Could not save this report. Keep the editor open.';
 
-export function SavedEditor({ target }: { target: Target | null }) {
+export function SavedEditor({ target,onClose }: { target: Target | null;onClose?:()=>Promise<void> }) {
   const [catalog,setCatalog]=useState<DestinationInfo[]|null>(null);
   const [catalogError,setCatalogError]=useState('');
   const [selectedInfo,setSelectedInfo]=useState<DestinationInfo|null>(null);
@@ -93,6 +93,7 @@ export function SavedEditor({ target }: { target: Target | null }) {
   const [transmitting, setTransmitting] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const sending = useRef(false);
+  useEffect(()=>{if(!onClose||view?.state!=='sent')return;const listener=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();void close();}};document.addEventListener('keydown',listener);return()=>document.removeEventListener('keydown',listener);},[view?.state,onClose]);
   const current = useRef<SavedEditorView | null>(null);
   const queue = useRef(Promise.resolve());
   const pendingSaves = useRef(0);
@@ -153,7 +154,7 @@ export function SavedEditor({ target }: { target: Target | null }) {
     }
   }
   async function close() {
-    try { await queue.current; if (alive.current) setOpen(false); }
+    try { await queue.current; if(onClose)await onClose();else if (alive.current) setOpen(false); }
     catch { /* Keep unsaved local edits on screen; the recovery action is explicit. */ }
   }
   async function reloadSaved() {
@@ -190,7 +191,7 @@ export function SavedEditor({ target }: { target: Target | null }) {
   if (fatal) return <section class="saved-screen"><h1>Chirp</h1><p role="alert">{fatal}</p><button onClick={() => { setFatal(''); setLoadAttempt((value) => value + 1); }}>Retry opening saved screenshot</button></section>;
   if (!view || !draft || !media || !sourceBlob) return <section class="saved-screen"><h1>Chirp</h1><p role="status">Opening saved screenshot…</p></section>;
   const receipt = sendResultSchema.safeParse({ ok: true, chirpId: view.chirpId, pageUrl: view.pageUrl });
-  if (view.state === 'sent') return <section class="saved-screen"><h1>Card created</h1><p>Your saved report has been sent.</p>{receipt.success && receipt.data.ok && <a href={receipt.data.pageUrl} target="_blank" rel="noreferrer">Open in Notion</a>}</section>;
+  if (view.state === 'sent') return <section class="saved-screen"><h1>Card created</h1><p>Your saved report has been sent.</p>{onClose&&<button onClick={()=>void close()}>Close Chirp</button>}{receipt.success && receipt.data.ok && <a href={receipt.data.pageUrl} target="_blank" rel="noreferrer">Open in Notion</a>}</section>;
   if (!open) return <section class="saved-screen"><h1>Screenshot saved</h1><p>{transmitting ? 'Sending your saved report…' : 'Your report is kept on this device.'}</p><button onClick={() => setOpen(true)}>Reopen editor</button></section>;
   const infos=new Map((catalog??[]).map(info=>[info.id,info]));if(selectedInfo)infos.set(selectedInfo.id,selectedInfo);
   const activeInfo=infos.get(draft.destinationId);

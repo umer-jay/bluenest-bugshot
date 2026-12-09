@@ -1,5 +1,21 @@
 # Dev log
 
+## 2026-12-09: In-page screenshot/composer prepared with approved staging grants
+
+- Umer explicitly approved scripting/notifications for v2 staging. User-triggered toolbar/keyboard
+  launches a closed host root and extension iframe; no persistent script or broad host grant. Pin
+  source tab/document/origin and one iframe document. Exact URL before/after screenshot; same-doc
+  edits preserve pinned report. Duplicate opens focus existing frame. Close waits for saved edits.
+- Unmapped captures require database/project before send and optionally save a shared root mapping,
+  refusing a teammate conflict. Reuse existing editor/auth/draft/direct-send path; legacy retries kept.
+-217 checks/types/builds pass (39root/71extension/103Worker/4Chromium). Native disconnected host/CSS/
+  CSP/close proof passes; old native send/recovery regression kept via explicit developer action.
+  Connected final helper/receipt repeat in progress. Initial envelope-title and helper identity/slot
+  mistakes corrected without sending unsanitized context or relaxing authorization.
+- No research collector, Worker deploy, production grant/version/key change. Visible screenshot
+  slice only; region/full-page/context/3-theme/performance/Figma acceptance remain open.
+  [Concrete scope and approval](design/in-page-scope-2026-12-09/README.md).
+
 ## 2026-12-09: Connected teammate setup-to-send passes; guests automated by request
 
 - Actual retained-login Settings selection/mapping/native capture/database-assignee loading/member

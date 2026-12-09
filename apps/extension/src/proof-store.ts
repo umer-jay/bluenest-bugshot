@@ -6,6 +6,7 @@ import { identitySchema, type Identity } from '@chirp/shared/auth';
 import { fieldsEqual, validEditableReport, validRevision, type SavedEditorFields } from './editor-contract';
 export interface ProofDraft {
   tabId: number;
+  requiresDestination?:boolean;
   delivery?: 'direct' | 'relay';
   request: SendRequest;
   screenshot: Blob;
@@ -33,6 +34,7 @@ function validate(value: ProofDraft): ProofDraft {
     throw Error('Saved screenshot is invalid.');
   if ((value.annotations !== undefined || value.sourceScreenshot !== undefined) && (!validAnnotations(value.annotations) || !(value.sourceScreenshot instanceof Blob) || value.sourceScreenshot.type !== 'image/png' || value.sourceScreenshot.size > 5*1024*1024)) throw Error('Saved annotations are invalid; they were not erased.');
   if(value.delivery!==undefined&&!['direct','relay'].includes(value.delivery))throw Error('Saved delivery mode is invalid.');
+  if(value.requiresDestination!==undefined&&typeof value.requiresDestination!=='boolean')throw Error('Saved destination confirmation is invalid.');
   sendRequestSchema.parse(value.request);
   if(value.attachments!==undefined)attachmentListSchema.parse(value.attachments);
   if((value.requestFrozen||value.state!=='draft')&&JSON.stringify(value.attachments??[])!==JSON.stringify(value.request.attachments??[]))throw Error('Saved attachment references changed; files were not erased.');

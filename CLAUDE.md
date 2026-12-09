@@ -62,6 +62,12 @@ is independently verified through deployed company staging. It requires an isola
 general IPv6 compatibility and the Free10-ms CPU budget remain open. No R2/paid upgrade.
 [Staging/auth preparation](docs/STAGING-PREP.md). Setup and evidence:
 [ONBOARDING](docs/ONBOARDING.md#v2-foundation-development), [workspace result](docs/FOUNDATION-RESULTS.md), [backend result](docs/BACKEND-FOUNDATION.md).
+Current v2 local build: [in-page scope](docs/design/in-page-scope-2026-12-09/README.md). Umer approved
+staging scripting/notifications; launch.html uses the native action grant to mount an extension
+iframe on HTTP(S) pages. Destination confirmation gates unmapped sends. No research context collector
+is enabled; visible screenshot slice only. Developer proof.html remains for isolated legacy checks.
+The following proof/deployment details are historical checkpoints; HANDOFF has the current status.
+
 The toolbar now opens the isolated Phase0 proof screen; the old readiness page remains at popup.html.
 Neither is the final Figma in-page editor. v1 remains the team build below.
 The query-free `editor.html` review renders `src/editor/Editor.tsx` in a shadow root, with local

@@ -3,6 +3,23 @@
 Each record gives the decision, its date, why it was made, and what was rejected. Don't edit a past
 decision; add a new one that replaces it, and mark the old one `Superseded by Dn`.
 
+## D31: On-demand host plus bound extension iframe for in-page reporting (2026-12-09)
+
+- Umer approved scripting and notifications for the v2 staging build. Use activeTab after toolbar/
+  keyboard action; no persistent content script or broad HTTP host grant. Report/file storage stays
+  in the extension origin, not the client origin. Expose only the frame and static bundles/assets.
+- Isolated-world closed host root carries the extension frame. Bind to source tab/top document/
+  origin and one frame document plus opaque session URL; no window.postMessage command gateway.
+  Old standalone editor authorization stays separate. Full navigation rejects the session; same-doc
+  same-origin edits keep the old report pinned. Capture requires exact URL before/after pixels.
+- Duplicate opens focus an existing editor, preserving pending output work. Close waits for its
+  revision queue and removes the host without sending. Reload/navigation preserve saved drafts.
+- New unmapped captures require explicit destination confirmation before any send. Offer a shared
+  domain mapping, refusing conflicting teammate changes. Do not implicitly use the staging fallback
+  for an unmapped website. This first slice is visible screenshot/composer; region/full-page and
+  collector integration remain open. Research collector acceptance remains Inconclusive.
+  [Scope/approval/checks](design/in-page-scope-2026-12-09/README.md).
+
 ## D30: Discover existing database assignees; verify known guests directly (2026-12-09)
 
 - Notion List users excludes guests; Retrieve user includes known guests of the connected workspace.

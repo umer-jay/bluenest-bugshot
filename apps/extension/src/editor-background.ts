@@ -106,7 +106,7 @@ export async function handleEditorMessage(message: EditorMessage): Promise<Edito
       if(info.id!==message.destination.dataSourceId||info.issues.length||!info.projects.includes(message.destination.project))throw new EditorFailure(info.issues.join(' ')||'Choose a project available in this database.');
       if(fields.deadline&&!info.editable.includes('deadline')||fields.assigneeId&&!info.editable.includes('assignee'))throw new EditorFailure('Clear Deadline or Assignee before choosing a database that cannot keep them.');
       const revision=(draft.editor?.revision??0)+1;if(!validRevision(revision))throw new EditorFailure('This saved draft cannot accept another revision.');
-      draft={...draft,request:{...draft.request,destinationVersion:1,destination:message.destination},editor:{revision,fields:{title:fields.title,description:fields.description,priority:fields.priority,...(fields.deadline?{deadline:fields.deadline}:{}),...(fields.assigneeId?{assigneeId:fields.assigneeId}:{})}}};
+      draft={...draft,requiresDestination:false,request:{...draft.request,destinationVersion:1,destination:message.destination},editor:{revision,fields:{title:fields.title,description:fields.description,priority:fields.priority,...(fields.deadline?{deadline:fields.deadline}:{}),...(fields.assigneeId?{assigneeId:fields.assigneeId}:{})}}};
       await writeProof(draft);return {ok:true,view:{...view(draft),selectedDestination:info}};
     }
     if (message.type === 'EDITOR_ANNOTATE') {

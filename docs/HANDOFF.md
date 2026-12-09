@@ -198,6 +198,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
+| In-page screenshot/composer and unmapped destination | Codex | docs/notion-project-context | 2026-12-09 | In-page host/frame routing, capture/durable pending destination, existing editor reuse, mapping prompt, tests/evidence/docs. Prepare permission review before native injection; no capture-collector integration or production deployment. |
 
 ## Next steps
 

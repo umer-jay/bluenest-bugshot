@@ -134,8 +134,8 @@ test('editor preserves its draft, isolates styles, and uses the real bundled des
       page = await context!.newPage();
       await expect(async () => { await open(); }).toPass({ timeout: 5000 });
       const manifest = JSON.parse(await readFile('apps/extension/.output/chrome-mv3/manifest.json', 'utf8'));
-      expect(manifest.action.default_popup).toBe('proof.html');
-      expect(manifest.permissions).toEqual(['activeTab', 'storage', 'identity']);
+      expect(manifest.action.default_popup).toBe('launch.html');
+      expect(manifest.permissions).toEqual(['activeTab', 'storage', 'identity', 'scripting', 'notifications']);
       expect(errors).toEqual([]);
     });
   } finally {

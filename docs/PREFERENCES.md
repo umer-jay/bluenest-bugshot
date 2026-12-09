@@ -15,6 +15,7 @@ when someone states one.
 | Check feasibility before committing to a feature. Say plainly when Chrome can't do something. | Umer, 2026-11-15 |
 | Questions for Axel go in the doc or thread he reads (e.g. the Notion page), not only in local docs | Umer, 2026-11-15 |
 | Keep a living record in `docs/`: requirements, features, context, a log, and so on | Umer, 2026-11-15 |
+| Add scripting and notifications to the v2 staging extension for user-triggered in-page UI and restricted-page feedback; no always-on site access. Production/v1 remains separate. | Umer explicitly approved both, 2026-12-09 |
 | Routine deployments to `chirp-v2-staging` for authorized project work are pre-approved after relevant checks, target/settings verification and rollback preparation. Do not ask each time. Production/team Worker deployments still need explicit approval. | Umer asked to change the repeated-deployment-approval rule and approved, 2026-12-09 |
 | Commit and push each completed project step to the current project feature branch; keep related code, evidence and docs together. No separate push request needed. Main/history changes still require explicit approval. | Umer, 2026-12-09 |
 | Continue backend/foundation work while Umer resolves Figma; use the design before building the actual interface. | Umer, 2026-12-08 |

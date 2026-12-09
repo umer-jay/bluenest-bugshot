@@ -49,7 +49,7 @@ test('popup reaches its real worker before and after an extension reload', async
       path: extensionPath,
     });
     expect(loaded.id).toBe(expectedId);
-    expect(manifest.action.default_popup).toBe('proof.html');
+    expect(manifest.action.default_popup).toBe('launch.html');
 
     const page = await context.newPage();
     await test.step('open popup and wake the idle worker', async () => {

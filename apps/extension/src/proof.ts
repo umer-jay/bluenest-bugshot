@@ -31,14 +31,15 @@ async function activeTab() {
     throw Error('Open the owned test page first.');
   return tab;
 }
-export async function captureProof(): Promise<void> {
+export async function captureProof(page?:{tabId:number;verify:()=>Promise<void>}): Promise<void> {
   await restrictStorage();
   const connection = await getConnection();
   if (!connection) throw Error('Connect to Notion first.');
   const tab = await activeTab();
   const url = new URL(tab.url || '');
   const target = new URL(PROOF_FIXTURE);
-  if (url.origin + url.pathname !== target.origin + target.pathname)
+  if (page&&tab.id!==page.tabId)throw Error('The source tab changed.');
+  if (!page&&url.origin + url.pathname !== target.origin + target.pathname)
     throw Error('This proof only captures the owned local fixture.');
   const previous = await readProof(tab.id!);
   if (previous && previous.state !== 'sent')
@@ -50,16 +51,19 @@ export async function captureProof(): Promise<void> {
   const parsedDestination=proofOutputConfigSchema.safeParse(await configured.json());
   if(!parsedDestination.success)throw Error('The two-image output is not available in staging yet. Your saved reports were kept.');
   const {outputVersion:_,directSendVersion,...fallbackDestination}=parsedDestination.data;
+  if(page&&directSendVersion!==1)throw Error('Direct sending is not available for this page. Your reports are kept.');
   const mapped=directSendVersion===1?await mappedDestination(connection.session,url.href):null;
   const preferred=mapped??(directSendVersion===1?await preferredDestination(connection.session):null);
   const destination=preferred??fallbackDestination;
   if(directSendVersion===1&&!browser.runtime.getManifest().host_permissions?.includes('https://api.notion.com/*'))throw Error('Could not enable direct Notion access. Reload the updated extension; your saved reports are kept.');
+  if(page)await page.verify();
   const data = await browser.tabs.captureVisibleTab(tab.windowId, {
     format: 'png',
   });
   const after = await activeTab();
   if (after.id !== tab.id || after.url !== tab.url)
     throw Error('The tab changed during capture. Capture again.');
+  if(page)await page.verify();
   if (!data.startsWith('data:image/png;base64,'))
     throw Error('The screenshot format is invalid.');
   const bytes = Uint8Array.from(
@@ -104,11 +108,11 @@ export async function captureProof(): Promise<void> {
     ...(preferred?{destinationVersion:1}:{}),
     chirpId: crypto.randomUUID().replaceAll('-', ''),
     destination,
-    title: '[TEST] Chirp screenshot proof',
+    title: page?'Untitled screenshot':'[TEST] Chirp screenshot proof',
     description:
-      'Owned synthetic fixture; captured context is not enabled in this Phase 0 proof.',
+      page?'':'Owned synthetic fixture; captured context is not enabled in this Phase 0 proof.',
     priority: 'Medium',
-    page: { url: url.href, title: 'Chirp proof fixture' },
+    page: { url: url.href, title: page?'Captured page':'Chirp proof fixture' },
     capture,
     originalScreenshot:{assetId:crypto.randomUUID(),contentType:'image/png',bytes:screenshot.size,privacyRedacted:false},
     screenshot: {
@@ -119,6 +123,7 @@ export async function captureProof(): Promise<void> {
   });
   await writeProof({
     tabId: tab.id!,
+    ...(page?{requiresDestination:!mapped,editor:{revision:0,fields:{title:'',description:'',priority:'Medium' as const}}}:{}),
     delivery: directSendVersion===1 ? 'direct' : 'relay',
     request,
     screenshot,
@@ -145,6 +150,7 @@ export async function openProofEditor(): Promise<void> {
 export async function sendSavedProof(tabId: number): Promise<void> {
   const saved = await readProof(tabId);
   if (!saved) throw Error('Capture a screenshot first.');
+  if(saved.requiresDestination)throw Error('Choose a database and project for this website before sending.');
   if(saved.request.transportVersion===1 && saved.annotations && !saved.requestFrozen && saved.state==='draft')throw Error('Reopen the saved editor to prepare both screenshot outputs before sending.');
   const merged={...saved.request,...saved.editor?.fields};
   delete merged.deadline; delete merged.assigneeId;

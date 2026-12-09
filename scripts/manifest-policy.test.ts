@@ -17,12 +17,14 @@ describe('built extension identity and grant policy', () => {
       'activeTab',
       'storage',
       'identity',
+      'scripting',
+      'notifications',
     ]);
     expect(built.host_permissions ?? []).toEqual([
       'https://chirp-v2-staging.axel-ece.workers.dev/*',
       'https://api.notion.com/*',
     ]);
-    expect(built.action.default_popup).toBe('proof.html');
+    expect(built.action.default_popup).toBe('launch.html');
     expect(built.optional_permissions ?? []).toEqual([]);
     expect(built.optional_host_permissions ?? []).toEqual([]);
     expect(built.content_scripts ?? []).toEqual([]);

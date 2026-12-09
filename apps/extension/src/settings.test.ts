@@ -63,3 +63,8 @@ it('applies the fresh shared mapping before personal defaults and retains it in 
  await captureProof();const saved=await readProof(9);expect(saved?.request.destination).toEqual({dataSourceId:sourceId,project:input.project});expect(saved?.request.destinationVersion).toBe(1);
  const calls=p.network.mock.calls.length;await expect(captureProof()).rejects.toThrow('unsent');expect(p.network.mock.calls).toHaveLength(calls);
 });
+it('captures a blank editable in-page draft while preserving a valid transport envelope and requiring unmapped confirmation',async()=>{
+ const p=provider();vi.spyOn(fakeBrowser.runtime,'getManifest').mockReturnValue({manifest_version:3,name:'Chirp',version:'1.6.0',permissions:['activeTab','storage','identity','scripting','notifications'],host_permissions:['https://api.notion.com/*','https://chirp-v2-staging.axel-ece.workers.dev/*']});
+ vi.spyOn(fakeBrowser.tabs,'query').mockResolvedValue([{id:9,windowId:1,url:'https://owned.test/page?token=must-not-save#secret',width:1,height:1}] as any);vi.spyOn(fakeBrowser.tabs,'captureVisibleTab').mockImplementation(async()=>'data:image/png;base64,'+png);
+ const verify=vi.fn(async()=>undefined);await captureProof({tabId:9,verify});const saved=await readProof(9);expect(saved?.editor?.fields.title).toBe('');expect(saved?.request.title).toBe('Untitled screenshot');expect(saved?.requiresDestination).toBe(true);expect(saved?.request.page.url).toBe('https://owned.test/page');expect(verify).toHaveBeenCalledTimes(2);expect(JSON.stringify(saved)).not.toMatch(/must-not-save|#secret/);expect(p.created).toBe(0);
+});

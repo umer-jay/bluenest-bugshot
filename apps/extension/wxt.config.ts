@@ -19,13 +19,15 @@ export default defineConfig({
     description: 'Capture a bug and help your team fix it.',
     key: legacy.key,
     version: legacy.version,
-    permissions: ['activeTab', 'storage', 'identity'],
+    permissions: ['activeTab', 'storage', 'identity', 'scripting', 'notifications'],
     host_permissions: ['https://chirp-v2-staging.axel-ece.workers.dev/*', 'https://api.notion.com/*'],
     content_security_policy: {
       extension_pages: "script-src 'self'; object-src 'self'",
     },
     options_ui: { page: 'settings.html', open_in_tab: true },
-    action: { default_title: 'Open Chirp', default_popup: 'proof.html' },
+    action: { default_title: 'Open Chirp', default_popup: 'launch.html' },
+    commands: { _execute_action: { suggested_key: { default: 'Ctrl+Shift+U', mac: 'Command+Shift+U' } } },
+    web_accessible_resources: [{ resources: ['inpage.html','chunks/*','assets/*'], matches: ['http://*/*','https://*/*'] }],
   },
   hooks: {
     // WXT's popup entrypoint metadata overrides manifest.action during generation.
@@ -34,7 +36,7 @@ export default defineConfig({
       manifest.action = {
         ...manifest.action,
         default_title: 'Open Chirp',
-        default_popup: 'proof.html',
+        default_popup: 'launch.html',
       };
     },
   },
