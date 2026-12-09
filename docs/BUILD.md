@@ -1,12 +1,15 @@
 # Build checklist
 
-_Last updated: 2026-12-08. OAuth verified; capture research measured, overall gate open; v2 implementation remains Planned._
+_Last updated: 2026-12-09. Real two-image receipts verified;121 local checks pass; CPU/fidelity and general v2 acceptance remain open._
 
 This is the short route through the work. [SPEC.md](SPEC.md) v1.0 is the frozen build contract;
 its acceptance checks, schema, limits and exclusions still apply. This checklist changes no requirement.
 Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF.md) for live status.
 
 ## Work in this order
+
+Latest local slice: [D1 query reduction and gesture diagnosis](staging/send-profile-2026-12-09/README.md)
+is tested and prepared for explicit staging approval. It does not close the live CPU or full Phase1 gate.
 
 - [x] **1. Verify the existing OAuth send.** Verified on 2026-12-08 after reloading the local build:
   annotated region capture, OAuth-only send, Notion image/metadata, and service-worker console.

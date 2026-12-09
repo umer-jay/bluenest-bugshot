@@ -346,6 +346,29 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(editor.getByLabel('Deadline', { exact: true })).toHaveCount(0);
     await expect(editor.getByRole('button', { name: 'Add attachments', exact: true })).toHaveCount(0);
     const document=async()=> (await saved(worker))!.annotations!;
+    await test.step('lost pointer capture cancels an unfinished mark without persisting it', async () => {
+      await editor.bringToFront();
+      const surface=editor.getByRole('img',{name:'Screenshot annotation canvas'});
+      await expect(editor.getByRole('button',{name:'Rectangle',exact:true})).toBeEnabled();
+      await editor.getByRole('button',{name:'Rectangle',exact:true}).click();
+      const before=(await document()).index;
+      const beforeDigest=(await saved(worker))!.digest;
+      await surface.evaluate(c=>{
+        const canvas=c as HTMLCanvasElement & {cancelTestPointer?:number;cancelTestLost?:boolean};
+        canvas.addEventListener('gotpointercapture',event=>{canvas.cancelTestPointer=(event as PointerEvent).pointerId;},{once:true});
+        canvas.addEventListener('lostpointercapture',()=>{canvas.cancelTestLost=true;},{once:true});
+      });
+      const bounds=await surface.boundingBox();if(!bounds)throw Error('Missing annotation surface');
+      await editor.mouse.move(bounds.x+bounds.width*.2,bounds.y+bounds.height*.2);await editor.mouse.down();
+      await editor.mouse.move(bounds.x+bounds.width*.3,bounds.y+bounds.height*.3);
+      await surface.evaluate(c=>{const canvas=c as HTMLCanvasElement & {cancelTestPointer?:number};if(canvas.cancelTestPointer===undefined)throw Error('Pointer capture did not start');canvas.releasePointerCapture(canvas.cancelTestPointer);});
+      await editor.mouse.move(bounds.x+bounds.width*.4,bounds.y+bounds.height*.4);
+      await expect.poll(()=>surface.evaluate(c=>(c as HTMLCanvasElement & {cancelTestLost?:boolean}).cancelTestLost)).toBe(true);
+      await editor.mouse.up();
+      expect((await document()).index).toBe(before);
+      expect((await saved(worker))!.digest).toBe(beforeDigest);
+      await surface.evaluate(c=>{const canvas=c as HTMLCanvasElement & {cancelTestPointer?:number;cancelTestLost?:boolean};delete canvas.cancelTestPointer;delete canvas.cancelTestLost;});
+    });
     const crop=await exerciseAnnotations(editor,document,async()=>{expect((await saved(worker))!.originalDigest).toBe(first.digest);});
     const expectedImage=(await saved(worker))!;
     expect(expectedImage.digest).not.toBe(first.digest);

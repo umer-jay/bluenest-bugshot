@@ -559,7 +559,10 @@ it.each([['single-image', report], ['two-image', paired]])('bounds token decrypt
     expect(decrypt).toHaveBeenCalledTimes(2);
   }
   decrypt.mockClear(); outgoing.spy.mockClear();
+  const statements = vi.spyOn(env.AUTH_DB, 'prepare');
   expect((await send(payload)).status).toBe(200);
+  const workerQueries = statements.mock.calls.filter(([sql]) => sql !== 'UPDATE notion_queue SET next_at=0');
+  expect(workerQueries).toHaveLength(19);
   expect(outgoing.spy).toHaveBeenCalledTimes(6);
   expect(decrypt).toHaveBeenCalledTimes(1);
 });

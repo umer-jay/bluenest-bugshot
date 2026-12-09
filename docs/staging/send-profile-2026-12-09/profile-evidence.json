@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-09",
+  "baselineSourceCommit": "04c20ca",
+  "method": "Local workerd user-isolate V8 sampling at100us; synthetic D1/session/assets/provider. Queue delays removed by synthetic upstream. Not Cloudflare billed CPU.",
+  "runs": [
+    {
+      "name": "baseline-200",
+      "sends": 200,
+      "providerCalls": 1200,
+      "bundleSha256": "2e990822fd49573744aa4297a3d7e7608603e43e9a3c34fa2a1d921201b7408c",
+      "samples": 3847,
+      "stackCategories": {
+        "(idle)": 265,
+        "(program)": 383,
+        "otherUserRuntime": 1596,
+        "webCryptoStack": 62,
+        "d1ClientStack": 1407,
+        "(garbage collector)": 134
+      },
+      "localWallMedianMs": 26.230854500000078
+    },
+    {
+      "name": "candidate-200",
+      "sends": 200,
+      "providerCalls": 1200,
+      "bundleSha256": "708cf964293d577d579a1dc400f91d9c59d0ab9135569131b3dd5cb1383df7ae",
+      "samples": 2662,
+      "stackCategories": {
+        "(idle)": 222,
+        "(program)": 266,
+        "otherUserRuntime": 1060,
+        "d1ClientStack": 956,
+        "webCryptoStack": 46,
+        "(garbage collector)": 112
+      },
+      "localWallMedianMs": 20.066021500000033
+    },
+    {
+      "name": "candidate-control-200",
+      "sends": 200,
+      "providerCalls": 1200,
+      "bundleSha256": "708cf964293d577d579a1dc400f91d9c59d0ab9135569131b3dd5cb1383df7ae",
+      "samples": 2455,
+      "stackCategories": {
+        "(idle)": 189,
+        "(program)": 256,
+        "otherUserRuntime": 934,
+        "webCryptoStack": 43,
+        "d1ClientStack": 925,
+        "(garbage collector)": 108
+      },
+      "localWallMedianMs": 19.25472900000011
+    },
+    {
+      "name": "baseline-control-200",
+      "sends": 200,
+      "providerCalls": 1200,
+      "bundleSha256": "2e990822fd49573744aa4297a3d7e7608603e43e9a3c34fa2a1d921201b7408c",
+      "samples": 2745,
+      "stackCategories": {
+        "(idle)": 215,
+        "(program)": 276,
+        "webCryptoStack": 34,
+        "otherUserRuntime": 1065,
+        "d1ClientStack": 1034,
+        "(garbage collector)": 121
+      },
+      "localWallMedianMs": 19.851208999999926
+    }
+  ],
+  "runOrder": [
+    "baseline-200",
+    "candidate-200",
+    "candidate-control-200",
+    "baseline-control-200"
+  ],
+  "firstPairConcurrentLoad": "Initial pair overlapped routine checks; do not infer a timing delta. Reverse-order control ran without those checks.",
+  "freshSendD1Statements": {
+    "baselineSingle": 20,
+    "baselineDual": 21,
+    "candidateSingle": 19,
+    "candidateDual": 19,
+    "unchangedProviderCalls": 6,
+    "unchangedDecryptionsPerSend": 1
+  },
+  "liveCpuAcceptance": false,
+  "newLiveMeasurement": null,
+  "runtimeSourceSha256": "81b98064cff1d0e956697fe07b732c88f0eab29e8d9d20dc26cb2cf3f3ad3446",
+  "verification": {
+    "checks": 121,
+    "root": 19,
+    "extension": 33,
+    "worker": 66,
+    "native": 3,
+    "typecheck": "pass",
+    "build": "pass",
+    "headedAfterFocus": {
+      "repeatEach": 3,
+      "passed": 3
+    },
+    "controlledCaptureLoss": {
+      "headless": "pass",
+      "headed": "pass"
+    },
+    "dryRunKiB": 826.51,
+    "dryRunGzipKiB": 132.62
+  }
+}

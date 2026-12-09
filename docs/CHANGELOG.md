@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Reduce fresh-send D1 round trips while preserving ledger/asset validation; add local workerd profiling. New live CPU verification pending.
+- Focus native annotation checks, record pointer-capture failures and block diagnostic sends after failed annotation verification; preserve product cancellation behavior.
+
 - Reuse decrypted Notion tokens within each upload/send request while rechecking live authorization before every provider attempt; preserve refresh/revocation/retry behavior. Staging CPU acceptance pending.
 
 - Improve editor font smoothing after a fresh official Figma audit; archive strict native pixel evidence. Full-frame parity remains open (21,196 differing pixels).

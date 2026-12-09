@@ -4,10 +4,28 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** staging now sends separate annotated and protected-original images to
-Notion. The real two-file downloads match exactly, and live pixelation/crop/all tools are verified
-on the owned fixture.107 local checks remain the source gate. Send CPU exceeds the recorded budget;
-Figma fidelity and broader product/infrastructure acceptance remain open.
+**Current checkpoint:** the real two-image send/download path works.121 local checks pass.
+A profile-backed database reduction and safer annotation diagnostic are prepared locally; the
+new Worker change is not deployed. Latest live send CPU remains above budget; Figma fidelity,
+general fields/files and in-page/client acceptance remain open.
+
+## Profiling and explaining the missed first gesture — 2026-12-09
+
+Local sampling showed substantial database-client work compared with token cryptography. The
+Worker now reserves a fresh send without rereading its new ledger row and reads both media records
+together. Fresh two-image sends use19 D1 statements instead of21, with all authorization, ownership,
+expiry and retry checks retained. These are local measurements; a new live CPU result is still pending.
+
+A repeated headed test reproduced the missed Rectangle. The pointer trace shows capture was lost
+mid-drag, so the editor correctly cancelled the unfinished mark. The driver now confirms focus before
+drawing and refuses sends after a failed annotation proof. Three headed repeats pass; a controlled
+capture-loss regression preserves saved bytes/history and then draws normally. The native event
+that triggered capture loss is still unconfirmed.
+
+![Actual native cancellation-recovery/annotation regression; synthetic session/provider, not a new live report.](staging/send-profile-2026-12-09/native-editor.png)
+
+All121 checks/types/builds and the staging dry-run pass. No editor UI change or Worker deployment.
+[Profiles, original failure trace and concrete next staging action](staging/send-profile-2026-12-09/README.md).
 
 ## Real CPU result: still above budget — 2026-12-09
 

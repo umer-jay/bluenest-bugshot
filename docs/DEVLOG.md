@@ -3,6 +3,27 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Profile D1 overhead and reproduce first-gesture capture loss
+
+- Added disposable actual-workerd V8 sampling with synthetic provider/session/D1. Four200-send
+  runs complete,6 provider calls each; reverse-order control confirms substantial D1 client stacks
+  versus WebCrypto. These samples/local wall times are not Cloudflare billed CPU.
+- Ledger INSERT RETURNING skips a fresh-row reread; one IN query validates both asset roles.
+  Actual-workerd checks reduce fresh dual/single statements21/20→19, retaining all auth/owner/hash/
+  expiry/lease/reconciliation checks. Existing missing/foreign/expired/retry regressions pass.
+- Headed repeat reproduces1/3 first-Rectangle failures: stable bounds, then lostpointercapture
+  mid-drag. Correct cancellation preserved. Focus/visibility checks added to driver;3 repeats pass.
+  Added actual releasePointerCapture regression: no history/PNG change, subsequent drawing works,
+  headed/headless pass. OS/browser trigger is unconfirmed; not a universal reliability acceptance.
+- Live diagnostic now refuses sends after interrupted/failed annotation proof until that report
+  passes;3 guard regressions. Canvas-only failure trace is bounded/cleaned. Fixed new regression
+  to compare migrated saved PNG bytes, rather than the original encoding.
+- Final121 checks/types/builds pass (19/33/66/3); dry-run826.51 KiB/132.62 KiB gzip. No deploy/UI/
+  manifest/permission/version/migration/secret change. Last live send34/23ms remains above budget.
+- Archived profiles/trace/screenshots and updated case study/Notion. Commit/push this checkpoint.
+  [Concrete staging review/evidence](staging/send-profile-2026-12-09/README.md); explicit deployment
+  approval, then live CPU/receipt verification next.
+
 ## 2026-12-09: CPU deployment verified with two real Notion receipts
 
 - Umer completed native sign-in. Fresh owned extension sent2 reports through73e90a8f; independent

@@ -94,6 +94,11 @@ checks. It reuses decrypted tokens only within an incoming upload/send; every pr
 still checks primary D1 after queuing. Never share that client across requests/sessions or bypass
 those authorization reads. Staging73e90a8f and two real receipts are verified; send CPU34/23ms still exceeds the recorded10-ms budget. First live Rectangle automation failed; repeat tools/privacy/crop succeeded (see linked result).
 
+[Profile-backed D1 reduction](docs/staging/send-profile-2026-12-09/README.md) is locally verified:
+fresh send reservation uses RETURNING and both assets share one read, with per-reference validation
+retained.121 checks pass; the change is not deployed. Lost pointer capture must keep cancelling
+unfinished marks; driver focus checks/send guards do not justify removing that product protection.
+
 ## Architecture
 
 ```

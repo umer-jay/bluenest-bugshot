@@ -6,6 +6,8 @@ import { mkdtemp, readFile, rm, mkdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
+import { LiveAnnotationGuard } from './live-annotation-guard.ts';
+const annotationGuard = new LiveAnnotationGuard();
 process.env.PW_CHROMIUM_ATTACH_TO_OTHER = '1';
 const profile = await mkdtemp(join(tmpdir(), 'chirp-live-owned-'));
 const output = resolve('secrets/chirp-staging', process.env.CHIRP_LIVE_KIND === 'cpu' ? 'live-cpu' : process.env.CHIRP_LIVE_KIND === 'dual' ? 'live-dual' : process.env.CHIRP_LIVE_KIND === 'editor' ? 'live-editor' : 'live-proof');
@@ -105,6 +107,7 @@ try {
         await auth.goto(u.href).catch(() => {}); result = { redirected: true };
       }
       else if (cmd.action === 'capture' || cmd.action === 'send') {
+        if (cmd.action === 'send') { const draft = await saved(); if (!draft) throw Error('No saved report'); annotationGuard.assertSend(draft.request.chirpId); }
         if (popup.isClosed()) await openAction();
         await popup.getByRole('button', { name: cmd.action === 'send' ? 'Send / Retry' : 'capture', exact: true }).click(); result = { started: true };
       }
@@ -130,8 +133,11 @@ try {
       }
       else if (cmd.action === 'editor-annotate') {
         if (!editor || editor.isClosed()) throw Error('Editor missing');
+        const draft = await saved(); if (!draft) throw Error('No saved report');
+        annotationGuard.begin(draft.request.chirpId);
         const { exerciseAnnotations } = await import('../tests/e2e/annotation-actions.ts');
         const crop = await exerciseAnnotations(editor, async () => (await saved())?.annotations);
+        annotationGuard.complete(draft.request.chirpId);
         result = { annotated:true,crop };
       }
       else if (cmd.action === 'editor-inspect') {
@@ -141,6 +147,8 @@ try {
       else if (cmd.action === 'editor-close') { await editor.getByRole('button', { name: 'Close editor', exact: true }).click(); await editor.getByRole('heading', { name: 'Screenshot saved' }).waitFor(); result = { closed: true }; }
       else if (cmd.action === 'editor-reopen') { await editor.getByRole('button', { name: 'Reopen editor', exact: true }).click(); await editor.getByRole('dialog').waitFor(); result = { reopened: true }; }
       else if (cmd.action === 'editor-send') {
+        const draft = await saved(); if (!draft) throw Error('No saved report');
+        annotationGuard.assertSend(draft.request.chirpId);
         await editor.getByRole('button', { name: /^(Create card|Retry)$/, exact: true }).click();
         let state = 'sending';
         for (let i=0;i<260;i++) { const value = await saved(); state = value?.state || ''; if (state === 'sent' || state === 'failed') break; await new Promise(ok => setTimeout(ok, 250)); }

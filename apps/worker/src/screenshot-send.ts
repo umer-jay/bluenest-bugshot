@@ -567,8 +567,10 @@ export async function sendScreenshot(
     capture: capture.data,
   };
   const hash = await sha256(JSON.stringify(report));
-  await env.AUTH_DB.prepare(
-    `INSERT INTO chirp_sends(data_source_id,chirp_id,connection_id,request_hash,state) VALUES(?,?,?,?,'prepared') ON CONFLICT DO NOTHING`,
+  // RETURNING avoids a second D1 round trip for a fresh reservation. Conflicts still read and
+  // validate the existing immutable owner/hash/state before any provider action.
+  const inserted = await env.AUTH_DB.prepare(
+    `INSERT INTO chirp_sends(data_source_id,chirp_id,connection_id,request_hash,state) VALUES(?,?,?,?,'prepared') ON CONFLICT DO NOTHING RETURNING connection_id,request_hash,state,page_url`,
   )
     .bind(
       report.destination.dataSourceId,
@@ -576,8 +578,8 @@ export async function sendScreenshot(
       session.connectionId,
       hash,
     )
-    .run();
-  const row = await env.AUTH_DB.prepare(
+    .first<SendRow>();
+  const row = inserted ?? await env.AUTH_DB.prepare(
     'SELECT * FROM chirp_sends WHERE data_source_id=? AND chirp_id=?',
   )
     .bind(report.destination.dataSourceId, report.chirpId)
@@ -644,8 +646,12 @@ export async function sendScreenshot(
   try {
     const references = report.transportVersion === 2 ? [report.screenshot,report.originalScreenshot] : [report.screenshot];
     const uploads:string[]=[];
+    // Read both roles in one statement; validate every reference independently in role order.
+    const assets = await env.AUTH_DB.prepare(
+      `SELECT * FROM screenshot_assets WHERE id IN (${references.map(() => '?').join(',')})`,
+    ).bind(...references.map(reference => reference.assetId)).all<Asset>();
     for (const reference of references) {
-      const asset = await env.AUTH_DB.prepare('SELECT * FROM screenshot_assets WHERE id=?').bind(reference.assetId).first<Asset>();
+      const asset = assets.results.find(asset => asset.id === reference.assetId);
       if (!asset || asset.connection_id !== session.connectionId || asset.chirp_id !== report.chirpId || asset.bytes !== reference.bytes || asset.expires_at < Date.now() || !uuid.safeParse(asset.notion_upload_id).success)
         throw new AuthFailure(422,'INVALID_REQUEST','Upload the saved screenshots again.');
       uploads.push(asset.notion_upload_id);

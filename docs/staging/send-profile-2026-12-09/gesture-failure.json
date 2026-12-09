@@ -1,0 +1,126 @@
+{
+  "tool": "Rectangle",
+  "from": [
+    0.1,
+    0.1
+  ],
+  "to": [
+    0.5,
+    0.5
+  ],
+  "boundsBefore": {
+    "x": 69.5,
+    "y": 168,
+    "width": 660,
+    "height": 468
+  },
+  "before": 0,
+  "trace": {
+    "boundsAfter": {
+      "x": 69.5,
+      "y": 168,
+      "width": 660,
+      "height": 468,
+      "top": 168,
+      "right": 729.5,
+      "bottom": 636,
+      "left": 69.5
+    },
+    "width": 1100,
+    "height": 780,
+    "dpr": 1,
+    "events": [
+      {
+        "type": "pointermove",
+        "x": 135.5,
+        "y": 214.8000030517578,
+        "buttons": 0,
+        "pointerId": 1
+      },
+      {
+        "type": "pointerdown",
+        "x": 135.5,
+        "y": 214.8000030517578,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "gotpointercapture",
+        "x": 168.5,
+        "y": 238.1999969482422,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 168.5,
+        "y": 238.1999969482422,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 201.5,
+        "y": 261.6000061035156,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 234.5,
+        "y": 285,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "lostpointercapture",
+        "x": 756.078125,
+        "y": 459.70703125,
+        "buttons": 0,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 267.5,
+        "y": 308.3999938964844,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 300.5,
+        "y": 331.79998779296875,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 333.5,
+        "y": 355.20001220703125,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 366.5,
+        "y": 378.6000061035156,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 399.5,
+        "y": 402,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointerup",
+        "x": 399.5,
+        "y": 402,
+        "buttons": 0,
+        "pointerId": 1
+      }
+    ]
+  }
+}

@@ -120,3 +120,6 @@ docs/
 v1 remains in `bluenest-bugshot/` until v2 replaces it.
 
 - `scripts/editor-fidelity-probe.mjs`: disposable Chromium CSS experiments with strict full-frame pixel metrics; diagnostics only, not acceptance.
+
+- `scripts/profile-send.mjs`: synthetic local workerd V8 send profiling using the pinned Wrangler runtime, with no live provider calls.
+- `scripts/live-annotation-guard.ts`: diagnostic-only per-report safety gate after interrupted annotation verification; used by both live-helper send commands.

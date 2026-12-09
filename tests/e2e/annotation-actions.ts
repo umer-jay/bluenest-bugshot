@@ -1,17 +1,36 @@
 import { expect, type Page } from '@playwright/test';
+import { mkdir, writeFile } from 'node:fs/promises';
 import type { AnnotationDocument } from '../../apps/extension/src/editor/annotations';
 
 export async function exerciseAnnotations(editor:Page,document:()=>Promise<AnnotationDocument>,beforePixelate?:()=>Promise<void>) {
   const index=async()=> (await document())?.index??0;
   async function drag(tool:string,from:[number,number],to:[number,number]) {
     const before=await index();
+    await editor.bringToFront();
+    await expect.poll(()=>editor.evaluate(()=>globalThis.document.hasFocus()&&globalThis.document.visibilityState==='visible')).toBe(true);
     await editor.getByRole('button',{name:tool,exact:true}).click();
     await expect(editor.getByRole('button',{name:tool,exact:true})).toHaveAttribute('aria-pressed','true');
-    const b=await editor.getByRole('img',{name:'Screenshot annotation canvas'}).boundingBox();
+    const surface=editor.getByRole('img',{name:'Screenshot annotation canvas'});
+    const b=await surface.boundingBox();
     if(!b)throw Error('Missing annotation surface');
-    await editor.mouse.move(b.x+b.width*from[0],b.y+b.height*from[1]);await editor.mouse.down();
-    await editor.mouse.move(b.x+b.width*to[0],b.y+b.height*to[1],{steps:8});await editor.mouse.up();
-    try{await expect.poll(index).toBe(before+1);}catch(error){await editor.screenshot({path:'test-results/annotation-failure.png'});throw Error(`${tool} failed to persist: ${await editor.getByRole('alert').allTextContents()}`,{cause:error});}
+    await surface.evaluate(c=>{
+      const canvas=c as HTMLCanvasElement & {diagnosticPointerTrace?:{events:unknown[];stop:()=>void}};
+      const events:unknown[]=[];
+      const listener=(event:Event)=>{const e=event as PointerEvent;if(events.length<24)events.push({type:e.type,x:e.clientX,y:e.clientY,buttons:e.buttons,pointerId:e.pointerId});};
+      const types=['pointerdown','pointermove','pointerup','pointercancel','gotpointercapture','lostpointercapture'];
+      types.forEach(type=>canvas.addEventListener(type,listener));
+      canvas.diagnosticPointerTrace={events,stop:()=>types.forEach(type=>canvas.removeEventListener(type,listener))};
+    });
+    try{
+      await editor.mouse.move(b.x+b.width*from[0],b.y+b.height*from[1]);await editor.mouse.down();
+      await editor.mouse.move(b.x+b.width*to[0],b.y+b.height*to[1],{steps:8});await editor.mouse.up();
+      await expect.poll(index).toBe(before+1);
+    }catch(error){
+      const trace=await surface.evaluate(c=>{const canvas=c as HTMLCanvasElement & {diagnosticPointerTrace?:{events:unknown[]}};return {boundsAfter:canvas.getBoundingClientRect().toJSON(),width:innerWidth,height:innerHeight,dpr:devicePixelRatio,events:canvas.diagnosticPointerTrace?.events};});
+      await mkdir('test-results',{recursive:true});
+      await writeFile('test-results/annotation-failure.json',JSON.stringify({tool,from,to,boundsBefore:b,before,trace},null,2));
+      await editor.screenshot({path:'test-results/annotation-failure.png'});throw Error(`${tool} failed to persist: ${await editor.getByRole('alert').allTextContents()}`,{cause:error});
+    }finally{await surface.evaluate(c=>{const canvas=c as HTMLCanvasElement & {diagnosticPointerTrace?:{stop:()=>void}};canvas.diagnosticPointerTrace?.stop();delete canvas.diagnosticPointerTrace;});}
   }
   await expect(editor.getByRole('button',{name:'Pencil',exact:true})).toBeEnabled();
   await editor.getByRole('button',{name:'Annotation color',exact:true}).click();

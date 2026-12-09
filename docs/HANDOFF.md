@@ -1,12 +1,21 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (CPU deployment/receipts verified; CPU/fidelity/gesture reliability gates remain open; general product gates remain open)_
+_Last updated: 2026-12-09 by Codex (D1 query reduction and gesture diagnostics verified locally; new staging deployment pending; general product gates remain open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
 belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
+
+- **Latest local debugging checkpoint:** [profile, gesture trace and staging review](staging/send-profile-2026-12-09/README.md).
+  Fresh dual-image send uses19 D1 statements instead of21, retaining6 provider calls and all
+  authorization/ownership/retry checks.121 checks/types/builds and dry-run pass. Not deployed;
+  active73e90a8f/send34/23ms below remains the latest live evidence, not a new budget pass.
+  Headed repeat reproduced lost pointer capture mid-drag; editor cancellation was correct. Driver
+  now confirms focus, blocks failed annotation verification from sending and records bounded traces.
+  Three focused headed repeats pass, plus a controlled capture-loss regression headed/headless.
+  OS/browser cause of capture loss remains unconfirmed. No editor UI/permissions changed.
 
 - **CPU optimization deployed and live-measured:** [real result](staging/cpu-live-2026-12-09/README.md).
   Source3c113d7 active as73e90a8f; settings unchanged, rollbacke3255be8 retained.118 source
@@ -107,7 +116,7 @@ See [AGENTS.md](../AGENTS.md).
    Figma fidelity and general destination/schema/field/file support, then in-page/client capture.
    General product acceptance remains open. Copy for agent stays Phase2. Keep
    [remaining pixel differences](design/annotation-review-2026-12-09/README.md).
-2. Profile remaining CPU work after the [live token-reuse result](staging/cpu-live-2026-12-09/README.md):34/23ms send still exceeds10-ms budget. Do not guarantee Workers Free. Latest two-image PUT/PUT/POST used10/7/21ms. Upload/send used12/22 ms first and9/16 ms
+2. Approve/deploy the [profile-backed D1 reduction](staging/send-profile-2026-12-09/README.md), then measure actual CPU/receipts. Latest live34/23ms send still exceeds10-ms budget. Do not guarantee Workers Free. Latest two-image PUT/PUT/POST used10/7/21ms. Upload/send used12/22 ms first and9/16 ms
    warm against the documented10-ms budget. No upgrade authorized or made. Native IPv6 TLS remains
    unresolved; the successful owned test browser had an IPv4-only diagnostic resolver override.
 3. Keep GitHub CI execution, full S-8 uncertain-create recovery, final capture/DPI/performance and beta
