@@ -4,9 +4,22 @@
 
 Last updated: 2026-12-10. Living case study; v2 is in development.
 
-**Current checkpoint:** All six Pastael files are verified and fixed/sticky content now appears once,
-with238 full checks passing. Exact Figma matching remains failed at18,967 pixels after rendering
-improvements. Approved source conflicts remain; a separate reference proposal awaits user choice.
+**Current checkpoint:** Downloads and sticky repetitions are fixed. The approved editable Figma
+reference now exists and the original is unchanged. Native button-paint fixes reproduce in the
+production build; exact aligned matching remains failed at16,913 pixels, without masks or tolerance.
+
+## Keeping production paint values faithful — 2026-12-10
+
+Comparing the aligned design exposed fractional button colours being rounded by the production
+CSS minifier. Component-local RGB values now preserve those source paints, and the fill/highlight
+aligns to the native border. The rebuilt screenshot reproduces the measured improvement, with
+native editor/recovery checks passing.
+
+![Actual implementation after the production paint fix.](design/aligned-button-2026-12-10/aligned-comparison/actual.png)
+
+The aligned strict diff is16,913 pixels; the preserved original comparison is18,702. Both still
+fail and include every pixel. [Raw reports, source paints and build proof](design/aligned-button-2026-12-10/README.md).
+This is further rendering progress, not an exact-match claim or a new design edit.
 
 ## Aligning the design with approved choices — 2026-12-10
 

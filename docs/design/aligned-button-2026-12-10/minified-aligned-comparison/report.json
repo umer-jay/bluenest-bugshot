@@ -1,0 +1,14 @@
+{
+  "pass": false,
+  "width": 1440,
+  "height": 1024,
+  "totalPixels": 1474560,
+  "changedPixels": 17128,
+  "changedPercent": 1.1615668402777777,
+  "absoluteChannelError": 358056,
+  "meanAbsoluteChannelError": 0.06070556640625,
+  "maxChannelError": 255,
+  "referenceSha256": "31d9a07a024fc1937fe88305aada5f461e4a4e7e97c8bf8d0e6f19ef4e05b2d1",
+  "actualSha256": "87203247b1e4e6f42648aed2ff22ecd0d72317fc9594fa08f3c82f1c21b328cd",
+  "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance"
+}

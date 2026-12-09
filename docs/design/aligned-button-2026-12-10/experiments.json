@@ -1,0 +1,406 @@
+{
+  "note": "Overlapping diagnostic regions; no pixels excluded from full-frame reports. CSS injected for experiments only.",
+  "errors": [],
+  "results": [
+    {
+      "name": "baseline",
+      "css": "",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 17430,
+      "changedPercent": 1.1820475260416665,
+      "absoluteChannelError": 374583,
+      "meanAbsoluteChannelError": 0.06350758870442709,
+      "maxChannelError": 255,
+      "referenceSha256": "31d9a07a024fc1937fe88305aada5f461e4a4e7e97c8bf8d0e6f19ef4e05b2d1",
+      "actualSha256": "6c5c86dc267a12a3d12cc4980a826bceef1a19edb4c978562329fff6338f8edd",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 2904,
+          "error": 12786
+        },
+        "close": {
+          "changed": 582,
+          "error": 1938
+        },
+        "toolbar": {
+          "changed": 2252,
+          "error": 9634
+        },
+        "title": {
+          "changed": 216,
+          "error": 2730
+        },
+        "description": {
+          "changed": 1251,
+          "error": 38835
+        },
+        "attachments": {
+          "changed": 1596,
+          "error": 24011
+        },
+        "project": {
+          "changed": 495,
+          "error": 31132
+        },
+        "deadline": {
+          "changed": 740,
+          "error": 28306
+        }
+      }
+    },
+    {
+      "name": "primary-paint-precision",
+      "css": ".overlay{color:rgb(20.24,21.16,25.76)}.destination-header p,.property>span:first-child{color:rgba(20.24,21.16,25.76,.5)}.date-placeholder,.property select:has(option[value=\"\"]:checked){color:rgba(20.24,21.16,25.76,.3)}",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 17431,
+      "changedPercent": 1.1821153428819444,
+      "absoluteChannelError": 374505,
+      "meanAbsoluteChannelError": 0.06349436442057292,
+      "maxChannelError": 255,
+      "referenceSha256": "31d9a07a024fc1937fe88305aada5f461e4a4e7e97c8bf8d0e6f19ef4e05b2d1",
+      "actualSha256": "f414722a7df75164e4a926a1ecee99af5c21c3d473e5be47381a53c137243b81",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 2904,
+          "error": 12786
+        },
+        "close": {
+          "changed": 582,
+          "error": 1938
+        },
+        "toolbar": {
+          "changed": 2252,
+          "error": 9634
+        },
+        "title": {
+          "changed": 216,
+          "error": 2730
+        },
+        "description": {
+          "changed": 1251,
+          "error": 38835
+        },
+        "attachments": {
+          "changed": 1596,
+          "error": 24011
+        },
+        "project": {
+          "changed": 496,
+          "error": 31126
+        },
+        "deadline": {
+          "changed": 740,
+          "error": 28279
+        }
+      }
+    },
+    {
+      "name": "button-origin",
+      "css": ".create-card{background-origin:border-box}",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 17246,
+      "changedPercent": 1.1695692274305556,
+      "absoluteChannelError": 372852,
+      "meanAbsoluteChannelError": 0.063214111328125,
+      "maxChannelError": 255,
+      "referenceSha256": "31d9a07a024fc1937fe88305aada5f461e4a4e7e97c8bf8d0e6f19ef4e05b2d1",
+      "actualSha256": "f2537bc743ee45b7f10daf496068b0a767f85640acca2586949f9a3ab97aa145",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 2904,
+          "error": 12786
+        },
+        "close": {
+          "changed": 582,
+          "error": 1938
+        },
+        "toolbar": {
+          "changed": 2252,
+          "error": 9634
+        },
+        "title": {
+          "changed": 216,
+          "error": 2730
+        },
+        "description": {
+          "changed": 1251,
+          "error": 38835
+        },
+        "attachments": {
+          "changed": 1596,
+          "error": 24011
+        },
+        "project": {
+          "changed": 495,
+          "error": 31132
+        },
+        "deadline": {
+          "changed": 740,
+          "error": 28306
+        }
+      }
+    },
+    {
+      "name": "button-inset-two-one",
+      "css": ".create-card{box-shadow:0 1px 2px #14151a0d,inset 0 2px 1px #ffffff1a}",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 17397,
+      "changedPercent": 1.1798095703125,
+      "absoluteChannelError": 359850,
+      "meanAbsoluteChannelError": 0.061009724934895836,
+      "maxChannelError": 255,
+      "referenceSha256": "31d9a07a024fc1937fe88305aada5f461e4a4e7e97c8bf8d0e6f19ef4e05b2d1",
+      "actualSha256": "474232fe4cf1af23fe84adadcc61c91b684c03abd6f3bd9a4c027f0fce5de65a",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 2904,
+          "error": 12786
+        },
+        "close": {
+          "changed": 582,
+          "error": 1938
+        },
+        "toolbar": {
+          "changed": 2252,
+          "error": 9634
+        },
+        "title": {
+          "changed": 216,
+          "error": 2730
+        },
+        "description": {
+          "changed": 1251,
+          "error": 38835
+        },
+        "attachments": {
+          "changed": 1596,
+          "error": 24011
+        },
+        "project": {
+          "changed": 495,
+          "error": 31132
+        },
+        "deadline": {
+          "changed": 740,
+          "error": 28306
+        }
+      }
+    },
+    {
+      "name": "button-inset-two-two",
+      "css": ".create-card{box-shadow:0 1px 2px #14151a0d,inset 0 2px 2px #ffffff1a}",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 17482,
+      "changedPercent": 1.1855740017361112,
+      "absoluteChannelError": 362205,
+      "meanAbsoluteChannelError": 0.06140899658203125,
+      "maxChannelError": 255,
+      "referenceSha256": "31d9a07a024fc1937fe88305aada5f461e4a4e7e97c8bf8d0e6f19ef4e05b2d1",
+      "actualSha256": "661c173d74a84018d0389bb6468b3b72adba1083168b248f0b74827d40b23343",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 2904,
+          "error": 12786
+        },
+        "close": {
+          "changed": 582,
+          "error": 1938
+        },
+        "toolbar": {
+          "changed": 2252,
+          "error": 9634
+        },
+        "title": {
+          "changed": 216,
+          "error": 2730
+        },
+        "description": {
+          "changed": 1251,
+          "error": 38835
+        },
+        "attachments": {
+          "changed": 1596,
+          "error": 24011
+        },
+        "project": {
+          "changed": 495,
+          "error": 31132
+        },
+        "deadline": {
+          "changed": 740,
+          "error": 28306
+        }
+      }
+    },
+    {
+      "name": "button-inset-two-half",
+      "css": ".create-card{box-shadow:0 1px 2px #14151a0d,inset 0 2.5px 2px #ffffff1a}",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 17530,
+      "changedPercent": 1.1888292100694444,
+      "absoluteChannelError": 366672,
+      "meanAbsoluteChannelError": 0.06216634114583333,
+      "maxChannelError": 255,
+      "referenceSha256": "31d9a07a024fc1937fe88305aada5f461e4a4e7e97c8bf8d0e6f19ef4e05b2d1",
+      "actualSha256": "4be1365e35d7921ec554f73a5eb0cb9815e2d8926e600f5eb78399fdb2230666",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 2904,
+          "error": 12786
+        },
+        "close": {
+          "changed": 582,
+          "error": 1938
+        },
+        "toolbar": {
+          "changed": 2252,
+          "error": 9634
+        },
+        "title": {
+          "changed": 216,
+          "error": 2730
+        },
+        "description": {
+          "changed": 1251,
+          "error": 38835
+        },
+        "attachments": {
+          "changed": 1596,
+          "error": 24011
+        },
+        "project": {
+          "changed": 495,
+          "error": 31132
+        },
+        "deadline": {
+          "changed": 740,
+          "error": 28306
+        }
+      }
+    },
+    {
+      "name": "button-origin-and-inset",
+      "css": ".create-card{background-origin:border-box;box-shadow:0 1px 2px #14151a0d,inset 0 2px 2px #ffffff1a}",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 17268,
+      "changedPercent": 1.1710611979166667,
+      "absoluteChannelError": 360434,
+      "meanAbsoluteChannelError": 0.06110873752170139,
+      "maxChannelError": 255,
+      "referenceSha256": "31d9a07a024fc1937fe88305aada5f461e4a4e7e97c8bf8d0e6f19ef4e05b2d1",
+      "actualSha256": "5f7f75a0cb1bd4f1f39231c92cff060e48dbb262f46ca5dbccdb03a5db19f981",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 2904,
+          "error": 12786
+        },
+        "close": {
+          "changed": 582,
+          "error": 1938
+        },
+        "toolbar": {
+          "changed": 2252,
+          "error": 9634
+        },
+        "title": {
+          "changed": 216,
+          "error": 2730
+        },
+        "description": {
+          "changed": 1251,
+          "error": 38835
+        },
+        "attachments": {
+          "changed": 1596,
+          "error": 24011
+        },
+        "project": {
+          "changed": 495,
+          "error": 31132
+        },
+        "deadline": {
+          "changed": 740,
+          "error": 28306
+        }
+      }
+    },
+    {
+      "name": "button-precise-paint",
+      "css": ".create-card{background:linear-gradient(rgb(20.24,21.16,25.76),#000);border-color:rgb(79.448,79.448,79.448);background-origin:border-box;box-shadow:0 1px 2px #14151a0d,inset 0 2px 2px #ffffff1a}",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 17055,
+      "changedPercent": 1.1566162109375,
+      "absoluteChannelError": 360347,
+      "meanAbsoluteChannelError": 0.06109398735894097,
+      "maxChannelError": 255,
+      "referenceSha256": "31d9a07a024fc1937fe88305aada5f461e4a4e7e97c8bf8d0e6f19ef4e05b2d1",
+      "actualSha256": "5f79094327f9fa35a6173e95fa1ed1d0416a5b4c8d29285c7d80f02d1628931e",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 2904,
+          "error": 12786
+        },
+        "close": {
+          "changed": 582,
+          "error": 1938
+        },
+        "toolbar": {
+          "changed": 2252,
+          "error": 9634
+        },
+        "title": {
+          "changed": 216,
+          "error": 2730
+        },
+        "description": {
+          "changed": 1251,
+          "error": 38835
+        },
+        "attachments": {
+          "changed": 1596,
+          "error": 24011
+        },
+        "project": {
+          "changed": 495,
+          "error": 31132
+        },
+        "deadline": {
+          "changed": 740,
+          "error": 28306
+        }
+      }
+    }
+  ]
+}

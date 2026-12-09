@@ -1,12 +1,23 @@
 # Handoff
 
-_Last updated: 2026-12-10 by Codex (downloads/sticky fixed; literal Figma gate18,967 still open)_
+_Last updated: 2026-12-10 by Codex (aligned Figma frame created; exact aligned diff16,913 remains open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
 belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
+
+- **Aligned frame and native paint follow-up verified:** [latest source comparisons](design/aligned-button-2026-12-10/README.md),
+  [editable Figma frame44:14](design/aligned-reference-2026-12-10/README.md). User approved semantic
+  clone;107 editable layers/all correct Inter Tight fonts. Personal account font upload resolved
+  MCP font-load failure without substitution/plan change. Original tree/export preserved (0pixels).
+  Button fractional paints now survive production minification. Native build/editor+proof2 pass;
+  existing238 full checks valid. Exact aligned diff16,913/error357,843 and original18,702/error
+ 3,113,642 still fail; no masks/tolerance/waiver. Case study updated, own browsers closed, login/
+  drafts retained. No grant/deploy/paid/production/provider send/version change. Continue remaining
+  text/icon/thumbnail/effect/native-control matching; no repeated reference approval is needed.
+
 
 - **Approved aligned Figma frame created:** [frame/link/audit](design/aligned-reference-2026-12-10/README.md).
   Native clone44:14 contains107 editable layers and only the approved semantic changes; original
@@ -293,16 +304,15 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Figma remaining rendering differences | Codex | docs/notion-project-context | 2026-12-09 | apps/extension/src/editor/Editor.tsx, editor.css, assets.ts if needed; tests/e2e/editor.spec.ts, strict source/review audit and docs. Official MCP session4e99f296;18,967 strict pixels remain after verified shadow improvement. User approved frame44:14 now created/verified; original preserved. Continuing native button paint/origin/inset comparison against aligned source; CSS/tests/evidence/docs. No masks/tolerance. Preserve native controls; no masks/tolerance. |
 
 ## Next steps
 
-1. Resolve the pending reference-consistency choice using the concrete separate-frame proposal;
-   keep the original reference. Do not repeat the earlier spec semantics decision or waive pixels.
-2. Continue remaining native text/icon/thumbnail/effect matching and report both approved conflicts
-   and unresolved rendering. The raw original gate remains failed; aligned content alone is no pass.
-3. Keep broader theme/context/privacy/timing/network/CI/recovery/beta/Slack work behind this priority.
-   Research collector stays off; Workers stays Free. Original and corrected real receipts are retained.
+1. Continue native rendering work against approved frame44:14; keep and report the original source
+   comparison. Current aligned16,913 and original18,702 gates still fail; no pixel waiver.
+2. Work through remaining text/icon/thumbnail/effect/control sampling. The reference is now consistent
+   with approved semantics, so do not ask again to change those semantics or create another clone.
+3. Keep broader theme/context/privacy/timing/network/CI/recovery/beta/Slack behind matching priority.
+   Download and sticky blockers are independently fixed; research collector stays off/Workers Free.
 
 Historical pre-optimization two-image run: actual native OAuth/Notion, revision17 and both exact PNG/context checks.
 9 auth/provider errors, no new capture/editor/send errors. All tools/pixelation/crop now live-verified

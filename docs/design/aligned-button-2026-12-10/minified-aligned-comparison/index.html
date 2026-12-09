@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>Chirp pixel comparison</title>
+<style>body{font:14px system-ui;margin:24px}section{display:flex;gap:24px}figure{margin:0}img{max-width:none}pre{white-space:pre-wrap}</style>
+<h1>Pixel differences remain</h1>
+<p>Comparison artifact only. Source provenance and implementation review are separate acceptance checks. Magenta marks every changed pixel; black marks unchanged pixels. Overlay averages RGBA samples.</p>
+<pre>{
+  "pass": false,
+  "width": 1440,
+  "height": 1024,
+  "totalPixels": 1474560,
+  "changedPixels": 17128,
+  "changedPercent": 1.1615668402777777,
+  "absoluteChannelError": 358056,
+  "meanAbsoluteChannelError": 0.06070556640625,
+  "maxChannelError": 255,
+  "referenceSha256": "31d9a07a024fc1937fe88305aada5f461e4a4e7e97c8bf8d0e6f19ef4e05b2d1",
+  "actualSha256": "87203247b1e4e6f42648aed2ff22ecd0d72317fc9594fa08f3c82f1c21b328cd",
+  "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance"
+}</pre>
+<section><figure><figcaption>Reference</figcaption><img src="reference.png"></figure><figure><figcaption>Actual</figcaption><img src="actual.png"></figure></section>
+<section><figure><figcaption>Exact differences</figcaption><img src="diff.png"></figure><figure><figcaption>50% sample overlay</figcaption><img src="overlay.png"></figure></section>

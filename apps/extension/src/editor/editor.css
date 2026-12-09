@@ -66,7 +66,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .date-field:focus-within .date-placeholder { display: none; }
 .property input[type=date]::-webkit-calendar-picker-indicator { position: absolute; right: 0; margin: 0; opacity: 0; cursor: pointer; }
 .reporter { grid-template-columns: 59px minmax(0, 1fr); }
-.create-card { display: flex; align-items: center; justify-content: space-between; position: relative; width: 100%; height: 36px; padding: 7px 11px; border: 1px solid #4f4f4f; border-radius: 12px; background: linear-gradient(#14151a, #000); color: #fff; box-shadow: 0 1px 2px #14151a0d, inset 0 3px 1px #ffffff1a; }
+/* Preserve fractional source paints and align the fill/highlight to the frame edge. */
+.create-card { --button-fill-rgb: 20.24, 21.16, 25.76; --button-border-rgb: 79.448, 79.448, 79.448; display: flex; align-items: center; justify-content: space-between; position: relative; width: 100%; height: 36px; padding: 7px 11px; border: 1px solid rgb(var(--button-border-rgb)); border-radius: 12px; background: linear-gradient(rgb(var(--button-fill-rgb)), #000); background-origin: border-box; color: #fff; box-shadow: 0 1px 2px #14151a0d, inset 0 2px 1px #ffffff1a; }
 .create-card:disabled { opacity: .7; }
 kbd { font: inherit; line-height: 16px; letter-spacing: 0; color: #fff9; padding: 2px 5px; border-radius: 6px; background: #fff3; }
 .send-error { color: #b02c22; line-height: 16px; width: 100%; }

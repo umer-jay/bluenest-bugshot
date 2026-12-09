@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Preserve aligned button paints through production minification
+
+- Source fractional gradient/stroke, border-box origin and native inset highlight improve both
+  strict metrics. First rebuilt CSS rounds rgb() to hex, so its17,128-pixel result does not reproduce
+  the16,913 prototype. Component-local RGB vars retain exact source channels in the bundle; final
+  rebuilt native test reproduces16,913/error357,843. Original comparison18,702/error3,113,642.
+- Both references remain unchanged and both gates remain failed. No masks/tolerance/resizing or
+  accepted1:1; remaining text/icon/thumbnail/effect/native-control differences still count.
+- Extension build/native editor+proof2 pass,0browser errors; existing238 full checks remain valid.
+  No provider resend, permission/deploy/paid/production/key/version change. [Actual screenshot,
+  compiled paint proof, rejected attempts and both reports](design/aligned-button-2026-12-10/README.md).
+  Repo/Notion case study updated; source frame44:14 is editable and original source preserved.
+
 ## 2026-12-10: Create the approved separate editable Figma reference
 
 - User explicitly approved the prepared semantic-reference proposal. Clone44:14 preserves the

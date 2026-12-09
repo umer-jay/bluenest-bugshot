@@ -118,3 +118,5 @@ Other docs at the repo root:
 - [Remaining rendering blocker and reference proposal](design/rendering-blockers-2026-12-10/README.md): original-reference raw diff18,967, official fill/font audit and unchanged source.
 
 - [Approved editable Figma reference](design/aligned-reference-2026-12-10/README.md): separate frame44:14, source preservation, font setup and both strict comparisons.
+
+- [Production button paint verification](design/aligned-button-2026-12-10/README.md): preserved precision, native tests and both complete strict reports.

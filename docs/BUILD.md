@@ -1,6 +1,6 @@
 # Build checklist
 
-_Last updated: 2026-12-10. Downloads and sticky repetitions fixed; raw Figma diff18,967 still fails.238 checks valid._
+_Last updated: 2026-12-10. Aligned Figma frame created; exact aligned diff16,913 remains failed.238 checks valid._
 
 This is the short route through the work. [SPEC.md](SPEC.md) v1.1 keeps the signed-off product scope with D28’s approved transport amendment;
 its acceptance checks, schema, limits and exclusions still apply. This checklist changes no requirement.
@@ -18,12 +18,12 @@ networking/recovery/CI/beta acceptance open. No paid upgrade or feature/safety w
 
 ## Work in this order
 
-Current checkpoint: [remaining rendering blocker](design/rendering-blockers-2026-12-10/README.md).
-All six Pastael files match exact lengths/hashes; fixed/sticky content appears once with safe source
-restoration. Full238 checks/types/build pass; CSS follow-up native editor/proof2 pass. Raw Figma
-diff18,967 remains failed, including approved content conflicts and other rendering residuals.
-No masks/waiver/reference change. A separate semantic-reference proposal awaits user choice.
-Fix this gate before unrelated client/context/privacy/network/timing/CI/beta feature work.
+Current checkpoint: [aligned reference and native button paint](design/aligned-button-2026-12-10/README.md).
+Downloads and once-only full-page captures are verified. User-approved editable frame44:14 exists;
+original tree/export preserved exactly. RGB precision survives bundling. Full238 checks valid;
+follow-up build/native editor+proof2 pass. Strict aligned16,913/error357,843 and original18,702
+comparisons still fail. No masks/tolerance/reference waiver; remaining native rendering comes next.
+Do not advance unrelated feature gates or ask for the same semantic/reference approval again.
 Older phase/CPU results below remain historical checkpoints, not waivers of the spec.
 
 - [x] **1. Verify the existing OAuth send.** Verified on 2026-12-08 after reloading the local build:

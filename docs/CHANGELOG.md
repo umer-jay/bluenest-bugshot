@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Preserve fractional button paints through minification and align its fill/highlight; strict aligned
+  diff16,913 remains failed. Both reference reports retained.
+
 - Create the approved separate editable Figma reference; original preserved, both strict gates retained.
 
 - Refine native editor shadow rendering; exact Figma diff improves to18,967 but remains failed.
