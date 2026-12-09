@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-09",
+  "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+  "ownedStagingOnly": true,
+  "realProvider": true,
+  "extensionErrors": [],
+  "siteErrors": [
+    "Framing '[URL] violates the following Content Security Policy directive: \"frame-ancestors 'self' [URL] [URL] [URL] The request has been blocked.\n",
+    "Failed to load resource: the server responded with a status of 403 ()"
+  ],
+  "startupReloadVerified": true,
+  "loginReused": true,
+  "originalReportsCompared": 24,
+  "oldReportsUnchanged": true,
+  "complete": true,
+  "modes": [
+    {
+      "mode": "visible",
+      "tabId": 914616958,
+      "before": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "frameBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1024
+      },
+      "afterCapture": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "restored": true,
+      "rawCapture": {
+        "bytes": 454049,
+        "width": 1440,
+        "height": 1024,
+        "sha256": "4a4820953a01329641eac092cf3d9ed6d1e616b42641d8a7cc57a3abc6bc1866"
+      },
+      "allAnnotations": true,
+      "workerStopObserved": true,
+      "workerInstanceChanged": true,
+      "workerRestartPreservesDraft": true,
+      "editorBounds": {
+        "x": 135,
+        "y": 174,
+        "width": 1153,
+        "height": 679
+      },
+      "sentUrl": "https://app.notion.com/p/TEST-Pastael-visible-capture-acceptance-431d8c3ba71581a481a3d6557a4859aa",
+      "galleryButtonClickable": true,
+      "complete": true,
+      "savedDraftSummary": {
+        "fields": {
+          "title": "[TEST] Pastael visible capture acceptance",
+          "description": "Real public Pastael storefront, v2 staging only. Capture mode visible. No Shopify writes, personal inputs, checkout or collector.",
+          "priority": "Medium",
+          "assigneeId": "401d872b-594c-81a8-93a1-00029135b518"
+        },
+        "captureImage": {
+          "bytes": 329432,
+          "width": 1036,
+          "height": 738,
+          "sha256": "a49c56112cb52cf92f794e67c79e6f86c14f55cd9cc2e46b6e59354e4bb3f5ea"
+        },
+        "originalImage": {
+          "bytes": 406309,
+          "width": 1440,
+          "height": 1024,
+          "sha256": "2dc2aa32669474d0e333f091b1579df63c70828c407d312bcf9d9d2436f406c7"
+        }
+      }
+    },
+    {
+      "mode": "region",
+      "tabId": 914616960,
+      "before": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "frameBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1024
+      },
+      "afterCapture": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "restored": true,
+      "rawCapture": {
+        "bytes": 314138,
+        "width": 864,
+        "height": 615,
+        "sha256": "fa525ca74720cd41f03d3a0bf03631e0cd1478dee3b0c111da3db68b363bab93"
+      },
+      "workerStopObserved": true,
+      "workerInstanceChanged": true,
+      "workerRestartPreservesDraft": true,
+      "editorBounds": {
+        "x": 135,
+        "y": 174,
+        "width": 1153,
+        "height": 679
+      },
+      "sentUrl": "https://app.notion.com/p/TEST-Pastael-region-capture-acceptance-431d8c3ba7158168ab1bef441886c5db",
+      "galleryButtonClickable": true,
+      "complete": true,
+      "savedDraftSummary": {
+        "fields": {
+          "title": "[TEST] Pastael region capture acceptance",
+          "description": "Real public Pastael storefront, v2 staging only. Capture mode region. No Shopify writes, personal inputs, checkout or collector.",
+          "priority": "Medium",
+          "assigneeId": "401d872b-594c-81a8-93a1-00029135b518"
+        },
+        "captureImage": {
+          "bytes": 314138,
+          "width": 864,
+          "height": 615,
+          "sha256": "fa525ca74720cd41f03d3a0bf03631e0cd1478dee3b0c111da3db68b363bab93"
+        },
+        "originalImage": {
+          "bytes": 314138,
+          "width": 864,
+          "height": 615,
+          "sha256": "fa525ca74720cd41f03d3a0bf03631e0cd1478dee3b0c111da3db68b363bab93"
+        }
+      }
+    },
+    {
+      "mode": "fullPage",
+      "tabId": 914616962,
+      "before": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "frameBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1024
+      },
+      "afterCapture": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "restored": true,
+      "rawCapture": {
+        "bytes": 3467279,
+        "width": 1440,
+        "height": 3972,
+        "sha256": "e3d6aa1837d662f29aefa845a68b6aa48dfa7b943b82e666de2965197b85dad6"
+      },
+      "workerStopObserved": true,
+      "workerInstanceChanged": true,
+      "workerRestartPreservesDraft": true,
+      "editorBounds": {
+        "x": 135,
+        "y": 174,
+        "width": 1153,
+        "height": 679
+      },
+      "sentUrl": "https://app.notion.com/p/TEST-Pastael-fullPage-capture-acceptance-431d8c3ba7158198a60de85afe4f7298",
+      "galleryButtonClickable": true,
+      "complete": true,
+      "savedDraftSummary": {
+        "fields": {
+          "title": "[TEST] Pastael fullPage capture acceptance",
+          "description": "Real public Pastael storefront, v2 staging only. Capture mode fullPage. No Shopify writes, personal inputs, checkout or collector.",
+          "priority": "Medium",
+          "assigneeId": "401d872b-594c-81a8-93a1-00029135b518"
+        },
+        "captureImage": {
+          "bytes": 3467279,
+          "width": 1440,
+          "height": 3972,
+          "sha256": "e3d6aa1837d662f29aefa845a68b6aa48dfa7b943b82e666de2965197b85dad6"
+        },
+        "originalImage": {
+          "bytes": 3467279,
+          "width": 1440,
+          "height": 3972,
+          "sha256": "e3d6aa1837d662f29aefa845a68b6aa48dfa7b943b82e666de2965197b85dad6"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+## pastael-gutter-before2.log
+
+
+Running 1 test using 1 worker
+
+(node:17513) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/capture-modes.spec.ts:22:120 › region preserves exact viewport pixels at DPR1 and zoom1 with a stable scrollbar gutter (1.7s)
+
+
+  1) tests/e2e/capture-modes.spec.ts:22:120 › region preserves exact viewport pixels at DPR1 and zoom1 with a stable scrollbar gutter 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 800
+    Received: 785
+
+      21 | }
+      22 | for(const {dpr,zoom,gutter} of [{dpr:1,zoom:1,gutter:false},{dpr:2,zoom:1.25,gutter:false},{dpr:1,zoom:1,gutter:true}])test(`region preserves exact viewport pixels at DPR${dpr} and zoom${zoom}${gutter?' with a stable scrollbar gutter':''}`,async()=>{
+    > 23 |  const s=await setup(dpr,zoom,2200,gutter);try{const grant=await s.open();await grant.getByRole('button',{name:'Cancel capture',exact:true}).click();await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached'});const raw=await s.worker.evaluate(async()=>(globalThis as any).chrome.tabs.captureVisibleTab(undefined,{format:'png'}));const before=PNG.sync.read(Buffer.from(raw.split(',')[1],'base64'));const frame=await s.open();await frame.getByRole('button',{name:'Select region',exact:true}).click();const area=await frame.getByLabel('Select screenshot region',{exact:true}).boundingBox();if(!area)throw Error('Region surface missing');if(gutter){const source=await s.fixture.evaluate(()=>({width:innerWidth,client:document.documentElement.clientWidth}));expect(source.client).toBeLessThan(source.width);expect(area.width).toBe(source.width);}await s.fixture.mouse.move(area.x+area.width*.25,area.y+area.height*.2);await s.fixture.mouse.down();await s.fixture.mouse.move(area.x+area.width*.75,area.y+area.height*.7,{steps:4});await expect.poll(async()=> (await frame.locator('.capture-selection').boundingBox())?.width??0).toBeGreaterThan(2);await s.fixture.mouse.up();await frame.getByRole('heading',{name:'Where should this report go?',exact:true}).waitFor();const saved=await s.saved();if(!saved)throw Error('No capture saved');const actual=PNG.sync.read(Buffer.from(saved.png,'base64')),x=Math.floor(before.width*.25),y=Math.floor(before.height*.2),width=Math.ceil(before.width*.75)-x,height=Math.ceil(before.height*.7)-y;expect([actual.width,actual.height]).toEqual([width,height]);for(let row=0;row<height;row++)expect(actual.data.subarray(row*width*4,(row+1)*width*4).equals(before.data.subarray(((row+y)*before.width+x)*4,((row+y)*before.width+x+width)*4))).toBe(true);expect(saved.requiresDestination).toBe(true);await frame.getByRole('button',{name:'Close Chirp',exact:true}).click();await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached',timeout:5000});}finally{await s.cleanup();}
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^
+      24 | });
+      25 | test('full-page stitching exactly matches independent full-document pixels and restores scroll/styles',async()=>{
+      26 |  const s=await setup(1,1,2200);try{await s.fixture.evaluate(()=>{document.documentElement.style.setProperty('scroll-behavior','smooth');document.documentElement.style.setProperty('overflow-anchor','auto');window.scrollTo({top:137,behavior:'instant'});});const original=await s.fixture.evaluate(()=>({x:scrollX,y:scrollY,style:document.documentElement.getAttribute('style')}));const reference=PNG.sync.read(await s.fixture.screenshot({fullPage:true}));const frame=await s.open();await frame.getByRole('button',{name:'Full page',exact:true}).click();await frame.getByRole('heading',{name:'Where should this report go?',exact:true}).waitFor({timeout:30000});const saved=await s.saved();if(!saved)throw Error('No full-page capture');const actual=PNG.sync.read(Buffer.from(saved.png,'base64'));expect([actual.width,actual.height]).toEqual([reference.width,reference.height]);expect(actual.data.equals(reference.data)).toBe(true);const restored=await s.fixture.evaluate(()=>({x:scrollX,y:scrollY,style:document.documentElement.getAttribute('style')}));expect(restored).toEqual(original);}finally{await s.cleanup();}
+        at [worktree]/tests/e2e/capture-modes.spec.ts:23:835
+
+    Error Context: test-results/capture-modes-region-prese-768cd-h-a-stable-scrollbar-gutter/error-context.md
+
+  1 failed
+    tests/e2e/capture-modes.spec.ts:22:120 › region preserves exact viewport pixels at DPR1 and zoom1 with a stable scrollbar gutter 
+
+## pastael-final-native.log
+
+
+Running 8 tests using 1 worker
+
+(node:20674) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/capture-modes.spec.ts:22:150 › region preserves exact viewport pixels at DPR1 and zoom1 (2.3s)
+  ✓  2 tests/e2e/capture-modes.spec.ts:22:150 › region preserves exact viewport pixels at DPR2 and zoom1.25 (2.1s)
+  ✓  3 tests/e2e/capture-modes.spec.ts:22:150 › region preserves exact viewport pixels at DPR1 and zoom1 with a stable scrollbar gutter (2.0s)
+  ✓  4 tests/e2e/capture-modes.spec.ts:22:150 › region preserves exact viewport pixels at DPR2 and zoom1.25 with a stable scrollbar gutter (1.7s)
+  ✓  5 tests/e2e/capture-modes.spec.ts:25:1 › full-page stitching exactly matches independent full-document pixels and restores scroll/styles (4.8s)
+  ✓  6 tests/e2e/capture-modes.spec.ts:28:1 › canceling an active full-page capture restores the page and saves no partial draft (2.8s)
+  ✓  7 tests/e2e/capture-modes.spec.ts:32:1 › oversized pages fail visibly and immediately restore scroll and original attributes (963ms)
+  ✓  8 tests/e2e/capture-modes.spec.ts:35:1 › source watchdog restores the page after native service-worker termination without a partial draft (8.3s)
+
+  8 passed (25.4s)
+
+## pastael-download-tests.log
+
+
+ RUN  v5.0.4 [worktree]
+
+
+ Test Files  9 passed (9)
+      Tests  42 passed (42)
+   Start at  22:45:05
+   Duration  462ms (import 43%, tests 38%, transform 16%, worker 3%)
+
+
+## pastael-final-verifier-types.log
+
+
+> chirp-workspace@0.0.0 typecheck [worktree]
+> pnpm -r typecheck && tsc -p tsconfig.tools.json
+
+Scope: 3 of 4 workspace projects
+packages/shared typecheck$ tsc --noEmit
+packages/shared typecheck: Done
+apps/worker typecheck$ tsc --noEmit
+apps/extension typecheck$ wxt prepare && tsc --noEmit
+apps/extension typecheck: WXT 0.21.5
+apps/extension typecheck: ℹ Generating types...
+apps/extension typecheck: ✔ Finished in 274 ms
+apps/worker typecheck: Done
+apps/extension typecheck: Done

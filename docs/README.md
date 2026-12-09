@@ -107,3 +107,6 @@ Other docs at the repo root:
 2. **Change the doc in the same commit as the code.**
 3. **Use absolute dates** (2026-11-15), never "last week".
 4. **Status words are fixed:** `Done`, `In progress`, `Planned`, `Open question`, `Cut`.
+
+- [Pastael real-storefront acceptance](staging/pastael-live-2026-12-09/README.md): three modes,
+  stable-gutter sizing fix, annotations/native recovery, receipt proof and download/sticky limits.

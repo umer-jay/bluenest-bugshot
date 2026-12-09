@@ -155,3 +155,8 @@ v1 remains in `bluenest-bugshot/` until v2 replaces it.
 - `apps/extension/src/editor/thumbnail.ts`: bounded display-only square image downsampling; uploaded Files remain unchanged. `assets/figma-native/` supplies source PNG icons at DPR1 with SVG fallback for dense screens.
 
 - `scripts/visual-cleanup-live.mjs`: retained-login native capture/date/PNG/PDF/reopen/send verification on owned staging. `verify-teammate-setup.mjs` optionally verifies exact expected title/deadline and each original attachment download.
+
+- `scripts/pastael-live.mjs`: bounded real public storefront/native staging three-mode acceptance;
+  explicit owned destination, no Shopify writes. `scripts/verified-download.ts` validates complete
+  bodies or strict nonoverlapping ranges before caller SHA256 checks; its tests reject truncation
+  and wrong ranges. `verify-teammate-setup.mjs` separates receipt-only from complete-file evidence.

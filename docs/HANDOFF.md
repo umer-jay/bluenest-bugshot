@@ -1,12 +1,27 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (control-icon cleanup and connected date/file flow verified; strict parity remains failed)_
+_Last updated: 2026-12-09 by Codex (Pastael three-mode flow/gutter fix; file downloads and sticky repeats remain open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
 belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
+
+- **Pastael real-storefront flow and gutter fix:** [actual evidence](staging/pastael-live-2026-12-09/README.md).
+  Stable scrollbar gutter shrank iframe1425px against1440px capture.100vw/100vh fixes coordinates;
+  exact native gutter crops pass normal and DPR2/125%. All3 client modes, all tools on visible,
+  source restoration and actual native worker stop/reopen/send pass. Independent Notion queries
+  find exactly1 correct card each and both native screenshot roles. File bytes remain unverified:
+  signed-file host times out even for64KiB; no incomplete download accepted. Full-page reaches
+  footer but visibly repeats sticky/header content, an open limitation.24 prior report summaries
+  unchanged,0extension errors/2site errors, retained login.234 current checks valid across combined
+  full/focused runs; types/build pass. Repo/Notion case study/screenshots updated. No Shopify writes,
+  new permissions, deploy, paid, production or version/key changes. All owned browser processes
+  stopped; drafts/private login kept. Static Figma baseline19,754 still unaccepted, collector off.
+  Next: retry exact download verification when file-host connectivity recovers; resolve sticky
+  full-page behavior and remaining visual/client/context/privacy/network/timing/CI/beta gates.
+
 
 - **Visual cleanup and real capture/edit/send verified:** [current evidence](staging/visual-cleanup-2026-12-09/README.md).
   PDF/remove source icons improve both raw metrics; dense SVGs retained. Calendar/caret variants
@@ -248,13 +263,13 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Continue from the [verified direct saved editor](staging/direct-editor-2026-12-09/README.md):
-   Remaining capture modes and strict Figma parity; keep old frozen retries pinned.
-   Direct staging stays enabled; the isolated research export remains disabled.
-2. Resume Settings/schema repair/site mappings/guests and in-page capture after the send architecture
-   is resolved. General acceptance/Figma remain open; Copy for agent stays Phase2.
-3. Keep CI, S-8 recovery, final capture/DPI/performance and beta checks open. Native IPv6 remains
-   unresolved; prior successful runs used the documented staging-only IPv4 diagnostic.
+1. Retry the three Pastael screenshot downloads when Notion file-host connectivity recovers;
+   independent card metadata already passes. Do not resend or accept partial download bodies.
+2. Resolve the visible fixed/sticky repetitions in full-page stitching; then extend real client-theme
+   coverage. Keep existing saved drafts/retries pinned and the research collector disabled.
+3. Continue the strict Figma comparison (19,754 static changed pixels, not accepted), then remaining
+   context/privacy, performance, normal networking/IPv6, CI, S-8 recovery and beta gates. Copy for
+   agent remains Phase2; no paid upgrade.
 
 Historical pre-optimization two-image run: actual native OAuth/Notion, revision17 and both exact PNG/context checks.
 9 auth/provider errors, no new capture/editor/send errors. All tools/pixelation/crop now live-verified

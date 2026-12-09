@@ -358,3 +358,11 @@ bluenest-bugshot/
 ```
 
 (`plan.md`, `CLAUDE.md`, and `README.md` live at the repo root, one level up from this folder.)
+
+### v2 in-page viewport sizing trap
+
+Use100vw/100vh for the extension iframe, as well as its host. A page’s stable scrollbar gutter
+can shrink a fixed iframe sized100%, even when captureVisibleTab still captures the full viewport.
+This shifts composer alignment and region coordinates. Native gutter crop tests must disable
+Chrome’s hidden-scrollbar default and prove a real reserved gutter before asserting exact pixels.
+See `docs/staging/pastael-live-2026-12-09/README.md`.

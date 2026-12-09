@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "mode": "region",
+  "chirpId": "3b0c742e30aa4898aac269fd899dd9d8",
+  "destination": {
+    "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+    "project": "Destination B"
+  },
+  "captureImage": {
+    "bytes": 314138,
+    "width": 864,
+    "height": 615,
+    "sha256": "fa525ca74720cd41f03d3a0bf03631e0cd1478dee3b0c111da3db68b363bab93"
+  },
+  "originalImage": {
+    "bytes": 314138,
+    "width": 864,
+    "height": 615,
+    "sha256": "fa525ca74720cd41f03d3a0bf03631e0cd1478dee3b0c111da3db68b363bab93"
+  },
+  "expectedTitle": "[TEST] Pastael region capture acceptance",
+  "sentPerson": "401d872b-594c-81a8-93a1-00029135b518",
+  "sanitizedUrl": "https://pastael.co.uk/products/compressible-packing-cubes",
+  "sentUrl": "https://app.notion.com/p/TEST-Pastael-region-capture-acceptance-431d8c3ba7158168ab1bef441886c5db",
+  "privacyRedacted": false
+}

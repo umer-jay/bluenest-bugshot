@@ -1,12 +1,13 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Page, type Frame } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import type { AnnotationDocument } from '../../apps/extension/src/editor/annotations';
 
-export async function exerciseAnnotations(editor:Page,document:()=>Promise<AnnotationDocument>,beforePixelate?:()=>Promise<void>) {
+export async function exerciseAnnotations(editor:Page|Frame,document:()=>Promise<AnnotationDocument>,beforePixelate?:()=>Promise<void>) {
+  const page='page' in editor?editor.page():editor;
   const index=async()=> (await document())?.index??0;
   async function drag(tool:string,from:[number,number],to:[number,number]) {
     const before=await index();
-    await editor.bringToFront();
+    await page.bringToFront();
     await expect.poll(()=>editor.evaluate(()=>globalThis.document.hasFocus()&&globalThis.document.visibilityState==='visible')).toBe(true);
     await editor.getByRole('button',{name:tool,exact:true}).click();
     await expect(editor.getByRole('button',{name:tool,exact:true})).toHaveAttribute('aria-pressed','true');
@@ -22,14 +23,14 @@ export async function exerciseAnnotations(editor:Page,document:()=>Promise<Annot
       canvas.diagnosticPointerTrace={events,stop:()=>types.forEach(type=>canvas.removeEventListener(type,listener))};
     });
     try{
-      await editor.mouse.move(b.x+b.width*from[0],b.y+b.height*from[1]);await editor.mouse.down();
-      await editor.mouse.move(b.x+b.width*to[0],b.y+b.height*to[1],{steps:8});await editor.mouse.up();
+      await page.mouse.move(b.x+b.width*from[0],b.y+b.height*from[1]);await page.mouse.down();
+      await page.mouse.move(b.x+b.width*to[0],b.y+b.height*to[1],{steps:8});await page.mouse.up();
       await expect.poll(index).toBe(before+1);
     }catch(error){
       const trace=await surface.evaluate(c=>{const canvas=c as HTMLCanvasElement & {diagnosticPointerTrace?:{events:unknown[]}};return {boundsAfter:canvas.getBoundingClientRect().toJSON(),width:innerWidth,height:innerHeight,dpr:devicePixelRatio,events:canvas.diagnosticPointerTrace?.events};});
       await mkdir('test-results',{recursive:true});
       await writeFile('test-results/annotation-failure.json',JSON.stringify({tool,from,to,boundsBefore:b,before,trace},null,2));
-      await editor.screenshot({path:'test-results/annotation-failure.png'});throw Error(`${tool} failed to persist: ${await editor.getByRole('alert').allTextContents()}`,{cause:error});
+      await page.screenshot({path:'test-results/annotation-failure.png'});throw Error(`${tool} failed to persist: ${await editor.getByRole('alert').allTextContents()}`,{cause:error});
     }finally{await surface.evaluate(c=>{const canvas=c as HTMLCanvasElement & {diagnosticPointerTrace?:{stop:()=>void}};canvas.diagnosticPointerTrace?.stop();delete canvas.diagnosticPointerTrace;});}
   }
   await expect(editor.getByRole('button',{name:'Pencil',exact:true})).toBeEnabled();
@@ -51,7 +52,7 @@ export async function exerciseAnnotations(editor:Page,document:()=>Promise<Annot
   await editor.getByRole('button',{name:'Text',exact:true}).click();
   await editor.getByLabel('Text size',{exact:true}).fill('28');
   const b=await editor.getByRole('img',{name:'Screenshot annotation canvas'}).boundingBox();
-  await editor.mouse.click(b!.x+b!.width*.15,b!.y+b!.height*.65);
+  await page.mouse.click(b!.x+b!.width*.15,b!.y+b!.height*.65);
   await expect(editor.getByRole('button',{name:'Create card',exact:true})).toBeDisabled();
   await editor.getByLabel('Annotation text',{exact:true}).fill('Check this area');
   await editor.getByRole('button',{name:'Add text',exact:true}).click();await expect.poll(index).toBe(7);
@@ -59,8 +60,8 @@ export async function exerciseAnnotations(editor:Page,document:()=>Promise<Annot
   // A zero-area mask must not be recorded as a privacy redaction.
   await editor.getByRole('button',{name:'Pixelate',exact:true}).click();
   const maskBounds=await editor.getByRole('img',{name:'Screenshot annotation canvas'}).boundingBox();
-  await editor.mouse.move(maskBounds!.x+50,maskBounds!.y+50);await editor.mouse.down();
-  await editor.mouse.move(maskBounds!.x+50,maskBounds!.y+100);await editor.mouse.up();
+  await page.mouse.move(maskBounds!.x+50,maskBounds!.y+50);await page.mouse.down();
+  await page.mouse.move(maskBounds!.x+50,maskBounds!.y+100);await page.mouse.up();
   expect(await index()).toBe(7);
   await beforePixelate?.();
   // Keep retina pixel arrays inside the browser; return only bounded verification summaries.
@@ -81,8 +82,8 @@ export async function exerciseAnnotations(editor:Page,document:()=>Promise<Annot
   const beforeCancel=await index();
   await editor.getByRole('button',{name:'Rectangle',exact:true}).click();
   const bounds=await editor.getByRole('img',{name:'Screenshot annotation canvas'}).boundingBox();
-  await editor.mouse.move(bounds!.x+20,bounds!.y+20);await editor.mouse.down();
-  await editor.mouse.move(bounds!.x+80,bounds!.y+80);await editor.keyboard.press('Escape');await editor.mouse.up();
+  await page.mouse.move(bounds!.x+20,bounds!.y+20);await page.mouse.down();
+  await page.mouse.move(bounds!.x+80,bounds!.y+80);await page.keyboard.press('Escape');await page.mouse.up();
   expect(await index()).toBe(beforeCancel);
   await drag('Crop',[.05,.05],[.95,.95]);
   const crop1=(await document()).history.at(-1)!.crop;

@@ -4,9 +4,30 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** Visual cleanup and the real date/attachment capture→edit→Notion flow are
-verified.229 checks pass; all4 downloaded files match their originals. Strict Figma parity remains
-unaccepted at19,754 pixels; intentional spec changes and rendering differences remain.
+**Current checkpoint:** Pastael’s real three-mode capture/edit/restart/send flow passes after fixing
+its15px scrollbar-gutter bug. Independent card metadata and native file-byte verification are separate;
+the file host currently times out. Literal Figma matching remains unaccepted at19,754 pixels.
+
+## Pastael exposes a real viewport bug — 2026-12-09
+
+Tested visible, selected-region and full-page captures on the actual Pastael product page. A stable
+scrollbar gutter shrank Chirp’s percentage-sized iframe by15px, shifting the composer and region
+coordinates. Switching the iframe to viewport units fixes the actual surface; exact native crop
+checks pass at DPR1/100% and DPR2/125%, with an effective classic-scrollbar fixture.
+
+![Actual Pastael report after annotations, pixelation, crop and native worker restart.](staging/pastael-live-2026-12-09/visible-editor.png)
+
+All three modes send successfully and preserve fields, annotations and image hashes after a real
+worker stop/reopen. Source scroll/styles restore,24 earlier report summaries stay unchanged and
+there are0 extension-origin errors (2 separate site errors).234 current checks are valid across
+combined full/focused runs; types/build pass. One-card metadata verification is recorded separately
+from file-byte verification: Notion’s download host times out from this machine, including ranges.
+File lengths/hashes remain unaccepted until downloads succeed. Full-page tiles also repeat sticky
+headers/product content; reaching the footer does not mean seamless stitching.
+
+[Actual screenshots, receipts, verification and limits](staging/pastael-live-2026-12-09/README.md).
+No Shopify writes, new grant, Worker deployment, paid or production change. Static Figma baseline
+remains19,754 changed pixels, unaccepted. Broader client/context/privacy/network/beta gates remain.
 
 ## Verifying the refined UI with a real report — 2026-12-09
 

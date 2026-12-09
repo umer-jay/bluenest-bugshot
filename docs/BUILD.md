@@ -1,6 +1,6 @@
 # Build checklist
 
-_Last updated: 2026-12-09. Visual cleanup and actual date/file flow verified; raw diff19,754 still fails.229 checks valid._
+_Last updated: 2026-12-09. Pastael three-mode client flow/gutter fix; download verification open.234 checks valid._
 
 This is the short route through the work. [SPEC.md](SPEC.md) v1.1 keeps the signed-off product scope with D28’s approved transport amendment;
 its acceptance checks, schema, limits and exclusions still apply. This checklist changes no requirement.
@@ -18,11 +18,12 @@ networking/recovery/CI/beta acceptance open. No paid upgrade or feature/safety w
 
 ## Work in this order
 
-Current checkpoint: [visual cleanup and actual date/file receipt](staging/visual-cleanup-2026-12-09/README.md).
-229 checks valid. Real capture→edit→reopen→Notion passes with exactly1 correct card and all4
-file downloads byte-exact. Raw Figma diff remains failed at19,754; approved spec choices stay and
-other rendering differences are not waived. No deploy/paid/production change. Exact matching and
-broader client-theme/context/privacy/network/recovery/timing/CI/beta gates remain open.
+Current checkpoint: [Pastael real-storefront check](staging/pastael-live-2026-12-09/README.md).
+Three modes, all tools and native worker recovery/send pass after fixing15px gutter misalignment.
+234 checks valid across combined runs. Independent metadata and file verification are separate;
+Notion file-host timeouts block exact download acceptance, and sticky full-page repeats remain.
+Raw static Figma baseline19,754 still fails. More client themes/context/privacy/network/timing/
+CI/beta gates remain; no deployment or paid change.
 Older phase/CPU results below remain historical checkpoints, not waivers of the spec.
 
 - [x] **1. Verify the existing OAuth send.** Verified on 2026-12-08 after reloading the local build:

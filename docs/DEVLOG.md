@@ -1,5 +1,23 @@
 # Dev log
 
+## 2026-12-09: Pastael three-mode client flow and stable-gutter fix
+
+- Actual public storefront reveals1425px iframe inside1440px capture viewport. Use100vw/100vh;
+  real composer geometry135/174/1153/679 and region864×615 now hold. Independent exact crop
+  fixtures pass normal and DPR2/125% with actual15px gutters. Full-page1440×3972 reaches footer,
+  but sticky/header repeats remain a visible limitation; no seamless or dynamic-pixel equality claim.
+- Native ServiceWorker.stopWorker is observed stopped before reopening; changed execution context
+  and saved fields/annotations/both hashes prove recovery in all3 modes. All annotation tools pass
+  in an iframe, and the original Page helper regression passes.24 earlier summaries unchanged;
+  0extension errors,2site errors; retained login. Three actual staging receipts, independent metadata
+  queries and file-byte checks are recorded separately. Download host timeouts block exact-byte
+  acceptance, including a64KiB range; no partial body or UI success is accepted as file proof.
+- Full230-check/types/build run plus final8 native capture checks, root42 and updated types validate
+  234 current checks across combined runs. Strict range-verifier tests reject wrong ranges/truncation.
+  No deploy/new grant/paid/production/version/key/Shopify write; collector remains off.
+- [Evidence, screenshots and limits](staging/pastael-live-2026-12-09/README.md). Static Figma baseline
+ 19,754 remains failed. Case study updated; browser processes stopped, drafts/login retained.
+
 ## 2026-12-09: Control-icon cleanup and actual date/file receipt verified
 
 - Source-native PDF/remove icons at DPR1 improve both metrics; dense-screen SVGs retain24px sizing.

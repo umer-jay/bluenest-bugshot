@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "mode": "visible",
+  "chirpId": "b0fb265bb607445180ce6da2f09bf563",
+  "destination": {
+    "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+    "project": "Destination B"
+  },
+  "captureImage": {
+    "bytes": 329432,
+    "width": 1036,
+    "height": 738,
+    "sha256": "a49c56112cb52cf92f794e67c79e6f86c14f55cd9cc2e46b6e59354e4bb3f5ea"
+  },
+  "originalImage": {
+    "bytes": 406309,
+    "width": 1440,
+    "height": 1024,
+    "sha256": "2dc2aa32669474d0e333f091b1579df63c70828c407d312bcf9d9d2436f406c7"
+  },
+  "expectedTitle": "[TEST] Pastael visible capture acceptance",
+  "sentPerson": "401d872b-594c-81a8-93a1-00029135b518",
+  "sanitizedUrl": "https://pastael.co.uk/products/compressible-packing-cubes",
+  "sentUrl": "https://app.notion.com/p/TEST-Pastael-visible-capture-acceptance-431d8c3ba71581a481a3d6557a4859aa",
+  "privacyRedacted": true
+}
