@@ -19,8 +19,8 @@ file-upload request during recovery. [Independent query/downloads](verified.json
 ![Actual successful same-report recovery after rebuilding/reloading.](recovered.png)
 
 Direct recovery is verified against the existing deployed broker; no Worker deploy was needed.
-The matching relay-client allowlist/shared fix passes local Worker tests but is **not deployed**
-yet. Its staging deployment/legacy recovery check remains a follow-up. No paid/new permission,
+The matching relay-client allowlist/shared fix passes local Worker tests and is now [deployed/readback verified](../relay-projection-2026-12-10/README.md).
+A fault-specific live legacy recovery check remains unverified. No paid/new permission,
 production/main/version change. Existing Figma and broader networking/Phase1 gates stay open.
 
 ## Initial failure, retained for evidence

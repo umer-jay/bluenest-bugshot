@@ -1,0 +1,36 @@
+{
+  "readOnly": true,
+  "totalLocalReports": 30,
+  "ownedFrozenRelay": [
+    {
+      "tabId": 914610599,
+      "chirpId": "16e644f8153c4703b57245ad660f6743",
+      "state": "sent",
+      "hasSavedPageUrl": true
+    },
+    {
+      "tabId": 914610782,
+      "chirpId": "d64a7f155e8840c6b27f2ebdaa5a8916",
+      "state": "sent",
+      "hasSavedPageUrl": true
+    },
+    {
+      "tabId": 914610985,
+      "chirpId": "af3c5028c9c64834b49dd3ac2a817759",
+      "state": "sent",
+      "hasSavedPageUrl": true
+    },
+    {
+      "tabId": 914611205,
+      "chirpId": "dcd0992e37e74abda48d81b9ee96701a",
+      "state": "sent",
+      "hasSavedPageUrl": true
+    },
+    {
+      "tabId": 914611323,
+      "chirpId": "51ebf2dbbfda452cbe09e245ffdd652c",
+      "state": "sent",
+      "hasSavedPageUrl": true
+    }
+  ]
+}

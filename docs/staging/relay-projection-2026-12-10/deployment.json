@@ -1,0 +1,25 @@
+{
+  "account": "Axel company staging",
+  "worker": "chirp-v2-staging",
+  "sourceCommit": "a2c28c8",
+  "version": "05f1c6f3-893f-40c4-834c-42502001d5ca",
+  "deploymentId": "2f2222eb-8c37-476f-be02-21add2730347",
+  "percentage": 100,
+  "rollbackVersion": "2b4873cb-5bdf-4ebb-92db-e6785562ed66",
+  "rollbackAvailable": true,
+  "unchangedSettings": [
+    "compatibility_date",
+    "compatibility_flags",
+    "bindings",
+    "observability",
+    "logpush",
+    "limits",
+    "tail_consumers"
+  ],
+  "researchDisabled": true,
+  "fullChecks": 238,
+  "actualConfigDryRun": true,
+  "newPermissions": false,
+  "paidUpgrade": false,
+  "productionDeployment": false
+}

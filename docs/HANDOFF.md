@@ -8,13 +8,19 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Relay counterpart now deployed:** [rollout/readback/native smoke](staging/relay-projection-2026-12-10/README.md).
+  Sourcea2c28c8→05f1c6f3 at100% in Axel staging. Rollback2b4873cb still available; settings/bindings/
+  limits unchanged, research off. Full238checks+actual config dry-run; post-deploy ordinary IPv6/h3
+  health/capability/owned schema pass with retained login/0errors. No new card.5owned frozen relay
+  reports are all sent, so no live legacy failure case forced; that fault-specific proof stays open.
+  Next bounded check: real worker stop during direct upload, same-report resume/one-card/files.
+
 - **Direct Retry bug fixed and live-verified:** [same-card recovery](staging/receipt-retry-2026-12-10/README.md).
   Explicit identity projection fixes title-only query response; strict client paths/receipt identity
   and duplicate guards retained. Full238checks/types/build pass; provider-shape fixture fails before
   fix. Rebuilt/reloaded native Retry returns original card; independent count1/both exact3,340,711-byte
   files pass. No new report in recovery, owned browser closed/login kept. Local relay counterpart
-  passes but is NOT deployed; next verify target/rollback and deploy staging compatibility fix,
-  then check existing owned legacy reconciliation if viable. No production/paid/permission change.
+  is now deployed as05f1c6f3; fault-specific live legacy recovery remains unverified. No production/paid/permission change.
 
 - **Concrete Retry bug found:** [native lost-receipt evidence](staging/receipt-retry-2026-12-10/README.md).
   Report3353d0de4abc48eeb50238b892579c7d/tab914620038/card431d8c3b-a715-8181-b786-ce5b512b891e

@@ -49,6 +49,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Direct receipt recovery fixed: explicit identity projection, full238checks, rebuilt/reloaded native Retry returns the original card; independent count1/both3,340,711-byte downloads pass. [Evidence](staging/receipt-retry-2026-12-10/README.md). Next apply locally tested relay counterpart to staging after account/settings/rollback checks, then legacy reconciliation. No new ID during recovery.
 
+- Relay rollout complete: sourcea2c28c8→staging05f1c6f3, rollback/settings verified unchanged, ordinary IPv6/h3 smoke passes. [Evidence](staging/relay-projection-2026-12-10/README.md). No failed owned legacy case available;5are sent. Next direct upload worker-stop/resume check; no completed ledger/report altered.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Deploy relay identity-projection compatibility to staging
+
+- Verified Axel account/live variables/D1/compatibility, retained2b4873cb rollback and passed actual
+  config dry-run after full238checks. Sourcea2c28c8 deployed as05f1c6f3 at100%; settings/bindings/
+  limits unchanged and rollback still retrievable. Account API reads succeeded after CLI inventory
+  following an initial403, without a fresh sign-in. No secret/permission/migration/paid/production/version change.
+- [Native ordinary-network smoke/readback](staging/relay-projection-2026-12-10/README.md) passes
+  health/capability/owned schema with observed IPv6/h3,0captured extension errors, retained login.
+  No new card; all5owned frozen relay drafts already sent, so no failed legacy case forced.
+  Fault-specific live legacy recovery remains open, independently of verified direct recovery.
+- Case study updated; no runtime UI change/new screenshot applies. Next bounded direct upload
+  worker-termination/resume/one-card/file check; exact Figma and broader gates remain open.
+
 ## 2026-12-10: Fix receipt identity projection and recover the same native report
 
 - Shared existing-page query explicitly projects Reported by/Chirp ID; direct and relay allowlists

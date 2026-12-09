@@ -8,6 +8,15 @@ Last updated: 2026-12-10. Living case study; v2 is in development.
 reference now exists and the original is unchanged. Native button-paint fixes reproduce in the
 production build; exact aligned matching remains failed at16,913 pixels, without masks or tolerance.
 
+## Rolling the compatibility fix into staging — 2026-12-10
+
+The relay counterpart is deployed to Axel's staging Worker as05f1c6f3 after target/settings/rollback
+review and the passing238checks. Readback confirms unchanged bindings/configuration and a retained
+rollback. Native ordinary-network capability/schema smoke passes with the existing login. No new
+card or UI change; the previous actual screenshots remain current. [Deployment and limits](staging/relay-projection-2026-12-10/README.md).
+A live legacy failure case remains unverified: all5owned frozen legacy reports are already sent,
+and no completed report or ledger was altered to force a test.
+
 ## Fixing Retry without creating another card — 2026-12-10
 
 The existing-card query now requests its two identity properties explicitly. Validation and duplicate
