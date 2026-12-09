@@ -1,12 +1,23 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (Settings create/select/repair verified; mappings/guests next)_
+_Last updated: 2026-12-09 by Codex (shared mapping capture/restart verified; guests/unmapped prompt next)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
 belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
+
+- **Shared site mappings verified:** [actual result](staging/site-mappings-2026-12-09/README.md).
+  Runtimeedfd4c5 active2b4873cb, additive0005 applied; bindings unchanged, rollback025ced5f.202 checks
+  valid. Actual UI save/second-view/restart/native toolbar capture choose mapped Destination B over
+  personal Setup QA. Removing owned test mapping keeps new draft pinned;8 old reports/personal
+  preference unchanged/0errors, retained login.16 successful mapping controls1–8ms CPU; sample only.
+  Two-person sharing verified with local D1 identities; live same-account views. Native GET omits
+  Origin; authenticated reads support it, writes retain exact-origin requirement. All owned browser/
+  server/tail stopped; synthetic draft/login retained. No production/billing/grant/version change.
+  Settings has no Figma reference/parity claim. Guest discovery, unmapped-site composer prompt,
+  Slack, general in-page and beta remain. Test mapping removed; list uses fresh reads per capture.
 
 - **Settings database create/select/repair verified:** [actual results](design/settings-setup-2026-12-09/README.md).
   194 checks/types/builds valid. Real full inline creation and existing selection pass. Umer approved
@@ -175,12 +186,11 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Shared site mappings | Codex | docs/notion-project-context | 2026-12-09 | Shared mapping schema/store/routes/migration, Settings and capture defaults, tests and evidence/docs. Preserve frozen reports; owned staging only. |
 
 ## Next steps
 
 1. Continue from the [verified direct saved editor](staging/direct-editor-2026-12-09/README.md):
-   Shared mappings/guests and in-page capture; keep old frozen retries pinned.
+   Guest discovery, unmapped-site composer prompt and in-page capture; keep old frozen retries pinned.
    Direct staging stays enabled; the isolated research export remains disabled.
 2. Resume Settings/schema repair/site mappings/guests and in-page capture after the send architecture
    is resolved. General acceptance/Figma remain open; Copy for agent stays Phase2.

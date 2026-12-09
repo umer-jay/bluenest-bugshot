@@ -8,6 +8,25 @@ Last updated: 2026-12-09. Living case study; v2 is in development.
 protected images, image/TXT/22MB PDF attachments and context are independently verified.44backend
 controls measured1–5ms CPU, including refresh5ms.183 local checks pass. General beta/Figma remain open.
 
+## Websites now choose a shared report destination — 2026-12-09
+
+Settings stores site mappings for the workspace. Each new direct capture reads the current list,
+checks its own Notion access and picks the matching database/project. Exact domains and longest
+path prefixes avoid matching the wrong client. Saved reports keep their original destination.
+
+Actual Settings save/second-view/restart and native toolbar capture pass. The mapped Destination B
+wins over the personal Setup QA default. Removing the test mapping leaves the new draft pinned;
+all8 old reports stay unchanged, with no sign-in prompt or new browser errors. Two-person sharing
+is tested locally in D1; the live check uses two views of one real account.
+
+![Actual Settings with the owned staging mapping.](staging/site-mappings-2026-12-09/mapped.png)
+
+202 checks valid. Staging2b4873cb/additive0005, bindings unchanged.16 successful mapping controls
+measured1–8ms CPU; no universal Free guarantee. First native GET403 and a capture-helper rejection
+were resolved and preserved in the evidence. No paid/production/permission/version change. Guest
+assignees, unmapped-site prompting and Slack remain; Figma has no Settings frame or parity pass.
+[Result, screenshots and limits](staging/site-mappings-2026-12-09/README.md).
+
 ## Database repair passes with the approved staging capability — 2026-12-09
 
 Umer approved Update content for Chirp staging only. After enabling it, actual Settings repair

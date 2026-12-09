@@ -89,6 +89,8 @@ Other docs at the repo root:
   [RESULTS.md](../spikes/capture/RESULTS.md) preserves the original no-go run, and
   [RUN.md](../spikes/capture/RUN.md) explains the disposable harness.
 
+- [Shared site mappings](staging/site-mappings-2026-12-09/README.md): actual Settings save/read/restart/native capture, CPU samples and remaining scope.
+
 ## Rules for keeping these current
 
 1. **One fact, one home.** Link to another doc instead of copying from it.

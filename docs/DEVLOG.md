@@ -1,5 +1,20 @@
 # Dev log
 
+## 2026-12-09: Actual shared mapping capture/restart verified
+
+- Active2b4873cb, runtimeedfd4c5; additive0005 applied, all bindings unchanged, rollback025ced5f.
+  Actual retained-login Settings save/second-view/restart/native toolbar capture pass. Mapping beats
+  personal default; removal leaves new draft pinned.8 old reports/personal preference unchanged,
+ 0errors. Local two-person D1 tests; live uses two views of one real person.
+-16 successful final-version mapping controls1–8ms CPU; no universal Free/cold/quota acceptance.
+ 202 checks valid; encoded/long URL matching follow-up focused tests/build pass. Hide database UUID
+  from Settings rows; Edit loads the actual checked database name.
+- Initial native GET403 fixed and regression-tested. Second helper normal-tab capture correctly
+  rejected; final helper uses real toolbar. Preserve historical attempts. Test mapping removed,
+  new owned draft/private login retained; browser/server/tail stopped. Case study/screenshots updated
+  in repo and Notion. No paid/production/permission/version change. Guests/unmapped prompt/Slack/
+  in-page/Figma remain. [Actual evidence](staging/site-mappings-2026-12-09/README.md).
+
 ## 2026-12-09: Native mapping GET origin compatibility
 
 - First actual retained-login mapping read403: Chrome omits Origin on extension GET. No mappings

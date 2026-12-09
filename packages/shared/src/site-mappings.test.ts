@@ -13,6 +13,7 @@ it('uses longest segment prefix on exact domains, ignoring query and fragment',(
  expect(matchSiteMapping('https://EXAMPLE.com/shop/uk/item?q=x#p',rows)?.pathPrefix).toBe('/shop/uk');
  expect(matchSiteMapping('http://example.com/shopper',rows)?.pathPrefix).toBe('/');
  expect(matchSiteMapping('https://example.com/shop',rows)?.pathPrefix).toBe('/shop');
+ expect(matchSiteMapping('https://example.com/shop%2Fuk',rows)?.pathPrefix).toBe('/');expect(matchSiteMapping('https://example.com/'+ 'x'.repeat(600),rows)?.pathPrefix).toBe('/');
  expect(matchSiteMapping('https://www.example.com/shop',rows)).toBeNull();expect(matchSiteMapping('https://example.com.evil/shop',rows)).toBeNull();expect(matchSiteMapping('file:///shop',rows)).toBeNull();
 });
 it('requires revision and rejects extra cross-workspace or arbitrary channel input',()=>{

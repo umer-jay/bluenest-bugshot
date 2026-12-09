@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Verify shared mapping save/read/restart/native capture in staging, pinned drafts after removal,
+  unchanged reports and16 observed controls1–8ms CPU.202 checks valid; guests/Slack remain.
+
 - Prepare shared workspace site mappings in Settings and fresh per-capture destination selection;
   revision guards, personal fallback and existing-report preservation.201 local checks pass.
 

@@ -15,5 +15,5 @@ export const mappingWriteSchema=z.discriminatedUnion('action',[
 ]);
 export type MappingWrite=z.infer<typeof mappingWriteSchema>;
 export function matchSiteMapping(url:string,mappings:SiteMapping[]):SiteMapping|null{
- try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))return null;const domain=domainSchema.parse(u.hostname),path=pathPrefixSchema.parse(u.pathname);return mappings.filter(m=>m.domain===domain&&(m.pathPrefix==='/'||path===m.pathPrefix||path.startsWith(m.pathPrefix+'/'))).sort((a,b)=>b.pathPrefix.length-a.pathPrefix.length)[0]??null;}catch{return null;}
+ try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))return null;const domain=domainSchema.parse(u.hostname),path=u.pathname.replace(/%[0-9a-f]{2}/gi,s=>s.toUpperCase()).replace(/\/+$/,'')||'/';return mappings.filter(m=>m.domain===domain&&(m.pathPrefix==='/'||path===m.pathPrefix||path.startsWith(m.pathPrefix+'/'))).sort((a,b)=>b.pathPrefix.length-a.pathPrefix.length)[0]??null;}catch{return null;}
 }

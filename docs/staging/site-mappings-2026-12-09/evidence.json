@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-09",
+  "realProvider": true,
+  "ownedStagingOnly": true,
+  "errors": [],
+  "metrics": [
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "loginReused": true,
+  "initialPreference": {
+    "dataSourceId": "431d8c3b-a715-81b1-97ec-000bd8ed0713",
+    "project": "Setup QA"
+  },
+  "savedMapping": {
+    "domain": "127.0.0.1",
+    "pathPrefix": "/fixture.html",
+    "destination": {
+      "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+      "project": "Destination B"
+    },
+    "revision": 3
+  },
+  "secondSettingsView": true,
+  "capture": {
+    "id": "089b133644cb40f98cf5a3f26d3aba55",
+    "destination": {
+      "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+      "project": "Destination B"
+    },
+    "delivery": "direct",
+    "state": "draft"
+  },
+  "reportsUnchanged": true,
+  "mappingSurvivesRestart": true,
+  "fixtureMappingRemoved": true,
+  "captureStaysPinned": true,
+  "personalPreferenceUnchanged": true,
+  "complete": true,
+  "runtimeSource": "edfd4c5",
+  "activeVersion": "2b4873cb-5bdf-4ebb-92db-e6785562ed66",
+  "oldReportsCompared": 8
+}
