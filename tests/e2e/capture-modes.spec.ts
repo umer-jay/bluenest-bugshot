@@ -25,8 +25,49 @@ for(const {dpr,zoom,gutter} of [{dpr:1,zoom:1,gutter:false},{dpr:2,zoom:1.25,gut
 test('full-page stitching exactly matches independent full-document pixels and restores scroll/styles',async()=>{
  const s=await setup(1,1,2200);try{await s.fixture.evaluate(()=>{document.documentElement.style.setProperty('scroll-behavior','smooth');document.documentElement.style.setProperty('overflow-anchor','auto');window.scrollTo({top:137,behavior:'instant'});});const original=await s.fixture.evaluate(()=>({x:scrollX,y:scrollY,style:document.documentElement.getAttribute('style')}));const reference=PNG.sync.read(await s.fixture.screenshot({fullPage:true}));const frame=await s.open();await frame.getByRole('button',{name:'Full page',exact:true}).click();await frame.getByRole('heading',{name:'Where should this report go?',exact:true}).waitFor({timeout:30000});const saved=await s.saved();if(!saved)throw Error('No full-page capture');const actual=PNG.sync.read(Buffer.from(saved.png,'base64'));expect([actual.width,actual.height]).toEqual([reference.width,reference.height]);expect(actual.data.equals(reference.data)).toBe(true);const restored=await s.fixture.evaluate(()=>({x:scrollX,y:scrollY,style:document.documentElement.getAttribute('style')}));expect(restored).toEqual(original);}finally{await s.cleanup();}
 });
+// Independent Chrome full-document screenshot includes each fixed/sticky fixture once.
+async function movingElements(page:Page){
+ await page.evaluate(()=>{
+  const fixed=document.createElement('div');fixed.id='fixed-once';fixed.setAttribute('style','position: fixed; top: 0px; left: 0px; width: 300px; height: 25px; background: rgb(15, 220, 220); z-index: 20;');
+  fixed.innerHTML='<div style="visibility:visible!important;width:100%;height:100%;background:inherit"></div>';document.body.append(fixed);
+  const section=document.createElement('section');section.style.cssText='position:absolute;top:700px;left:400px;width:200px;height:1300px';
+  section.innerHTML='<div id="sticky-once" style="position:sticky;top:0px;height:32px;background:#aabbcc"></div>';document.body.append(section);
+  const local=document.createElement('div');local.style.cssText='position:absolute;top:1500px;left:20px;transform:translateZ(0);width:100px;height:80px';
+  local.innerHTML='<div style="position:fixed;top:0;left:0;width:100px;height:80px;background:#eedd22"></div>';document.body.append(local);
+ });
+}
+async function movingStyles(page:Page){return page.locator('#fixed-once,#sticky-once').evaluateAll(es=>es.map(e=>({id:e.id,style:e.getAttribute('style')})));}
+test('full-page capture includes fixed and sticky content once and restores exact inline styles',async()=>{
+ const s=await setup(1,1,2200);
+ try{
+  await movingElements(s.fixture);await s.fixture.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  const styles=await movingStyles(s.fixture),reference=PNG.sync.read(await s.fixture.screenshot({fullPage:true}));
+  await s.fixture.evaluate(()=>window.scrollTo({top:137,behavior:'instant'}));
+  const frame=await s.open();await frame.getByRole('button',{name:'Full page',exact:true}).click();
+  await frame.getByRole('heading',{name:'Where should this report go?',exact:true}).waitFor();
+  const saved=await s.saved();if(!saved)throw Error('Full-page capture missing');
+  const actual=PNG.sync.read(Buffer.from(saved.png,'base64'));
+  expect([actual.width,actual.height]).toEqual([reference.width,reference.height]);expect(actual.data.equals(reference.data)).toBe(true);
+  expect(await movingStyles(s.fixture)).toEqual(styles);expect(await s.fixture.evaluate(()=>scrollY)).toBe(137);
+ }finally{await s.cleanup();}
+});
 test('canceling an active full-page capture restores the page and saves no partial draft',async()=>{
- const s=await setup(1,1,10000);try{await s.fixture.evaluate(()=>window.scrollTo({top:137,behavior:'instant'}));const before=await s.fixture.evaluate(()=>({y:scrollY,style:document.documentElement.getAttribute('style')}));const frame=await s.open();const button=await frame.getByRole('button',{name:'Full page',exact:true}).boundingBox();if(!button)throw Error('Missing capture button');await s.fixture.mouse.click(button.x+button.width/2,button.y+button.height/2);await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBeGreaterThan(500);await s.fixture.keyboard.press('Escape');await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached'});await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBe(before.y);await expect.poll(async()=>await s.saved()).toBeNull();expect(await s.fixture.evaluate(()=>document.documentElement.getAttribute('style'))).toBe(before.style);}finally{await s.cleanup();}
+ const s=await setup(1,1,10000);try{await movingElements(s.fixture);const styles=await movingStyles(s.fixture);await s.fixture.evaluate(()=>window.scrollTo({top:137,behavior:'instant'}));const before=await s.fixture.evaluate(()=>({y:scrollY,style:document.documentElement.getAttribute('style')}));const frame=await s.open();const button=await frame.getByRole('button',{name:'Full page',exact:true}).boundingBox();if(!button)throw Error('Missing capture button');await s.fixture.mouse.click(button.x+button.width/2,button.y+button.height/2);await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBeGreaterThan(500);await s.fixture.keyboard.press('Escape');await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached'});await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBe(before.y);await expect.poll(async()=>await s.saved()).toBeNull();expect(await s.fixture.evaluate(()=>document.documentElement.getAttribute('style'))).toBe(before.style);expect(await movingStyles(s.fixture)).toEqual(styles);}finally{await s.cleanup();}
+});
+
+test('cancel preserves site style mutations made between full-page tiles',async()=>{
+ const s=await setup(1,1,10000);
+ try{
+  await movingElements(s.fixture);const frame=await s.open();
+  const button=await frame.getByRole('button',{name:'Full page',exact:true}).boundingBox();if(!button)throw Error('Missing capture button');
+  await s.fixture.mouse.click(button.x+button.width/2,button.y+button.height/2);
+  await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBeGreaterThan(500);
+  await s.fixture.locator('#fixed-once').evaluate(e=>{const s=(e as HTMLElement).style;s.setProperty('background-color','rgb(1, 2, 3)');s.setProperty('opacity','0.5');});
+  await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBeGreaterThan(1500);
+  await s.fixture.keyboard.press('Escape');await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached'});
+  expect(await s.fixture.locator('#fixed-once').evaluate(e=>({opacity:(e as HTMLElement).style.opacity,background:(e as HTMLElement).style.backgroundColor,position:(e as HTMLElement).style.position}))).toEqual({opacity:'0.5',background:'rgb(1, 2, 3)',position:'fixed'});
+  expect(await s.saved()).toBeNull();
+ }finally{await s.cleanup();}
 });
 
 test('oversized pages fail visibly and immediately restore scroll and original attributes',async()=>{
@@ -41,6 +82,7 @@ test('source watchdog restores the page after native service-worker termination 
   control.on('ServiceWorker.workerVersionUpdated',data=>{for(const v of data.versions)if(v.scriptURL.startsWith('chrome-extension://'+s.id+'/'))versions.set(v.versionId,v);});
   await control.send('ServiceWorker.enable');
   await expect.poll(()=>[...versions.values()].some(v=>v.runningStatus==='running'&&v.status==='activated')).toBe(true);
+  await movingElements(s.fixture);const styles=await movingStyles(s.fixture);
   await s.fixture.evaluate(()=>window.scrollTo({top:137,behavior:'instant'}));
   const frame=await s.open(),button=await frame.getByRole('button',{name:'Full page',exact:true}).boundingBox();
   if(!button)throw Error('Missing capture button');
@@ -51,6 +93,7 @@ test('source watchdog restores the page after native service-worker termination 
   await control.send('ServiceWorker.stopWorker',{versionId:current.versionId});
   await expect.poll(()=>versions.get(current.versionId)?.runningStatus).toBe('stopped');
   await expect.poll(()=>s.fixture.evaluate(()=>({y:scrollY,style:document.documentElement.getAttribute('style'),display:document.querySelector<HTMLElement>('[data-chirp-host]')?.style.display})),{timeout:10000}).toEqual({y:137,style:null,display:'block'});
+  expect(await movingStyles(s.fixture)).toEqual(styles);
   const own=await s.context.newPage();await own.goto('chrome-extension://'+s.id+'/settings.html');
   const next=s.context.serviceWorkers().find(w=>w.url().startsWith('chrome-extension://'+s.id+'/'))??await s.context.waitForEvent('serviceworker');
   const count=await next.evaluate(async tabId=>{const db=await new Promise<IDBDatabase>(ok=>{const r=indexedDB.open('chirp-proof');r.onsuccess=()=>ok(r.result)});try{if(!db.objectStoreNames.contains('drafts'))return 0;return await new Promise<number>(ok=>{const r=db.transaction('drafts').objectStore('drafts').count(tabId);r.onsuccess=()=>ok(r.result)});}finally{db.close()}},s.tabId);

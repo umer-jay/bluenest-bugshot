@@ -1,0 +1,17 @@
+{
+  "note": "Exact native logo patch, fixed x, every possible y; diagnostic occurrence count, not a masked parity check.",
+  "region": {
+    "x": 654,
+    "y": 64,
+    "width": 116,
+    "height": 36
+  },
+  "before": [
+    64,
+    1045,
+    2069
+  ],
+  "after": [
+    64
+  ]
+}

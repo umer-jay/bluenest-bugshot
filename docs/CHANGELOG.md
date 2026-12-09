@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Prevent repeated sticky/fixed content in v2 full-page captures; verify exact native pixels,
+  safe restoration and real Pastael delivery/downloads.238 checks pass.
+
 - Verify all six Pastael screenshots byte-for-byte; bound/retry independent file-download checks.
 
 - Fix v2 iframe sizing on stable-scrollbar pages; verify Pastael visible/region/full-page capture,

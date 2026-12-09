@@ -8,6 +8,14 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Full-page sticky/fixed repetitions fixed:** [actual screenshots and receipt](staging/sticky-full-page-2026-12-09/README.md).
+  Full238 checks/types/build pass, exact independent native fixed/sticky pixels and safe success/
+  cancel/worker-stop/site-mutation restoration. Actual Pastael logo appears once (old3), product
+  gallery no longer repeats. One correct staging card and both3,348,536-byte files independently
+  verified.27 old summaries unchanged,0extension/2site errors, retained login. No grant/deploy/
+  paid/production/Shopify write/collector change. Figma rendering is now the remaining priority.
+
+
 - **All six Pastael downloads now verified:** [complete receipts](staging/download-verification-2026-12-09/README.md).
   Smaller whole files and both3,467,279-byte full-page files match exact saved lengths/SHA256.
   Strict16KiB ranges, at most4 concurrent, bounded retries/deadlines; no resend or new card.
@@ -266,7 +274,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Full-page sticky repetition fix | Codex | docs/notion-project-context | 2026-12-09 | apps/extension/src/capture-page.ts, capture-engine.ts if necessary; tests/e2e/capture-modes.spec.ts and dedicated client replay/evidence/docs. Normalize sticky flow and show fixed overlays once, restoring exact owned styles on success/cancel/worker loss. |
+| Figma remaining rendering differences | Codex | docs/notion-project-context | 2026-12-09 | apps/extension/src/editor/Editor.tsx, editor.css, assets.ts if needed; tests/e2e/editor.spec.ts, strict source/review audit and docs. Official MCP session4e99f296; preserve approved semantics and native controls, no masks/tolerance/source edits. |
 
 ## Next steps
 

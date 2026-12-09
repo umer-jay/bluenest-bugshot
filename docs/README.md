@@ -112,3 +112,5 @@ Other docs at the repo root:
   stable-gutter sizing fix, annotations/native recovery, receipt proof and download/sticky limits.
 
 - [Complete Pastael downloads](staging/download-verification-2026-12-09/README.md): all six lengths/hashes verified, bounded strict-range recovery.
+
+- [Fixed/sticky full-page fix](staging/sticky-full-page-2026-12-09/README.md): exact native pixels, real once-only Pastael output, safe source restoration and full receipts.

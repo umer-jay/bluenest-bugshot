@@ -160,3 +160,7 @@ v1 remains in `bluenest-bugshot/` until v2 replaces it.
   explicit owned destination, no Shopify writes. `scripts/verified-download.ts` validates complete
   bodies or strict nonoverlapping ranges before caller SHA256 checks; its tests reject truncation
   and wrong ranges. `verify-teammate-setup.mjs` separates receipt-only from complete-file evidence.
+
+- `capture-page.ts` now normalizes full-page sticky flow and viewport-fixed repeats transactionally,
+  with exact attrs/ownership-aware restore. Native tests cover fixed descendants and site mutations.
+  `pastael-live.mjs` accepts an explicitly bounded subset of capture modes for focused real retests.

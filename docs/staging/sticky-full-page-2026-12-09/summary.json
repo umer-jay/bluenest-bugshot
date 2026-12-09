@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-09",
+  "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+  "ownedStagingOnly": true,
+  "realProvider": true,
+  "modes": [
+    {
+      "mode": "fullPage",
+      "tabId": 914618552,
+      "before": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "frameBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1024
+      },
+      "afterCapture": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "restored": true,
+      "rawCapture": {
+        "bytes": 3348536,
+        "width": 1440,
+        "height": 3972,
+        "sha256": "ee1862fcbb3072abb4acf5e8e8a393c363cb0e9fbf4cb2be24d7d53fb022f420"
+      },
+      "workerStopObserved": true,
+      "workerInstanceChanged": true,
+      "workerRestartPreservesDraft": true,
+      "editorBounds": {
+        "x": 135,
+        "y": 174,
+        "width": 1153,
+        "height": 679
+      },
+      "sentUrl": "https://app.notion.com/p/TEST-Pastael-fullPage-capture-acceptance-431d8c3ba715814bba21f9351dac5688",
+      "galleryButtonClickable": true,
+      "complete": true
+    }
+  ],
+  "extensionErrors": [],
+  "siteErrors": [
+    "Framing '[URL] violates the following Content Security Policy directive: \"frame-ancestors 'self' [URL] [URL] [URL] The request has been blocked.\n",
+    "Failed to load resource: the server responded with a status of 403 ()"
+  ],
+  "startupReloadVerified": true,
+  "loginReused": true,
+  "originalReportsCompared": 27,
+  "oldReportsUnchanged": true,
+  "complete": true
+}

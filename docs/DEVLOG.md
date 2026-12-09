@@ -1,5 +1,20 @@
 # Dev log
 
+## 2026-12-09: Remove fixed/sticky repetitions from full-page capture
+
+- Sticky content stays at its document position; viewport-fixed overlays appear in first tile only.
+  Opacity suppresses explicit-visible children; transformed/contained fixed descendants scroll
+  naturally. Exact inline attrs restore, with ownership-aware preservation of page mutations.
+- Full238 checks/types/build pass:44root/77extension/103Worker/14native. Exact native independent
+  fixture proves once-only pixels; cancel/actual worker-stop watchdog and between-tile page edits
+  preserve styles, with no partial drafts. Prior code fails the new exact fixture.
+- Actual Pastael full-page1440×3972,3,348,536 bytes captures header once (logo y64; old64/1045/2069).
+  Native worker restart preserves fields/both image hashes, source scroll/styles restore,27 older
+  report summaries unchanged,0extension/2site errors. Independent one-card query and both full
+  downloaded hashes/lengths pass. [Screenshots, receipt, limits](staging/sticky-full-page-2026-12-09/README.md).
+- No new grant, deploy, paid, production, Shopify write, mapping or collector. Browser/drafts/login
+  retained safely; repo/Notion case study updated. Figma matching remains the next priority.
+
 ## 2026-12-09: Resolve all six Pastael file-download checks
 
 - Fresh native provider queries confirm the existing one-card receipts. Whole reads verify visible/

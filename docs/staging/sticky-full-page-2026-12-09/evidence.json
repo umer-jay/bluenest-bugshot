@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "mode": "fullPage",
+  "chirpId": "0f8a197be3fd44fa88b69e812acae2ac",
+  "destination": {
+    "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+    "project": "Destination B"
+  },
+  "captureImage": {
+    "bytes": 3348536,
+    "width": 1440,
+    "height": 3972,
+    "sha256": "ee1862fcbb3072abb4acf5e8e8a393c363cb0e9fbf4cb2be24d7d53fb022f420"
+  },
+  "originalImage": {
+    "bytes": 3348536,
+    "width": 1440,
+    "height": 3972,
+    "sha256": "ee1862fcbb3072abb4acf5e8e8a393c363cb0e9fbf4cb2be24d7d53fb022f420"
+  },
+  "expectedTitle": "[TEST] Pastael fullPage capture acceptance",
+  "sentPerson": "401d872b-594c-81a8-93a1-00029135b518",
+  "sanitizedUrl": "https://pastael.co.uk/products/compressible-packing-cubes",
+  "sentUrl": "https://app.notion.com/p/TEST-Pastael-fullPage-capture-acceptance-431d8c3ba715814bba21f9351dac5688",
+  "privacyRedacted": false
+}

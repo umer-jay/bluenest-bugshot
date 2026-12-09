@@ -7,6 +7,7 @@ import {LiveAnnotationGuard} from './live-annotation-guard.ts';
 process.env.PW_CHROMIUM_ATTACH_TO_OTHER='1';
 const id='gmknjfdedebmobcefndohefichghmdfj',source='431d8c3b-a715-81fe-8efc-000bcd4e435e';
 const url='https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363';
+const modes=(process.env.CHIRP_PASTAEL_MODES??'visible,region,fullPage').split(',');if(!modes.length||new Set(modes).size!==modes.length||modes.some(m=>!['visible','region','fullPage'].includes(m)))throw Error('Invalid Pastael modes');
 const output=resolve(process.env.CHIRP_PASTAEL_DIR??'secrets/chirp-staging/pastael-live');
 await mkdir(output,{recursive:true,mode:0o700});
 let context,worker,debug,settings,page,expected,tabId;
@@ -31,7 +32,7 @@ try{
  debug=await context.browser().newBrowserCDPSession();settings=await context.newPage();await settings.goto('chrome-extension://'+id+'/settings.html');await runningWorker(startupMarker);result.startupReloadVerified=true;await worker.evaluate("chrome.action.setPopup({popup:'launch.html'})");
  const state=await action({type:'SETTINGS_STATUS'});if(state.view.session?.workspaceId!=='d6caf3b2-2c7d-453e-a7b3-091050cda9ac')throw Error('Retained staging login unavailable');expected={workspaceId:state.view.session.workspaceId,notionUserId:state.view.session.notionUserId};result.loginReused=true;const original=await reports();result.originalReportsCompared=original.length;
  const mappings=await action({type:'SETTINGS_MAPPINGS',expected});if(mappings.mappings.some(m=>m.domain==='pastael.co.uk'))throw Error('Existing client mapping requires an explicit diagnostic destination review');
- for(const mode of ['visible','region','fullPage']){
+ for(const mode of modes){
   const folder=join(output,mode);await mkdir(folder,{recursive:true,mode:0o700});const r={mode};result.modes.push(r);await progress('load-client',mode);
   for(let i=0;i<40;i++){page=await context.newPage();await page.goto(url,{waitUntil:'domcontentloaded',timeout:45000});await page.bringToFront();tabId=await worker.evaluate(async()=>(await chrome.tabs.query({active:true,currentWindow:true}))[0]?.id);if(!Number.isInteger(tabId))throw Error('Client tab ID unavailable');if(!original.some(d=>d.tabId===tabId)&&!result.modes.some(m=>m!==r&&m.tabId===tabId))break;await page.close();if(i===39)throw Error('Cannot allocate a free draft tab');}r.tabId=tabId;
   await page.getByRole('heading',{name:/^Packing Cubes$/i,level:1}).waitFor();await page.waitForTimeout(2500);const close=page.getByRole('dialog').getByRole('button',{name:'Close',exact:true});if(await close.count()){await close.first().click();r.newsletterDismissed=true;}await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -54,6 +55,6 @@ try{
   const gallery=page.getByRole('button',{name:'Load image 2 in gallery view',exact:true});if(await gallery.count()){await gallery.click();await expect(page.getByRole('heading',{name:/^Packing Cubes$/i,level:1})).toBeVisible();r.galleryButtonClickable=true;}r.complete=true;
   const receipt={complete:true,mode,chirpId:capture.chirpId,destination:afterRestart.destination,captureImage:afterRestart.captureImage,originalImage:afterRestart.originalImage,expectedTitle:title,sentPerson:expected.notionUserId,sanitizedUrl:afterRestart.page.url,sentUrl:r.sentUrl,privacyRedacted:afterRestart.privacyRedacted};await writeFile(join(folder,'evidence.json'),JSON.stringify(receipt,null,2),{mode:0o600});await page.close();
  }
- const final=await reports();result.oldReportsUnchanged=original.every(d=>JSON.stringify(final.find(v=>v.id===d.id))===JSON.stringify(d));result.complete=result.modes.length===3&&result.modes.every(r=>r.complete)&&result.oldReportsUnchanged&&!result.extensionErrors.length;
+ const final=await reports();result.oldReportsUnchanged=original.every(d=>JSON.stringify(final.find(v=>v.id===d.id))===JSON.stringify(d));result.complete=result.modes.length===modes.length&&result.modes.every(r=>r.complete)&&result.oldReportsUnchanged&&!result.extensionErrors.length;
 }catch(error){result.complete=false;result.failure=safe(error.message);if(page)await page.screenshot({path:join(output,'failure.png')}).catch(()=>undefined);process.exitCode=1;}
 finally{await context?.close();await writeFile(join(output,'evidence.json'),JSON.stringify(result,null,2),{mode:0o600});console.log(JSON.stringify({complete:result.complete,failure:result.failure,modes:result.modes.map(m=>({mode:m.mode,complete:m.complete})),extensionErrors:result.extensionErrors.length,siteErrors:result.siteErrors.length,oldReportsUnchanged:result.oldReportsUnchanged}));}

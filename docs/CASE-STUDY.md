@@ -8,6 +8,20 @@ Last updated: 2026-12-09. Living case study; v2 is in development.
 its15px scrollbar-gutter bug. Independent card metadata and native file-byte verification are separate;
 all six files now match exact lengths/hashes. Literal Figma matching remains unaccepted at19,754 pixels.
 
+## Keeping page headers from repeating — 2026-12-09
+
+The next real-page bug was duplicated fixed/sticky content between full-page tiles. Capture now
+puts sticky elements at their document position and includes viewport-fixed overlays once, while
+preserving fixed elements anchored inside transformed containers. It restores exact inline styles
+and keeps site changes after success, cancel or a stopped background worker.
+
+![Actual Pastael full page delivered without repeated headers or product gallery.](staging/sticky-full-page-2026-12-09/full-page.png)
+
+The repeated logo drops from three occurrences to one. The real1440×3972 capture reaches Notion;
+independent metadata and both complete downloaded files match. All27 earlier report summaries stay
+unchanged. Full238 checks/types/build pass. [Evidence and limits](staging/sticky-full-page-2026-12-09/README.md).
+Figma matching remains separate and unaccepted; no paid, permission or production change.
+
 ## Verifying the delivered files — 2026-12-09
 
 All six Pastael screenshot downloads now match their saved byte lengths and SHA256 hashes. The

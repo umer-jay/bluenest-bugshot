@@ -366,3 +366,12 @@ can shrink a fixed iframe sized100%, even when captureVisibleTab still captures 
 This shifts composer alignment and region coordinates. Native gutter crop tests must disable
 Chrome’s hidden-scrollbar default and prove a real reserved gutter before asserting exact pixels.
 See `docs/staging/pastael-live-2026-12-09/README.md`.
+
+### v2 fixed/sticky full-page policy
+
+The v1 stitch limitation above remains historical. V2 temporarily makes sticky elements relative
+with auto insets, and hides viewport-fixed subtrees after tile one using opacity. Fixed elements
+inside transformed/contained ancestors remain natural. Never delete page nodes or flatten screenshot
+pixels to remove repetitions. Restore exact untouched inline attributes, preserve unrelated/new
+site mutations and retain cancel/worker-loss watchdog recovery. See the sticky native fixture and
+`docs/staging/sticky-full-page-2026-12-09/README.md`.
