@@ -9,6 +9,21 @@ Notion. The real two-file downloads match exactly, and live pixelation/crop/all 
 on the owned fixture.107 local checks remain the source gate. Send CPU exceeds the recorded budget;
 Figma fidelity and broader product/infrastructure acceptance remain open.
 
+## Real CPU result: still above budget — 2026-12-09
+
+Two actual reports reached Notion through the optimized staging Worker. Independent queries find
+one row per Chirp ID, with correct reporter/priority/context and exact downloaded bytes for both
+files. The repeat includes all tools, privacy pixelation and crop; its109,727-byte annotated image
+and91,380-byte protected original match the local exports. The first Rectangle automation failed,
+so that report sent an unchanged pair. Its failure is retained; the cause remains unresolved.
+
+![Actual repeat native editor before the CPU verification send.](staging/cpu-live-2026-12-09/editor-ready.png)
+
+Send CPU was34ms first and23ms repeat, still above the10-ms budget. Fewer decryptions are verified
+locally, but a live CPU improvement is not established. These are different runs, not a controlled
+benchmark or guaranteed cold/warm pair. No paid upgrade. Owned browser/profile/server/tail cleaned;
+6 auth/provider errors did not increase during capture/send. [Receipts, actual downloads and measured limits](staging/cpu-live-2026-12-09/README.md).
+
 ## CPU optimization deployed to staging — 2026-12-09
 
 After approval, source3c113d7 was deployed as73e90a8f. Readback confirms the existing settings,

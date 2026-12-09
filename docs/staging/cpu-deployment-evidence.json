@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
   "sourceCommit": "3c113d7",
-  "status": "deployed-live-send-pending-native-sign-in",
+  "status": "deployed-two-real-receipts-verified-cpu-budget-fails",
   "deploymentId": "a7bfceb9-3b20-40a4-8912-d8209a6bf653",
   "activeVersions": [
     {
@@ -15,7 +15,12 @@
   "compatibilityDate": "2026-12-03",
   "startupMs": 22,
   "startupIsRequestCpu": false,
-  "newLiveSendCpuMs": null,
+  "newLiveSendCpuMs": [
+    34,
+    23
+  ],
   "previousSendCpuMs": 21,
-  "freeBudgetAccepted": false
+  "freeBudgetAccepted": false,
+  "guaranteedColdIsolate": false,
+  "liveEvidence": "cpu-live-2026-12-09/evidence.json"
 }

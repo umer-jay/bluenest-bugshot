@@ -3,6 +3,21 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: CPU deployment verified with two real Notion receipts
+
+- Umer completed native sign-in. Fresh owned extension sent2 reports through73e90a8f; independent
+  database query finds1 per ID, reporter/priority/context match. Both pairs have distinct file IDs
+  and byte-exact downloads. Repeat annotated109,727 bytes/1588×1120, protected original91,380/2204×1556.
+- First Rectangle automation failed to persist; sent unannotated/no-mask pair, explicitly retained
+  as a failed annotation check. Repeat all-tools/pixelation/nested crop/Undo/Redo succeeds.
+  Cause unresolved;6 login/provider errors unchanged, no new capture/editor/send console errors.
+- Version-matched tail CPU PUT/PUT/POST18/12/34ms first and13/13/23ms repeat, outcome ok.
+  No demonstrated CPU improvement or10-ms budget pass; cold state unverified.22ms startup separate.
+- Owned browser/profile/fixture/tail stopped. Archived actual screenshots/downloads/sanitized result;
+  repository/Notion case study updated.118 source checks remain valid; no runtime-source edits.
+  Commit/push. Next profile remaining CPU and investigate initial gesture reliability alongside
+  existing fidelity/general-product gates. [Evidence](staging/cpu-live-2026-12-09/README.md).
+
 ## 2026-12-09: Approved CPU optimization deployed to staging
 
 - Umer approved. Remote settings match the previous deployment; rollbacke3255be8 retained.

@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-09",
+  "sourceCommit": "3c113d7",
+  "version": "73e90a8f-e267-47c8-ac34-2047129ca779",
+  "noSeededSessionOrProviderMocks": true,
+  "guaranteedColdIsolate": false,
+  "resolverDiagnostic": "staging-only IPv4 104.21.90.161",
+  "runs": [
+    {
+      "cardId": "431d8c3ba715818a8cbfcc587bdd47a9",
+      "chirpId": "717887a53dd54b6e82279751feb19b6d",
+      "reporterMatches": true,
+      "priorityMatches": true,
+      "contextMatches": true,
+      "media": [
+        {
+          "role": "annotated",
+          "fileId": "3c291d1b-cad5-4766-a6c1-ef49d8cbb6dd",
+          "bytes": 60139,
+          "dimensions": [
+            2200,
+            1560
+          ],
+          "sha256": "c94b388dd7310b76d1ecaa656045bc857784011b70d3deb81ab8a73d4a91b91f",
+          "matchesExport": true
+        },
+        {
+          "role": "original",
+          "fileId": "f3edde21-05bb-4614-9865-391edc566162",
+          "bytes": 60139,
+          "dimensions": [
+            2200,
+            1560
+          ],
+          "sha256": "c94b388dd7310b76d1ecaa656045bc857784011b70d3deb81ab8a73d4a91b91f",
+          "matchesExport": true
+        }
+      ],
+      "annotationsPersisted": false,
+      "privacyRedacted": false,
+      "errorCount": 6,
+      "matchingNotionRows": 1,
+      "metrics": [
+        {
+          "version": "73e90a8f-e267-47c8-ac34-2047129ca779",
+          "method": "PUT",
+          "path": "/v1/assets/[redacted]",
+          "cpuMs": 18,
+          "wallMs": 1852,
+          "outcome": "ok"
+        },
+        {
+          "version": "73e90a8f-e267-47c8-ac34-2047129ca779",
+          "method": "PUT",
+          "path": "/v1/assets/[redacted]",
+          "cpuMs": 12,
+          "wallMs": 1805,
+          "outcome": "ok"
+        },
+        {
+          "version": "73e90a8f-e267-47c8-ac34-2047129ca779",
+          "method": "POST",
+          "path": "/v1/chirps",
+          "cpuMs": 34,
+          "wallMs": 4945,
+          "outcome": "ok"
+        }
+      ]
+    },
+    {
+      "cardId": "431d8c3ba71581129076cf55e87f575a",
+      "chirpId": "e198a9e6c55e495bac47b59e6f4d4a32",
+      "reporterMatches": true,
+      "priorityMatches": true,
+      "contextMatches": true,
+      "media": [
+        {
+          "role": "annotated",
+          "fileId": "000be07a-83b4-49bb-9569-3d7d87fa316a",
+          "bytes": 109727,
+          "dimensions": [
+            1588,
+            1120
+          ],
+          "sha256": "d31007a851a0e70a790b02e0010a61d87cd83d12b9eb7d07c3141c90cb9370e7",
+          "matchesExport": true
+        },
+        {
+          "role": "original",
+          "fileId": "73a0e047-3aeb-4824-a108-f631f5bbfbdc",
+          "bytes": 91380,
+          "dimensions": [
+            2204,
+            1556
+          ],
+          "sha256": "1baa00f03b5b74877830d46a6c696a56845e9920b2a96e5bd05d62996c8f4c7a",
+          "matchesExport": true
+        }
+      ],
+      "annotationsPersisted": true,
+      "privacyRedacted": true,
+      "errorCount": 6,
+      "matchingNotionRows": 1,
+      "metrics": [
+        {
+          "version": "73e90a8f-e267-47c8-ac34-2047129ca779",
+          "method": "PUT",
+          "path": "/v1/assets/[redacted]",
+          "cpuMs": 13,
+          "wallMs": 4134,
+          "outcome": "ok"
+        },
+        {
+          "version": "73e90a8f-e267-47c8-ac34-2047129ca779",
+          "method": "PUT",
+          "path": "/v1/assets/[redacted]",
+          "cpuMs": 13,
+          "wallMs": 1859,
+          "outcome": "ok"
+        },
+        {
+          "version": "73e90a8f-e267-47c8-ac34-2047129ca779",
+          "method": "POST",
+          "path": "/v1/chirps",
+          "cpuMs": 23,
+          "wallMs": 5017,
+          "outcome": "ok"
+        }
+      ]
+    }
+  ],
+  "firstRunAnnotationFailure": "Rectangle gesture did not persist; unannotated pair sent and verified. Cause unresolved.",
+  "newCaptureEditorSendConsoleErrors": 0,
+  "authProviderErrors": 6,
+  "freeBudgetAccepted": false,
+  "causalCpuImprovementEstablished": false,
+  "cleanup": "Owned browser/profile/fixture/tail stopped",
+  "existingSourceChecks": 118
+}

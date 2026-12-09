@@ -1,13 +1,16 @@
 # Send CPU optimization prepared — 2026-12-09
 
-**Approved and deployed; live send CPU measurement pending native sign-in.**
+**Approved deployment and real two-image receipts verified; CPU gate still fails.**
 Source3c113d7 is active as`73e90a8f-e267-47c8-ac34-2047129ca779`, deployment
 `a7bfceb9-3b20-40a4-8912-d8209a6bf653`. Direct settings readback matches before deployment;
-previous version`e3255be8-84e4-485f-a98e-f4f417944786` is retained as rollback reference.
-[Sanitized deployment evidence](cpu-deployment-evidence.json). Wrangler reports22ms startup;
-this is not request CPU. Native extension health200 and tail started. Fresh owned Notion login
-is pending; no new live send or CPU acceptance is claimed. The prepared review below is historical.
-The last real send used21ms CPU. Removing repeated cryptographic work does not establish a new
+previous version`e3255be8-84e4-485f-a98e-f4f417944786` is the rollback reference.
+[Deployment evidence](cpu-deployment-evidence.json) · [actual live result](cpu-live-2026-12-09/README.md).
+Actual send CPU34ms first/23ms repeat exceeds the recorded10-ms budget. No demonstrated CPU
+improvement; cold isolate status is unverified. Wrangler22ms startup is a separate metric.
+The first gesture failed and sent an unannotated pair; the repeat exercised tools/pixelation/crop
+and both downloaded files match exactly. The review below records the original preparation.
+
+Before this optimization, the last real send used21ms CPU. Removing repeated cryptographic work does not establish a new
 CPU value or pass the recorded10-ms project budget.
 
 ## Problem and change
