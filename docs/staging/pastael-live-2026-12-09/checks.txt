@@ -8,7 +8,7 @@ Running 1 test using 1 worker
   ✘  1 tests/e2e/capture-modes.spec.ts:22:120 › region preserves exact viewport pixels at DPR1 and zoom1 with a stable scrollbar gutter (1.7s)
 
 
-  1) tests/e2e/capture-modes.spec.ts:22:120 › region preserves exact viewport pixels at DPR1 and zoom1 with a stable scrollbar gutter 
+  1) tests/e2e/capture-modes.spec.ts:22:120 › region preserves exact viewport pixels at DPR1 and zoom1 with a stable scrollbar gutter
 
     Error: expect(received).toBe(expected) // Object.is equality
 
@@ -27,7 +27,7 @@ Running 1 test using 1 worker
     Error Context: test-results/capture-modes-region-prese-768cd-h-a-stable-scrollbar-gutter/error-context.md
 
   1 failed
-    tests/e2e/capture-modes.spec.ts:22:120 › region preserves exact viewport pixels at DPR1 and zoom1 with a stable scrollbar gutter 
+    tests/e2e/capture-modes.spec.ts:22:120 › region preserves exact viewport pixels at DPR1 and zoom1 with a stable scrollbar gutter
 
 ## pastael-final-native.log
 
