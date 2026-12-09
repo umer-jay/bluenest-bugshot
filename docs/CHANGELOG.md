@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Fix v2 direct Retry after a lost successful receipt: explicitly read the existing card’s identity
+  properties, preserving duplicate guards. Real same-card recovery and exact file downloads verified.
+
 - Preserve fractional button paints through minification and align its fill/highlight; strict aligned
   diff16,913 remains failed. Both reference reports retained.
 

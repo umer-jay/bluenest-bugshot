@@ -27,7 +27,9 @@ The 2026-12-10 [overnight run](overnight-run-2026-12-10.md) is now explicitly au
 remaining visual investigation and continue screenshot-to-Notion checks with failures recorded.
 Pixel requirements remain unchanged. Do not ask for the same semantic/reference approval again.
 Current [Phase1 evidence matrix](staging/phase1-acceptance-2026-12-10/README.md) reconciles actual results
-and remaining gates. Next native lost-receipt Retry safety; do not repeat successful sends blindly.
+and remaining gates. [Native lost-receipt Retry](staging/receipt-retry-2026-12-10/README.md) found and fixed an identity-projection
+bug; same-card recovery/file proof passes. Relay counterpart staging rollout remains next. Do not
+repeat successful sends blindly.
 Older phase/CPU results below remain historical checkpoints, not waivers of the spec.
 
 - [x] **1. Verify the existing OAuth send.** Verified on 2026-12-08 after reloading the local build:

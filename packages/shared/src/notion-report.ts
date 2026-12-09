@@ -55,7 +55,8 @@ export async function existingPage(
     .object({ results: z.array(z.unknown()), has_more: z.boolean() })
     .parse(
       await notion(
-        `/data_sources/${report.destination.dataSourceId}/query`,
+        // Current Notion queries may return only the title unless these identity fields are projected.
+        `/data_sources/${report.destination.dataSourceId}/query?filter_properties=Reported%20by&filter_properties=Chirp%20ID`,
         'POST',
         {
           filter: {

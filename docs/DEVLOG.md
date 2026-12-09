@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Fix receipt identity projection and recover the same native report
+
+- Shared existing-page query explicitly projects Reported by/Chirp ID; direct and relay allowlists
+  admit only that exact POST path. Identity/source/duplicate/frozen guards stay unchanged. Provider
+  fixture reflects real title-only defaults:1of8tests fails before fix; all238checks/types/builds
+  pass after (44root/77extension/103Worker/14native).
+- Rebuilt/reloaded extension retries report3353d0de4abc48eeb50238b892579c7d to the original URL.
+  No new page/upload requests in native recovery trace; independent provider query finds1card and
+  both3,340,711-byte whole-file SHA256values match. [Failure and recovery proof](staging/receipt-retry-2026-12-10/README.md).
+- Case study/screenshots updated. Owned browsers closed; login/draft retained. Direct broker needs
+  no change/deploy; local relay counterpart is not deployed and remains next staging follow-up.
+  No permission/paid/production/main/version change or pixel/network/whole-Phase1 waiver.
+
 ## 2026-12-10: Real receipt-loss test exposes incomplete Notion query projection
 
 - Drop exactly1successful receipt response using native CDP; report hashes/fields survive and

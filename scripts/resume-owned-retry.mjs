@@ -11,9 +11,19 @@ const context = await chromium.launchPersistentContext(resolve('secrets/chirp-st
 let worker;
 const result = { chirpId: mode.chirpId, tabId: mode.tabId, allocatedNewReport: false, complete: false };
 try {
-  const page = await context.newPage();
+  let page = await context.newPage();
   await page.goto('chrome-extension://' + id + '/settings.html');
   worker = context.serviceWorkers().find(w => w.url().startsWith('chrome-extension://' + id + '/')) ?? await context.waitForEvent('serviceworker');
+  const prior=await worker.evaluate(()=>globalThis.__chirpRetryInstance??=crypto.randomUUID());
+  await worker.evaluate(()=>chrome.runtime.reload()).catch(e=>{if(!/closed|destroyed/i.test(String(e)))throw e;});
+  await page.close().catch(()=>undefined);page=await context.newPage();await page.goto('chrome-extension://' + id + '/settings.html');
+  await expect.poll(async()=>{for(const w of context.serviceWorkers()){if(!w.url().startsWith('chrome-extension://'+id+'/'))continue;try{if(await w.evaluate(()=>globalThis.__chirpRetryInstance??=crypto.randomUUID())!==prior){worker=w;return true;}}catch{}}return false;},{timeout:10000}).toBe(true);
+  result.extensionReloadVerified=true;
+  await worker.evaluate(async({tabId,chirpId})=>{
+    const c=(await chrome.storage.local.get('chirp:connection'))['chirp:connection'];if(c?.session.workspaceId!=='d6caf3b2-2c7d-453e-a7b3-091050cda9ac')throw Error('Owned workspace required');
+    const db=await new Promise((ok,bad)=>{const r=indexedDB.open('chirp-proof');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});
+    try{const d=await new Promise((ok,bad)=>{const r=db.transaction('drafts').objectStore('drafts').get(tabId);r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});if(d?.request.chirpId!==chirpId||d?.request.destination.dataSourceId!=='431d8c3b-a715-81fe-8efc-000bcd4e435e'||d?.identity.notionUserId!==c.session.notionUserId)throw Error('Exact owned report required');}finally{db.close()}
+  },{tabId:mode.tabId,chirpId:mode.chirpId});
   await worker.evaluate(({chirpId}) => {
     // Only safe transport metadata is retained. The original fetch gets its untouched arguments.
     const original = globalThis.fetch;

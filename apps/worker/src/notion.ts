@@ -73,9 +73,10 @@ async function notionRequest(
   body: object | FormData | undefined,
   readToken: () => Promise<string>,
 ): Promise<unknown> {
+  const receiptLookup=method==='POST'&&/^\/data_sources\/[a-fA-F0-9-]{36}\/query\?filter_properties=Reported%20by&filter_properties=Chirp%20ID$/.test(path);
   const peopleList = method === 'GET' && /^\/users\?page_size=100(?:&start_cursor=[A-Za-z0-9%_.!~*'()-]+)?$/.test(path) && path.length<=1100;
   if (
-    !(path==='/search'&&method==='POST') && !peopleList && !/^\/(?:data_sources|file_uploads|pages|users)(?:\/[a-fA-F0-9-]{36})?(?:\/(?:query|send|complete))?$/.test(
+    !receiptLookup && !(path==='/search'&&method==='POST') && !peopleList && !/^\/(?:data_sources|file_uploads|pages|users)(?:\/[a-fA-F0-9-]{36})?(?:\/(?:query|send|complete))?$/.test(
       path,
     )
   )

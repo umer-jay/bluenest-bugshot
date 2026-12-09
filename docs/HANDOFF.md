@@ -8,11 +8,19 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Direct Retry bug fixed and live-verified:** [same-card recovery](staging/receipt-retry-2026-12-10/README.md).
+  Explicit identity projection fixes title-only query response; strict client paths/receipt identity
+  and duplicate guards retained. Full238checks/types/build pass; provider-shape fixture fails before
+  fix. Rebuilt/reloaded native Retry returns original card; independent count1/both exact3,340,711-byte
+  files pass. No new report in recovery, owned browser closed/login kept. Local relay counterpart
+  passes but is NOT deployed; next verify target/rollback and deploy staging compatibility fix,
+  then check existing owned legacy reconciliation if viable. No production/paid/permission change.
+
 - **Concrete Retry bug found:** [native lost-receipt evidence](staging/receipt-retry-2026-12-10/README.md).
   Report3353d0de4abc48eeb50238b892579c7d/tab914620038/card431d8c3b-a715-8181-b786-ce5b512b891e
-  exists exactly once; response lost after200, draft kept, Retry fails. Real default query returns
-  Name only; explicit identity projection succeeds. Next fix bounded shared query/client guards,
-  test, rebuild/reload and recover THIS report. Do not create another ID or waive validation.
+  exists exactly once; initial response loss exposed title-only query output and failed Retry.
+  Direct recovery is now fixed/verified above; initial failure remains as evidence. Relay staging
+  counterpart is next. Do not create another ID to replace this report or waive validation.
 
 - **Phase1 acceptance reconciled:** [matrix/hosted CI proof](staging/phase1-acceptance-2026-12-10/README.md).
   GitHub6d29c14 foundation pnpm check/staging dry-run pass; stale unverified execution gate corrected.

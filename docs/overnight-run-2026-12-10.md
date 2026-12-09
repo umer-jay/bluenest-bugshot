@@ -47,6 +47,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - 04:22 PKT: Real lost-receipt response exposes Retry bug. Default Notion query returns Name only; explicit identity projection succeeds with1card. [Failure evidence](staging/receipt-retry-2026-12-10/README.md). Resume report3353d0de4abc48eeb50238b892579c7d/tab914620038 after narrow shared/client projection fix. Do not generate another ID.
 
+- Direct receipt recovery fixed: explicit identity projection, full238checks, rebuilt/reloaded native Retry returns the original card; independent count1/both3,340,711-byte downloads pass. [Evidence](staging/receipt-retry-2026-12-10/README.md). Next apply locally tested relay counterpart to staging after account/settings/rollback checks, then legacy reconciliation. No new ID during recovery.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

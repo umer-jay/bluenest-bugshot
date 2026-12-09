@@ -8,6 +8,19 @@ Last updated: 2026-12-10. Living case study; v2 is in development.
 reference now exists and the original is unchanged. Native button-paint fixes reproduce in the
 production build; exact aligned matching remains failed at16,913 pixels, without masks or tolerance.
 
+## Fixing Retry without creating another card — 2026-12-10
+
+The existing-card query now requests its two identity properties explicitly. Validation and duplicate
+protection remain strict. The real provider-shape fixture fails before this fix; all238checks pass
+after it. Rebuilding/reloading lets native Retry recover the original report/card. An independent
+query finds exactly1card, and both3,340,711-byte downloads match the saved SHA256values.
+
+![Actual same-report Card created screen after the fix.](staging/receipt-retry-2026-12-10/recovered.png)
+
+[Initial failure, regression, safe native trace and exact recovery proof](staging/receipt-retry-2026-12-10/README.md).
+No new report was allocated during recovery. The direct path is verified; matching relay changes
+are locally tested and still await staging deployment. Figma/network/beta gates remain separate.
+
 ## A real failure test finds a Retry bug — 2026-12-10
 
 Losing the receipt response after a successful send preserves the draft and exposes Retry, but

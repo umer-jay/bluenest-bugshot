@@ -1,0 +1,26 @@
+{
+  "beforeFix": {
+    "focusedTests": 8,
+    "failed": 1,
+    "passed": 7,
+    "cause": "Fixture returns title only unless receipt identities explicitly projected"
+  },
+  "afterFix": {
+    "fullCheckExit": 0,
+    "rootTests": 44,
+    "extensionTests": 77,
+    "workerTests": 103,
+    "nativeTests": 14,
+    "total": 238,
+    "typesAndBuilds": true
+  },
+  "live": {
+    "sameReport": true,
+    "samePageUrl": true,
+    "extensionReloadVerified": true,
+    "independentProviderCount": 1,
+    "exactScreenshotDownloads": 2,
+    "newReportsDuringRecovery": 0,
+    "workerDeployment": false
+  }
+}

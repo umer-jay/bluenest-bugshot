@@ -134,6 +134,10 @@ refresh is fingerprint-bound under the server lease; unknown rotation requires r
 files kept. Disconnect blocks future permits; in-flight calls may finish. A stolen/copied provider
 bearer requires Notion-side revocation; Worker logout cannot invalidate it cryptographically.
 
+Existing-card reconciliation must explicitly project `Reported by` and `Chirp ID`: the current
+provider can return only `Name` by default. Keep receipt identity validation; do not accept missing
+properties to work around this. [Real lost-receipt regression/fix](docs/staging/receipt-retry-2026-12-10/README.md).
+
 D1 still owns global immutable reservations and one atomic create claim; attempt-bound release is
 only for definite rejection. Lost create/claim/receipt results must never reopen a possible create.
 Local IDBv3 retains old drafts/files and direct progress. Shared `notion-*` builders preserve schema,
