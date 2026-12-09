@@ -20,7 +20,7 @@ export default defineConfig({
     key: legacy.key,
     version: legacy.version,
     permissions: ['activeTab', 'storage', 'identity'],
-    host_permissions: ['https://chirp-v2-staging.axel-ece.workers.dev/*'],
+    host_permissions: ['https://chirp-v2-staging.axel-ece.workers.dev/*', 'https://api.notion.com/*'],
     content_security_policy: {
       extension_pages: "script-src 'self'; object-src 'self'",
     },

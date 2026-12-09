@@ -1,3 +1,4 @@
+import { sendDirect } from './direct-send';
 import { readAttachment } from './local-attachments';
 import { attachmentCapabilitySchema,attachmentStateSchema,ATTACHMENT_PART_BYTES,ATTACHMENT_SINGLE_BYTES } from '@chirp/shared/attachments';
 import { destinationInfoSchema } from '@chirp/shared/destinations';
@@ -46,7 +47,8 @@ export async function captureProof(): Promise<void> {
   if (!configured.ok) throw Error('The staging proof is not configured.');
   const parsedDestination=proofOutputConfigSchema.safeParse(await configured.json());
   if(!parsedDestination.success)throw Error('The two-image output is not available in staging yet. Your saved reports were kept.');
-  const {outputVersion:_,...destination}=parsedDestination.data;
+  const {outputVersion:_,directSendVersion,...destination}=parsedDestination.data;
+  if(directSendVersion===1&&!browser.runtime.getManifest().host_permissions?.includes('https://api.notion.com/*'))throw Error('Could not enable direct Notion access. Reload the updated extension; your saved reports are kept.');
   const data = await browser.tabs.captureVisibleTab(tab.windowId, {
     format: 'png',
   });
@@ -111,6 +113,7 @@ export async function captureProof(): Promise<void> {
   });
   await writeProof({
     tabId: tab.id!,
+    delivery: directSendVersion===1 ? 'direct' : 'relay',
     request,
     screenshot,
     originalOutput:screenshot,
@@ -155,6 +158,11 @@ export async function sendSavedProof(tabId: number): Promise<void> {
     throw Error(
       'Reconnect with the person and workspace that captured this draft.',
     );
+  if(draft.delivery==='direct'){
+    await writeProof({...draft,state:'sending'});
+    try{const pageUrl=await sendDirect(draft);await writeProof({...draft,state:'sent',pageUrl});return;}
+    catch(error){const message=error instanceof Error&&/^(Reconnect|Could not|The card)/.test(error.message)?error.message:'Could not send. Your report and files are saved. Retry.';await writeProof({...draft,state:'failed',message});throw Error(message);}
+  }
   if(draft.request.destinationVersion===1){
     let destination;
     try{const response=await api(`/v1/destinations/${draft.request.destination.dataSourceId}`,{},connection.credential);destination=response.ok?destinationInfoSchema.safeParse(await response.json()):null;}catch{/* Keep an unsupported/unavailable destination editable. */}

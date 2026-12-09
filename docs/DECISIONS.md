@@ -3,7 +3,28 @@
 Each record gives the decision, its date, why it was made, and what was rejected. Don't edit a past
 decision; add a new one that replaces it, and mark the old one `Superseded by Dn`.
 
+## D28: Direct v2 Notion delivery, with Free OAuth and coordination backend (2026-12-09)
+
+- Umer requires staying on Workers Free, proposed bypassing the relay and approved the successful
+  proof and saved-editor migration. This is a transport/credential-boundary amendment; feature
+  scope, per-person attribution, privacy and duplicate safety remain required.
+- New captures negotiate direct delivery; Chrome background calls only api.notion.com using
+  request-memory access tokens. Refresh/application secrets stay Worker-side. One narrow Notion
+  host grant is authorized for v2; no release key/version change. Old/frozen drafts retain relay.
+- D1 retains global immutable reservations and atomic create claims. Backend supplies fresh queued
+  identity permits, fingerprint-bound refresh and rate backoff; no media bytes. Shared schema/card
+  builders preserve output fields and both screenshot roles. Local v3 adds upload progress only.
+- Logout blocks future broker permits; an in-flight call may finish and copied provider tokens
+  require Notion-side revocation if compromised. The access token is a full bearer, not a scoped
+  file capability. No permanent provider token store or content-script credential bridge.
+- Supersedes Worker-only API/ephemeral access placement in D11/D25/D27 for new direct v2 captures;
+  per-user OAuth, server refresh secret and legacy relay behavior remain. SPEC1.1 records Umer’s
+  implementation approval; no claim of renewed Axel sign-off or broad beta/Free acceptance.
+- [Design, rollout and verification](staging/direct-editor-2026-12-09/README.md).
+
 ## D27: Relay Phase0 screenshots directly to Notion; remove R2 dependency (2026-12-09)
+
+_Transport superseded by D28 for new direct v2 captures; retained for legacy saved reports._
 
 - Umer questioned the extra backend storage and authorized checking/simplifying the path.
   Notion remains the final report/media store; Chrome retains unsent drafts. The Worker remains

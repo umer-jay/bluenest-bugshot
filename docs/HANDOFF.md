@@ -8,6 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Direct editor integration prepared:** [D28 migration](staging/direct-editor-2026-12-09/README.md)
+  passes183 checks/types/builds/native tests. New direct captures and metadata preserve fields,
+  both image roles, files/context, refresh and global atomic duplicate claims; old frozen drafts
+  retain relay. Narrow v2 Notion host authorized; key/version and released v1 unchanged. Source
+  committed before staging activation; actual refresh/full editor/download/remaining route CPU next.
+
 - **Direct sending feasibility verified:** [real Chrome→Notion result](staging/direct-notion-live-2026-12-09/README.md).
   Umer requires Workers Free and approved this isolated test. Saved real login, exact synthetic PNG/
   22MB PDF,1 actual card, same reporter, reload before send and reload/repeat with0 provider calls.
@@ -155,6 +161,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
+| Direct editor transport migration | Codex | docs/notion-project-context | 2026-12-09 | Own shared Notion contracts/errors, extension auth/proof/store/editor-background/manifest tests, Worker direct broker/ledger/auth routing/tests, staging helper and docs. Preserve legacy frozen drafts and global duplicate ledger; no production/version change. |
 
 ## Next steps
 

@@ -107,17 +107,24 @@ fresh send reservation uses RETURNING and both assets share one read, with per-r
 retained.121 checks pass; approved4e1ac6d is deployed as7fba9d17; real receipts and saved-profile session reuse pass, but send CPU34/24ms still exceeds the recorded budget. Lost pointer capture must keep cancelling
 unfinished marks; driver focus checks/send guards do not justify removing that product protection.
 
-## Direct-send research (isolated, not the product architecture)
+## Direct saved-editor transport (D28)
 
-Umer requires Workers Free. [Direct Chrome→Notion proof](docs/staging/direct-notion-live-2026-12-09/README.md)
-verified real PNG/22MB PDF bytes, one card and15broker samples2–8ms CPU. `spikes/direct-notion` is
-not imported by the editor. `/v1/direct-proof/access` is disabled unless the temporary flag is1;
-leave it off. It deliberately exports the full personal provider access token to trusted background
-request memory only, never refresh/client secrets. This changes the credential boundary and needs
-product revocation/refresh/SPEC/host-policy review before general adoption. Disabling this broker or
-Worker session does not invalidate a copied provider token at Notion. The research driver temporarily
-adds only the Notion host to the ignored build and restores/reloads it. No tracked grant/version/key
-change. Current editor still uses the existing relay; broad Free/OAuth/refresh CPU is not accepted.
+[Direct editor migration](docs/staging/direct-editor-2026-12-09/README.md) restores only the narrow
+Notion API host in v2. With `DIRECT_SEND_ENABLED=1`, new captures pin direct delivery; old/frozen
+reports keep relay. `direct-notion.ts` is the trusted background API adapter; access tokens exist
+only in request closures, never storage/UI/messages. OAuth refresh/application secrets stay Worker-
+side. Every provider request obtains a fresh queued permit and rechecks local identity. One401
+refresh is fingerprint-bound under the server lease; unknown rotation requires reconnect, with
+files kept. Disconnect blocks future permits; in-flight calls may finish. A stolen/copied provider
+bearer requires Notion-side revocation; Worker logout cannot invalidate it cryptographically.
+
+D1 still owns global immutable reservations and one atomic create claim; attempt-bound release is
+only for definite rejection. Lost create/claim/receipt results must never reopen a possible create.
+Local IDBv3 retains old drafts/files and direct progress. Shared `notion-*` builders preserve schema,
+card/context and receipt semantics for both paths. No media bytes travel through direct control
+routes. Research `DIRECT_NOTION_PROOF_ENABLED` stays disabled; `spikes/direct-notion` remains isolated.
+183 local checks/types/builds/native checks pass; staging live/CPU verification is next. No general
+Free or Figma acceptance. The latest real direct research receipt is linked in the migration record.
 
 ## Architecture
 

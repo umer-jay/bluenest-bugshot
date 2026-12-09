@@ -1,3 +1,4 @@
+import { directSendRoute } from './direct-send';
 import { directProofAccess } from './direct-proof';
 import { startAttachment, uploadAttachmentPart, completeAttachment } from './attachment-assets';
 import { attachmentDescriptorSchema,attachmentCapabilitySchema,ATTACHMENT_PART_BYTES,ATTACHMENT_MAX_BYTES,ATTACHMENT_MAX_FILES } from '@chirp/shared/attachments';
@@ -49,6 +50,7 @@ export default {
         { service: APP_NAME, stage: 'foundation', sendingAvailable: false },
         { headers },
       );
+    const directRoute = /^\/v1\/direct\/(access|refresh|backoff|reserve|claim|release|receipt)$/.test(path);
     const directProofRoute = path === '/v1/direct-proof/access';
     const attachmentConfig=path==='/v1/attachments/config';
     const attachmentMatch=path.match(/^\/v1\/attachments\/([a-fA-F0-9-]{36})(?:\/(parts)\/(\d+)|\/(complete))?$/);
@@ -57,7 +59,7 @@ export default {
     const destinationMatch=path.match(/^\/v1\/destinations\/([a-fA-F0-9-]{36})(\/fields)?$/);
     const fieldsRoute = path === '/v1/proof/fields';
     const configRoute = attachmentConfig || destinationsRoute || Boolean(destinationMatch) || fieldsRoute || path === '/v1/proof/config' || path === '/v1/proof/outputs';
-    if (!directProofRoute && path !== '/v1/chirps' && !assetMatch && !attachmentMatch && !configRoute)
+    if (!directRoute && !directProofRoute && path !== '/v1/chirps' && !assetMatch && !attachmentMatch && !configRoute)
       return fail('INVALID_REQUEST', 'Route not found.', 404);
     if (
       !env.AUTH_DB ||
@@ -87,6 +89,7 @@ export default {
           'Reconnect to Notion. Your draft is saved.',
           401,
         );
+      if (directRoute) return await directSendRoute(request, env, session, headers);
       if (directProofRoute) return await directProofAccess(request, env, session, headers);
       if(attachmentConfig){proofDestination(env,session);return Response.json(attachmentCapabilitySchema.parse({attachmentVersion:1,partBytes:ATTACHMENT_PART_BYTES,maxBytes:ATTACHMENT_MAX_BYTES,maxFiles:ATTACHMENT_MAX_FILES}),{headers});}
       if(attachmentMatch){
@@ -112,7 +115,7 @@ export default {
         return Response.json(await composerFields(createNotionClient(env,session),proofDestination(env,session),cursor),{headers});
       }
       if (configRoute)
-        return Response.json(path === '/v1/proof/outputs' ? { ...proofDestination(env, session), outputVersion:2 } : proofDestination(env, session), { headers });
+        return Response.json(path === '/v1/proof/outputs' ? { ...proofDestination(env, session), outputVersion:2, ...(env.DIRECT_SEND_ENABLED==='1'?{directSendVersion:1}:{}) } : proofDestination(env, session), { headers });
       if (assetMatch) {
         const response = await uploadAsset(
           request,

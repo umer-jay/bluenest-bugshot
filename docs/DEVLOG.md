@@ -1,5 +1,24 @@
 # Dev log
 
+## 2026-12-09: Integrate direct editor delivery with shared contracts and global create claims
+
+- Umer approved the next migration steps. D28/SPEC1.1 record direct background Notion access with
+  the narrow API host; OAuth/refresh secrets and queue/global duplicate coordination remain backend.
+  Access stays request-memory only. Logout blocks later permits, not already copied provider tokens.
+- New captures negotiate/pin direct mode. Old/frozen reports stay relay; no automatic downgrade.
+  IDBv3 preserves v1/v2 drafts/files and adds progress. Shared pure schema/card/context builders
+  keep fields, both output roles and receipt validation identical. Editor metadata also goes direct.
+- Resume verified parts, abandon unknown parts, reconcile lost completion, persist429/backoff.
+  D1 owner/hash/destination reservation and attempt-bound atomic claims protect create across
+  transports. A receipt-save failure after create never releases the claim. Late401 comparison
+  occurs under refresh lease; one retry and no old refresh replay.
+- All183 checks/types/builds/3 native tests pass (27root/53extension/100Worker/3Chromium). Minor
+  Retry-After overflow/header hardening rechecked in relevant suite/types; native helper syntax.
+  No UI layout change; existing strict Figma failure unchanged. Next pre-approved company staging
+  activation with one new flag, actual refresh/full editor/files receipt and all-route CPU.
+  [Boundary and rollout](staging/direct-editor-2026-12-09/README.md).
+
+
 ## 2026-12-09: Real direct-browser receipt and Free broker samples verified
 
 - Source5a7757f temporarily enabled asa9cd4a4a. Retained actual login; generated owned PNG and

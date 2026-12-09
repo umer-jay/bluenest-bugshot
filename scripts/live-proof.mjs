@@ -42,7 +42,7 @@ async function saved() {
       const originalOutput = row.originalOutput ? { bytes:row.originalOutput.size, digest:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await row.originalOutput.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('') } : null;
       const bytes = new Uint8Array(await row.screenshot.arrayBuffer());
       const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-      return {attachments:row.attachments??[], originalOutput, state: row.state, request: row.request, editor: row.editor || null, annotations:row.annotations || null, requestFrozen: !!row.requestFrozen, pageUrl: row.pageUrl || '', bytes: bytes.length, digest: Array.from(hash, v => v.toString(16).padStart(2, '0')).join('') };
+      return {delivery:row.delivery??'relay',attachments:row.attachments??[], originalOutput, state: row.state, request: row.request, editor: row.editor || null, annotations:row.annotations || null, requestFrozen: !!row.requestFrozen, pageUrl: row.pageUrl || '', bytes: bytes.length, digest: Array.from(hash, v => v.toString(16).padStart(2, '0')).join('') };
     } finally { db.close(); }
   },fixtureTabId);
 }
@@ -64,7 +64,7 @@ try {
   context.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text().slice(0, 200)); });
   context.on('weberror', error => errors.push(error.error().message.slice(0, 200)));
   context.on('requestfailed', req => errors.push(new URL(req.url()).origin + new URL(req.url()).pathname + ': ' + req.failure()?.errorText));
-  context.on('response', res => { const req = res.request(); const u = new URL(req.url()); if (u.origin === 'https://chirp-v2-staging.axel-ece.workers.dev') apiMetrics.push({ method: req.method(), path: u.pathname, status: res.status(), wallMs: Date.now() - (startedRequests.get(req) || Date.now()) }); });
+  context.on('response', res => { const req = res.request(); const u = new URL(req.url()); if (['https://chirp-v2-staging.axel-ece.workers.dev','https://api.notion.com'].includes(u.origin)) apiMetrics.push({ host:u.hostname,method: req.method(), path: u.pathname, status: res.status(), wallMs: Date.now() - (startedRequests.get(req) || Date.now()) }); });
   context.on('request', req => { startedRequests.set(req, Date.now()); const u = new URL(req.url()); if (u.origin + u.pathname === 'https://api.notion.com/v1/oauth/authorize') authUrl = req.url(); });
   const manifest = JSON.parse(await readFile('apps/extension/.output/chrome-mv3/manifest.json','utf8'));
   const expectedId = Array.from(createHash('sha256').update(Buffer.from(manifest.key,'base64')).digest().subarray(0,16),byte=>String.fromCharCode(97+(byte>>4),97+(byte&15))).join('');
@@ -119,6 +119,14 @@ try {
           await popup.getByRole('button', { name: 'connect', exact: true }).click(); result = { started: true };
         }
       }
+      else if(cmd.action==='direct-refresh')result=await worker.evaluate(async()=>{
+        const connection=(await chrome.storage.local.get('chirp:connection'))['chirp:connection'];if(!connection)throw Error('Saved connection missing');
+        const base='https://chirp-v2-staging.axel-ece.workers.dev/v1/direct/';
+        const get=await fetch(base+'access',{method:'POST',headers:{Authorization:'Bearer '+connection.credential},credentials:'omit',redirect:'error'});if(!get.ok)throw Error('Direct access unavailable');const permit=await get.json();
+        const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(permit.accessToken)));const fingerprint=btoa(String.fromCharCode(...digest)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+        const response=await fetch(base+'refresh',{method:'POST',headers:{Authorization:'Bearer '+connection.credential,'Content-Type':'application/json'},body:JSON.stringify({fingerprint}),credentials:'omit',redirect:'error'});
+        return {status:response.status,refreshTokenExposed:false};
+      });
       else if (cmd.action === 'probe') result = await worker.evaluate(async () => { try { const r = await fetch('https://chirp-v2-staging.axel-ece.workers.dev/health', { signal: AbortSignal.timeout(15000) }); return { status: r.status, body: (await r.text()).slice(0,200) }; } catch(e) { return { error: e.message }; } });
       else if (cmd.action === 'auth-url') {
         if (!authUrl) {
@@ -251,7 +259,8 @@ try {
       }
       else if (cmd.action === 'status') {
         const session = await worker.evaluate(async () => { const v = (await chrome.storage.local.get('chirp:connection'))['chirp:connection']; return v ? v.session : null; });
-        result = { session, draft: await saved(), ui: popup.isClosed() ? 'closed' : await popup.locator('main').innerText(), apiMetrics, errorCount: errors.length, errors: errors.map(e => e.replace(/https?:\/\/[^\s]+/g, u => { try { const p = new URL(u); return p.origin + p.pathname; } catch { return '[URL]'; } })) };
+        const directProgress=await worker.evaluate(async tabId=>{const db=await new Promise((ok,bad)=>{const r=indexedDB.open('chirp-proof');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});try{if(!db.objectStoreNames.contains('direct'))return null;const draft=await new Promise(ok=>{const r=db.transaction('drafts').objectStore('drafts').get(tabId);r.onsuccess=()=>ok(r.result)});if(!draft)return null;const row=await new Promise(ok=>{const r=db.transaction('direct').objectStore('direct').get(draft.request.chirpId);r.onsuccess=()=>ok(r.result)});return row?{id:row.id,hash:row.hash,retryAt:row.retryAt,files:row.files}:null;}finally{db.close()}},fixtureTabId);
+        result = { directProgress,session, draft: await saved(), ui: popup.isClosed() ? 'closed' : await popup.locator('main').innerText(), apiMetrics, errorCount: errors.length, errors: errors.map(e => e.replace(/https?:\/\/[^\s]+/g, u => { try { const p = new URL(u); return p.origin + p.pathname; } catch { return '[URL]'; } })) };
         await writeFile(join(output, 'status.json'), JSON.stringify(result, null, 2), { mode: 0o600 });
       }
       else if (cmd.action === 'screenshot') {

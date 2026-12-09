@@ -1,3 +1,4 @@
+import { AuthFailure } from '@chirp/shared/notion';
 import { z } from 'zod';
 import { authenticate, bearer, INACTIVITY_MS, sessionKey, type Env, type Session } from './session';
 import { decryptTokens, digest, encryptTokens, opaque, randomCredential, tokenPairSchema, validKey } from './auth-crypto';
@@ -6,9 +7,7 @@ const CALLBACK_PATH = '/v1/auth/notion/callback';
 const LOGIN_MS = 10 * 60_000;
 const HANDOFF_MS = 2 * 60_000;
 const REFRESH_MS = 15_000;
-export class AuthFailure extends Error {
-  constructor(readonly status: number, readonly code: 'INVALID_REQUEST' | 'ORIGIN_DENIED' | 'RECONNECT_REQUIRED' | 'UNAVAILABLE' | 'PAYLOAD_TOO_LARGE', message: string) { super(message); }
-}
+export { AuthFailure } from '@chirp/shared/notion';
 const invalid = () => new AuthFailure(400, 'INVALID_REQUEST', 'Start Notion sign-in again. Your draft is saved.');
 const reconnect = () => new AuthFailure(401, 'RECONNECT_REQUIRED', 'Reconnect to Notion. Your draft is saved.');
 const unavailable = () => new AuthFailure(503, 'UNAVAILABLE', 'Notion sign-in is unavailable. Your draft is saved. Try again.');
@@ -203,8 +202,8 @@ export async function authRoute(request: Request, env: Env): Promise<Response> {
   }
 }
 
-// Internal Worker helper only. No HTTP route ever returns Notion access tokens.
-export async function refreshNotionToken(env: Env, session: Session): Promise<string> {
+// Refresh secrets stay Worker-side. The gated direct transport exports only access tokens.
+export async function refreshNotionToken(env: Env, session: Session, expectedFingerprint?: string): Promise<string> {
   if (!configured(env)) throw unavailable();
   const now = Date.now(); const lease = crypto.randomUUID();
   await env.AUTH_DB.prepare(`UPDATE connections SET status='reconnect',token_pair=NULL
@@ -225,6 +224,10 @@ export async function refreshNotionToken(env: Env, session: Session): Promise<st
   }
   try {
     const pair = await decryptTokens(owned.token_pair, `${session.connectionId}:${session.generation}`, env);
+    if (expectedFingerprint && await digest(pair.access_token)!==expectedFingerprint) {
+      await env.AUTH_DB.prepare('UPDATE connections SET refresh_lease=NULL,refresh_started=NULL WHERE id=? AND generation=? AND refresh_lease=?').bind(session.connectionId,session.generation,lease).run();
+      return pair.access_token;
+    }
     const parsed = tokenPairSchema.safeParse(await providerTokens(env, { grant_type: 'refresh_token', refresh_token: pair.refresh_token }));
     if (!parsed.success) throw reconnect();
     const encrypted = await encryptTokens(parsed.data, `${session.connectionId}:${session.generation}`, env);

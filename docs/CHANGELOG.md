@@ -4,6 +4,10 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Prepare direct saved-editor delivery and metadata discovery with request-memory personal access,
+  backend refresh/queue/global create claims, pinned legacy retries and local v3 upload progress.
+  D28 records the Free-plan transport amendment; live activation/measurements pending.
+
 - Deploy durable attachments with additive staging ledger migration; verify real image/TXT/>20MiB
   PDF multipart receipt and exact screenshot/file/context downloads.161 source checks valid. Large
   part CPU158/163ms leaves recorded10-ms budget open; extend diagnostic selection wait to60sec.

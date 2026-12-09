@@ -1,3 +1,4 @@
+import { editorApi } from './direct-metadata';
 import { readAttachment,deleteAttachment } from './local-attachments';
 import { attachmentListSchema,attachmentReferenceSchema } from '@chirp/shared/attachments';
 import { destinationInfoSchema,destinationPageSchema,destinationFieldsSchema } from '@chirp/shared/destinations';
@@ -54,21 +55,21 @@ export async function handleEditorMessage(message: EditorMessage): Promise<Edito
     let draft = await ownedDraft(message);
     if(message.type==='EDITOR_DESTINATIONS'){
       const connection=await getConnection();if(!connection)throw new EditorFailure('Reconnect to load databases.');
-      const response=await api('/v1/destinations',{headers:message.cursor?{'X-Chirp-Cursor':message.cursor}:{}},connection.credential);
+      const response=await editorApi(draft,'/v1/destinations',connection.credential,message.cursor);
       if(!response.ok)throw new EditorFailure('Could not load databases. Your report is saved. Retry.');
       return {ok:true,view:{...view(draft),catalog:destinationPageSchema.parse(await response.json())}};
     }
     if (message.type==='EDITOR_OPTIONS') {
       if(draft.request.destinationVersion===1){
         const connection=await getConnection();if(!connection)throw new EditorFailure('Reconnect to load report fields.');
-        const response=await api(`/v1/destinations/${draft.request.destination.dataSourceId}/fields`,{headers:message.cursor?{'X-Chirp-Cursor':message.cursor}:{}},connection.credential);
+        const response=await editorApi(draft,`/v1/destinations/${draft.request.destination.dataSourceId}/fields`,connection.credential,message.cursor);
         if(!response.ok)throw new EditorFailure('Could not load report fields. Your saved choices are kept. Retry.');
         const selected=destinationFieldsSchema.parse(await response.json());
         if(selected.id!==draft.request.destination.dataSourceId||selected.issues.length||!selected.projects.includes(draft.request.destination.project))throw new EditorFailure('The database schema or project changed. Your report is saved.');
         return {ok:true,view:{...view(draft),selectedDestination:(({people,nextCursor,...info})=>destinationInfoSchema.parse(info))(selected),options:proofFieldOptionsSchema.parse({...draft.request.destination,fieldVersion:1,editable:selected.editable.filter(x=>x!=='priority'),people:selected.people,nextCursor:selected.nextCursor})}};
       }
       const connection=await getConnection(); if(!connection)throw new EditorFailure('Reconnect to load report fields. Your saved choices are kept.');
-      const response=await api('/v1/proof/fields',{headers:message.cursor?{'X-Chirp-Cursor':message.cursor}:{}},connection.credential);
+      const response=await editorApi(draft,'/v1/proof/fields',connection.credential,message.cursor);
       if(!response.ok)throw new EditorFailure('Could not load report fields. Your saved choices are kept. Retry.');
       const options=proofFieldOptionsSchema.parse(await response.json());
       if(options.dataSourceId!==draft.request.destination.dataSourceId||options.project!==draft.request.destination.project)throw new EditorFailure('The report destination changed. Your saved choices are kept.');
@@ -92,7 +93,7 @@ export async function handleEditorMessage(message: EditorMessage): Promise<Edito
     if(message.type==='EDITOR_DESTINATION'){
       if(draft.requestFrozen||draft.state!=='draft')throw new EditorFailure('This report is locked for retry. Its destination cannot change.');
       const connection=await getConnection();if(!connection)throw new EditorFailure('Reconnect to choose a database.');
-      const response=await api(`/v1/destinations/${message.destination.dataSourceId}`,{},connection.credential);
+      const response=await editorApi(draft,`/v1/destinations/${message.destination.dataSourceId}`,connection.credential);
       if(!response.ok)throw new EditorFailure('Could not verify this database. Your saved report was kept.');
       const info=destinationInfoSchema.parse(await response.json()),fields=draft.editor?.fields??draft.request;
       if(info.id!==message.destination.dataSourceId||info.issues.length||!info.projects.includes(message.destination.project))throw new EditorFailure(info.issues.join(' ')||'Choose a project available in this database.');

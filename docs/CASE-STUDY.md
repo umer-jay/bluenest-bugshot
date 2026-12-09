@@ -8,6 +8,17 @@ Last updated: 2026-12-09. Living case study; v2 is in development.
 PDF receipt and15small backend requests at2–8ms CPU. Temporary token export is disabled and the
 original extension restored. Product editor migration, security/revocation/refresh and Figma remain open.
 
+## Connecting direct delivery to the saved editor — 2026-12-09
+
+The saved editor now has a direct path for new captures, including database/assignee discovery,
+report fields, annotated/protected images, extra files and context. Old frozen reports keep their
+original delivery mode. Provider access stays in background request memory; backend refresh and
+global atomic create claims preserve identity and duplicate protection. Unknown creation results
+hold for reconciliation instead of blindly creating again.183 local checks/types/builds/native tests
+pass. No layout changed, so there is no new product screenshot or Figma result at this local step.
+Actual deployed refresh, full editor receipt and remaining control-route CPU are next.
+[Migration design and limits](staging/direct-editor-2026-12-09/README.md).
+
 ## A real direct browser-to-Notion report — 2026-12-09
 
 Chrome sent an owned synthetic PNG and22MB PDF directly to Notion using the saved person’s login.

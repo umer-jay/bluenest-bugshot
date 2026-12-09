@@ -1,6 +1,6 @@
 # Chirp v2 spec
 
-_Status: **Signed off** by Axel, 2026-11-16. Version 1.0. Owner: Umer._
+_Status: Product scope signed off by Axel, 2026-11-16. Version1.1 includes the Umer-approved transport amendment D28 (2026-12-09); no new Axel sign-off claimed. Owner: Umer._
 
 This is the build contract for Chirp v2: what it does, and how we'll know each part is done. It turns
 Axel's spec ("Chirp → Notion: data and agent spec", 2026-11-08) and the Figma file "BlueNest Bug
@@ -75,7 +75,9 @@ are recorded only from the moment Chirp is opened (D10).
 
 **S-1.1 Notion sign-in per person** (D11)
 - [ ] "Connect to Notion" signs the person in with their own Notion account via the Worker. The
-      Notion client secret never exists in the extension.
+      Notion client secret and refresh token never exist in the extension. Direct delivery uses only
+      request-memory personal access tokens in trusted background code (D28); logout blocks new
+      permits, while an in-flight provider request may finish.
 - [ ] After sign-in, Settings shows the connected workspace and the person's name.
 - [ ] If the token has lapsed (30 days unused), the next send fails with "Reconnect to Notion" and
       keeps the draft. Reconnecting and pressing Retry sends it.
@@ -152,7 +154,7 @@ are recorded only from the moment Chirp is opened (D10).
 
 **S-4.3 Format and size** (D10)
 - [ ] Saved as `recording.webm`, with correct duration metadata so the video is seekable in Notion.
-- [ ] Videos over 20 MiB upload in 10 MiB parts through the Worker. A 200 MB recording sends
+- [ ] Videos over 20 MiB upload in 10 MiB parts directly to Notion, coordinated by the Worker (D28). A 200 MB recording sends
       successfully.
 
 ### 3.5 Captured data
@@ -262,7 +264,10 @@ are recorded only from the moment Chirp is opened (D10).
 5. Post to Slack, if on.
 6. Return the page URL.
 
-- [ ] All Notion calls are made by the Worker using the signed-in person's token (D11).
+- [ ] New direct reports call Notion from the extension background using the signed-in person’s
+      request-memory access token (D28). The Worker owns OAuth/refresh secrets, primary permit
+      checks, rate coordination and the global immutable/create ledger. Legacy frozen reports keep
+      their pinned relay transport. A possible create is never reopened after a lost receipt.
 - [ ] Rate limits are respected: requests are queued and `Retry-After` is honored on 429.
 - [ ] **Retry safety:** a retry after any failure, including a 503 on create, never produces a
       second card for the same Chirp ID.
@@ -311,9 +316,10 @@ are recorded only from the moment Chirp is opened (D10).
 
 **S-11.3 Permissions** (D14)
 - [ ] Only what v2 needs: `activeTab`, `scripting`, `storage`, `identity`, `offscreen`,
-      `tabCapture`, `notifications`, and host access to the Worker. No all-sites access and no
+      `tabCapture`, `notifications`, and narrow host access to the Worker and `https://api.notion.com/*`. No all-sites access and no
       `debugger`.
-- [ ] Notion API access moves to the Worker, so the extension no longer needs `api.notion.com`.
+- [ ] The Notion host grant is used only by trusted background code for direct delivery/discovery.
+      No access token reaches content scripts, editor messages or persistent browser storage (D28).
 
 **S-11.4 Distribution** (D14)
 - [ ] A private Chrome Web Store listing for the BlueNest Google Workspace domain, with a beta
@@ -400,8 +406,9 @@ rather than extend.
 3. **Screenshot modes:** region, visible area and full page all stay from v1.
 4. **The element picker** is a button in the popup. It's not shown in the Figma file.
 5. **Unsent drafts** survive closing and reopening the popup on the same tab.
-6. **All Notion calls go through the Worker.** Settings' database list and create also go there, so
-   the extension drops its `api.notion.com` permission.
+6. **Direct delivery with a small coordination backend (D28).** Chrome background sends media/cards
+   and discovers metadata directly; the Worker retains OAuth/refresh, permits, rate queue and global
+   duplicate coordination. Provider access is request-memory only; no application/refresh secret in Chrome.
 
 ---
 
@@ -416,3 +423,5 @@ rather than extend.
 |---|---|---|---|
 | 2026-11-15 | 0.1 | First draft from Axel's spec, the Figma file and D9–D20 | — |
 | 2026-11-16 | 1.0 | Signed off; the six assumptions in §7 confirmed as written | Axel, Umer |
+
+| 2026-12-09 | 1.1 | D28: Umer approved direct delivery to stay on Free; request-memory access, backend refresh/ledger, narrow Notion host, pinned legacy retries. Product scope unchanged. | Umer; transport amendment not separately signed off by Axel |

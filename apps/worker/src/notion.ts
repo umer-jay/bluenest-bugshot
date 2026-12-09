@@ -1,14 +1,8 @@
+import { NotionFailure } from '@chirp/shared/notion';
 import { decryptTokens } from './auth-crypto';
 import { refreshNotionToken, AuthFailure } from './auth';
 import type { Env, Session } from './session';
-export class NotionFailure extends Error {
-  constructor(
-    readonly status: number,
-    readonly uncertain = false,
-  ) {
-    super('Notion request failed. Your screenshot is saved. Retry.');
-  }
-}
+export { NotionFailure } from '@chirp/shared/notion';
 export function tokenReader(env: Env, session: Session): () => Promise<string> {
   // Request-local only. Authorization remains a fresh primary-D1 read after every queue wait.
   let cached: { envelope: string; key: string; keyId: string; access: string } | undefined;
@@ -60,7 +54,8 @@ export async function queue(env: Env): Promise<void> {
   const delay = Math.max(0, row.slot - Date.now());
   if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
 }
-export type NotionClient = (path: string, method?: string, body?: object | FormData) => Promise<unknown>;
+export type { NotionClient } from '@chirp/shared/notion';
+import type { NotionClient } from '@chirp/shared/notion';
 
 // Construct once per incoming upload/send, never at module scope or across sessions/requests.
 export function createNotionClient(env: Env, session: Session): NotionClient {

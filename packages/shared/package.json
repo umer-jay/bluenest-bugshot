@@ -9,7 +9,11 @@
     "./auth": "./src/auth.ts",
     "./fields": "./src/fields.ts",
     "./destinations": "./src/destinations.ts",
-    "./attachments": "./src/attachments.ts"
+    "./attachments": "./src/attachments.ts",
+    "./notion": "./src/notion.ts",
+    "./notion-destinations": "./src/notion-destinations.ts",
+    "./notion-composer-fields": "./src/notion-composer-fields.ts",
+    "./notion-report": "./src/notion-report.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

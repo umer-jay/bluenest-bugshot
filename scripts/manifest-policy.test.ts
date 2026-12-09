@@ -20,6 +20,7 @@ describe('built extension identity and grant policy', () => {
     ]);
     expect(built.host_permissions ?? []).toEqual([
       'https://chirp-v2-staging.axel-ece.workers.dev/*',
+      'https://api.notion.com/*',
     ]);
     expect(built.action.default_popup).toBe('proof.html');
     expect(built.optional_permissions ?? []).toEqual([]);
