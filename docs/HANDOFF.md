@@ -8,6 +8,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Ordinary-network actual send verified:** [Pastael full-page receipt](staging/ordinary-send-2026-12-10/README.md)
+  uses retained login, real worker stop/reopen, one owned card and both exact3,341,083-byte downloads
+  without DNS/protocol overrides. MCP confirms Triage/fields/readable body/files and collector-off
+  caveat.28old summaries unchanged,0extension/5site errors; browsers closed/profile retained.
+  Earlier intermittent network failure remains unresolved; strict Figma16,913still fails. Next
+  reconcile Phase1 acceptance and select a concrete remaining recovery/schema/UI gap.
+
 - **Native IPv6 follow-up:** [two cold launches](staging/network-transport-2026-12-10/README.md)
   pass health/capability/owned schema with normal DNS and h2/h3 over observed IPv6. No root cause
   or fix claimed: prior intermittent TypeError did not reproduce. Safe observer stores no headers/

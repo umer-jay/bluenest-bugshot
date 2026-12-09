@@ -41,6 +41,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - 03:52 PKT: Two cold native launches pass reads with observed IPv6/h2/h3 and no network overrides. Prior failure not reproduced; no fix claimed. [Safe transport reports](staging/network-transport-2026-12-10/README.md). No new card; next ordinary-network screenshot-to-Notion receipt.
 
+- 04:08 PKT: Ordinary-network full-page Pastael send passes after real worker stop/reopen. Exactly1owned card, both3,341,083-byte files independently verified,28old summaries unchanged.0extension/5site errors. [Actual screenshots/receipt](staging/ordinary-send-2026-12-10/README.md). Next Phase1 acceptance reconciliation; do not repeat this successful send without a new reason.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

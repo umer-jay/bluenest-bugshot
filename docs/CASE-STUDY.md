@@ -8,6 +8,20 @@ Last updated: 2026-12-10. Living case study; v2 is in development.
 reference now exists and the original is unchanged. Native button-paint fixes reproduce in the
 production build; exact aligned matching remains failed at16,913 pixels, without masks or tolerance.
 
+## Sending without the network workaround — 2026-12-10
+
+A real full-page Pastael capture now reaches one owned Notion card using ordinary DNS/protocols.
+The saved login survives extension reload, and a real worker stop/reopen preserves the report.
+Both downloaded screenshots match the saved3,341,083-byte files exactly. All28earlier report
+summaries remain unchanged. There are0extension errors and5separate storefront/third-party errors.
+
+![Actual full-page composer after worker restart, before normal-network send.](staging/ordinary-send-2026-12-10/editor.png)
+
+Independent provider query/file checks and Notion MCP confirm one card, Triage, selected fields,
+readable body and the expected screenshot/context roles. Context collection remains disabled;
+this does not finish Phase1, prove broad networking reliability or waive16,913pixel differences.
+[Actual sent screen, receipt and limits](staging/ordinary-send-2026-12-10/README.md).
+
 ## Observing the real browser transport — 2026-12-10
 
 Two fresh native browser launches complete health, authenticated capability and owned schema reads

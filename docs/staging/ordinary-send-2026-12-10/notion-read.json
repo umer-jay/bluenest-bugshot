@@ -1,0 +1,14 @@
+{
+  "pageId": "431d8c3b-a715-8186-94bc-d446cb14545d",
+  "status": "Triage",
+  "priority": "Medium",
+  "project": "Destination B",
+  "environment": "Chrome/159.0.0.0 · macOS · 1440×1024",
+  "sourceUrl": "https://pastael.co.uk/products/compressible-packing-cubes",
+  "readableAgentCallout": true,
+  "annotatedBody": true,
+  "originalFile": true,
+  "contextFile": true,
+  "explicitCollectorDisabled": true,
+  "note": "Independent Notion MCP read; no context collection or broad Phase1 acceptance claim."
+}

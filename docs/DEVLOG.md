@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Verify a real ordinary-network full-page Notion receipt
+
+- Helper/verifier can explicitly use ordinary DNS/protocols; diagnostic defaults remain. One native
+  Pastael full-page capture restores source state, survives real worker stop/reopen and sends via
+  retained login without overrides. Exactly1card and both complete3,341,083-byte PNG SHA256values
+  independently match. MCP confirms Triage/fields/body/files and disabled-collector caveat.
+-28old report summaries unchanged,0extension/5site errors; no new OAuth, permission, deploy, paid,
+  production, main, mapping or Shopify write. Browser closed and profile/drafts retained.
+  [Actual screenshots, reports, limits](staging/ordinary-send-2026-12-10/README.md). Case study updated.
+- Node syntax/diff checks pass, actual helper and independent verification pass. Product code
+  unchanged; full suite not repeated. Earlier intermittent failure and strict Figma16,913remain
+  open. Next reconcile remaining Phase1 acceptance before more provider sends.
+
 ## 2026-12-10: Observe native IPv6/HTTP transport without overriding the network
 
 - Added a service-worker CDP observer selecting only known staging path/method, response status,
