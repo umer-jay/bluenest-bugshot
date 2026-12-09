@@ -96,9 +96,9 @@ const receipt = () => ({
 });
 const send = (value: unknown = report) =>
   worker.fetch(request('/v1/chirps', 'POST', value, credential), env);
-const upload = (data: Uint8Array<ArrayBuffer> = png) =>
+const upload = (data: Uint8Array<ArrayBuffer> = png, assetId=report.screenshot.assetId) =>
   worker.fetch(
-    new Request(`https://local.test/v1/assets/${report.screenshot.assetId}`, {
+    new Request(`https://local.test/v1/assets/${assetId}`, {
       method: 'PUT',
       headers: {
         Authorization: 'Bearer ' + credential,
@@ -121,6 +121,7 @@ function provider() {
   let pages: unknown[] = [];
   const bodies: PageBody[] = [];
   const uploads = new Map<string, Uint8Array>();
+  const uploadsById = new Map<string, Uint8Array>();
   const spy = vi
     .spyOn(globalThis, 'fetch')
     .mockImplementation(async (url, init) => {
@@ -146,7 +147,8 @@ function provider() {
       if (path.endsWith('/send')) {
         if (mode === 'send503') return new Response('private-binary-error', { status: 503 });
         const file = (init!.body as FormData).get('file') as File;
-        uploads.set(file.name, new Uint8Array(await file.arrayBuffer()));
+        const bytes=new Uint8Array(await file.arrayBuffer());
+        uploads.set(file.name,bytes);uploadsById.set(path.split('/')[3]!,bytes);
         return Response.json({ id: path.split('/')[3], status: 'uploaded' });
       }
       if (path === '/v1/pages') {
@@ -166,6 +168,7 @@ function provider() {
   return {
     spy,
     uploads,
+    uploadsById,
     bodies,
     get creates() {
       return creates;
@@ -503,4 +506,45 @@ it('recovers from lost upload-reference persistence using the retained local dra
   expect((await upload()).status).toBe(200);
   expect((await send()).status).toBe(200);
   expect(outgoing.creates).toBe(1);
+});
+
+const originalAssetId='33333333-3333-4333-8333-333333333333';
+const paired={...report,transportVersion:2 as const,originalScreenshot:{assetId:originalAssetId,contentType:'image/png' as const,bytes:png.length,privacyRedacted:true}};
+it('negotiates two outputs only on the explicit capability query, preserving the legacy config shape',async()=>{
+ const legacy=await worker.fetch(request('/v1/proof/config','GET',undefined,credential),env);
+ expect(await legacy.json()).toEqual(report.destination);
+ const modern=await worker.fetch(request('/v1/proof/outputs','GET',undefined,credential),env);
+ expect(await modern.json()).toEqual({...report.destination,outputVersion:2});
+});
+it('attaches distinct annotated and protected original IDs and binds both roles into the immutable report',async()=>{
+ const outgoing=provider();const original=png.slice();original[original.length-1]=original[original.length-1]!^1;
+ expect((await upload()).status).toBe(200);
+ expect((await upload(original,originalAssetId)).status).toBe(200);
+ expect((await send(paired)).status).toBe(200);
+ const blocks=outgoing.bodies[0]!.children as Array<{type:string;image?:{file_upload:{id:string}};file?:{file_upload:{id:string};name:string}}>;
+ const image=blocks.find(b=>b.type==='image')!.image!.file_upload.id;
+ const file=blocks.find(b=>b.type==='file'&&b.file?.name==='screenshot.png')!.file!.file_upload.id;
+ expect(file).not.toBe(image);expect(outgoing.uploadsById.get(image)).toEqual(png);expect(outgoing.uploadsById.get(file)).toEqual(original);
+ expect(JSON.stringify(blocks)).toContain('Privacy pixelation is applied in both images');
+ const context=JSON.parse(new TextDecoder().decode(outgoing.uploads.get('chirp-context.json')));
+ expect(context.media.originalPrivacyRedacted).toBe(true);
+ expect((await send({...paired,originalScreenshot:{...paired.originalScreenshot,privacyRedacted:false}})).status).toBe(409);
+ expect((await send(paired)).status).toBe(200);expect(outgoing.creates).toBe(1);
+});
+it('refuses missing, expired or foreign original references before page creation, then retries with both assets',async()=>{
+ const outgoing=provider();await upload();
+ expect((await send(paired)).status).toBe(422);expect(outgoing.creates).toBe(0);
+ await upload(png,originalAssetId);
+ await bindings.AUTH_DB.prepare('UPDATE screenshot_assets SET expires_at=? WHERE id=?').bind(Date.now()-1,originalAssetId).run();
+ expect((await send(paired)).status).toBe(422);
+ await upload(png,originalAssetId);
+ await bindings.AUTH_DB.prepare('UPDATE screenshot_assets SET chirp_id=? WHERE id=?').bind('foreign-chirp-id-0001',originalAssetId).run();
+ expect((await send(paired)).status).toBe(422);expect(outgoing.creates).toBe(0);
+ await bindings.AUTH_DB.prepare('UPDATE screenshot_assets SET chirp_id=? WHERE id=?').bind(report.chirpId,originalAssetId).run();
+ expect((await send(paired)).status).toBe(200);expect(outgoing.creates).toBe(1);
+});
+it('reconciles an ambiguous two-image create without a second page or changed attachment roles',async()=>{
+ const outgoing=provider();await upload();await upload(png,originalAssetId);outgoing.setMode('save503');
+ expect((await send(paired)).status).toBe(503);expect((await send(paired)).status).toBe(200);
+ expect(outgoing.creates).toBe(1);expect(outgoing.files).toBe(3);
 });

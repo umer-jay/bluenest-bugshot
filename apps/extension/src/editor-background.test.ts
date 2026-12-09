@@ -128,7 +128,7 @@ it('refuses tampering with a frozen local snapshot and keeps the last valid reco
 it('atomically saves an annotated PNG/history with original bytes and rejects stale, mismatched or frozen replacement', async () => {
   const annotations = { width:1,height:1,index:0,history:[{crop:{x:0,y:0,width:1,height:1},shapes:[]}] };
   const pngText=btoa(String.fromCharCode(...png));
-  const annotate={type:'EDITOR_ANNOTATE' as const,tabId,chirpId,revision:0,annotations,png:pngText};
+  const annotate={type:'EDITOR_ANNOTATE' as const,tabId,chirpId,revision:0,annotations,png:pngText,originalPng:pngText,privacyRedacted:false};
   expect(parseEditorMessage(annotate)).toEqual(annotate);
   expect(parseEditorMessage({...annotate,png:'!'.repeat(44)})).toBeNull();
   expect(parseEditorMessage({...annotate,png:'A'.repeat(7_000_000)})).toBeNull();
@@ -139,9 +139,15 @@ it('atomically saves an annotated PNG/history with original bytes and rejects st
   expect(restored.annotations).toEqual(annotations);
   expect(await restored.sourceScreenshot!.arrayBuffer()).toEqual(png.buffer);
   expect(restored.request.screenshot.bytes).toBe(restored.screenshot.size);
+  expect(restored.request.transportVersion).toBe(2);
+  expect(await restored.originalOutput!.arrayBuffer()).toEqual(png.buffer);
+  if(restored.request.transportVersion!==2)throw Error('Missing paired output');
+  expect(restored.request.originalScreenshot.assetId).not.toBe(restored.request.screenshot.assetId);
+  expect(await handleEditorMessage({...annotate,revision:1,privacyRedacted:true})).toMatchObject({ok:false});
   expect(await handleEditorMessage(annotate)).toMatchObject({ok:false,message:expect.stringContaining('newer version')});
   expect(await handleEditorMessage({...annotate,revision:1,png:btoa('x'.repeat(40))})).toMatchObject({ok:false});
   expect((await readProof(tabId))?.editor?.revision).toBe(1);
+  vi.mocked(fetch).mockImplementation(async(url)=>String(url).includes('/proof/outputs')?Response.json({dataSourceId:'11111111-1111-4111-8111-111111111111',project:'Test',outputVersion:2}):Promise.reject(Error('Synthetic unavailable transport')));
   await handleEditorMessage({...send,revision:1});
   expect(await handleEditorMessage({...annotate,revision:1})).toMatchObject({ok:false,message:expect.stringContaining('locked')});
   expect((await readProof(tabId))?.annotations).toEqual(annotations);

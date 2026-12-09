@@ -65,7 +65,7 @@ beforeEach(async () => {
     async () => 'data:image/png;base64,' + png,
   );
   vi.spyOn(globalThis, 'fetch').mockImplementation(async () =>
-    Response.json(destination),
+    Response.json({...destination,outputVersion:2}),
   );
 });
 it('stores actual PNG bytes and identity together, omitting query, fragment and typed context', async () => {
@@ -114,11 +114,11 @@ it('keeps bytes and Chirp ID on upload failure, then sends that same saved draft
     String(url).includes('/assets/')
       ? Response.json({
           ok: true,
-          assetId: saved.request.screenshot.assetId,
+          assetId: String(url).split('/').at(-1),
           bytes: bytes.length,
           digest: await sha256(bytes),
         })
-      : Response.json({
+      : String(url).includes('/proof/outputs') ? Response.json({...destination,outputVersion:2}) : Response.json({
           ok: true,
           chirpId: saved.request.chirpId,
           pageUrl: 'https://app.notion.com/proof',
@@ -152,25 +152,18 @@ it('retains the draft after an invalid upload hash or mismatched receipt', async
   await captureProof();
   const saved = (await readProof(9))!;
   const fetcher = vi.mocked(fetch);
-  fetcher.mockResolvedValue(
-    Response.json({
-      ok: true,
-      assetId: saved.request.screenshot.assetId,
-      bytes: bytes.length,
-      digest: 'a'.repeat(43),
-    }),
-  );
+  fetcher.mockImplementation(async(url)=>String(url).includes('/proof/outputs')?Response.json({...destination,outputVersion:2}):Response.json({ok:true,assetId:String(url).split('/').at(-1),bytes:bytes.length,digest:'a'.repeat(43)}));
   await expect(sendProof()).rejects.toThrow();
   expect((await readProof(9))?.state).toBe('failed');
   fetcher.mockImplementation(async (url) =>
     String(url).includes('/assets/')
       ? Response.json({
           ok: true,
-          assetId: saved.request.screenshot.assetId,
+          assetId: String(url).split('/').at(-1),
           bytes: bytes.length,
           digest: await sha256(bytes),
         })
-      : Response.json({
+      : String(url).includes('/proof/outputs') ? Response.json({...destination,outputVersion:2}) : Response.json({
           ok: true,
           chirpId: 'different-chirp-0001',
           pageUrl: 'https://app.notion.com/proof',
@@ -195,4 +188,14 @@ it('records the captured surface height when Chrome reports a different tab heig
     height: 1,
     pixelRatio: 1,
   });
+});
+
+it('requires two-image capability before uploading and preserves an unfrozen draft on an old Worker',async()=>{
+  await captureProof();const before=(await readProof(9))!;
+  vi.mocked(fetch).mockClear().mockResolvedValue(Response.json(destination));
+  await expect(sendProof()).rejects.toThrow('two-image');
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(String(vi.mocked(fetch).mock.calls[0]![0])).toContain('/proof/outputs');
+  const kept=(await readProof(9))!;expect(kept.request).toEqual(before.request);expect(kept.requestFrozen).not.toBe(true);expect(kept.state).toBe('draft');
+  expect(new Uint8Array(await kept.originalOutput!.arrayBuffer())).toEqual(bytes);
 });

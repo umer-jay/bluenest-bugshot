@@ -92,7 +92,9 @@ icon / shortcut / right-click menu
   metadata without a DB migration. [Integration](EDITOR-INTEGRATION.md). The toolbar entry remains `proof.html`.
 - `src/editor/AnnotatedEditor.tsx` owns pointer/text/tool interaction; `annotations.ts` validates bounded
   image-coordinate scene/history, paints and snapshots exact flattened pixels. `EDITOR_ANNOTATE`
-  stores source Blob/history/new PNG atomically under the shared revision lock. [Evidence/limits](ANNOTATIONS.md).
+  stores raw source/history, annotated PNG and protected original atomically under the shared revision lock.
+  Transport2 and /v1/proof/outputs gate the two-image path; Worker formats distinct body/file references.
+  [Prepared deployment and scope](DUAL-OUTPUT.md). [Evidence/limits](ANNOTATIONS.md).
 - `apps/extension/public/licenses/` distributes Inter Tight's OFL with the build.
 - `tests/e2e/editor.spec.ts` verifies native behavior/reload; `scripts/pixel-diff.ts` compares exact
   decoded source/actual PNGs. [Review/evidence](design/editor-review-2026-12-09/README.md).

@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (annotation engine and real annotated receipt independently verified; general product gates remain open)_
+_Last updated: 2026-12-09 by Codex (separate outputs locally verified; staging deployment approval pending; general product gates remain open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -8,9 +8,16 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Two-image output prepared (2026-12-09):** [implementation/evidence](DUAL-OUTPUT.md) passes107
+  checks/types/builds. Body uses annotated/cropped PNG; full original attachment omits drawings and
+  retains privacy pixelation. Legacy drafts/retries and both-byte/role preservation are verified.
+  Company dry-run passes825.62 KiB/132.33 KiB gzip. **Not deployed; no real two-image receipt yet.**
+  [Concrete staging review](staging/DUAL-OUTPUT-DEPLOYMENT.md). New clients require the new capability
+  route before forwarding. Earlier live cards below prove the prior single-PNG path only.
+
 - **Real v2 screenshot receipt verified (2026-12-09):** native OAuth/action/capture→company Worker→Notion,
   independently checked properties/reporter and downloaded image hash; [live result](staging/LIVE-SUCCESS.md).
-  All101 local checks pass after the annotation integration. [UI review and actual
+  The annotation checkpoint passed101 local checks; the follow-up above passes107. [UI review and actual
   pixel result](design/annotation-review-2026-12-09/README.md):21,339 differing pixels, no1:1 pass.
   [Owned capture/editor integration](EDITOR-INTEGRATION.md) now persists edits and retries the same
   payload through the background; its automated native session/HTTP test is synthetic. A separate [real saved-editor receipt](staging/LIVE-EDITOR-RESULT.md)
@@ -77,10 +84,11 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
+| Separate screenshot outputs | Codex | docs/notion-project-context | 2026-12-09 | Implemented/tested; prepared checkpoint ready for publication. Await explicit staging Worker deployment approval, then real two-image receipt/hash/CPU check. Own shared/Worker/proof/editor/tests/evidence/docs. |
 
 ## Next steps
 
-1. Continue from [saved editor integration and evidence](EDITOR-INTEGRATION.md): complete separate original/annotated outputs (S-3.3) and
+1. Review/approve [the prepared staging update](staging/DUAL-OUTPUT-DEPLOYMENT.md), then verify both live files for S-3.3. Continue
    general destination/schema/fields/files, then reviewed real storefront/in-page capture. The [real saved-editor receipt](staging/LIVE-EDITOR-RESULT.md) is verified; general product acceptance remains open. Umer reaffirmed
    Copy for agent, still Phase2. Keep [remaining pixel differences](design/editor-review-2026-12-09/README.md).
 2. Optimize/measure CPU before guaranteeing Workers Free. Upload/send used12/22 ms first and9/16 ms

@@ -43,7 +43,8 @@ Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF
   The [owned capture/draft/send integration](EDITOR-INTEGRATION.md) now works with durable edits and immutable retries; its automated native HTTP/session responses are synthetic. A separate [real saved-editor receipt](staging/LIVE-EDITOR-RESULT.md)
   verifies actual OAuth, close/reopen, edited fields and exact uploaded image bytes under an IPv4 diagnostic.
   [Annotation tools/crop/history](ANNOTATIONS.md) now persist and export exact pixels, with a real
-  annotated receipt. Separate original attachment S-3.3 remains open. Next general schema/fields/files
+  annotated receipt. [Separate image outputs](DUAL-OUTPUT.md) now pass107 local checks; staging deployment/live
+  S-3.3 acceptance is pending. Next general schema/fields/files
   and reviewed in-page entry, then integrate all screenshot modes
   and annotation tools, composer, Settings, per-person OAuth and shared destination mapping. Send via
   the Worker into the complete Bugs schema with safe retries, saved drafts and the sent screen.

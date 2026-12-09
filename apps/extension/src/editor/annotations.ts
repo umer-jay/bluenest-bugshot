@@ -93,3 +93,23 @@ export async function exportAnnotations(rendered:HTMLCanvasElement):Promise<stri
   if(bytes>5*1024*1024)throw Error('The annotated screenshot exceeds the 5 MiB staging limit. Your local marks are kept open.');
   return png;
 }
+
+export interface AnnotationOutputs { png:string; originalPng:string; privacyRedacted:boolean }
+export async function encodePngBlob(blob:Blob):Promise<string> {
+  const bytes=new Uint8Array(await blob.arrayBuffer());let binary='';
+  for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));
+  return btoa(binary);
+}
+export async function exportImagePair(rendered:HTMLCanvasElement,source:CanvasImageSource,sourceBlob:Blob,doc:AnnotationDocument):Promise<AnnotationOutputs> {
+  // Snapshot the displayed image synchronously before another gesture can redraw it.
+  const png=exportAnnotations(rendered);
+  const redactions=sceneOf(doc).shapes.filter(shape=>shape.type==='pixelate');
+  let originalPng:Promise<string>;
+  if(redactions.length){
+    const original=document.createElement('canvas');
+    renderScene(original,source,{crop:{x:0,y:0,width:doc.width,height:doc.height},shapes:redactions});
+    originalPng=exportAnnotations(original);
+  }else originalPng=encodePngBlob(sourceBlob); // Preserve the exact captured bytes when no masking is needed.
+  const values=await Promise.all([png,originalPng]);
+  return {png:values[0],originalPng:values[1],privacyRedacted:redactions.length>0};
+}

@@ -1,5 +1,10 @@
 # Screenshot relay without R2 — 2026-12-09
 
+Current follow-up: [separate annotated/original outputs](DUAL-OUTPUT.md) now pass107 local checks,
+with two immutable relays and privacy masks in both images. Staging deployment/live receipt remains
+pending approval. The original single-PNG research/activation history below is preserved.
+
+
 The narrow Phase0 screenshot proof now sends bytes from Chrome → Worker → Notion’s native file
 upload API. No R2 binding, bucket or lifecycle is needed. The Worker still protects OAuth credentials,
 and D1 stores session/identity, immutable asset references and the send ledger. This replaces D26’s

@@ -67,7 +67,8 @@ The source-size review remains separate from dynamic annotation/crop states. Cro
 UI have no matching supplied source frame. The live pencil icon removes its baked selection rectangle
 when inactive; selected tools and chosen color now reflect actual state. Default review assets remain.
 
-**S-3.3 remains open:** the deployed proof endpoint accepts one PNG. It uses the flattened annotated
+**S-3.3 live acceptance remains open:** [the two-image follow-up](DUAL-OUTPUT.md) is implemented
+and locally verified, awaiting deployment approval. The currently deployed proof endpoint accepts one PNG. It uses the flattened annotated
 PNG for both the image and screenshot file block. The unannotated original is retained locally and
 is not yet a separate Notion attachment. Do not claim the complete dual-output contract or send an
 unredacted original as a workaround. General storefront capture, DPI/zoom matrix, browser/performance,

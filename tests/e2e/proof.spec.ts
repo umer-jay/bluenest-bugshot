@@ -12,6 +12,7 @@ import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { PNG } from 'pngjs';
 import { exerciseAnnotations } from './annotation-actions';
+import type { SendRequest } from '../../packages/shared/src/send';
 import type { AnnotationDocument } from '../../apps/extension/src/editor/annotations';
 
 declare const chrome: {
@@ -38,8 +39,8 @@ const destination = {
   dataSourceId: '11111111-1111-4111-8111-111111111111',
   project: 'Test',
 };
-async function saved(worker: Worker) {
-  return worker.evaluate(async () => {
+async function saved(worker: Worker,includeSource=false) {
+  return worker.evaluate(async (includeSource) => {
     if (
       !(await indexedDB.databases()).some(
         (database) => database.name === 'chirp-proof',
@@ -54,18 +55,12 @@ async function saved(worker: Worker) {
     try {
       const rows = await new Promise<
         Array<{
-          request: {
-            chirpId: string;
-            title: string;
-            description: string;
-            priority: string;
-            page: { url: string };
-            capture: { width: number; height: number; pixelRatio: number };
-          };
+          request: SendRequest;
           editor?: { revision: number; fields: { title: string; description: string; priority: string } };
           requestFrozen?: boolean;
           screenshot: Blob;
           sourceScreenshot?: Blob;
+          originalOutput?: Blob;
           annotations?: AnnotationDocument;
           state: string;
           pageUrl?: string;
@@ -85,6 +80,8 @@ async function saved(worker: Worker) {
       bitmap.close();
       const firstPixel = Array.from(drawing.getImageData(0, 0, 1, 1).data);
       const bytes = await row.screenshot.arrayBuffer();
+      let sourcePng:string|null=null;
+      if(includeSource){const data=new Uint8Array(await (row.sourceScreenshot??row.screenshot).arrayBuffer());let binary='';for(let i=0;i<data.length;i+=32768)binary+=String.fromCharCode(...data.subarray(i,i+32768));sourcePng=btoa(binary);}
       const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
       return {
         request: row.request,
@@ -94,6 +91,8 @@ async function saved(worker: Worker) {
         pageUrl: row.pageUrl || '',
         firstPixel,
         annotations:row.annotations,
+        sourcePng,
+        originalDigest:row.originalOutput ? btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',await row.originalOutput.arrayBuffer())))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'') : null,
         sourceDigest:row.sourceScreenshot ? btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',await row.sourceScreenshot.arrayBuffer())))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'') : null,
         bytes: bytes.byteLength,
         digest: btoa(String.fromCharCode(...hash))
@@ -104,7 +103,7 @@ async function saved(worker: Worker) {
     } finally {
       db.close();
     }
-  });
+  },includeSource);
 }
 
 test('native saved editor retains edited fields and retries the same capture after reload', async () => {
@@ -134,6 +133,9 @@ test('native saved editor retains edited fields and retries the same capture aft
   const errors: string[] = [];
   let uncertainCreate = true;
   let uploadCount = 0;
+  let failOriginal=true;
+  let originalOutputId='';
+  const uploadedById=new Map<string,Buffer[]>();
   let releaseCreate: () => void = () => undefined;
   const createGate = new Promise<void>((resolve) => { releaseCreate = resolve; });
   const outgoingBodies: unknown[] = [];
@@ -163,17 +165,20 @@ test('native saved editor retains edited fields and retries the same capture aft
     await context.route(api + '/**', async (route) => {
       const request = route.request();
       const url = new URL(request.url());
-      if (url.pathname === '/v1/proof/config') {
+      if (url.pathname === '/v1/proof/outputs') {
         await route.fulfill({
           status: 200,
           contentType: 'application/json',
-          body: JSON.stringify(destination),
+          body: JSON.stringify({...destination,outputVersion:2}),
         });
         return;
       }
       if (url.pathname.startsWith('/v1/assets/')) {
         uploadCount++;
         uploaded = request.postDataBuffer()!;
+        const id=url.pathname.split('/').at(-1)!;
+        uploadedById.set(id,[...(uploadedById.get(id)??[]),uploaded]);
+        if(id===originalOutputId&&failOriginal){failOriginal=false;await route.fulfill({status:503,body:'Synthetic original-upload failure'});return;}
         await route.fulfill({
           status: 200,
           contentType: 'application/json',
@@ -307,8 +312,12 @@ test('native saved editor retains edited fields and retries the same capture aft
     let popup = await openAction();
     await popup.getByRole('button', { name: 'capture', exact: true }).click();
     await expect.poll(async () => (await saved(worker))?.state).toBe('draft');
-    const first = (await saved(worker))!;
+    const first = (await saved(worker,true))!;
     originalId = first.request.chirpId;
+    if(first.request.transportVersion!==2)throw Error('Expected two-image capture');
+    originalOutputId=first.request.originalScreenshot.assetId;
+    expect(first.originalDigest).toBe(first.digest);
+    const sourceImage=PNG.sync.read(Buffer.from(first.sourcePng!,'base64'));
     expect(first.bytes).toBeGreaterThan(1000);
     expect(first.firstPixel).toEqual([238, 242, 255, 255]);
     expect(first.request.page.url).toBe('http://127.0.0.1:4173/fixture.html');
@@ -320,16 +329,31 @@ test('native saved editor retains edited fields and retries the same capture aft
       await expect(page.getByRole('dialog', { name: 'Report a bug' })).toBeVisible();
       return page;
     }
+    // Simulate an existing editable v1 record from before two-image output without changing bytes.
+    await worker.evaluate(async()=>{
+      const db=await new Promise<IDBDatabase>((ok,bad)=>{const r=indexedDB.open('chirp-proof');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error);});
+      try{await new Promise<void>((ok,bad)=>{const tx=db.transaction('drafts','readwrite'),store=tx.objectStore('drafts'),r=store.getAll();r.onsuccess=()=>{const row=r.result[0];row.request.transportVersion=1;delete row.request.originalScreenshot;delete row.originalOutput;store.put(row);};tx.oncomplete=()=>ok();tx.onerror=()=>bad(tx.error);});}finally{db.close();}
+    });
     let editor = await openEditor(popup);
+    await expect.poll(async()=>(await saved(worker))!.request.transportVersion).toBe(2);
+    const migrated=(await saved(worker))!;
+    if(migrated.request.transportVersion!==2)throw Error('Legacy upgrade failed');
+    originalOutputId=migrated.request.originalScreenshot.assetId;
+    expect(migrated.originalDigest).toBe(first.digest);
+
     await expect(editor.getByText('Synthetic person', { exact: true })).toBeVisible();
     await expect(editor.getByLabel('Assignee', { exact: true })).toHaveCount(0);
     await expect(editor.getByLabel('Deadline', { exact: true })).toHaveCount(0);
     await expect(editor.getByRole('button', { name: 'Add attachments', exact: true })).toHaveCount(0);
     const document=async()=> (await saved(worker))!.annotations!;
-    const crop=await exerciseAnnotations(editor,document);
+    const crop=await exerciseAnnotations(editor,document,async()=>{expect((await saved(worker))!.originalDigest).toBe(first.digest);});
     const expectedImage=(await saved(worker))!;
     expect(expectedImage.digest).not.toBe(first.digest);
     expect(expectedImage.sourceDigest).toBe(first.digest);
+    expect(expectedImage.originalDigest).not.toBe(first.digest);
+    expect(expectedImage.request.transportVersion).toBe(2);
+    if(expectedImage.request.transportVersion!==2)throw Error('Expected paired output');
+    expect(expectedImage.request.originalScreenshot.privacyRedacted).toBe(true);
     const encoded=await editor.getByRole('img',{name:'Screenshot annotation canvas'}).evaluate(c=>(c as HTMLCanvasElement).toDataURL('image/png').split(',')[1]!);
     const displayed=PNG.sync.read(Buffer.from(encoded,'base64'));
     expect(displayed.width).toBe(crop.width);expect(displayed.height).toBe(crop.height);
@@ -366,6 +390,10 @@ test('native saved editor retains edited fields and retries the same capture aft
     await editor.locator('img').evaluateAll(async (images) => Promise.all(images.map((image) => (image as HTMLImageElement).decode())));
     await editor.screenshot({ path: test.info().outputPath('saved-editor-before-send.png'), caret: 'hide' });
     await editor.locator('form').evaluate((form) => { (form as HTMLFormElement).requestSubmit(); (form as HTMLFormElement).requestSubmit(); });
+    await expect.poll(async()=>(await saved(worker))?.state).toBe('failed');
+    expect(outgoingBodies).toHaveLength(0);expect(uploadCount).toBe(2);
+    expect((await saved(worker))!.originalDigest).toBe(expectedImage.originalDigest);
+    await editor.getByRole('button',{name:'Retry',exact:true}).click();
     await expect.poll(() => outgoingBodies.length).toBe(1);
     await editor.getByRole('button', { name: 'Close editor', exact: true }).click();
     await editor.getByRole('button', { name: 'Reopen editor', exact: true }).click();
@@ -380,7 +408,7 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(editor.getByLabel('Title', { exact: true })).toHaveJSProperty('readOnly', true);
     await expect(editor.getByLabel('Priority', { exact: true })).toBeDisabled();
     expect(outgoingBodies).toHaveLength(1);
-    expect(uploadCount).toBe(1);
+    expect(uploadCount).toBe(4);
     expect((await saved(worker))?.digest).toBe(expectedImage.digest);
     expect((await saved(worker))?.request).toMatchObject(fields);
     await editor.screenshot({ path: test.info().outputPath('saved-editor-uncertain-retry.png'), caret: 'hide' });
@@ -406,6 +434,7 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(editor.getByLabel('Title', { exact: true })).toHaveJSProperty('readOnly', true);
     await editor.getByRole('button', { name: 'Retry', exact: true }).click();
     await expect.poll(async () => (await saved(worker))?.state).toBe('sent');
+    uploaded=uploadedById.get(first.request.screenshot.assetId)!.at(-1)!;
     expect(uploaded).toBeDefined();
     expect(createHash('sha256').update(uploaded!).digest('base64url')).toBe(
       expectedImage.digest,
@@ -433,6 +462,21 @@ test('native saved editor retains edited fields and retries the same capture aft
     const received=PNG.sync.read(uploaded!);
     expect(createHash('sha256').update(received.data).digest('hex')).toBe(createHash('sha256').update(displayed.data).digest('hex'));
     expect((await saved(worker))!.sourceDigest).toBe(first.digest);
+    const protectedBytes=uploadedById.get(originalOutputId)!.at(-1)!;
+    const protectedOriginal=PNG.sync.read(protectedBytes);
+    expect(protectedOriginal.width).toBe(sourceImage.width);expect(protectedOriginal.height).toBe(sourceImage.height);
+    expect(createHash('sha256').update(protectedBytes).digest('base64url')).toBe(expectedImage.originalDigest);
+    const model=(await saved(worker))!.annotations!;
+    const mask=model.history[model.index]!.shapes.find(s=>s.type==='pixelate')!;
+    const x0=Math.floor(Math.min(...mask.points.map(p=>p.x))),x1=Math.ceil(Math.max(...mask.points.map(p=>p.x)));
+    const y0=Math.floor(Math.min(...mask.points.map(p=>p.y))),y1=Math.ceil(Math.max(...mask.points.map(p=>p.y)));
+    let changedInside=0,changedOutside=0,changedMaskedOutsideCrop=0;
+    for(let y=0;y<sourceImage.height;y++)for(let x=0;x<sourceImage.width;x++){const i=(y*sourceImage.width+x)*4;if(!sourceImage.data.subarray(i,i+4).equals(protectedOriginal.data.subarray(i,i+4))){if(x>=x0&&x<x1&&y>=y0&&y<y1){changedInside++;if(x<crop.x||x>=crop.x+crop.width||y<crop.y||y>=crop.y+crop.height)changedMaskedOutsideCrop++;}else changedOutside++;}}
+    expect(changedInside).toBeGreaterThan(100);expect(changedOutside).toBe(0);expect(changedMaskedOutsideCrop).toBeGreaterThan(0);
+    expect(uploadCount).toBe(6);
+    for(const rows of uploadedById.values()){expect(rows).toHaveLength(3);expect(rows.every(b=>b.equals(rows[0]!))).toBe(true);expect(createHash('sha256').update(rows[0]!).digest('base64url')).not.toBe(first.digest);}
+    await writeFile(test.info().outputPath('protected-original.png'),protectedBytes);
+    await writeFile(test.info().outputPath('captured-original.png'),Buffer.from(first.sourcePng!,'base64'));
     expect(errors).toEqual([]);
     const finalDraft = (await saved(worker))!;
     await writeFile(test.info().outputPath('integration-evidence.json'), JSON.stringify({
@@ -444,6 +488,7 @@ test('native saved editor retains edited fields and retries the same capture aft
       identicalRequestBodies: outgoingSerialized[0] === outgoingSerialized[1],
       requestBodySha256: createHash('sha256').update(outgoingSerialized[0]!).digest('hex'),
       annotations:finalDraft.annotations, sourceDigest:finalDraft.sourceDigest, outputDimensions:crop, flattenedPixelsMatchUpload:true,
+      originalOutputDigest:finalDraft.originalDigest,originalOutputDimensions:{width:protectedOriginal.width,height:protectedOriginal.height},originalOutsideRedactionsUnchanged:true,originalRedactionsOutsideCropPreserved:true,rawOriginalForwarded:false,
       finalImageDigest: finalDraft.digest, sourceUrl: first.request.page.url, consolePageErrors: errors,
     }, null, 2) + '\n');
   } finally {

@@ -41,7 +41,7 @@ export default {
         { headers },
       );
     const assetMatch = path.match(/^\/v1\/assets\/([a-fA-F0-9-]{36})$/);
-    const configRoute = path === '/v1/proof/config';
+    const configRoute = path === '/v1/proof/config' || path === '/v1/proof/outputs';
     if (path !== '/v1/chirps' && !assetMatch && !configRoute)
       return fail('INVALID_REQUEST', 'Route not found.', 404);
     if (
@@ -73,7 +73,7 @@ export default {
           401,
         );
       if (configRoute)
-        return Response.json(proofDestination(env, session), { headers });
+        return Response.json(path === '/v1/proof/outputs' ? { ...proofDestination(env, session), outputVersion:2 } : proofDestination(env, session), { headers });
       if (assetMatch) {
         const response = await uploadAsset(
           request,

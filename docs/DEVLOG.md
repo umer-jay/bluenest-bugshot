@@ -3,6 +3,23 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Separate annotated and protected original outputs prepared
+
+- Added strict transport2 with separate asset IDs/privacy flag and authenticated /v1/proof/outputs
+  negotiation, leaving version1/config stable. New clients refuse old Workers before forwarding.
+- Raw source/history remain local. New original attachment omits drawings/crop but retains pixelation;
+  no-mask output preserves captured bytes exactly. Pair/model/revision writes are atomic, legacy
+  editable drafts upgrade, frozen legacy retries stay unchanged. Empty privacy selections cancelled.
+- Worker binds/validates both roles before creating a card; existing ledger/reconciliation retained.
+  Full107 checks/types/builds pass (16/33/55/3; native9.6s/flow6.6s). Final mask guard rerun7.2s.
+  Native assertions verify unchanged outside-mask pixels, both byte hashes across6 PUTs/2 POSTs,
+  original-upload failure, uncertain-create/reload/retry and no raw source forwarding. No console errors.
+- Query-free Figma strict diff unchanged21,339 pixels; no parity pass. Company dry-run succeeds
+ 825.62 KiB/132.33 KiB gzip. No deploy/permission/version/migration/secret change. No new live card
+  or CPU/IPv6 acceptance. Case-study screenshots/evidence and Notion updated. Commit and push.
+- Await explicit Worker go-ahead under AGENTS, then run real dual-file receipt and independent hashes.
+  [Implementation](DUAL-OUTPUT.md), [deployment review](staging/DUAL-OUTPUT-DEPLOYMENT.md).
+
 ## 2026-12-09: Publish each completed step to GitHub
 
 - Umer expanded the standing Git instruction: commit and push each completed project step to the

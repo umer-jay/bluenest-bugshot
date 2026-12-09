@@ -102,6 +102,12 @@ with the same revision/lock checks. [Real annotated receipt evidence](staging/an
 verifies shapes/text and exact downloaded bytes. Original/history stay local; separate original
 attachment S-3.3 is not implemented. Earlier automated evidence above predates this follow-up.
 
+## Separate output follow-up
+
+[Two-image output](DUAL-OUTPUT.md) now prepares the annotated image and protected full original
+with immutable references, legacy draft upgrade and capability gating.107 local checks pass. Staging
+deployment/live verification is pending; the earlier single-PNG records above remain historical.
+
 ## Remaining work
 
 No Worker deployment, backend route widening, new permission, version or extension identity change.
@@ -109,7 +115,7 @@ A real saved-editor receipt is verified under the linked conditions; no free-pla
 The [known Figma pixel differences](design/editor-review-2026-12-09/README.md) stay explicit; dynamic
 fixture content and new send/closed states are not a new whole-screen parity pass.
 
-Next complete separate original/annotated outputs and the reviewed general destination/schema/field/file transport,
+Next deploy/verify the prepared separate outputs after approval, then the reviewed general destination/schema/field/file transport,
 then real storefront/in-page capture with its permission review. The narrow live editor receipt
 is verified; broader beta acceptance remains pending. Full S-2/S-3/S-6/S-8 remains open.
 

@@ -57,9 +57,13 @@ export async function handleEditorMessage(message: EditorMessage): Promise<Edito
       const png = new DataView(bytes.buffer);
       const crop = sceneOf(message.annotations).crop;
       if (bytes.length < 33 || bytes.length > 5*1024*1024 || ![137,80,78,71,13,10,26,10].every((v,i)=>bytes[i]===v) || String.fromCharCode(...bytes.slice(12,16)) !== 'IHDR' || png.getUint32(16) !== crop.width || png.getUint32(20) !== crop.height) throw new EditorFailure('Could not verify the annotated PNG. Your previous saved image was kept.');
+      const originalBytes=Uint8Array.from(atob(message.originalPng),c=>c.charCodeAt(0));
+      const protectedHeader=new DataView(originalBytes.buffer);
+      if(originalBytes.length<33 || originalBytes.length>5*1024*1024 || ![137,80,78,71,13,10,26,10].every((v,i)=>originalBytes[i]===v) || String.fromCharCode(...originalBytes.slice(12,16))!=='IHDR' || protectedHeader.getUint32(16)!==message.annotations.width || protectedHeader.getUint32(20)!==message.annotations.height || message.privacyRedacted!==sceneOf(message.annotations).shapes.some(s=>s.type==='pixelate')) throw new EditorFailure('Could not verify the protected original. Your previous saved images were kept.');
+      const originalReference=draft.request.transportVersion===2 ? draft.request.originalScreenshot : {assetId:crypto.randomUUID(),contentType:'image/png' as const,bytes:originalBytes.length,privacyRedacted:message.privacyRedacted};
       const revision=message.revision+1;
       if (!Number.isSafeInteger(revision)) throw new EditorFailure('This draft cannot accept another revision.');
-      draft={...draft, sourceScreenshot:source, annotations:message.annotations, screenshot:new Blob([bytes],{type:'image/png'}), request:{...draft.request,screenshot:{...draft.request.screenshot,bytes:bytes.length}},editor:{revision,fields:draft.editor?.fields ?? {title:draft.request.title,description:draft.request.description,priority:draft.request.priority}}};
+      draft={...draft, sourceScreenshot:source, annotations:message.annotations, screenshot:new Blob([bytes],{type:'image/png'}), originalOutput:new Blob([originalBytes],{type:'image/png'}), request:{...draft.request,transportVersion:2,originalScreenshot:{...originalReference,bytes:originalBytes.length,privacyRedacted:message.privacyRedacted},screenshot:{...draft.request.screenshot,bytes:bytes.length}},editor:{revision,fields:draft.editor?.fields ?? {title:draft.request.title,description:draft.request.description,priority:draft.request.priority}}};
       await writeProof(draft);
     } else if (message.type === 'EDITOR_SAVE') {
       if (draft.requestFrozen || draft.state !== 'draft') throw new EditorFailure('This report is locked after its first send attempt. Retry the saved version.');

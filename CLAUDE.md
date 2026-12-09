@@ -70,7 +70,10 @@ from proof.html instead pins tabId/Chirp ID and connects the actual saved PNG/id
 and existing staging send path. [Integration and limits](docs/EDITOR-INTEGRATION.md). It supports only
 title/description/priority and the fixed staging project; other fields/files are hidden. The
 [annotation engine](docs/ANNOTATIONS.md) adds image-coordinate tools, crop/history and revisioned PNG saves.
-Original/history stay local; separate original attachment S-3.3, general fields/files and in-page entry remain. A [real saved-editor receipt](docs/staging/LIVE-EDITOR-RESULT.md)
+Raw source/history stay local. [Two-image outputs](docs/DUAL-OUTPUT.md) are prepared and locally
+verified: annotated body plus full original attachment with privacy masks retained. New version2
+clients require /v1/proof/outputs; staging deployment/live S-3.3 acceptance is pending. General fields/
+files and in-page entry remain. A [real saved-editor receipt](docs/staging/LIVE-EDITOR-RESULT.md)
 is verified with independent image/field checks under the isolated IPv4 diagnostic condition.
 [UI evidence and limits](docs/design/editor-review-2026-12-09/README.md); native test `tests/e2e/editor.spec.ts`.
 No1:1 pass: latest [exact comparison](docs/design/annotation-review-2026-12-09/report.json) has21,339 differing pixels. Umer chose spec semantics over historical design fields.

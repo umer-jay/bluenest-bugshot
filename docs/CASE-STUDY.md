@@ -4,10 +4,10 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** the saved editor has working annotation tools, crop and persistent undo/redo.
-101 local checks pass. A real annotated screenshot reached Notion with exactly matching bytes and
-correct fields/reporter. Pixelation/crop have separate native synthetic coverage; full Figma parity,
-separate original attachment and broader product/infrastructure acceptance remain open.
+**Current checkpoint:** separate annotated and protected-original outputs are implemented locally.
+107 checks pass, including original-byte/privacy checks and paired upload retry after reload. The
+staging deployment and real two-file receipt await approval. Earlier real annotated receipts remain
+verified; Figma parity and broader product/infrastructure gates stay open.
 
 ## Turning a screenshot into a useful bug report
 
@@ -433,3 +433,28 @@ The standing workflow now publishes code, evidence and docs to the current featu
 another push request. Main and shared-history protections remain. The26 local commits accumulated
 since the previous push are being published with this checkpoint. No product behavior changed;
 no new screenshot is needed for this workflow-only update.
+
+## Separate annotated and original images — 2026-12-09
+
+The next output contract is ready locally: the card shows the annotated/cropped image and attaches
+the full capture as screenshot.png without drawing marks. Pixelation remains applied to both images,
+so the attachment does not expose hidden source details. Without pixelation its captured bytes stay
+exactly unchanged. The editor explains that the original attachment includes the full capture.
+
+![Native editor preparing both images. Automated session/provider responses are synthetic.](case-study/assets/2026-12-09-dual-output-editor.png)
+
+![Prepared original attachment: full capture, privacy pixelation and no drawing marks.](case-study/assets/2026-12-09-dual-output-original-protected.png)
+
+107 checks/types/builds pass. The native test verifies that pixelation is the only change in the
+original, while the annotated crop is a different size. Both files and role IDs survive an original-
+upload failure, uncertain-create response and extension reload/retry. Worker tests verify distinct
+Notion image/file IDs, ownership/expiry refusal and one provider creation after ambiguous success.
+Legacy editable drafts upgrade; frozen old reports retain their retry path.
+
+[Evidence and privacy handling](DUAL-OUTPUT.md) · [Concrete deployment review](staging/DUAL-OUTPUT-DEPLOYMENT.md)
+
+The staging dry-run succeeds; nothing is deployed yet. The new client requires explicit two-image
+capability before forwarding. Real two-file receipt/hash verification follows deployment approval
+under AGENTS.md. Earlier real cards demonstrate the prior one-PNG path. Figma's exact source-size
+diff remains21,339 pixels; no parity pass. IPv6/Free CPU, client/DPI/performance, CI and broader recovery
+remain open. No migration, new permission, version, secret, R2 or paid-plan change was made.

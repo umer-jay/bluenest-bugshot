@@ -33,6 +33,7 @@ export const proofConfigSchema = z.strictObject({
   dataSourceId: z.uuid(),
   project: z.string().min(1).max(100),
 });
+export const proofOutputConfigSchema = proofConfigSchema.extend({ outputVersion: z.literal(2) });
 export const captureSchema = z.strictObject({
   capturedAt: z.iso.datetime({ offset: true }),
   timezone: z.string().min(1).max(100),

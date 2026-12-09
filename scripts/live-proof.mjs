@@ -34,9 +34,10 @@ async function saved() {
     try {
       const rows = await new Promise((ok, bad) => { const q = db.transaction('drafts').objectStore('drafts').getAll(); q.onsuccess = () => ok(q.result); q.onerror = () => bad(q.error); });
       const row = rows[0]; if (!row) return null;
+      const originalOutput = row.originalOutput ? { bytes:row.originalOutput.size, digest:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await row.originalOutput.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('') } : null;
       const bytes = new Uint8Array(await row.screenshot.arrayBuffer());
       const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-      return { state: row.state, request: row.request, editor: row.editor || null, annotations:row.annotations || null, requestFrozen: !!row.requestFrozen, pageUrl: row.pageUrl || '', bytes: bytes.length, digest: Array.from(hash, v => v.toString(16).padStart(2, '0')).join('') };
+      return { originalOutput, state: row.state, request: row.request, editor: row.editor || null, annotations:row.annotations || null, requestFrozen: !!row.requestFrozen, pageUrl: row.pageUrl || '', bytes: bytes.length, digest: Array.from(hash, v => v.toString(16).padStart(2, '0')).join('') };
     } finally { db.close(); }
   });
 }
@@ -149,12 +150,12 @@ try {
         await editor.locator('img').evaluateAll(async images => Promise.all(images.map(image => image.decode())));
         await editor.screenshot({ path: join(output, 'editor-' + cmd.label + '.png'), caret: 'hide' }); result = { saved: true };
       }
-      else if (cmd.action === 'dump-image') {
-        const encoded = await worker.evaluate(async () => {
+      else if (cmd.action === 'dump-image' || cmd.action === 'dump-original') {
+        const encoded = await worker.evaluate(async (original) => {
           const db = await new Promise((ok,bad) => {const r=indexedDB.open('chirp-proof');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});
-          try {const rows=await new Promise((ok,bad)=>{const r=db.transaction('drafts').objectStore('drafts').getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});if(!rows[0])throw Error('No draft');const bytes=new Uint8Array(await rows[0].screenshot.arrayBuffer());let chars='';for(let i=0;i<bytes.length;i+=32768)chars+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(chars);}finally{db.close()}
-        });
-        const bytes = Buffer.from(encoded, 'base64'); await writeFile(join(output, 'captured.png'), bytes, {mode:0o600}); result = { saved: true, bytes: bytes.length };
+          try {const rows=await new Promise((ok,bad)=>{const r=db.transaction('drafts').objectStore('drafts').getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});if(!rows[0])throw Error('No draft');const blob=original?rows[0].originalOutput:rows[0].screenshot;if(!blob)throw Error('No protected original');const bytes=new Uint8Array(await blob.arrayBuffer());let chars='';for(let i=0;i<bytes.length;i+=32768)chars+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(chars);}finally{db.close()}
+        },cmd.action==='dump-original');
+        const bytes = Buffer.from(encoded, 'base64'); await writeFile(join(output, cmd.action==='dump-original'?'original-output.png':'captured.png'), bytes, {mode:0o600}); result = { saved: true, bytes: bytes.length };
       }
       else if (cmd.action === 'status') {
         const session = await worker.evaluate(async () => { const v = (await chrome.storage.local.get('chirp:connection'))['chirp:connection']; return v ? v.session : null; });

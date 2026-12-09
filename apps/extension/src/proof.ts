@@ -2,7 +2,7 @@ import { browser } from 'wxt/browser';
 import {
   assetReplySchema,
   captureSchema,
-  proofConfigSchema,
+  proofOutputConfigSchema,
   samePerson,
   sha256,
 } from '@chirp/shared/auth';
@@ -38,9 +38,11 @@ export async function captureProof(): Promise<void> {
     throw Error(
       'An unsent screenshot is saved. Send or keep it before taking another.',
     );
-  const configured = await api('/v1/proof/config', {}, connection.credential);
+  const configured = await api('/v1/proof/outputs', {}, connection.credential);
   if (!configured.ok) throw Error('The staging proof is not configured.');
-  const destination = proofConfigSchema.parse(await configured.json());
+  const parsedDestination=proofOutputConfigSchema.safeParse(await configured.json());
+  if(!parsedDestination.success)throw Error('The two-image output is not available in staging yet. Your saved reports were kept.');
+  const {outputVersion:_,...destination}=parsedDestination.data;
   const data = await browser.tabs.captureVisibleTab(tab.windowId, {
     format: 'png',
   });
@@ -87,7 +89,7 @@ export async function captureProof(): Promise<void> {
     locale: navigator.language,
   });
   const request = sendRequestSchema.parse({
-    transportVersion: 1,
+    transportVersion: 2,
     chirpId: crypto.randomUUID().replaceAll('-', ''),
     destination,
     title: '[TEST] Chirp screenshot proof',
@@ -96,6 +98,7 @@ export async function captureProof(): Promise<void> {
     priority: 'Medium',
     page: { url: url.href, title: 'Chirp proof fixture' },
     capture,
+    originalScreenshot:{assetId:crypto.randomUUID(),contentType:'image/png',bytes:screenshot.size,privacyRedacted:false},
     screenshot: {
       assetId: crypto.randomUUID(),
       contentType: 'image/png',
@@ -106,6 +109,7 @@ export async function captureProof(): Promise<void> {
     tabId: tab.id!,
     request,
     screenshot,
+    originalOutput:screenshot,
     identity: connection.session,
     state: 'draft',
   });
@@ -128,6 +132,7 @@ export async function openProofEditor(): Promise<void> {
 export async function sendSavedProof(tabId: number): Promise<void> {
   const saved = await readProof(tabId);
   if (!saved) throw Error('Capture a screenshot first.');
+  if(saved.request.transportVersion===1 && saved.annotations && !saved.requestFrozen && saved.state==='draft')throw Error('Reopen the saved editor to prepare both screenshot outputs before sending.');
   const request = saved.requestFrozen || saved.state !== 'draft' || !saved.editor
     ? saved.request
     : sendRequestSchema.parse({ ...saved.request, ...saved.editor.fields });
@@ -140,35 +145,24 @@ export async function sendSavedProof(tabId: number): Promise<void> {
     throw Error(
       'Reconnect with the person and workspace that captured this draft.',
     );
+  if(draft.request.transportVersion===2){
+    // Old deployed Workers must reject capability negotiation before any image is forwarded.
+    let capabilities:ReturnType<typeof proofOutputConfigSchema.safeParse>|null=null;
+    try { const response=await api('/v1/proof/outputs',{},connection.credential); capabilities=response.ok ? proofOutputConfigSchema.safeParse(await response.json()) : null; } catch { /* Keep provider/transport details out of the UI. */ }
+    if(!capabilities?.success || capabilities.data.dataSourceId!==draft.request.destination.dataSourceId || capabilities.data.project!==draft.request.destination.project)throw Error('Could not enable two-image output in staging yet. Both screenshots are saved.');
+  }
   // The background Web Lock covers the complete operation; persisted sending survives its restart.
   await writeProof({ ...draft, state: 'sending' });
   try {
-    const uploaded = await api(
-      '/v1/assets/' + draft.request.screenshot.assetId,
-      {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'image/png',
-          'X-Chirp-ID': draft.request.chirpId,
-        },
-        body: draft.screenshot,
-      },
-      connection.credential,
-    );
-    if (!uploaded.ok)
-      throw Error(
-        uploaded.status === 401
-          ? 'Reconnect to Notion. Your screenshot is saved.'
-          : 'Could not upload. Your screenshot is saved. Retry.',
-      );
-    const asset = assetReplySchema.parse(await uploaded.json());
-    if (
-      asset.assetId !== draft.request.screenshot.assetId ||
-      asset.bytes !== draft.screenshot.size ||
-      asset.digest !==
-        (await sha256(new Uint8Array(await draft.screenshot.arrayBuffer())))
-    )
-      throw Error('Could not verify the screenshot upload.');
+    const outputs = draft.request.transportVersion===2
+      ? [{reference:draft.request.screenshot,blob:draft.screenshot},{reference:draft.request.originalScreenshot,blob:draft.originalOutput!}]
+      : [{reference:draft.request.screenshot,blob:draft.screenshot}];
+    for(const {reference,blob} of outputs){
+      const uploaded=await api('/v1/assets/'+reference.assetId,{method:'PUT',headers:{'Content-Type':'image/png','X-Chirp-ID':draft.request.chirpId},body:blob},connection.credential);
+      if(!uploaded.ok)throw Error(uploaded.status===401?'Reconnect to Notion. Both screenshots are saved.':'Could not upload. Both screenshots are saved. Retry.');
+      const asset=assetReplySchema.parse(await uploaded.json());
+      if(asset.assetId!==reference.assetId || asset.bytes!==blob.size || asset.digest!==await sha256(new Uint8Array(await blob.arrayBuffer())))throw Error('Could not verify the screenshot upload.');
+    }
     const sent = await api(
       '/v1/chirps',
       {

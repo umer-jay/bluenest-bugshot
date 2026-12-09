@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import type { AnnotationDocument } from '../../apps/extension/src/editor/annotations';
 
-export async function exerciseAnnotations(editor:Page,document:()=>Promise<AnnotationDocument>) {
+export async function exerciseAnnotations(editor:Page,document:()=>Promise<AnnotationDocument>,beforePixelate?:()=>Promise<void>) {
   const index=async()=> (await document())?.index??0;
   async function drag(tool:string,from:[number,number],to:[number,number]) {
     const before=await index();
@@ -37,6 +37,13 @@ export async function exerciseAnnotations(editor:Page,document:()=>Promise<Annot
   await editor.getByLabel('Annotation text',{exact:true}).fill('Check this area');
   await editor.getByRole('button',{name:'Add text',exact:true}).click();await expect.poll(index).toBe(7);
   expect((await document()).history[7]!.shapes.at(-1)!.text).toBe('Check this area');
+  // A zero-area mask must not be recorded as a privacy redaction.
+  await editor.getByRole('button',{name:'Pixelate',exact:true}).click();
+  const maskBounds=await editor.getByRole('img',{name:'Screenshot annotation canvas'}).boundingBox();
+  await editor.mouse.move(maskBounds!.x+50,maskBounds!.y+50);await editor.mouse.down();
+  await editor.mouse.move(maskBounds!.x+50,maskBounds!.y+100);await editor.mouse.up();
+  expect(await index()).toBe(7);
+  await beforePixelate?.();
   // Keep retina pixel arrays inside the browser; return only bounded verification summaries.
   await editor.getByRole('img',{name:'Screenshot annotation canvas'}).evaluate(c=>{
     const canvas=c as HTMLCanvasElement & {annotationTestPixels?:Uint8ClampedArray};

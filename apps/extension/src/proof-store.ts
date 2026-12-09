@@ -1,4 +1,4 @@
-import { validAnnotations, type AnnotationDocument } from './editor/annotations';
+import { validAnnotations, sceneOf, type AnnotationDocument } from './editor/annotations';
 import { sendRequestSchema, type SendRequest } from '@chirp/shared/send';
 import { identitySchema, type Identity } from '@chirp/shared/auth';
 import { fieldsEqual, validEditableReport, validRevision, type SavedEditorFields } from './editor-contract';
@@ -12,6 +12,7 @@ export interface ProofDraft {
   pageUrl?: string;
   editor?: SavedEditorFields;
   sourceScreenshot?: Blob;
+  originalOutput?: Blob;
   annotations?: AnnotationDocument;
   requestFrozen?: boolean;
 }
@@ -38,6 +39,7 @@ function validate(value: ProofDraft): ProofDraft {
     throw Error('Saved screenshot is invalid.');
   if ((value.annotations !== undefined || value.sourceScreenshot !== undefined) && (!validAnnotations(value.annotations) || !(value.sourceScreenshot instanceof Blob) || value.sourceScreenshot.type !== 'image/png' || value.sourceScreenshot.size > 5*1024*1024)) throw Error('Saved annotations are invalid; they were not erased.');
   sendRequestSchema.parse(value.request);
+  if(value.request.transportVersion===2 && (!(value.originalOutput instanceof Blob) || value.originalOutput.type!=='image/png' || value.originalOutput.size!==value.request.originalScreenshot.bytes || value.originalOutput.size>5*1024*1024 || (value.annotations && sceneOf(value.annotations).shapes.some(shape=>shape.type==='pixelate')!==value.request.originalScreenshot.privacyRedacted))) throw Error('The protected original screenshot is invalid; it was not erased.');
   identitySchema.parse(value.identity);
   if (value.requestFrozen !== undefined && typeof value.requestFrozen !== 'boolean') throw Error('Saved screenshot is invalid.');
   if (value.editor !== undefined && (!value.editor || !validRevision(value.editor.revision) || !validEditableReport(value.editor.fields) ||

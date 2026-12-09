@@ -86,3 +86,11 @@ flattened pixels survive failed-send retry/reload in the native synthetic test. 
 report has an independently matched Notion PNG; live pixelation/crop were not reached. Original/history
 remain local; separate original attachment S-3.3, all screenshot modes/client/DPI/performance, general
 fields/files and in-page capture remain open. This is not a v1 release or full Phase1 acceptance.
+
+## V2 two-image development checkpoint — 2026-12-09
+
+[Separate outputs](DUAL-OUTPUT.md) are implemented and locally verified: annotated/cropped PNG in
+body, full unannotated original attachment with privacy pixelation retained.107 checks pass. Exact
+byte/role preservation, legacy draft upgrade and failure/reload/retry are verified with synthetic
+provider/session responses. The new capability route, Worker deployment and real dual-file receipt
+remain pending approval; this does not mark S-3.3 or Phase1 accepted live.

@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Editor, type EditorProps, type Tool } from './Editor';
-import { commitScene, exportAnnotations, validAnnotations, hitShape, imagePoint, initialAnnotations, moveShape, renderScene, sceneOf, selection, type AnnotationDocument, type Point, type Scene, type Shape } from './annotations';
+import { commitScene, exportImagePair, validAnnotations, hitShape, imagePoint, initialAnnotations, moveShape, renderScene, sceneOf, selection, type AnnotationDocument, type AnnotationOutputs, type Point, type Scene, type Shape } from './annotations';
 
 interface Props extends Omit<EditorProps,'media'|'annotation'> {
   source: string;
   document: AnnotationDocument | null;
-  onAnnotation: (doc:AnnotationDocument, png:Promise<string>)=>void;
+  sourceBlob: Blob;
+  prepareOriginal: boolean;
+  onAnnotation: (doc:AnnotationDocument, outputs:Promise<AnnotationOutputs>)=>void;
   onInteraction: (busy:boolean)=>void;
 }
 type Gesture={id:number;start:Point;scene:Scene;shape:Shape|null;moving:number;crop:boolean};
@@ -32,6 +34,7 @@ export function AnnotatedEditor(props:Props) {
       const next=props.document??initialAnnotations(source.naturalWidth,source.naturalHeight);
       if(!validAnnotations(next)||next.width!==source.naturalWidth||next.height!==source.naturalHeight){setError('The saved image and annotation dimensions differ. Reopen the saved draft.');return;}
       current.current=next;setDoc(next);setError('');setReady(true);paint();
+      if(props.prepareOriginal&&!disabled)props.onAnnotation(next,exportImagePair(canvas.current!,source,props.sourceBlob,next));
     };source.onerror=()=>{if(active)setError('Could not decode the saved screenshot. Reopen it before sending.');};source.src=props.source;
     return()=>{active=false;image.current=null;props.onInteraction(false);};
   },[props.source]);
@@ -40,7 +43,7 @@ export function AnnotatedEditor(props:Props) {
   useEffect(()=>{if(disabled&&gesture.current){gesture.current=null;props.onInteraction(false);paint();}},[disabled]);
   function save(next:AnnotationDocument){
     current.current=next;setDoc(next);setError('');paint();
-    props.onAnnotation(next,exportAnnotations(canvas.current!));
+    props.onAnnotation(next,exportImagePair(canvas.current!,image.current!,props.sourceBlob,next));
   }
   function commit(scene:Scene){try{save(commitScene(current.current!,scene));}catch(e){setError(e instanceof Error?e.message:'Could not save these marks.');paint();}}
   function point(event:PointerEvent){const bounds=canvas.current!.getBoundingClientRect();return imagePoint({x:event.clientX,y:event.clientY},bounds,sceneOf(current.current!).crop);}
@@ -71,7 +74,7 @@ export function AnnotatedEditor(props:Props) {
     const g=gesture.current;if(!g||g.id!==event.pointerId)return;
     const scene=preview(event),p=point(event);gesture.current=null;props.onInteraction(false);
     if(canvas.current!.hasPointerCapture(event.pointerId))canvas.current!.releasePointerCapture(event.pointerId);
-    if(!scene||((g.crop||g.shape?.type!=='pencil')&&Math.hypot(p.x-g.start.x,p.y-g.start.y)<2)){paint();return;}
+    if(!scene||((g.crop||g.shape?.type!=='pencil')&&Math.hypot(p.x-g.start.x,p.y-g.start.y)<2)||((g.crop||g.shape?.type==='pixelate')&&(Math.abs(p.x-g.start.x)<2||Math.abs(p.y-g.start.y)<2))){paint();return;}
     if(g.crop){const c=g.scene.crop,r=scene.crop;r.x=Math.min(c.x+c.width-1,Math.max(c.x,r.x));r.y=Math.min(c.y+c.height-1,Math.max(c.y,r.y));r.width=Math.min(r.width,c.x+c.width-r.x);r.height=Math.min(r.height,c.y+c.height-r.y);setCropMode(false);}
     commit(scene);
   }

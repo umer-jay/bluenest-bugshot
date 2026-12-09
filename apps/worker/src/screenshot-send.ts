@@ -371,6 +371,7 @@ function pageBody(
   screenshot: string,
   context: string,
   statusType: string,
+  original = screenshot,
 ) {
   const c = captureSchema.parse(report.capture);
   const values = [
@@ -445,7 +446,7 @@ function pageBody(
       type: 'file',
       file: {
         type: 'file_upload',
-        file_upload: { id: screenshot },
+        file_upload: { id: original },
         name: 'screenshot.png',
       },
     },
@@ -459,6 +460,9 @@ function pageBody(
       },
     },
   ];
+  if (report.transportVersion === 2) children.splice(children.length-2, 0, paragraph(report.originalScreenshot.privacyRedacted
+    ? 'screenshot.png is the full capture without drawing annotations. Privacy pixelation is applied in both images.'
+    : 'screenshot.png is the full original capture without drawing annotations; cropping affects the annotated image only.'));
   return {
     parent: {
       type: 'data_source_id',
@@ -510,7 +514,7 @@ function contextFile(report: SendRequest, session: Session) {
     },
     customLogs: null,
     shopify: null,
-    media: { type: 'screenshot' },
+    media: { type: 'screenshot', ...(report.transportVersion === 2 ? {originalPrivacyRedacted:report.originalScreenshot.privacyRedacted} : {}) },
     element: null,
     events: [],
     truncated: { events: false, bodiesOverBytes: 51200, pageSections: [] },
@@ -641,26 +645,16 @@ export async function sendScreenshot(
     );
   let creating = false;
   try {
-    const asset = await env.AUTH_DB.prepare(
-      'SELECT * FROM screenshot_assets WHERE id=?',
-    )
-      .bind(report.screenshot.assetId)
-      .first<Asset>();
-    if (
-      !asset ||
-      asset.connection_id !== session.connectionId ||
-      asset.chirp_id !== report.chirpId ||
-      asset.bytes !== report.screenshot.bytes ||
-      asset.expires_at < Date.now()
-    )
-      throw new AuthFailure(
-        422,
-        'INVALID_REQUEST',
-        'Upload the saved screenshot again.',
-      );
-    if (!uuid.safeParse(asset.notion_upload_id).success)
-      throw new AuthFailure(422, 'INVALID_REQUEST', 'Upload the saved screenshot again.');
-    const screenshot = asset.notion_upload_id;
+    const references = report.transportVersion === 2 ? [report.screenshot,report.originalScreenshot] : [report.screenshot];
+    const uploads:string[]=[];
+    for (const reference of references) {
+      const asset = await env.AUTH_DB.prepare('SELECT * FROM screenshot_assets WHERE id=?').bind(reference.assetId).first<Asset>();
+      if (!asset || asset.connection_id !== session.connectionId || asset.chirp_id !== report.chirpId || asset.bytes !== reference.bytes || asset.expires_at < Date.now() || !uuid.safeParse(asset.notion_upload_id).success)
+        throw new AuthFailure(422,'INVALID_REQUEST','Upload the saved screenshots again.');
+      uploads.push(asset.notion_upload_id);
+    }
+    const screenshot = uploads[0]!;
+    const original = uploads[1] ?? screenshot;
     const context = await uploadFile(
       env,
       session,
@@ -682,7 +676,7 @@ export async function sendScreenshot(
       session,
       '/pages',
       'POST',
-      pageBody(report, session, screenshot, context.id, statusType),
+      pageBody(report, session, screenshot, context.id, statusType, original),
     );
     const result = await saveReceipt(receipt(created, report, session));
     return result;

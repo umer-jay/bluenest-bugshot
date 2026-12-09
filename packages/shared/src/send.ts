@@ -8,8 +8,8 @@ const httpUrl = z.string().max(2000).url().refine(value => {
 });
 
 // Transport envelope only; this is not SPEC §5's full chirp-context.json schema.
-export const sendRequestSchema = z.strictObject({
-  transportVersion: z.literal(1),
+export const pngReferenceSchema = z.strictObject({ assetId: z.uuid(), contentType: z.literal('image/png'), bytes: z.number().int().positive().max(Number.MAX_SAFE_INTEGER) });
+const screenshotFields = {
   chirpId: id,
   destination: z.strictObject({ dataSourceId: z.uuid(), project: nonempty }),
   title: nonempty,
@@ -17,8 +17,14 @@ export const sendRequestSchema = z.strictObject({
   priority: z.enum(['Low', 'Medium', 'High', 'Critical']),
   page: z.strictObject({ url: httpUrl, title: z.string() }),
   capture: captureSchema.optional(),
-  screenshot: z.strictObject({ assetId: z.uuid(), contentType: z.literal('image/png'), bytes: z.number().int().positive().max(Number.MAX_SAFE_INTEGER) }),
-});
+  screenshot: pngReferenceSchema,
+};
+export const sendRequestSchema = z.discriminatedUnion('transportVersion', [
+  z.strictObject({ transportVersion: z.literal(1), ...screenshotFields }),
+  z.strictObject({ transportVersion: z.literal(2), ...screenshotFields,
+    originalScreenshot: pngReferenceSchema.extend({ privacyRedacted: z.boolean() }),
+  }).refine(v => v.screenshot.assetId !== v.originalScreenshot.assetId, { message:'The two image roles must use distinct asset IDs.' }),
+]);
 export type SendRequest = z.infer<typeof sendRequestSchema>;
 
 export const sendErrorSchema = z.strictObject({

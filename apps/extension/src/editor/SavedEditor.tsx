@@ -5,7 +5,7 @@ import { readProof } from '../proof-store';
 import { validEditableReport, validRevision, type EditableReport, type EditorMessage, type EditorReply, type SavedEditorView } from '../editor-contract';
 import { type Destination, type EditorDraft } from './Editor';
 import { AnnotatedEditor } from './AnnotatedEditor';
-import type { AnnotationDocument } from './annotations';
+import type { AnnotationDocument, AnnotationOutputs } from './annotations';
 
 export function savedEditorTarget(search: string, hash = '') {
   const params = new URLSearchParams(search);
@@ -33,6 +33,8 @@ export function SavedEditor({ target }: { target: Target | null }) {
   const [view, setView] = useState<SavedEditorView | null>(null);
   const [draft, setDraft] = useState<EditorDraft | null>(null);
   const [media, setMedia] = useState('');
+  const [sourceBlob,setSourceBlob]=useState<Blob|null>(null);
+  const [prepareOriginal,setPrepareOriginal]=useState(false);
   const [annotations,setAnnotations]=useState<AnnotationDocument|null>(null);
   const [interacting,setInteracting]=useState(false);
   const [open, setOpen] = useState(true);
@@ -59,7 +61,7 @@ export function SavedEditor({ target }: { target: Target | null }) {
         if ((saved.editor?.revision ?? 0) !== next.revision) throw Error('The saved draft changed while loading. Retry opening it.');
         url = URL.createObjectURL(saved.sourceScreenshot ?? saved.screenshot);
         if (!alive.current) { URL.revokeObjectURL(url); return; }
-        current.current = next; setView(next); setDraft(formDraft(next)); setAnnotations(saved.annotations ?? null); setMedia(url);
+        current.current = next; setView(next); setDraft(formDraft(next)); setAnnotations(saved.annotations ?? null); setSourceBlob(saved.sourceScreenshot ?? saved.screenshot); setPrepareOriginal(saved.request.transportVersion===1&&!next.locked); setMedia(url);
       } catch (error) { if (alive.current) setFatal(safeError(error)); }
     })();
     return () => { alive.current = false; if (url) URL.revokeObjectURL(url); };
@@ -83,9 +85,9 @@ export function SavedEditor({ target }: { target: Target | null }) {
     return task;
   }
   function persist(fields:EditableReport){return enqueue(async revision=>({type:'EDITOR_SAVE',...target!,revision,fields}));}
-  function annotate(doc:AnnotationDocument,png:Promise<string>){
-    setAnnotations(doc);void png.catch(()=>{});
-    void enqueue(async revision=>({type:'EDITOR_ANNOTATE',...target!,revision,annotations:doc,png:await png}));
+  function annotate(doc:AnnotationDocument,outputs:Promise<AnnotationOutputs>){
+    setAnnotations(doc);setPrepareOriginal(false);void outputs.catch(()=>{});
+    void enqueue(async revision=>({type:'EDITOR_ANNOTATE',...target!,revision,annotations:doc,...await outputs}));
   }
   function change(next: EditorDraft) {
     setDraft(next);
@@ -127,16 +129,16 @@ export function SavedEditor({ target }: { target: Target | null }) {
   }
 
   if (fatal) return <section class="saved-screen"><h1>Chirp</h1><p role="alert">{fatal}</p><button onClick={() => { setFatal(''); setLoadAttempt((value) => value + 1); }}>Retry opening saved screenshot</button></section>;
-  if (!view || !draft || !media) return <section class="saved-screen"><h1>Chirp</h1><p role="status">Opening saved screenshot…</p></section>;
+  if (!view || !draft || !media || !sourceBlob) return <section class="saved-screen"><h1>Chirp</h1><p role="status">Opening saved screenshot…</p></section>;
   const receipt = sendResultSchema.safeParse({ ok: true, chirpId: view.chirpId, pageUrl: view.pageUrl });
   if (view.state === 'sent') return <section class="saved-screen"><h1>Card created</h1><p>Your saved report has been sent.</p>{receipt.success && receipt.data.ok && <a href={receipt.data.pageUrl} target="_blank" rel="noreferrer">Open in Notion</a>}</section>;
   if (!open) return <section class="saved-screen"><h1>Screenshot saved</h1><p>{transmitting ? 'Sending your saved report…' : 'Your report is kept on this device.'}</p><button onClick={() => setOpen(true)}>Reopen editor</button></section>;
   const destination: Destination = { id: view.destination.dataSourceId, name: 'Staging Bugs', projects: [{ id: view.destination.project, name: view.destination.project }], people: [], editable: ['priority'] };
   return <>
-    <AnnotatedEditor key={loadAttempt} source={media} document={annotations} onAnnotation={annotate} onInteraction={setInteracting} draft={draft} destinations={[destination]} reporter={view.reporter} onChange={change} onClose={() => void close()} onSubmit={send}
+    <AnnotatedEditor key={loadAttempt} source={media} sourceBlob={sourceBlob} prepareOriginal={prepareOriginal} document={annotations} onAnnotation={annotate} onInteraction={setInteracting} draft={draft} destinations={[destination]} reporter={view.reporter} onChange={change} onClose={() => void close()} onSubmit={send}
       readOnly={view.locked || Boolean(saveError) || transmitting} allowAttachments={false} submitDisabled={Boolean(saveError) || transmitting || interacting} submitLabel={transmitting ? 'Creating card…' : view.state === 'failed' ? 'Retry' : 'Create card'} limits={{ title: 200, description: 2000 }} />
     <aside class="saved-status" aria-live="polite">
-      <p role={saveError ? 'alert' : 'status'}>{saveError || (saving ? 'Saving changes…' : view.locked ? view.message || 'This report is locked for retry. Its screenshot and fields are saved.' : 'All changes saved. Screenshot-only staging destination.')}</p>
+      <p role={saveError ? 'alert' : 'status'}>{saveError || (saving ? 'Saving changes…' : view.locked ? view.message || 'This report is locked for retry. Its screenshot and fields are saved.' : 'All changes saved. Full capture attaches without drawings; pixelated areas stay hidden in both images.')}</p>
       {saveError && <button disabled={saving || transmitting} onClick={() => void reloadSaved()}>Discard local edits and reload saved draft</button>}
     </aside>
   </>;
