@@ -9,6 +9,19 @@ Notion. The real two-file downloads match exactly, and live pixelation/crop/all 
 on the owned fixture.107 local checks remain the source gate. Send CPU exceeds the recorded budget;
 Figma fidelity and broader product/infrastructure acceptance remain open.
 
+## Reducing repeated work in the send path — 2026-12-09
+
+The last real send used21ms CPU, above the recorded10-ms budget. Local workerd instrumentation
+found the same Notion token was decrypted6 times per fresh send. A request-scoped client now
+reuses it while the encrypted pair/key stay identical; each provider attempt still checks live
+session authorization after its queue wait. Logout, reconnect and token rotation remain effective.
+
+All118 checks/types/builds pass. Fresh single/two-image sends use1 decryption while retaining6
+provider calls, and each new image upload uses1 instead of2. These are operation counts, not CPU
+timing. The optimization is prepared locally; deployment and real CPU measurements remain pending.
+[Evidence and staging review](staging/CPU-OPTIMIZATION.md). No frontend change or new visual milestone;
+the actual editor screenshot below and independently verified two-image receipt remain applicable.
+
 ## Fresh Figma fidelity audit — 2026-12-09
 
 Official Figma MCP supplied current context, geometry, variables and the1440×1024 source export.

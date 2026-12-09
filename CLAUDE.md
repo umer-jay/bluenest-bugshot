@@ -89,6 +89,11 @@ No1:1 pass: latest [exact comparison](docs/design/annotation-review-2026-12-09/r
 - Full v1 manual test checklist lives in `plan.md` section 8; run the relevant checks for a change
   and the full checklist before a release touching capture, crop math or sending.
 
+The [request-scoped Notion client](docs/staging/CPU-OPTIMIZATION.md) is locally verified with118
+checks. It reuses decrypted tokens only within an incoming upload/send; every provider attempt
+still checks primary D1 after queuing. Never share that client across requests/sessions or bypass
+those authorization reads. Staging deployment and CPU improvement are not yet verified.
+
 ## Architecture
 
 ```

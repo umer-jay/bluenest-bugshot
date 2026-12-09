@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-09",
+  "status": "local-verified-not-deployed",
+  "baselineCommit": "15463a1",
+  "measurement": "Actual local workerd crypto operation counts, not CPU milliseconds",
+  "before": {
+    "newImageDecryptions": 2,
+    "freshSendDecryptions": 6
+  },
+  "after": {
+    "newImageDecryptions": 1,
+    "freshSendDecryptions": 1,
+    "freshSendProviderCalls": 6,
+    "flowsVerified": [
+      "single-image",
+      "two-image"
+    ]
+  },
+  "checks": {
+    "root": 16,
+    "extension": 33,
+    "worker": 66,
+    "nativeChromium": 3,
+    "total": 118,
+    "typecheck": "pass",
+    "build": "pass",
+    "companyDryRun": {
+      "uploadKiB": 826.27,
+      "gzipKiB": 132.53
+    }
+  },
+  "lastLiveCpuMs": {
+    "annotatedUpload": 10,
+    "originalUpload": 7,
+    "send": 21
+  },
+  "newLiveCpuMs": null,
+  "budgetAcceptance": false,
+  "sourceSha256": {
+    "apps/worker/src/notion.ts": "a6e5c6cbbfaa0f995a9f315948f0a3b7f402d7887914d122efcb8b0679954f4c",
+    "apps/worker/src/screenshot-send.ts": "99355396bbe3fb0a9b0dad1980bf40e944f86133e6d5e9b418fb05ae259be309",
+    "apps/worker/tests/screenshot.test.ts": "b6a1c2c48a17049adc7df2e2fe794f41559e59c18f0f10c6161ce984419636fc"
+  }
+}

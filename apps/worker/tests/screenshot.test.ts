@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import worker from '../src/index';
 import { encryptTokens } from '../src/auth-crypto';
 import { sha256 } from '@chirp/shared/auth';
-import { notion } from '../src/notion';
+import { notion, createNotionClient } from '../src/notion';
 import { authenticate } from '../src/session';
 import { report as base } from '../../../packages/shared/src/test-fixture';
 import {
@@ -547,4 +547,111 @@ it('reconciles an ambiguous two-image create without a second page or changed at
  const outgoing=provider();await upload();await upload(png,originalAssetId);outgoing.setMode('save503');
  expect((await send(paired)).status).toBe(503);expect((await send(paired)).status).toBe(200);
  expect(outgoing.creates).toBe(1);expect(outgoing.files).toBe(3);
+});
+
+it.each([['single-image', report], ['two-image', paired]])('bounds token decryptions for %s without skipping provider checks', async (_name, payload) => {
+  const outgoing = provider();
+  const decrypt = vi.spyOn(crypto.subtle, 'decrypt');
+  expect((await upload()).status).toBe(200);
+  expect(decrypt).toHaveBeenCalledTimes(1);
+  if (payload.transportVersion === 2) {
+    expect((await upload(png, originalAssetId)).status).toBe(200);
+    expect(decrypt).toHaveBeenCalledTimes(2);
+  }
+  decrypt.mockClear(); outgoing.spy.mockClear();
+  expect((await send(payload)).status).toBe(200);
+  expect(outgoing.spy).toHaveBeenCalledTimes(6);
+  expect(decrypt).toHaveBeenCalledTimes(1);
+});
+
+it.each([
+  ['logout', 'UPDATE sessions SET revoked_at=1', 401],
+  ['expiry', 'UPDATE sessions SET expires_at=1', 401],
+  ['reconnect', "UPDATE connections SET generation='new-generation'", 401],
+  ['disabled connection', "UPDATE connections SET status='reconnect'", 401],
+  ['refresh in progress', "UPDATE connections SET refresh_lease='another-request'", 503],
+] as const)('request-local token reuse stops after %s', async (_name, sql, status) => {
+  const outgoing = provider();
+  const session = await authenticate(request('/v1/proof/config', 'GET', undefined, credential), bindings);
+  const client = createNotionClient(env, session!);
+  await client(`/users/${personId}`);
+  await bindings.AUTH_DB.prepare(sql).run();
+  await expect(client(`/users/${personId}`)).rejects.toMatchObject({ status });
+  expect(outgoing.spy).toHaveBeenCalledTimes(1);
+});
+
+it('reads a rotated encrypted pair within the same request and isolates fresh clients', async () => {
+  const session = await authenticate(request('/v1/proof/config', 'GET', undefined, credential), bindings);
+  const client = createNotionClient(env, session!);
+  const outgoing = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => {
+    await bindings.AUTH_DB.prepare('UPDATE notion_queue SET next_at=0').run();
+    return Response.json({ id: personId, type: 'person' });
+  });
+  const decrypt = vi.spyOn(crypto.subtle, 'decrypt');
+  await client(`/users/${personId}`);
+  await client(`/users/${personId}`);
+  expect(decrypt).toHaveBeenCalledTimes(1);
+  const rotated = await encryptTokens({ access_token: 'rotated-access', refresh_token: 'rotated-refresh' }, `${connectionId}:${generation}`, bindings);
+  await bindings.AUTH_DB.prepare('UPDATE connections SET token_pair=?').bind(rotated).run();
+  await client(`/users/${personId}`);
+  expect(decrypt).toHaveBeenCalledTimes(2);
+  expect(new Headers(outgoing.mock.calls[2]![1]!.headers).get('Authorization')).toBe('Bearer rotated-access');
+  await createNotionClient(env, session!)(`/users/${personId}`);
+  expect(decrypt).toHaveBeenCalledTimes(3);
+});
+
+it('does not use a cached plaintext token after the encryption key changes', async () => {
+  const outgoing = provider();
+  const session = await authenticate(request('/v1/proof/config', 'GET', undefined, credential), bindings);
+  const config = { ...env };
+  const client = createNotionClient(config, session!);
+  await client(`/users/${personId}`);
+  config.TOKEN_ENCRYPTION_KEY = 'invalid';
+  await expect(client(`/users/${personId}`)).rejects.toMatchObject({ status: 401 });
+  expect(outgoing.spy).toHaveBeenCalledTimes(1);
+});
+
+it('refreshes a rejected cached token once and uses the persisted rotated pair', async () => {
+  const session = await authenticate(request('/v1/proof/config', 'GET', undefined, credential), bindings);
+  const client = createNotionClient(env, session!);
+  const authorizations: string[] = [];
+  let userCalls = 0;
+  let refreshCalls = 0;
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, init) => {
+    await bindings.AUTH_DB.prepare('UPDATE notion_queue SET next_at=0').run();
+    if (String(url).endsWith('/oauth/token')) {
+      refreshCalls++;
+      return Response.json({ access_token: 'refreshed-access', refresh_token: 'refreshed-refresh' });
+    }
+    authorizations.push(new Headers(init?.headers).get('Authorization')!);
+    userCalls++;
+    return userCalls === 2 ? new Response(null, { status: 401 }) : Response.json({ id: personId, type: 'person' });
+  });
+  await client(`/users/${personId}`);
+  await client(`/users/${personId}`);
+  await client(`/users/${personId}`);
+  expect(refreshCalls).toBe(1);
+  expect(authorizations).toEqual(['Bearer synthetic-access', 'Bearer synthetic-access', 'Bearer refreshed-access', 'Bearer refreshed-access']);
+});
+
+it('checks revocation after the queue wait even when the token is cached', async () => {
+  const outgoing = provider();
+  const session = await authenticate(request('/v1/proof/config', 'GET', undefined, credential), bindings);
+  const client = createNotionClient(env, session!);
+  await client(`/users/${personId}`);
+  await bindings.AUTH_DB.prepare('UPDATE notion_queue SET next_at=?').bind(Date.now()+1000).run();
+  let release!: () => void;
+  const waiting = new Promise<void>(resolve => { release = resolve; });
+  let queued!: () => void;
+  const reachedQueue = new Promise<void>(resolve => { queued = resolve; });
+  vi.spyOn(globalThis, 'setTimeout').mockImplementationOnce(((callback: () => void) => {
+    queued(); void waiting.then(callback); return 0;
+  }) as typeof setTimeout);
+  const pending = client(`/users/${personId}`);
+  const rejected = expect(pending).rejects.toMatchObject({ status: 401 });
+  await reachedQueue;
+  await bindings.AUTH_DB.prepare('UPDATE sessions SET revoked_at=1').run();
+  release();
+  await rejected;
+  expect(outgoing.spy).toHaveBeenCalledTimes(1);
 });

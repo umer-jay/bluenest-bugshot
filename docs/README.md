@@ -24,6 +24,7 @@ Read the relevant [SPEC.md](SPEC.md) checks when implementing a slice.
 | [STRUCTURE.md](STRUCTURE.md) | Repo layout, what each file does, data flow, where to put things | Files are added, moved, or change role |
 | [DIRECT-UPLOAD.md](DIRECT-UPLOAD.md) | Screenshot relay without R2, expiration/retry tradeoffs, current checks and live gates | Upload architecture or verification changes |
 | [staging/LIVE-EDITOR-RESULT.md](staging/LIVE-EDITOR-RESULT.md) | Real saved-editor OAuth/send receipt, independent image/context/field checks and diagnostic limits | Live editor verification changes |
+| [staging/CPU-OPTIMIZATION.md](staging/CPU-OPTIMIZATION.md) | Request-scoped token reuse, security/operation-count checks and concrete staging deployment review | CPU optimization or runtime evidence changes |
 | [staging/DUAL-OUTPUT-LIVE.md](staging/DUAL-OUTPUT-LIVE.md) | Real two-image receipt, exact file/privacy checks and live CPU limits | Live output verification changes |
 | [DUAL-OUTPUT.md](DUAL-OUTPUT.md) | Separate annotated/protected original images, legacy/capability/retry checks and staging approval | Two-image behavior or activation changes |
 | [ANNOTATIONS.md](ANNOTATIONS.md) | Saved annotation tools, crop/history/export, native/live verification and S-3.3 output limits | Annotation behavior or verification changes |

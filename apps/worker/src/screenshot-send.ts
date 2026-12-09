@@ -6,7 +6,7 @@ import {
   type SendResult,
 } from '@chirp/shared/send';
 import { AuthFailure } from './auth';
-import { notion, NotionFailure } from './notion';
+import { createNotionClient, NotionFailure, type NotionClient } from './notion';
 import type { Env, Session } from './session';
 const MAX_IMAGE = 5 * 1024 * 1024;
 const PROOF_URL = 'http://127.0.0.1:4173/fixture.html';
@@ -164,7 +164,7 @@ export async function uploadAsset(
       reserved.chirp_id !== chirpId || reserved.digest !== digest || reserved.bytes !== total)
     throw new AuthFailure(409, 'INVALID_REQUEST', 'This screenshot ID is already in use.');
   if (!uuid.safeParse(reserved.notion_upload_id).success || reserved.expires_at <= Date.now()) {
-    const uploaded = await uploadFile(env, session, 'screenshot.png', 'image/png', bytes);
+    const uploaded = await uploadFile(createNotionClient(env, session), 'screenshot.png', 'image/png', bytes);
     await env.AUTH_DB.prepare(
       `UPDATE screenshot_assets SET notion_upload_id=?,expires_at=?
        WHERE id=? AND connection_id=? AND chirp_id=? AND digest=?`,
@@ -199,6 +199,7 @@ async function checkDestination(
   env: Env,
   session: Session,
   report: SendRequest,
+  notion: NotionClient,
 ) {
   const configured = authorize(env, session);
   if (
@@ -213,7 +214,7 @@ async function checkDestination(
   const source = z
     .object({ id: uuid, properties: z.record(z.string(), property) })
     .parse(
-      await notion(env, session, `/data_sources/${configured.dataSourceId}`),
+      await notion(`/data_sources/${configured.dataSourceId}`),
     );
   if (source.id !== configured.dataSourceId) throw new NotionFailure(502);
   for (const [name, type] of Object.entries(expectedProperties)) {
@@ -243,7 +244,7 @@ async function checkDestination(
     );
   const user = z
     .object({ id: uuid, type: z.literal('person') })
-    .parse(await notion(env, session, `/users/${session.notionUserId}`));
+    .parse(await notion(`/users/${session.notionUserId}`));
   if (user.id !== session.notionUserId)
     throw new AuthFailure(
       403,
@@ -295,7 +296,7 @@ function receipt(
   });
 }
 async function existingPage(
-  env: Env,
+  notion: NotionClient,
   session: Session,
   report: SendRequest,
 ): Promise<SendResult | null> {
@@ -303,8 +304,6 @@ async function existingPage(
     .object({ results: z.array(z.unknown()), has_more: z.boolean() })
     .parse(
       await notion(
-        env,
-        session,
         `/data_sources/${report.destination.dataSourceId}/query`,
         'POST',
         {
@@ -327,14 +326,13 @@ async function existingPage(
     : null;
 }
 async function uploadFile(
-  env: Env,
-  session: Session,
+  notion: NotionClient,
   filename: string,
   type: string,
   bytes: Uint8Array<ArrayBuffer>,
 ) {
   const created = z.object({ id: uuid, expiry_time: z.iso.datetime({ offset: true }) }).parse(
-    await notion(env, session, '/file_uploads', 'POST', {
+    await notion('/file_uploads', 'POST', {
       mode: 'single_part',
       filename,
       content_type: type,
@@ -346,8 +344,6 @@ async function uploadFile(
     .object({ id: uuid, status: z.literal('uploaded') })
     .parse(
       await notion(
-        env,
-        session,
         `/file_uploads/${created.id}/send`,
         'POST',
         data,
@@ -540,6 +536,7 @@ export async function sendScreenshot(
   input: SendRequest,
 ): Promise<SendResult> {
   const configured = authorize(env, session);
+  const notion = createNotionClient(env, session);
   if (
     input.destination.dataSourceId !== configured.dataSourceId ||
     input.destination.project !== configured.project
@@ -595,14 +592,14 @@ export async function sendScreenshot(
       'INVALID_REQUEST',
       'This Chirp ID belongs to another saved report.',
     );
-  const statusType = await checkDestination(env, session, report);
+  const statusType = await checkDestination(env, session, report, notion);
   if (row.state === 'done')
     return sendResultSchema.parse({
       ok: true,
       chirpId: report.chirpId,
       pageUrl: row.page_url,
     });
-  const found = await existingPage(env, session, report);
+  const found = await existingPage(notion, session, report);
   const saveReceipt = async (result: SendResult) => {
     if (!result.ok) return result;
     await env.AUTH_DB.prepare(
@@ -656,8 +653,7 @@ export async function sendScreenshot(
     const screenshot = uploads[0]!;
     const original = uploads[1] ?? screenshot;
     const context = await uploadFile(
-      env,
-      session,
+      notion,
       'chirp-context.json',
       'application/json',
       new TextEncoder().encode(JSON.stringify(contextFile(report, session))),
@@ -672,8 +668,6 @@ export async function sendScreenshot(
     // There is exactly one page-create attempt for this ledger row. Unknown outcomes are reconciled
     // by query on retry, never by another blind create, even across process restarts.
     const created = await notion(
-      env,
-      session,
       '/pages',
       'POST',
       pageBody(report, session, screenshot, context.id, statusType, original),

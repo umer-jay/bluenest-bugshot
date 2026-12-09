@@ -4,6 +4,8 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Reuse decrypted Notion tokens within each upload/send request while rechecking live authorization before every provider attempt; preserve refresh/revocation/retry behavior. Staging CPU acceptance pending.
+
 - Improve editor font smoothing after a fresh official Figma audit; archive strict native pixel evidence. Full-frame parity remains open (21,196 differing pixels).
 
 - V2 prepared two-image output: annotated body plus original screenshot attachment with privacy

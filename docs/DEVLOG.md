@@ -3,6 +3,21 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Remove repeated token decryption within upload/send requests
+
+- Baseline actual-workerd operation count confirms2 decryptions/new upload and6/fresh send.
+  Added request-scoped Notion client:1 each when the encrypted envelope/key are unchanged.
+  Retains every primary-D1 authorization check after queue wait; no shared/global plaintext cache.
+- Added single/dual-image counts, revoke/expiry/generation/status/lease, envelope/key rotation,
+  fresh-client isolation,401 refresh and logout-during-queue regressions.118 checks/types/builds
+  pass (16/33/66/3), native reload/console/draft/dual-output retry intact. Company dry-run passes
+ 826.27 KiB/132.53 KiB gzip. API/ledger/privacy/output behavior retained.
+- Operation counts are not CPU timing: previous real10/7/21ms remains current; budget gate open.
+  No deployment/paid plan/migration/secret/permission/version change. No visual change or new UI
+  screenshot; existing actual editor/receipt screenshots remain linked in the case study.
+- Updated case study/Notion, evidence and [concrete deployment review](staging/CPU-OPTIMIZATION.md).
+  Commit/push; explicit staging approval, then real cold/warm CPU/card/download verification next.
+
 ## 2026-12-09: Official Figma fidelity audit and font-rendering improvement
 
 - Refetched root2:17532 via official Figma MCP: context/metadata/variables/export; reference SHA

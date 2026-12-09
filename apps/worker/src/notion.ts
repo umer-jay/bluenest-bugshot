@@ -9,41 +9,44 @@ export class NotionFailure extends Error {
     super('Notion request failed. Your screenshot is saved. Retry.');
   }
 }
-async function token(env: Env, session: Session): Promise<string> {
-  const row = await env.AUTH_DB.prepare(
-    `SELECT c.token_pair,c.refresh_lease FROM connections c JOIN sessions s
-    ON s.connection_id=c.id AND s.generation=c.generation WHERE c.id=? AND c.generation=?
-    AND s.credential_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND c.status='active'`,
-  )
-    .bind(
-      session.connectionId,
-      session.generation,
-      session.credentialHash,
-      Date.now(),
+function tokenReader(env: Env, session: Session): () => Promise<string> {
+  // Request-local only. Authorization remains a fresh primary-D1 read after every queue wait.
+  let cached: { envelope: string; key: string; keyId: string; access: string } | undefined;
+  return async () => {
+    const row = await env.AUTH_DB.prepare(
+      `SELECT c.token_pair,c.refresh_lease FROM connections c JOIN sessions s
+      ON s.connection_id=c.id AND s.generation=c.generation WHERE c.id=? AND c.generation=?
+      AND s.credential_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND c.status='active'`,
     )
-    .first<{ token_pair: string; refresh_lease: string | null }>();
-  if (!row)
-    throw new AuthFailure(
-      401,
-      'RECONNECT_REQUIRED',
-      'Reconnect to Notion. Your screenshot is saved.',
-    );
-  if (row.refresh_lease) throw new NotionFailure(503);
-  try {
-    return (
-      await decryptTokens(
-        row.token_pair,
-        `${session.connectionId}:${session.generation}`,
-        env,
+      .bind(
+        session.connectionId,
+        session.generation,
+        session.credentialHash,
+        Date.now(),
       )
-    ).access_token;
-  } catch {
-    throw new AuthFailure(
-      401,
-      'RECONNECT_REQUIRED',
-      'Reconnect to Notion. Your screenshot is saved.',
-    );
-  }
+      .first<{ token_pair: string; refresh_lease: string | null }>();
+    if (!row)
+      throw new AuthFailure(
+        401,
+        'RECONNECT_REQUIRED',
+        'Reconnect to Notion. Your screenshot is saved.',
+      );
+    if (row.refresh_lease) throw new NotionFailure(503);
+    try {
+      if (cached?.envelope === row.token_pair && cached.key === env.TOKEN_ENCRYPTION_KEY &&
+          cached.keyId === env.TOKEN_ENCRYPTION_KEY_ID) return cached.access;
+      const pair = await decryptTokens(row.token_pair, `${session.connectionId}:${session.generation}`, env);
+      cached = { envelope: row.token_pair, key: env.TOKEN_ENCRYPTION_KEY,
+        keyId: env.TOKEN_ENCRYPTION_KEY_ID, access: pair.access_token };
+      return pair.access_token;
+    } catch {
+      throw new AuthFailure(
+        401,
+        'RECONNECT_REQUIRED',
+        'Reconnect to Notion. Your screenshot is saved.',
+      );
+    }
+  };
 }
 async function queue(env: Env): Promise<void> {
   const now = Date.now();
@@ -57,12 +60,23 @@ async function queue(env: Env): Promise<void> {
   const delay = Math.max(0, row.slot - Date.now());
   if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
 }
-export async function notion(
+export type NotionClient = (path: string, method?: string, body?: object | FormData) => Promise<unknown>;
+
+// Construct once per incoming upload/send, never at module scope or across sessions/requests.
+export function createNotionClient(env: Env, session: Session): NotionClient {
+  const readToken = tokenReader(env, session);
+  return (path, method = 'GET', body) => notionRequest(env, session, path, method, body, readToken);
+}
+export function notion(env: Env, session: Session, path: string, method = 'GET', body?: object | FormData): Promise<unknown> {
+  return createNotionClient(env, session)(path, method, body);
+}
+async function notionRequest(
   env: Env,
   session: Session,
   path: string,
-  method = 'GET',
-  body?: object | FormData,
+  method: string,
+  body: object | FormData | undefined,
+  readToken: () => Promise<string>,
 ): Promise<unknown> {
   if (
     !/^\/(?:data_sources|file_uploads|pages|users)(?:\/[a-fA-F0-9-]{36})?(?:\/(?:query|send))?$/.test(
@@ -73,7 +87,7 @@ export async function notion(
   async function run() {
     await queue(env);
     // Re-check after the queue wait; logout/reconnect must stop this generation before an upload/create.
-    const access = await token(env, session);
+    const access = await readToken();
     const form = body instanceof FormData;
     try {
       return await fetch('https://api.notion.com/v1' + path, {
