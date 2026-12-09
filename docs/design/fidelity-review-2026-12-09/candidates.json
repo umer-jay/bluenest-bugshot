@@ -1,0 +1,10 @@
+[
+  {
+    "name": "current-source",
+    "css": ""
+  },
+  {
+    "name": "previous-font-rendering",
+    "css": ".overlay{-webkit-font-smoothing:auto}"
+  }
+]

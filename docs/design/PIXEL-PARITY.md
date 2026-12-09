@@ -1,7 +1,15 @@
 # Figma pixel parity requirement — 2026-12-09
 
 Umer requires1:1 Figma matching with pixel diffs. This replaces the earlier provisional visual-only
-review criterion. No frontend component has been implemented or claimed pixel-matched yet.
+review criterion. The editor is implemented; strict pixel parity has not passed.
+
+## Latest audit — 2026-12-09
+
+[Official MCP refresh, rebuilt native render and complete strict evidence](fidelity-review-2026-12-09/README.md).
+Source hash unchanged. Geometry agrees; grayscale font smoothing improves text rendering modestly.
+All107 checks/types/builds pass. Strict gate still fails:21,196 pixels (1.437446%), absolute channel
+error3,245,240. Approved spec changes and unrelated font/shadow/asset/control rendering differences
+remain included. No1:1 claim. Older entries below record their checkpoint, not current implementation status.
 
 ## Current implementation review — 2026-12-09
 

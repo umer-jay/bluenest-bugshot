@@ -1,12 +1,18 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (real two-image receipt verified; CPU/fidelity gates remain open; general product gates remain open)_
+_Last updated: 2026-12-09 by Codex (Figma audit and font smoothing verified; CPU/fidelity gates remain open; general product gates remain open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
 belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
+
+- **Latest fidelity audit:** [fresh official Figma review](design/fidelity-review-2026-12-09/README.md)
+  confirms source geometry and adds grayscale font smoothing.107 checks/types/builds pass.
+  Strict full-frame diff21,196 pixels (1.437446%), error3,245,240; **no1:1 acceptance**.
+  Approved semantic differences and unrelated renderer/shadow/image/control differences remain.
+  Current screenshot/report supersede earlier visual counts below, which remain historical.
 
 - **Real two-image output verified (2026-12-09):** [implementation/evidence](DUAL-OUTPUT.md) passes107
   checks/types/builds. Body uses annotated/cropped PNG; full original attachment omits drawings and

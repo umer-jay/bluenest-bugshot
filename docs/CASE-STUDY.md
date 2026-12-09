@@ -9,6 +9,20 @@ Notion. The real two-file downloads match exactly, and live pixelation/crop/all 
 on the owned fixture.107 local checks remain the source gate. Send CPU exceeds the recorded budget;
 Figma fidelity and broader product/infrastructure acceptance remain open.
 
+## Fresh Figma fidelity audit — 2026-12-09
+
+Official Figma MCP supplied current context, geometry, variables and the1440×1024 source export.
+The frame and toolbar positions already agree. Experiments showed that changing the fonts,
+resampling assets or tuning shadow values could reduce one error metric while making another worse.
+Only grayscale font smoothing was retained in the reusable editor.
+
+![Actual native extension after the font-rendering improvement; approved spec fields retained.](design/fidelity-review-2026-12-09/final/actual.png)
+
+All107 checks/types/builds pass. The full-frame strict comparison still differs in21,196 pixels
+(1.437446%), down from21,339. Both approved spec changes and unrelated rendering differences remain;
+this is a small improvement, not1:1 acceptance. [Actual source/diff/report and remaining work](design/fidelity-review-2026-12-09/README.md).
+The deployed Worker is unchanged. CPU and broader product gates remain open.
+
 ## Turning a screenshot into a useful bug report
 
 Chirp is BlueNest’s Chrome extension for reporting website bugs to Notion. The goal is to let a tester capture a problem, annotate it and create a useful bug card without repeatedly copying page details. The target is a report in under 30 seconds; that timing is a product goal, not a measured result yet.

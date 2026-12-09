@@ -4,6 +4,8 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Improve editor font smoothing after a fresh official Figma audit; archive strict native pixel evidence. Full-frame parity remains open (21,196 differing pixels).
+
 - V2 prepared two-image output: annotated body plus original screenshot attachment with privacy
   pixelation in both, legacy draft upgrade and immutable paired retries.107 checks pass; staging
   deployment and exact two-file owned-fixture receipt now verified. Send CPU21ms leaves the project

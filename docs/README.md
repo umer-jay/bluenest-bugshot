@@ -33,6 +33,7 @@ Read the relevant [SPEC.md](SPEC.md) checks when implementing a slice.
 | [STAGING-SETUP.md](STAGING-SETUP.md) | Actual staging resource IDs, OAuth/schema setup, verification and remaining R2/deploy gates | Staging provisioning or live readiness changes |
 | [STAGING-PREP.md](STAGING-PREP.md) | P0-C credential-free CI, closed staging template, local evidence and proposed OAuth/session lifecycle | CI/staging/auth preparation changes |
 | [BACKEND-FOUNDATION.md](BACKEND-FOUNDATION.md) | P0-B contracts, draft preservation, local auth/Worker validation tests and open live-send gates | Backend boundary changes |
+| [design/fidelity-review-2026-12-09/README.md](design/fidelity-review-2026-12-09/README.md) | Latest official Figma refresh, rebuilt render and strict remaining differences | Editor rendering or fidelity evidence changes |
 | [design/editor-review-2026-12-09/README.md](design/editor-review-2026-12-09/README.md) | First native editor UI, exact pixel reports, asset audit and remaining integration/fidelity work | Editor implementation or verification changes |
 | [design/README.md](design/README.md) | Recovered actual Figma frame previews, sources and crawl limitations | Design access or reference changes |
 | [FOUNDATION-RESULTS.md](FOUNDATION-RESULTS.md) | P0-A local workspace/build/manifest/Chromium reload evidence and remaining Phase0 gates | Foundation implementation or verification changes |

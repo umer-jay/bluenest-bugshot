@@ -1,0 +1,413 @@
+{
+  "note": "CSS-only experiments before source change. Overlapping regions are diagnostic, never exclusions. Final acceptance is final/report.json from rebuilt source in the native test.",
+  "experiments": [
+    {
+      "probe": "1",
+      "name": "baseline",
+      "css": "",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 21339,
+      "changedPercent": 1.4471435546875,
+      "absoluteChannelError": 3279087,
+      "meanAbsoluteChannelError": 0.5559432983398438,
+      "maxChannelError": 255,
+      "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+      "actualSha256": "c4f3f970e6800fc6e13a6fba581fb7ce126424168db4f67e125e8337a78ebea3",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 4775,
+          "error": 48874
+        },
+        "close": {
+          "changed": 782,
+          "error": 3923
+        },
+        "toolbar": {
+          "changed": 3923,
+          "error": 43737
+        },
+        "title": {
+          "changed": 219,
+          "error": 4326
+        },
+        "description": {
+          "changed": 1307,
+          "error": 43290
+        },
+        "attachments": {
+          "changed": 1795,
+          "error": 75958
+        },
+        "project": {
+          "changed": 491,
+          "error": 33399
+        },
+        "deadline": {
+          "changed": 881,
+          "error": 73217
+        }
+      }
+    },
+    {
+      "probe": "1",
+      "name": "shadow-blur-3",
+      "css": ".close-editor,.annotation-toolbar{box-shadow:0 2px 3px #0000001a}",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 21190,
+      "changedPercent": 1.4370388454861112,
+      "absoluteChannelError": 3280552,
+      "meanAbsoluteChannelError": 0.5561916775173611,
+      "maxChannelError": 255,
+      "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+      "actualSha256": "a5e2f78163ec504f2d7eb658f55671efefb41dfb194e39c7ca4ee564e8bf3def",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 4626,
+          "error": 50339
+        },
+        "close": {
+          "changed": 657,
+          "error": 3438
+        },
+        "toolbar": {
+          "changed": 3899,
+          "error": 45687
+        },
+        "title": {
+          "changed": 219,
+          "error": 4326
+        },
+        "description": {
+          "changed": 1307,
+          "error": 43290
+        },
+        "attachments": {
+          "changed": 1795,
+          "error": 75958
+        },
+        "project": {
+          "changed": 491,
+          "error": 33399
+        },
+        "deadline": {
+          "changed": 881,
+          "error": 73217
+        }
+      }
+    },
+    {
+      "probe": "1",
+      "name": "shadow-alpha-09",
+      "css": ".close-editor,.annotation-toolbar{box-shadow:0 2px 4px #00000017}",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 20824,
+      "changedPercent": 1.4122178819444444,
+      "absoluteChannelError": 3276760,
+      "meanAbsoluteChannelError": 0.5555487738715278,
+      "maxChannelError": 255,
+      "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+      "actualSha256": "ed3638a8971f2752a2bd6a952bbee851d2148261fd5c8034c9050876d17fed74",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 4260,
+          "error": 46547
+        },
+        "close": {
+          "changed": 743,
+          "error": 3670
+        },
+        "toolbar": {
+          "changed": 3447,
+          "error": 41663
+        },
+        "title": {
+          "changed": 219,
+          "error": 4326
+        },
+        "description": {
+          "changed": 1307,
+          "error": 43290
+        },
+        "attachments": {
+          "changed": 1795,
+          "error": 75958
+        },
+        "project": {
+          "changed": 491,
+          "error": 33399
+        },
+        "deadline": {
+          "changed": 881,
+          "error": 73217
+        }
+      }
+    },
+    {
+      "probe": "2",
+      "name": "exact-alpha",
+      "css": ".close-editor,.annotation-toolbar{box-shadow:0 2px 4px rgba(0,0,0,.1)}.destination-header p,.property>span:first-child{color:rgba(20,21,26,.5)}.report-description::placeholder{color:rgba(0,0,0,.3)}.property select:has(option[value=\"\"]:checked),.property input.empty-date{color:rgba(20,21,26,.3)}",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 21339,
+      "changedPercent": 1.4471435546875,
+      "absoluteChannelError": 3279087,
+      "meanAbsoluteChannelError": 0.5559432983398438,
+      "maxChannelError": 255,
+      "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+      "actualSha256": "c4f3f970e6800fc6e13a6fba581fb7ce126424168db4f67e125e8337a78ebea3",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 4775,
+          "error": 48874
+        },
+        "close": {
+          "changed": 782,
+          "error": 3923
+        },
+        "toolbar": {
+          "changed": 3923,
+          "error": 43737
+        },
+        "title": {
+          "changed": 219,
+          "error": 4326
+        },
+        "description": {
+          "changed": 1307,
+          "error": 43290
+        },
+        "attachments": {
+          "changed": 1795,
+          "error": 75958
+        },
+        "project": {
+          "changed": 491,
+          "error": 33399
+        },
+        "deadline": {
+          "changed": 881,
+          "error": 73217
+        }
+      }
+    },
+    {
+      "probe": "2",
+      "name": "font-smoothing-none",
+      "css": ".overlay{-webkit-font-smoothing:none}",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 20470,
+      "changedPercent": 1.3882107204861112,
+      "absoluteChannelError": 3544082,
+      "meanAbsoluteChannelError": 0.600871107313368,
+      "maxChannelError": 255,
+      "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+      "actualSha256": "0b4bb13f8c705bf2f719e6a2bc3b4336eda77355d7afe47718c3b6f668cb65f2",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 4775,
+          "error": 48874
+        },
+        "close": {
+          "changed": 782,
+          "error": 3923
+        },
+        "toolbar": {
+          "changed": 3923,
+          "error": 43737
+        },
+        "title": {
+          "changed": 200,
+          "error": 12423
+        },
+        "description": {
+          "changed": 1254,
+          "error": 106692
+        },
+        "attachments": {
+          "changed": 1795,
+          "error": 75958
+        },
+        "project": {
+          "changed": 454,
+          "error": 82135
+        },
+        "deadline": {
+          "changed": 766,
+          "error": 95368
+        }
+      }
+    },
+    {
+      "probe": "3",
+      "name": "arial-500",
+      "css": ".overlay{font-family:Arial,sans-serif}",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 21917,
+      "changedPercent": 1.4863416883680556,
+      "absoluteChannelError": 3622110,
+      "meanAbsoluteChannelError": 0.6141001383463541,
+      "maxChannelError": 255,
+      "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+      "actualSha256": "fe3aaf3805a0dcf5f37669587af4d119ae369e02d0dfe2e75a9bf42514fe63bb",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 4775,
+          "error": 48874
+        },
+        "close": {
+          "changed": 782,
+          "error": 3923
+        },
+        "toolbar": {
+          "changed": 3923,
+          "error": 43737
+        },
+        "title": {
+          "changed": 300,
+          "error": 19539
+        },
+        "description": {
+          "changed": 1526,
+          "error": 160515
+        },
+        "attachments": {
+          "changed": 1795,
+          "error": 75958
+        },
+        "project": {
+          "changed": 582,
+          "error": 110686
+        },
+        "deadline": {
+          "changed": 942,
+          "error": 106941
+        }
+      }
+    },
+    {
+      "probe": "3",
+      "name": "system",
+      "css": ".overlay{font-family:system-ui,sans-serif}",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 22510,
+      "changedPercent": 1.526557074652778,
+      "absoluteChannelError": 3806906,
+      "meanAbsoluteChannelError": 0.6454308403862847,
+      "maxChannelError": 255,
+      "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+      "actualSha256": "e8c1c1582dc39b0b88225eb4b2eaeaf69ba32036023bee0488dcdcb94c92775e",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 4775,
+          "error": 48874
+        },
+        "close": {
+          "changed": 782,
+          "error": 3923
+        },
+        "toolbar": {
+          "changed": 3923,
+          "error": 43737
+        },
+        "title": {
+          "changed": 330,
+          "error": 21654
+        },
+        "description": {
+          "changed": 1781,
+          "error": 198780
+        },
+        "attachments": {
+          "changed": 1795,
+          "error": 75958
+        },
+        "project": {
+          "changed": 638,
+          "error": 139045
+        },
+        "deadline": {
+          "changed": 993,
+          "error": 118171
+        }
+      }
+    },
+    {
+      "probe": "1",
+      "name": "smooth-antialiased",
+      "css": ".overlay{-webkit-font-smoothing:antialiased}",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 21194,
+      "changedPercent": 1.437310112847222,
+      "absoluteChannelError": 3245210,
+      "meanAbsoluteChannelError": 0.5501997205946181,
+      "maxChannelError": 255,
+      "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+      "actualSha256": "bcaeffb296f8fe7f400f2eec53305fa492d1d810cfcb21bf52f8ff9ae69521fc",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 4775,
+          "error": 48874
+        },
+        "close": {
+          "changed": 782,
+          "error": 3923
+        },
+        "toolbar": {
+          "changed": 3923,
+          "error": 43737
+        },
+        "title": {
+          "changed": 216,
+          "error": 2730
+        },
+        "description": {
+          "changed": 1260,
+          "error": 39033
+        },
+        "attachments": {
+          "changed": 1795,
+          "error": 75958
+        },
+        "project": {
+          "changed": 495,
+          "error": 31132
+        },
+        "deadline": {
+          "changed": 888,
+          "error": 70079
+        }
+      }
+    }
+  ]
+}

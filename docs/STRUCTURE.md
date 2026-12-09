@@ -118,3 +118,5 @@ docs/
 ```
 
 v1 remains in `bluenest-bugshot/` until v2 replaces it.
+
+- `scripts/editor-fidelity-probe.mjs`: disposable Chromium CSS experiments with strict full-frame pixel metrics; diagnostics only, not acceptance.

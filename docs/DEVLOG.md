@@ -3,6 +3,20 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Official Figma fidelity audit and font-rendering improvement
+
+- Refetched root2:17532 via official Figma MCP: context/metadata/variables/export; reference SHA
+  unchanged. Native DOM geometry agrees with source. Bundled fonts have correct weights/no glyph hints.
+- Added grayscale font smoothing only. Rejected font substitutions, resampling/SVG swaps and
+  arbitrary shadow adjustments. Added a disposable native CSS diagnostic with strict global metrics.
+- Full107 checks/types/builds pass; native reload/console/editor/draft/annotation/retry checks pass.
+  Rebuilt strict full-frame diff21,196 pixels (1.437446%), error3,245,240 versus21,339/error3,279,087.
+  Small improvement; **not1:1**. Approved semantic differences and unapproved renderer differences remain.
+- Archived fresh source/actual/diff/overlay/report and selected experiment evidence; updated living
+  case study and Notion with the actual screenshot. No Worker deploy/permission/version changes.
+- Next renderer/source alignment remains open; CPU/general fields/files/in-page gates remain.
+  [Review](design/fidelity-review-2026-12-09/README.md). Commit and push this checkpoint.
+
 ## 2026-12-09: Real two-image receipt and privacy independently verified
 
 - Umer completed fresh owned native OAuth; no seeded session/provider mocks. All drawing tools,
