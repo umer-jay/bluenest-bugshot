@@ -4,6 +4,8 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Keep a dedicated private browser profile for routine live staging checks, verify retained sessions before reconnecting, and scope draft exports to the current fixture tab. Fresh OAuth mode remains explicit.
+
 - Reduce fresh-send D1 round trips while preserving ledger/asset validation; add local workerd profiling. New live CPU verification pending.
 - Focus native annotation checks, record pointer-capture failures and block diagnostic sends after failed annotation verification; preserve product cancellation behavior.
 

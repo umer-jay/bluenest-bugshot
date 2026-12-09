@@ -1,6 +1,11 @@
 # Send profiling and first-gesture diagnosis — 2026-12-09
 
-**Local changes verified; this Worker change is not deployed.**
+**Approved and deployed; real CPU/receipt verification pending sign-in.**
+Source4e1ac6d is active as`7fba9d17-9896-467c-9776-b020ba33429d`, deployment
+`23a4fdc4-63df-4e17-9615-3b4f19645073`. Settings readback is unchanged; previous73e90a8f
+is the rollback reference. [Deployment evidence](../d1-deployment-evidence.json). Native health200;
+23ms startup is not request CPU. The local preparation below remains historical.
+
 Fresh two-image sends use19 D1 statements instead of21; single-image sends use19 instead of20.
 The6 provider calls,1 token decryption and all per-call authorization checks remain. This is an
 operation reduction, not a new live CPU result. Last deployed send CPU remains34/23ms above the

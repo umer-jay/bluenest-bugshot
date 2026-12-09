@@ -96,7 +96,7 @@ those authorization reads. Staging73e90a8f and two real receipts are verified; s
 
 [Profile-backed D1 reduction](docs/staging/send-profile-2026-12-09/README.md) is locally verified:
 fresh send reservation uses RETURNING and both assets share one read, with per-reference validation
-retained.121 checks pass; the change is not deployed. Lost pointer capture must keep cancelling
+retained.121 checks pass; approved4e1ac6d is deployed as7fba9d17, with live CPU verification pending. Lost pointer capture must keep cancelling
 unfinished marks; driver focus checks/send guards do not justify removing that product protection.
 
 ## Architecture

@@ -61,3 +61,18 @@ establishes them. Store distribution follows SPEC S-11.4. Preserve the manifest 
 
 Secrets stay in approved local/Worker secret storage. New permissions and Worker deployment require
 explicit approval. See AGENTS.md for the complete guardrails.
+
+## Routine live staging browser
+
+The owned `scripts/live-proof.mjs` helper normally reuses
+`secrets/chirp-staging/browser-profile` (0700, gitignored), keeping browser cookies and real Chirp
+connection storage after shutdown. It closes only its own browser/fixture server. It loads
+the same extension identity at each browser startup and checks an existing connection with the Worker before starting OAuth;
+a network error must not discard it or trigger needless sign-in. Expiry/revocation may require reconnect.
+Only one helper can use that profile at a time. Keep it separate from personal Chrome; never commit,
+upload or copy its credentials into fixtures. Fixture draft reads/exports bind to the current tab.
+
+Use `CHIRP_FRESH_PROFILE=1` only when checking first-time OAuth/clean installation; that mode creates
+and deletes its disposable profile. A retained browser session does not count as a new clean OAuth
+proof. Record which mode produced evidence. A local-storage restart marker alone does not establish
+real OAuth persistence; verify that connection with the authenticated proof capability endpoint after signing in.

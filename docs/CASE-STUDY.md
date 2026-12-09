@@ -9,6 +9,18 @@ A profile-backed database reduction and safer annotation diagnostic are prepared
 new Worker change is not deployed. Latest live send CPU remains above budget; Figma fidelity,
 general fields/files and in-page/client acceptance remain open.
 
+## Deploying the database change and keeping the test login — 2026-12-09
+
+The approved change is deployed as7fba9d17, with unchanged settings/readback and73e90a8f retained
+as rollback reference. Native health returns200; real send CPU measurement is in flight.
+The23ms startup metric is separate from request CPU. [Deployment evidence](staging/d1-deployment-evidence.json).
+
+Repeated Google/Notion sign-ins came from the diagnostic deleting a new Chrome profile after each
+run. Umer asked to stop that repetition. Routine checks now keep a dedicated private local profile,
+separate from personal Chrome and excluded from Git. Close/relaunch proves extension storage survives;
+the real Chirp connection also survived close/relaunch, passed authenticated capability200, and skipped OAuth on reconnect. Fresh-profile OAuth
+checks remain explicit. No new product screenshot applies to this harness/infrastructure step.
+
 ## Profiling and explaining the missed first gesture — 2026-12-09
 
 Local sampling showed substantial database-client work compared with token cryptography. The

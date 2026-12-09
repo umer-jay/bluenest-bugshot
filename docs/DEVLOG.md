@@ -3,6 +3,27 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: D1 reduction deployed; stop deleting the staging test login
+
+- Umer approved4e1ac6d. Initial direct Cloudflare read401; command stopped, Wrangler refresh worked,
+  settings/active73e90a8f reverified, then deployed7fba9d17 (deployment23a4fdc4). Readback unchanged;
+  rollback73e90a8f retained. Native health200;23ms startup is not request CPU. Real send pending.
+- Umer asked why sign-in keeps recurring. Cause: helper made/deleted a fresh Chrome profile every
+  run. Normal mode now keeps a private/gitignored0700 test profile and loads the owned extension
+  consistently at startup. Explicit CHIRP_FRESH_PROFILE=1 retains disposable OAuth isolation.
+- Actual close/relaunch confirms extension local-storage marker survives. No session seeded;
+  real connection also survived sign-in/close/relaunch and authenticated capability200. Connect will
+  first validate a retained connection and skip OAuth on200; network failure keeps credentials.
+  Draft reads/exports bind to the current owned fixture tab to avoid older saved-profile reports.
+- Removed an unnecessary startup reload after it raced the SW target; command-line load already
+  starts the current build. Own-worker selection is scoped to the extension ID. Direct auth/session
+  GET403 preserved credentials; the existing authenticated proof route verifies session reuse.
+  Draining the probe response avoids a diagnostic cancel/ERR_ABORTED. No auth policy was loosened.
+- Helper syntax checked and native saved-profile startup/restart exercised.121 source checks remain
+  the prior runtime-build evidence; no production/Worker source, permission or version change.
+  Browser/profile/fixture/tail retained under the active claim for real send measurement. Update case
+  study/Notion and commit/push checkpoint. [Evidence](staging/d1-deployment-evidence.json).
+
 ## 2026-12-09: Profile D1 overhead and reproduce first-gesture capture loss
 
 - Added disposable actual-workerd V8 sampling with synthetic provider/session/D1. Four200-send
