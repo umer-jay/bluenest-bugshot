@@ -1,5 +1,15 @@
 # Dev log
 
+## 2026-12-09: Correct empty network POST guard in direct proof
+
+- First real broker attempt returned400 before any provider upload/card or prepared draft. The
+  network exposes an empty POST stream; the unit request had a null body. Accept an empty stream,
+  reject any byte, and add real-workerd empty/nonempty regressions. Saved login retained and original
+  built extension restored/reloaded;0 browser errors. First trace CPU5ms is a rejected request only.
+- Recheck Worker suite/types, then redeploy temporary proof and repeat; no successful direct receipt
+  claimed yet. No production or tracked permission change.
+
+
 ## 2026-12-09: Isolated direct-Notion sender prepared
 
 - Umer approved the direct-send feasibility test while keeping Workers Free. Add default-off

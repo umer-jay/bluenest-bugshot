@@ -11,8 +11,22 @@ export async function directProofAccess(request: Request, env: Env, session: Ses
     throw new AuthFailure(404, 'INVALID_REQUEST', 'Direct sending research is disabled.');
   if (request.headers.get('Origin') !== env.EXTENSION_ORIGIN)
     throw new AuthFailure(403, 'ORIGIN_DENIED', 'An extension origin is required.');
-  if (request.body || new URL(request.url).search)
+  if (new URL(request.url).search)
     throw new AuthFailure(400, 'INVALID_REQUEST', 'This route takes no input.');
+  // Network POSTs can expose an empty stream even without a body. Reject bytes, not stream presence.
+  if (request.body) {
+    const reader = request.body.getReader();
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value.byteLength) {
+          await reader.cancel();
+          throw new AuthFailure(400, 'INVALID_REQUEST', 'This route takes no input.');
+        }
+      }
+    } finally { reader.releaseLock(); }
+  }
   const destination = proofDestination(env, session);
   // Preserve the integration-wide rate queue. Check primary revocation/generation AFTER waiting.
   await queue(env);

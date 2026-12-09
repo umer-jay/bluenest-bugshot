@@ -35,3 +35,10 @@ it('rechecks revocation after a queue wait, returns no secret on refresh lease o
   await bindings.AUTH_DB.prepare("UPDATE connections SET refresh_lease=NULL,token_pair='broken'").run();
   const corrupt=await run();expect(corrupt.status).toBe(401);expect(await corrupt.text()).not.toContain('broken');
 });
+
+it('accepts a network-style empty POST stream while rejecting actual bytes',async()=>{
+ const empty=new Request('https://local.test/v1/direct-proof/access',{method:'POST',headers:{Origin:bindings.EXTENSION_ORIGIN,Authorization:'Bearer '+credential},body:new Uint8Array(0)});
+ expect((await run(env,empty)).status).toBe(200);
+ const nonempty=new Request('https://local.test/v1/direct-proof/access',{method:'POST',headers:{Origin:bindings.EXTENSION_ORIGIN,Authorization:'Bearer '+credential},body:new Uint8Array([0])});
+ expect((await run(env,nonempty)).status).toBe(400);
+});
