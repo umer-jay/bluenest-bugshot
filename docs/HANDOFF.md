@@ -8,11 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Settings database setup prepared:** [local result](design/settings-setup-2026-12-09/README.md)
+- **Settings database creation verified; repair blocked:** [local result](design/settings-setup-2026-12-09/README.md)
   passes194 checks/types/builds. Connected identity, source/parent discovery, full inline creation,
   additive repair and per-person defaults for new captures; old reports unchanged. Unknown-create
   and stale-account guards preserve safety. Native Settings uses existing style tokens; Figma has
-  no Settings frame, so no1:1 claim. Actual owned staging proof/capability check and screenshots next.
+  no Settings frame, so no1:1 claim. Actual create/selection/restart pass;8 reports unchanged/0 errors. Independent schema readback and
+  screenshots archived. Repair PATCH403; fixture unchanged. Staging Update content approval pending.
 
 - **Direct saved editor deployed and verified:** [actual result](staging/direct-editor-2026-12-09/README.md).
   Source0c7f12f/activationc216835 active as025ced5f; only flagDIRECT_SEND_ENABLED=1, other bindings
@@ -172,7 +173,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Teammate database setup | Codex | docs/notion-project-context | 2026-12-09 | Own extension Settings entry/components/background contracts, direct API operation whitelist, preferred destination/capture wiring, shared schema setup, tests, design evidence and docs. Only owned staging fixtures; preserve frozen drafts and current direct delivery. |
+| Teammate database setup | Codex | docs/notion-project-context | 2026-12-09 | Own extension Settings entry/components/background contracts, direct API operation whitelist, preferred destination/capture wiring, shared schema setup, tests, design evidence and docs. Only owned staging fixtures; create/selection/restart verified and archived. Waiting for explicit staging-only Update content approval before repair rerun; preserve frozen drafts/current direct delivery. |
 
 ## Next steps
 

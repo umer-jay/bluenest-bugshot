@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Verify actual Settings create/select/restart with retained login and unchanged saved reports;
+  archive screenshots/readback. Repair remains blocked by Notion403 pending capability approval.
+
 - Prepare Settings database discovery, full-schema inline creation, safe missing-column repair
   and personal defaults for new captures.194 local checks pass; actual staging proof pending.
 

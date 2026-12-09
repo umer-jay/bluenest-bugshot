@@ -8,6 +8,19 @@ Last updated: 2026-12-09. Living case study; v2 is in development.
 protected images, image/TXT/22MB PDF attachments and context are independently verified.44backend
 controls measured1–5ms CPU, including refresh5ms.183 local checks pass. General beta/Figma remain open.
 
+## Settings creation works; repair needs a permission change — 2026-12-09
+
+The real Settings UI created and selected a full12-field Bugs database. Connecting an existing
+database also passed. The selected project survived a full browser restart, login was reused,
+and all8 existing reports stayed unchanged. Independent Notion readback confirms the schema.
+
+![Actual Settings after real database creation.](design/settings-setup-2026-12-09/created.png)
+
+Repair correctly found11 missing fields in an owned test database, but Notion denied PATCH with403.
+The database remains unchanged. Update content is the documented endpoint capability; staging-only
+approval is pending, so automatic repair has no live pass.194 local checks remain valid. No Worker,
+billing or production change; no Settings Figma reference exists. [Evidence and blocked repair screenshot](design/settings-setup-2026-12-09/README.md).
+
 ## Building teammate database setup — 2026-12-09
 
 The Settings flow now discovers databases and parent pages, checks their schema, creates a full Bugs

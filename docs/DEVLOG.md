@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-09: Real Settings creation and restart verified; repair blocked
+
+- Actual product UI creates/selects full12-field owned database; existing-source selection also passes.
+  Retained login reused; preference survives full browser restart; all8 existing reports unchanged.
+  Independent connector reads verify schema/options. No new browser errors;194 local checks valid.
+- Repair finds11 missing columns but provider PATCH returns403 restricted_resource. Empty properties
+  audit also denied; independent readback remains Name only. Documented Update content capability
+  needs explicit staging-only approval; no permission added and no live repair acceptance.
+- Archive genuine creation/missing/blocked screenshots, sanitized metrics and independent schema.
+  Update repo and Notion case study. No Worker deploy, paid plan, production/key/version change.
+  Next enable capability only if approved, repeat owned repair, then mappings/guests.
+  [Actual evidence](design/settings-setup-2026-12-09/README.md).
+
 ## 2026-12-09: Settings database setup prepared locally
 
 - Add native Settings entry/proof link, connected identity, paginated source/parent discovery,

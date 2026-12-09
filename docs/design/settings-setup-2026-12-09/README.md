@@ -43,8 +43,28 @@ Local194 checks/types/builds pass:32root/59extension/100Worker/3Chromium. New te
 manual-only types/options/title collisions, fresh additive patch, lost patch/create replies, known-ID
 resumption, per-person mutation guards, trusted sender, auto selection and capture-default pinning.
 Existing native capture/editor/send regressions pass. `scripts/settings-live.mjs` syntax checked.
-Real Settings creation/repair/preference/restart and fresh screenshots are next. A live schema repair
-requires Notion Update content capability; no permission has been added or capability assumed here.
+Actual Settings creation, existing-database selection and full browser restart passed with the real
+retained login. All8 existing reports stayed unchanged;0 new browser errors. The product created
+[the owned staging database](https://app.notion.com/p/431d8c3ba715818aa143cdb3b51cf186), automatically
+selected project Setup QA, and kept that selection after restart. Independent connector reads
+confirm all12 fields and expected options: [schema readback](schema-readback.json).
+
+![Actual Settings after database creation and automatic selection.](created.png)
+
+Repair found11 missing columns on a deliberately incomplete owned staging fixture. That fixture
+was seeded through a background diagnostic, not the product create UI. Actual product repair PATCH
+returned403 restricted_resource; an empty properties PATCH also returned403 with “Insufficient
+permissions for this endpoint.” Independent readback still shows only Name. This is a permission
+blocker, **not a live repair pass**. The endpoint documents Update content capability as required;
+the response itself did not name that capability. Staging-only permission approval is pending;
+no grant was added. Existing saved selection remains the successfully created database.
+
+![Actual missing-column repair blocked by Notion permissions.](repair-blocked.png)
+
+[Sanitized live evidence](live-evidence.json) includes statuses and wall times, which are not CPU
+measurements. Source420b09f; no Worker deployment. The browser was closed and its private login
+retained outside Git. Full teammate setup remains open: shared mappings, guests and design review
+are separate work. Preserve these original screenshots on any rerun; they document this attempt.
 
 Sources checked2026-12-09:
 - [Create inline database and initial schema](https://developers.notion.com/reference/create-a-database)
