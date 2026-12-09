@@ -3,6 +3,7 @@ import { samePerson } from '@chirp/shared/auth';
 import { getConnection } from './auth';
 import { readProof, writeProof, type ProofDraft } from './proof-store';
 import { sendSavedProof } from './proof';
+import { sceneOf } from './editor/annotations';
 import { fieldsEqual, type EditorMessage, type EditorReply, type SavedEditorView } from './editor-contract';
 
 class EditorFailure extends Error {}
@@ -46,7 +47,21 @@ export async function handleEditorMessage(message: EditorMessage): Promise<Edito
   try {
     let draft = await ownedDraft(message);
     if (message.type !== 'EDITOR_LOAD' && message.revision !== (draft.editor?.revision ?? 0)) throw new EditorFailure('Another editor saved a newer version. Your local edits are kept open; reload the saved draft before continuing.');
-    if (message.type === 'EDITOR_SAVE') {
+    if (message.type === 'EDITOR_ANNOTATE') {
+      if (draft.requestFrozen || draft.state !== 'draft') throw new EditorFailure('This report is locked after its first send attempt. Retry the saved version.');
+      const source = draft.sourceScreenshot ?? draft.screenshot;
+      const header = new Uint8Array(await source.slice(0,24).arrayBuffer());
+      const original = new DataView(header.buffer);
+      if (header.length < 24 || original.getUint32(16) !== message.annotations.width || original.getUint32(20) !== message.annotations.height) throw new EditorFailure('The original image dimensions changed. Reopen the saved draft.');
+      const bytes = Uint8Array.from(atob(message.png), c => c.charCodeAt(0));
+      const png = new DataView(bytes.buffer);
+      const crop = sceneOf(message.annotations).crop;
+      if (bytes.length < 33 || bytes.length > 5*1024*1024 || ![137,80,78,71,13,10,26,10].every((v,i)=>bytes[i]===v) || String.fromCharCode(...bytes.slice(12,16)) !== 'IHDR' || png.getUint32(16) !== crop.width || png.getUint32(20) !== crop.height) throw new EditorFailure('Could not verify the annotated PNG. Your previous saved image was kept.');
+      const revision=message.revision+1;
+      if (!Number.isSafeInteger(revision)) throw new EditorFailure('This draft cannot accept another revision.');
+      draft={...draft, sourceScreenshot:source, annotations:message.annotations, screenshot:new Blob([bytes],{type:'image/png'}), request:{...draft.request,screenshot:{...draft.request.screenshot,bytes:bytes.length}},editor:{revision,fields:draft.editor?.fields ?? {title:draft.request.title,description:draft.request.description,priority:draft.request.priority}}};
+      await writeProof(draft);
+    } else if (message.type === 'EDITOR_SAVE') {
       if (draft.requestFrozen || draft.state !== 'draft') throw new EditorFailure('This report is locked after its first send attempt. Retry the saved version.');
       const previous = draft.editor?.fields ?? draft.request;
       if (!fieldsEqual(previous, message.fields)) {

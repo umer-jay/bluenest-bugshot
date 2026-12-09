@@ -4,6 +4,10 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- V2 owned-fixture editor: working color/drawing/move/text/pixelation/crop tools, persisted undo/redo
+  and exact flattened PNG saves. Real annotated receipt verified; separate original attachment and
+  general production capture remain open. (2026-12-09)
+
 - **Renamed to Chirp** (was "Bluenest Bugshot"). Covers the extension name, page titles, the Settings
   header, the privacy page (live after the next Worker deploy), and console log prefixes. The folder
   and Worker names are unchanged. (2026-11-15)

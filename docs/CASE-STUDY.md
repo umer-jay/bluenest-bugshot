@@ -4,10 +4,10 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** the real saved editor now creates a verified Notion card. Edited fields
-survive close/reopen, reporter matches OAuth identity, and downloaded screenshot bytes match exactly.
-All 97 local checks passed for the source build. The live run required an isolated IPv4 diagnostic;
-general IPv6, free-plan CPU and broader product acceptance remain open.
+**Current checkpoint:** the saved editor has working annotation tools, crop and persistent undo/redo.
+101 local checks pass. A real annotated screenshot reached Notion with exactly matching bytes and
+correct fields/reporter. Pixelation/crop have separate native synthetic coverage; full Figma parity,
+separate original attachment and broader product/infrastructure acceptance remain open.
 
 ## Turning a screenshot into a useful bug report
 
@@ -395,3 +395,33 @@ before capture, with none added by capture/editor/send. Wall timings do not esta
 No live uncertain-create recovery, storefront/DPI or new pixel-parity pass is claimed. Browser/profile/
 fixture cleanup completed. Next: annotation tools, broader schema/fields/files and reviewed in-page
 capture, while resolving the existing visual/infrastructure/acceptance gates. Copy for agent stays Phase2.
+
+## Making annotations durable — 2026-12-09
+
+The editor now supports every planned drawing tool plus Crop and Undo/Redo. Shapes use image pixels,
+so display scaling does not shift their positions. Crop and moves share the same history; source
+bytes stay intact locally. Each completed edit saves a flattened PNG with the report revision. Failed
+send and extension reload retain the same bytes, fields and report ID for retry.
+
+![Actual native editor with pixelation and two crops; synthetic session/provider responses.](case-study/assets/2026-12-09-annotations-editor.png)
+
+Testing exposed differences when text was redrawn on a detached canvas and stalls in deferred image
+encoding. Export now snapshots the displayed pixels directly. Full101 checks/types/builds pass;
+final native upload pixels exactly match the canvas. The comparison helper was bounded to keep
+large pixel arrays within the browser. A fixture-port collision was resolved by running checks after
+cleaning up the owned live browser/server.
+
+![Real native shapes/text report restored before sending to Notion.](case-study/assets/2026-12-09-annotations-live-editor.png)
+
+Umer completed a new native sign-in. The real shapes/text report reached Notion: one matching card,
+correct fields/reporter/context and213,300-byte2200×1560 PNG matching the saved bytes exactly. Live
+annotation automation stopped after text; pixelation and nested crop are separately verified by the
+native synthetic test.6 provider/auth errors occurred, with no new capture/editor/send errors.
+
+[Verified annotated report](https://app.notion.com/p/431d8c3ba71581478611ca0add01d767) · [Implementation/evidence/limits](ANNOTATIONS.md)
+
+Fresh official Figma source is unchanged. The latest strict diff still fails21,339 pixels (1.447144%);
+there is no1:1 pass or comparison for dynamic states without source frames. The proof still sends one
+flattened PNG, so separate original attachment S-3.3 remains open. General schema/fields/files and
+in-page/client capture follow. IPv4/CPU, CI, full recovery and release gates remain; no deployment,
+new permission or version change. Copy for agent remains Phase2.

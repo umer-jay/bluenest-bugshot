@@ -36,7 +36,7 @@ async function saved() {
       const row = rows[0]; if (!row) return null;
       const bytes = new Uint8Array(await row.screenshot.arrayBuffer());
       const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-      return { state: row.state, request: row.request, editor: row.editor || null, requestFrozen: !!row.requestFrozen, pageUrl: row.pageUrl || '', bytes: bytes.length, digest: Array.from(hash, v => v.toString(16).padStart(2, '0')).join('') };
+      return { state: row.state, request: row.request, editor: row.editor || null, annotations:row.annotations || null, requestFrozen: !!row.requestFrozen, pageUrl: row.pageUrl || '', bytes: bytes.length, digest: Array.from(hash, v => v.toString(16).padStart(2, '0')).join('') };
     } finally { db.close(); }
   });
 }
@@ -125,6 +125,12 @@ try {
         for (let i=0;i<40;i++) { const value = await saved(); if (JSON.stringify(value?.editor?.fields) === JSON.stringify(expected)) { confirmed = true; break; } await new Promise(ok => setTimeout(ok, 100)); }
         if (!confirmed) throw Error('Fields not confirmed saved');
         result = { saved: true, fields: expected };
+      }
+      else if (cmd.action === 'editor-annotate') {
+        if (!editor || editor.isClosed()) throw Error('Editor missing');
+        const { exerciseAnnotations } = await import('../tests/e2e/annotation-actions.ts');
+        const crop = await exerciseAnnotations(editor, async () => (await saved())?.annotations);
+        result = { annotated:true,crop };
       }
       else if (cmd.action === 'editor-inspect') {
         if (!editor || editor.isClosed()) throw Error('Editor missing');

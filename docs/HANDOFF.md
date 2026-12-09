@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (real saved-editor receipt independently verified; general product gates remain open)_
+_Last updated: 2026-12-09 by Codex (annotation engine and real annotated receipt independently verified; general product gates remain open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -10,12 +10,14 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 - **Real v2 screenshot receipt verified (2026-12-09):** native OAuth/action/capture→company Worker→Notion,
   independently checked properties/reporter and downloaded image hash; [live result](staging/LIVE-SUCCESS.md).
-  All97 local checks pass after the saved-editor integration. [UI review and actual
-  pixel result](design/editor-review-2026-12-09/README.md):21,341 differing pixels, no1:1 pass.
+  All101 local checks pass after the annotation integration. [UI review and actual
+  pixel result](design/annotation-review-2026-12-09/README.md):21,339 differing pixels, no1:1 pass.
   [Owned capture/editor integration](EDITOR-INTEGRATION.md) now persists edits and retries the same
   payload through the background; its automated native session/HTTP test is synthetic. A separate [real saved-editor receipt](staging/LIVE-EDITOR-RESULT.md)
-  verifies actual OAuth, edited/reopened fields and exact downloaded image bytes. Annotations, general
-  fields/files/destinations and in-page integration remain next. IPv4 diagnostic,
+  verifies actual OAuth, edited/reopened fields and exact downloaded image bytes. The [annotation engine](ANNOTATIONS.md)
+  now supports all tools, crop/history and durable flattened PNGs. [Real annotated card](https://app.notion.com/p/431d8c3ba71581478611ca0add01d767)
+  has exact downloaded bytes; live shapes/text verified, pixelation/crop synthetic-native only. Separate
+  original attachment (S-3.3), general fields/files/destinations and in-page integration remain next. IPv4 diagnostic,
   native IPv6/free-plan CPU (12/22 ms first,9/16 warm) and infra/recovery/CI beta gates remain open.
 
 - **Living case study:** [repository story and screenshot archive](CASE-STUDY.md) and
@@ -78,7 +80,7 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Continue from [saved editor integration and evidence](EDITOR-INTEGRATION.md): add annotations and
+1. Continue from [saved editor integration and evidence](EDITOR-INTEGRATION.md): complete separate original/annotated outputs (S-3.3) and
    general destination/schema/fields/files, then reviewed real storefront/in-page capture. The [real saved-editor receipt](staging/LIVE-EDITOR-RESULT.md) is verified; general product acceptance remains open. Umer reaffirmed
    Copy for agent, still Phase2. Keep [remaining pixel differences](design/editor-review-2026-12-09/README.md).
 2. Optimize/measure CPU before guaranteeing Workers Free. Upload/send used12/22 ms first and9/16 ms
@@ -87,8 +89,9 @@ See [AGENTS.md](../AGENTS.md).
 3. Keep GitHub CI execution, full S-8 uncertain-create recovery, final capture/DPI/performance and beta
    acceptance open. Capture collector integration remains held by its separate Inconclusive result.
 
-Latest editor run: actual OAuth/Notion, one matching card, revision3 and exact PNG/context checks.
-11 provider/auth errors before capture, no new editor/send errors. Owned browser/profile/server cleaned.
+Latest annotation run: actual OAuth/Notion, one matching card, revision13,213,300-byte exact PNG/context checks.
+6 provider/auth errors before capture, no new editor/send errors. Live diagnostic stopped after text;
+pixelation/crop remain separately synthetic-native verified. Owned browser/profile/server cleaned.
 See linked result for conditions; earlier Phase0 metrics below remain historical.
 
 Deployed company version0d04837d-c140-42da-aeca-f3c8673321c1 includes4c0baa1 redirect compatibility

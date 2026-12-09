@@ -95,6 +95,13 @@ script; actual extension tabs set it too. Exact browser-supplied extension origi
 fix the distinction without opening the bridge to web-page callers. The complete suite passes
 after this correction. An additional test-source typing error was corrected before acceptance.
 
+## Annotation follow-up
+
+[Annotation tools/crop/history](ANNOTATIONS.md) now work in saved mode and persist the flattened PNG
+with the same revision/lock checks. [Real annotated receipt evidence](staging/annotation-live-evidence.json)
+verifies shapes/text and exact downloaded bytes. Original/history stay local; separate original
+attachment S-3.3 is not implemented. Earlier automated evidence above predates this follow-up.
+
 ## Remaining work
 
 No Worker deployment, backend route widening, new permission, version or extension identity change.
@@ -102,7 +109,7 @@ A real saved-editor receipt is verified under the linked conditions; no free-pla
 The [known Figma pixel differences](design/editor-review-2026-12-09/README.md) stay explicit; dynamic
 fixture content and new send/closed states are not a new whole-screen parity pass.
 
-Next implement annotation tools and the reviewed general destination/schema/field/file transport,
+Next complete separate original/annotated outputs and the reviewed general destination/schema/field/file transport,
 then real storefront/in-page capture with its permission review. The narrow live editor receipt
 is verified; broader beta acceptance remains pending. Full S-2/S-3/S-6/S-8 remains open.
 

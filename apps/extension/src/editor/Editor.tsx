@@ -38,6 +38,7 @@ export interface EditorProps {
   destinations: Destination[];
   reporter: Person;
   media: ComponentChildren;
+  mediaActions?: ComponentChildren;
   onChange: (draft: EditorDraft) => void;
   onClose: () => void;
   onSubmit: (draft: EditorDraft) => Promise<void>;
@@ -47,7 +48,8 @@ export interface EditorProps {
   submitLabel?: string;
   limits?: { title: number; description: number };
   annotation?: {
-    active: Tool;
+    active: Tool | 'crop';
+    color: string;
     onSelect: (tool: Tool) => void;
     onColor: () => void;
     onUndo: () => void;
@@ -139,12 +141,12 @@ export function Editor(props: EditorProps) {
     <div class="editor-dialog" role="dialog" aria-modal="true" aria-label="Report a bug" tabIndex={-1} ref={dialog}>
       <section class="media-panel" aria-label="Screenshot editor">
         <button type="button" class="close-editor" aria-label="Close editor" onClick={props.onClose}><img src={icons.close} alt="" /></button>
-        <div class="media-viewport">{props.media}</div>
-        <div class="annotation-toolbar" role="toolbar" aria-label="Annotation tools">
-          <button class="color-tool" type="button" aria-label="Annotation color" disabled={!props.annotation} onClick={props.annotation?.onColor}><img src={icons.color} alt="" /></button>
-          <div class="tool-group">{tools.map((tool) => <button type="button" key={tool} class={tool === (props.annotation?.active ?? 'pencil') ? 'selected-tool' : ''} aria-label={toolNames[tool]} aria-pressed={tool === (props.annotation?.active ?? 'pencil')} disabled={!props.annotation} onClick={() => props.annotation?.onSelect(tool)}><img src={icons[tool]} alt="" /></button>)}</div>
+        <div class="media-viewport">{props.media}</div>{props.mediaActions}
+        <div class={`annotation-toolbar${props.annotation ? ' live-tools' : ''}`} role="toolbar" aria-label="Annotation tools">
+          <button class="color-tool" type="button" aria-label="Annotation color" disabled={!props.annotation || fieldsDisabled} onClick={props.annotation?.onColor}>{props.annotation && props.annotation.color!=='#d319e6' ? <span class="color-swatch" style={{background:props.annotation.color}} /> : <img src={icons.color} alt="" />}</button>
+          <div class="tool-group">{tools.map((tool) => <button type="button" key={tool} class={tool === (props.annotation?.active ?? 'pencil') ? 'selected-tool' : ''} aria-label={toolNames[tool]} aria-pressed={tool === (props.annotation?.active ?? 'pencil')} disabled={!props.annotation || fieldsDisabled} onClick={() => props.annotation?.onSelect(tool)}><img src={tool==='pencil' && props.annotation && props.annotation.active!=='pencil' ? icons.pencilIdle : icons[tool]} alt="" /></button>)}</div>
           <span class="toolbar-separator"><img src={icons.separator} alt="" /></span>
-          <div class="tool-group"><button type="button" aria-label="Undo" disabled={!props.annotation?.canUndo} onClick={props.annotation?.onUndo}><img src={icons.undo} alt="" /></button><button type="button" aria-label="Redo" disabled={!props.annotation?.canRedo} onClick={props.annotation?.onRedo}><img src={icons.redo} alt="" /></button></div>
+          <div class="tool-group"><button type="button" aria-label="Undo" disabled={!props.annotation?.canUndo || fieldsDisabled} onClick={props.annotation?.onUndo}><img src={icons.undo} alt="" /></button><button type="button" aria-label="Redo" disabled={!props.annotation?.canRedo || fieldsDisabled} onClick={props.annotation?.onRedo}><img src={icons.redo} alt="" /></button></div>
         </div>
       </section>
       <form class={`composer${dragging ? ' drag-active' : ''}`} ref={form} onSubmit={submit}

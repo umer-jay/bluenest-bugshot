@@ -93,3 +93,18 @@ kbd { font: inherit; line-height: 16px; letter-spacing: 0; color: #fff9; padding
 @media (max-height: 551px) and (min-width: 521px) {
   .overlay { align-items: flex-start; overflow: auto; padding-top: 16px; padding-bottom: 16px; }
 }
+
+/* Source-size raster surface; pointer math uses this canvas's actual displayed bounds. */
+.annotation-surface { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.annotation-canvas { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; touch-action: none; }
+.crop-tool { position: absolute; top: 24px; right: 24px; padding: 6px 12px; border: 1px solid #dee0e3; border-radius: 8px; background: #fff; }
+.crop-tool[aria-pressed=true] { background: #eeefff; border-color: #646edf; }
+.annotation-options, .annotation-text { position: absolute; bottom: 78px; left: 24px; right: 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px; border: 1px solid #dee0e3; border-radius: 10px; background: #fff; z-index: 2; }
+.annotation-options label, .annotation-text label { display: flex; align-items: center; gap: 8px; }
+.annotation-options input[type=number] { width: 56px; }
+.annotation-text input { width: min(200px, 28vw); }
+.annotation-text button { padding: 4px 8px; background: #fff; border: 1px solid #dee0e3; border-radius: 6px; }
+.annotation-hint { position: absolute; bottom: 78px; left: 24px; right: 24px; padding: 8px; border-radius: 8px; background: #fff; }
+
+.annotation-toolbar.live-tools .selected-tool { background: #ededed; border-radius: 8px; }
+.color-swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #dee0e3; }

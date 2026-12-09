@@ -77,3 +77,12 @@ uncommitted and need Axel's agreement before entering the build checklist. None 
 | **Site snippet** (like the Jam SDK) | A few lines in the site's `<head>`, with domain verification. Gives logs and auto-blurring for links from that domain. | A Chirp script in BlueNest-managed Shopify themes. It keeps a rolling buffer of console, network and actions; the extension or a recording link reads it when a chirp is filed. Masks personal data at the source. | Only on sites we control; must be installed and maintained per theme. In return, it gives before-the-click data with no extension permissions. | **Planned (optional), phase 4** (D12) |
 | **Agent proof of work** | Jam's CLI agent skills "record proof of their work" | `chirp-fix` attaches a screenshot or test output to the Notion card when moving it to In review | Depends on the agent's environment | Open question |
 | **Optional AI summary and repro steps** | A workspace toggle | An extra AI section, alongside Axel's deterministic summary line | Axel chose a non-AI summary (A5.4), so it needs his OK | Open question |
+
+## V2 annotation development checkpoint — 2026-12-09
+
+[Owned saved editor](ANNOTATIONS.md): color, Move, Pencil, Rectangle, Circle, Arrow, Line, Text/size,
+Pixelate, Crop and bounded persistent Undo/Redo are implemented in the narrow staging path. Exact
+flattened pixels survive failed-send retry/reload in the native synthetic test. A real shapes/text
+report has an independently matched Notion PNG; live pixelation/crop were not reached. Original/history
+remain local; separate original attachment S-3.3, all screenshot modes/client/DPI/performance, general
+fields/files and in-page capture remain open. This is not a v1 release or full Phase1 acceptance.

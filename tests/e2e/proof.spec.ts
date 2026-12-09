@@ -10,6 +10,9 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
+import { PNG } from 'pngjs';
+import { exerciseAnnotations } from './annotation-actions';
+import type { AnnotationDocument } from '../../apps/extension/src/editor/annotations';
 
 declare const chrome: {
   tabs: { captureVisibleTab(): Promise<string> };
@@ -62,6 +65,8 @@ async function saved(worker: Worker) {
           editor?: { revision: number; fields: { title: string; description: string; priority: string } };
           requestFrozen?: boolean;
           screenshot: Blob;
+          sourceScreenshot?: Blob;
+          annotations?: AnnotationDocument;
           state: string;
           pageUrl?: string;
         }>
@@ -88,6 +93,8 @@ async function saved(worker: Worker) {
         requestFrozen: row.requestFrozen,
         pageUrl: row.pageUrl || '',
         firstPixel,
+        annotations:row.annotations,
+        sourceDigest:row.sourceScreenshot ? btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',await row.sourceScreenshot.arrayBuffer())))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'') : null,
         bytes: bytes.byteLength,
         digest: btoa(String.fromCharCode(...hash))
           .replace(/\+/g, '-')
@@ -101,7 +108,7 @@ async function saved(worker: Worker) {
 }
 
 test('native saved editor retains edited fields and retries the same capture after reload', async () => {
-  test.setTimeout(45_000);
+  test.setTimeout(60_000);
   // Chrome exposes action popups as 'other' targets; include them in this owned test driver.
   const oldAttachOther = process.env.PW_CHROMIUM_ATTACH_TO_OTHER;
   process.env.PW_CHROMIUM_ATTACH_TO_OTHER = '1';
@@ -318,6 +325,21 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(editor.getByLabel('Assignee', { exact: true })).toHaveCount(0);
     await expect(editor.getByLabel('Deadline', { exact: true })).toHaveCount(0);
     await expect(editor.getByRole('button', { name: 'Add attachments', exact: true })).toHaveCount(0);
+    const document=async()=> (await saved(worker))!.annotations!;
+    const crop=await exerciseAnnotations(editor,document);
+    const expectedImage=(await saved(worker))!;
+    expect(expectedImage.digest).not.toBe(first.digest);
+    expect(expectedImage.sourceDigest).toBe(first.digest);
+    const encoded=await editor.getByRole('img',{name:'Screenshot annotation canvas'}).evaluate(c=>(c as HTMLCanvasElement).toDataURL('image/png').split(',')[1]!);
+    const displayed=PNG.sync.read(Buffer.from(encoded,'base64'));
+    expect(displayed.width).toBe(crop.width);expect(displayed.height).toBe(crop.height);
+    await writeFile(test.info().outputPath('annotated.png'),Buffer.from(encoded,'base64'));
+    await editor.screenshot({path:test.info().outputPath('annotated-editor.png'),caret:'hide'});
+    await editor.reload();
+    await expect(editor.getByRole('button',{name:'Undo',exact:true})).toBeEnabled();
+    expect((await document()).index).toBe(10);
+    await editor.getByRole('button',{name:'Undo',exact:true}).click();await expect.poll(async()=>(await document()).index).toBe(9);
+    await editor.getByRole('button',{name:'Redo',exact:true}).click();await expect.poll(async()=>(await document()).index).toBe(10);
     const fields = { title: '[TEST] Packing cube image overlaps title', description: 'Edited in the actual saved screenshot editor.', priority: 'High' };
     await editor.getByLabel('Title', { exact: true }).fill(fields.title);
     await editor.getByLabel('Description', { exact: true }).fill(fields.description);
@@ -359,7 +381,7 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(editor.getByLabel('Priority', { exact: true })).toBeDisabled();
     expect(outgoingBodies).toHaveLength(1);
     expect(uploadCount).toBe(1);
-    expect((await saved(worker))?.digest).toBe(first.digest);
+    expect((await saved(worker))?.digest).toBe(expectedImage.digest);
     expect((await saved(worker))?.request).toMatchObject(fields);
     await editor.screenshot({ path: test.info().outputPath('saved-editor-uncertain-retry.png'), caret: 'hide' });
     await editor.close();
@@ -376,7 +398,7 @@ test('native saved editor retains edited fields and retries the same capture aft
       context.serviceWorkers()[0] ??
       (await context.waitForEvent('serviceworker'));
     const restored = (await saved(worker))!;
-    expect(restored.digest).toBe(first.digest);
+    expect(restored.digest).toBe(expectedImage.digest);
     expect(restored.request.chirpId).toBe(originalId);
     editor = await openEditor(popup);
     await expect(editor.getByLabel('Title', { exact: true })).toHaveValue(fields.title);
@@ -386,16 +408,16 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect.poll(async () => (await saved(worker))?.state).toBe('sent');
     expect(uploaded).toBeDefined();
     expect(createHash('sha256').update(uploaded!).digest('base64url')).toBe(
-      first.digest,
+      expectedImage.digest,
     );
     expect(uploaded!.subarray(0, 8)).toEqual(
       Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
     );
     expect(uploaded!.readUInt32BE(16)).toBe(
-      first.request.capture.width * first.request.capture.pixelRatio,
+      crop.width,
     );
     expect(uploaded!.readUInt32BE(20)).toBe(
-      first.request.capture.height * first.request.capture.pixelRatio,
+      crop.height,
     );
     expect(JSON.stringify(outgoingReport)).not.toMatch(
       /synthetic-private-marker|synthetic-secret-marker/,
@@ -408,6 +430,9 @@ test('native saved editor retains edited fields and retries the same capture aft
     expect(outgoingSerialized[0]).toBe(outgoingSerialized[1]);
     await expect(editor.getByRole('heading', { name: 'Card created' })).toBeVisible();
     await editor.screenshot({ path: test.info().outputPath('saved-editor-sent.png'), caret: 'hide' });
+    const received=PNG.sync.read(uploaded!);
+    expect(createHash('sha256').update(received.data).digest('hex')).toBe(createHash('sha256').update(displayed.data).digest('hex'));
+    expect((await saved(worker))!.sourceDigest).toBe(first.digest);
     expect(errors).toEqual([]);
     const finalDraft = (await saved(worker))!;
     await writeFile(test.info().outputPath('integration-evidence.json'), JSON.stringify({
@@ -418,6 +443,7 @@ test('native saved editor retains edited fields and retries the same capture aft
       uploadRequests: uploadCount, createRequests: outgoingBodies.length,
       identicalRequestBodies: outgoingSerialized[0] === outgoingSerialized[1],
       requestBodySha256: createHash('sha256').update(outgoingSerialized[0]!).digest('hex'),
+      annotations:finalDraft.annotations, sourceDigest:finalDraft.sourceDigest, outputDimensions:crop, flattenedPixelsMatchUpload:true,
       finalImageDigest: finalDraft.digest, sourceUrl: first.request.page.url, consolePageErrors: errors,
     }, null, 2) + '\n');
   } finally {

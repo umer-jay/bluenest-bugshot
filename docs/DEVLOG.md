@@ -3,6 +3,25 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Working annotation tools and real annotated receipt
+
+- Added image-coordinate color/Move/Pencil/Rectangle/Circle/Arrow/Line/Text(size)/Pixelate/Crop and
+  persistent crop+shape Undo/Redo. Revisioned PNG saves share field queue/background lock. Source
+  stays local, flattened bytes lock on first send; stale writes/frozen replacement refused.
+- Full101 checks/types/builds pass (15/32/51/3); final UI native suite21.0s and final bounded-helper
+  regression6.1s (final dimension-guard rerun6.3s). Fixed Escape capture, detached text raster differences and deferred export stalls
+  by snapshotting displayed pixels directly. Source and exact uploaded pixels/requests survive retry.
+- Umer completed fresh native OAuth; [real annotated card](https://app.notion.com/p/431d8c3ba71581478611ca0add01d767)
+  independently verified:213,300 bytes,2200×1560, exact PNG SHA256ded990…30a5, fields/reporter/context
+  correct, one matching row, revision13. Live diagnostic stopped after text; pixelation/crop remain
+  synthetic-native verified. Helper now keeps large pixel arrays inside browser. One parallel fixture
+  check collided on4173, then passed after cleanup.6 auth errors; no new capture/editor/send errors.
+- Fresh Figma MCP source unchanged; exact full-frame diff fails21,339 pixels (1.447144%), no masks/
+  tolerance. New state screenshots and evidence archived; repo/Notion case study updated.
+- No deploy/new permission/version change. IPv4 diagnostic still required; wall2400/6522ms not CPU
+  acceptance. Original attachment S-3.3, general schema/fields/files and in-page/client/DPI/performance,
+  CI/recovery/beta gates remain. Owned browser/profile/server cleaned. [Details](ANNOTATIONS.md).
+
 ## 2026-12-09: Real edited report independently verified in Notion
 
 - Extended live diagnostic helper with editor edit/save/close/reopen/send/screenshots and wall metrics.

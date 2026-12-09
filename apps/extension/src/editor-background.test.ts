@@ -123,3 +123,26 @@ it('refuses tampering with a frozen local snapshot and keeps the last valid reco
   await expect(writeProof({ ...frozen, editor: { revision: 2, fields: { ...fields, title: 'Changed after POST' } } })).rejects.toThrow('invalid');
   expect((await readProof(tabId))?.request.title).toBe(fields.title);
 });
+
+
+it('atomically saves an annotated PNG/history with original bytes and rejects stale, mismatched or frozen replacement', async () => {
+  const annotations = { width:1,height:1,index:0,history:[{crop:{x:0,y:0,width:1,height:1},shapes:[]}] };
+  const pngText=btoa(String.fromCharCode(...png));
+  const annotate={type:'EDITOR_ANNOTATE' as const,tabId,chirpId,revision:0,annotations,png:pngText};
+  expect(parseEditorMessage(annotate)).toEqual(annotate);
+  expect(parseEditorMessage({...annotate,png:'!'.repeat(44)})).toBeNull();
+  expect(parseEditorMessage({...annotate,png:'A'.repeat(7_000_000)})).toBeNull();
+  expect(await handleEditorMessage({...annotate,annotations:{...annotations,width:2}})).toMatchObject({ok:false});
+  expect((await readProof(tabId))?.annotations).toBeUndefined();
+  expect(await handleEditorMessage(annotate)).toMatchObject({ok:true,view:{revision:1}});
+  const restored=(await readProof(tabId))!;
+  expect(restored.annotations).toEqual(annotations);
+  expect(await restored.sourceScreenshot!.arrayBuffer()).toEqual(png.buffer);
+  expect(restored.request.screenshot.bytes).toBe(restored.screenshot.size);
+  expect(await handleEditorMessage(annotate)).toMatchObject({ok:false,message:expect.stringContaining('newer version')});
+  expect(await handleEditorMessage({...annotate,revision:1,png:btoa('x'.repeat(40))})).toMatchObject({ok:false});
+  expect((await readProof(tabId))?.editor?.revision).toBe(1);
+  await handleEditorMessage({...send,revision:1});
+  expect(await handleEditorMessage({...annotate,revision:1})).toMatchObject({ok:false,message:expect.stringContaining('locked')});
+  expect((await readProof(tabId))?.annotations).toEqual(annotations);
+});

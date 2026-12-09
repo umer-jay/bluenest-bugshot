@@ -90,6 +90,9 @@ icon / shortcut / right-click menu
   `editor-contract.ts`/`editor-background.ts` validate and serialize bounded revisioned edits/send
   under the existing background Web Lock. `proof-store.ts` retains optional fields/revision/freeze
   metadata without a DB migration. [Integration](EDITOR-INTEGRATION.md). The toolbar entry remains `proof.html`.
+- `src/editor/AnnotatedEditor.tsx` owns pointer/text/tool interaction; `annotations.ts` validates bounded
+  image-coordinate scene/history, paints and snapshots exact flattened pixels. `EDITOR_ANNOTATE`
+  stores source Blob/history/new PNG atomically under the shared revision lock. [Evidence/limits](ANNOTATIONS.md).
 - `apps/extension/public/licenses/` distributes Inter Tight's OFL with the build.
 - `tests/e2e/editor.spec.ts` verifies native behavior/reload; `scripts/pixel-diff.ts` compares exact
   decoded source/actual PNGs. [Review/evidence](design/editor-review-2026-12-09/README.md).

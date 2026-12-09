@@ -1,3 +1,4 @@
+import { validAnnotations, type AnnotationDocument } from './editor/annotations';
 import { sendRequestSchema, type SendRequest } from '@chirp/shared/send';
 import { identitySchema, type Identity } from '@chirp/shared/auth';
 import { fieldsEqual, validEditableReport, validRevision, type SavedEditorFields } from './editor-contract';
@@ -10,6 +11,8 @@ export interface ProofDraft {
   message?: string;
   pageUrl?: string;
   editor?: SavedEditorFields;
+  sourceScreenshot?: Blob;
+  annotations?: AnnotationDocument;
   requestFrozen?: boolean;
 }
 const DATABASE = 'chirp-proof';
@@ -33,6 +36,7 @@ function validate(value: ProofDraft): ProofDraft {
     !['draft', 'sending', 'failed', 'sent'].includes(value.state)
   )
     throw Error('Saved screenshot is invalid.');
+  if ((value.annotations !== undefined || value.sourceScreenshot !== undefined) && (!validAnnotations(value.annotations) || !(value.sourceScreenshot instanceof Blob) || value.sourceScreenshot.type !== 'image/png' || value.sourceScreenshot.size > 5*1024*1024)) throw Error('Saved annotations are invalid; they were not erased.');
   sendRequestSchema.parse(value.request);
   identitySchema.parse(value.identity);
   if (value.requestFrozen !== undefined && typeof value.requestFrozen !== 'boolean') throw Error('Saved screenshot is invalid.');

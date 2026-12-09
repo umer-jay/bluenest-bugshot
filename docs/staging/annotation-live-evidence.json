@@ -1,0 +1,618 @@
+{
+  "state": "sent",
+  "request": {
+    "transportVersion": 1,
+    "chirpId": "ba0b6d10687e493eb79c58690dcd20fc",
+    "destination": {
+      "dataSourceId": "430d8c3b-a715-8107-8800-000b3681e3c8",
+      "project": "Chirp proof"
+    },
+    "title": "[TEST] Chirp annotation verification \u2014 2026-12-09",
+    "description": "Real native saved-editor annotation test on the owned fixture. Rectangle, Move, Circle, Arrow, Line, Pencil and Text were exercised with Undo/Redo. Pixelation and nested crop passed the separate synthetic native test. One flattened PNG is sent; original/history remain local.",
+    "priority": "High",
+    "page": {
+      "url": "http://127.0.0.1:4173/fixture.html",
+      "title": "Chirp proof fixture"
+    },
+    "capture": {
+      "capturedAt": "2026-12-09T07:09:19.468Z",
+      "timezone": "Asia/Karachi",
+      "browser": "Chrome/159.0.0.0",
+      "os": "macOS",
+      "width": 1102,
+      "height": 781,
+      "pixelRatio": 1.9963702359346642,
+      "locale": "en-GB"
+    },
+    "screenshot": {
+      "assetId": "07633760-aa20-4158-81c0-39e3ffb743a4",
+      "contentType": "image/png",
+      "bytes": 213300
+    }
+  },
+  "editor": {
+    "revision": 13,
+    "fields": {
+      "title": "[TEST] Chirp annotation verification \u2014 2026-12-09",
+      "description": "Real native saved-editor annotation test on the owned fixture. Rectangle, Move, Circle, Arrow, Line, Pencil and Text were exercised with Undo/Redo. Pixelation and nested crop passed the separate synthetic native test. One flattened PNG is sent; original/history remain local.",
+      "priority": "High"
+    }
+  },
+  "annotations": {
+    "width": 2200,
+    "height": 1560,
+    "history": [
+      {
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 2200,
+          "height": 1560
+        },
+        "shapes": []
+      },
+      {
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 2200,
+          "height": 1560
+        },
+        "shapes": [
+          {
+            "type": "rectangle",
+            "points": [
+              {
+                "x": 220,
+                "y": 156.00001017252603
+              },
+              {
+                "x": 1100,
+                "y": 780
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          }
+        ]
+      },
+      {
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 2200,
+          "height": 1560
+        },
+        "shapes": [
+          {
+            "type": "rectangle",
+            "points": [
+              {
+                "x": 308.0000305175781,
+                "y": 218.40001424153644
+              },
+              {
+                "x": 1188.0000305175781,
+                "y": 842.4000040690104
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          }
+        ]
+      },
+      {
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 2200,
+          "height": 1560
+        },
+        "shapes": [
+          {
+            "type": "rectangle",
+            "points": [
+              {
+                "x": 308.0000305175781,
+                "y": 218.40001424153644
+              },
+              {
+                "x": 1188.0000305175781,
+                "y": 842.4000040690104
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          },
+          {
+            "type": "circle",
+            "points": [
+              {
+                "x": 1430,
+                "y": 312.00002034505206
+              },
+              {
+                "x": 1980,
+                "y": 780
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          }
+        ]
+      },
+      {
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 2200,
+          "height": 1560
+        },
+        "shapes": [
+          {
+            "type": "rectangle",
+            "points": [
+              {
+                "x": 308.0000305175781,
+                "y": 218.40001424153644
+              },
+              {
+                "x": 1188.0000305175781,
+                "y": 842.4000040690104
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          },
+          {
+            "type": "circle",
+            "points": [
+              {
+                "x": 1430,
+                "y": 312.00002034505206
+              },
+              {
+                "x": 1980,
+                "y": 780
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          },
+          {
+            "type": "arrow",
+            "points": [
+              {
+                "x": 440,
+                "y": 935.9999593098959
+              },
+              {
+                "x": 1320,
+                "y": 1092.000020345052
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          }
+        ]
+      },
+      {
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 2200,
+          "height": 1560
+        },
+        "shapes": [
+          {
+            "type": "rectangle",
+            "points": [
+              {
+                "x": 308.0000305175781,
+                "y": 218.40001424153644
+              },
+              {
+                "x": 1188.0000305175781,
+                "y": 842.4000040690104
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          },
+          {
+            "type": "circle",
+            "points": [
+              {
+                "x": 1430,
+                "y": 312.00002034505206
+              },
+              {
+                "x": 1980,
+                "y": 780
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          },
+          {
+            "type": "arrow",
+            "points": [
+              {
+                "x": 440,
+                "y": 935.9999593098959
+              },
+              {
+                "x": 1320,
+                "y": 1092.000020345052
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          },
+          {
+            "type": "line",
+            "points": [
+              {
+                "x": 1430,
+                "y": 1014.0000406901041
+              },
+              {
+                "x": 1980,
+                "y": 1248.0000813802083
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          }
+        ]
+      },
+      {
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 2200,
+          "height": 1560
+        },
+        "shapes": [
+          {
+            "type": "rectangle",
+            "points": [
+              {
+                "x": 308.0000305175781,
+                "y": 218.40001424153644
+              },
+              {
+                "x": 1188.0000305175781,
+                "y": 842.4000040690104
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          },
+          {
+            "type": "circle",
+            "points": [
+              {
+                "x": 1430,
+                "y": 312.00002034505206
+              },
+              {
+                "x": 1980,
+                "y": 780
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          },
+          {
+            "type": "arrow",
+            "points": [
+              {
+                "x": 440,
+                "y": 935.9999593098959
+              },
+              {
+                "x": 1320,
+                "y": 1092.000020345052
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          },
+          {
+            "type": "line",
+            "points": [
+              {
+                "x": 1430,
+                "y": 1014.0000406901041
+              },
+              {
+                "x": 1980,
+                "y": 1248.0000813802083
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          },
+          {
+            "type": "pencil",
+            "points": [
+              {
+                "x": 220,
+                "y": 1325.9999593098958
+              },
+              {
+                "x": 330,
+                "y": 1335.7499186197917
+              },
+              {
+                "x": 440,
+                "y": 1345.5000813802083
+              },
+              {
+                "x": 550,
+                "y": 1355.2500406901042
+              },
+              {
+                "x": 660,
+                "y": 1365
+              },
+              {
+                "x": 770,
+                "y": 1374.7499593098958
+              },
+              {
+                "x": 880,
+                "y": 1384.4999186197917
+              },
+              {
+                "x": 990,
+                "y": 1394.2500813802083
+              },
+              {
+                "x": 1100,
+                "y": 1404.0000406901042
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          }
+        ]
+      },
+      {
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 2200,
+          "height": 1560
+        },
+        "shapes": [
+          {
+            "type": "rectangle",
+            "points": [
+              {
+                "x": 308.0000305175781,
+                "y": 218.40001424153644
+              },
+              {
+                "x": 1188.0000305175781,
+                "y": 842.4000040690104
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          },
+          {
+            "type": "circle",
+            "points": [
+              {
+                "x": 1430,
+                "y": 312.00002034505206
+              },
+              {
+                "x": 1980,
+                "y": 780
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          },
+          {
+            "type": "arrow",
+            "points": [
+              {
+                "x": 440,
+                "y": 935.9999593098959
+              },
+              {
+                "x": 1320,
+                "y": 1092.000020345052
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          },
+          {
+            "type": "line",
+            "points": [
+              {
+                "x": 1430,
+                "y": 1014.0000406901041
+              },
+              {
+                "x": 1980,
+                "y": 1248.0000813802083
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          },
+          {
+            "type": "pencil",
+            "points": [
+              {
+                "x": 220,
+                "y": 1325.9999593098958
+              },
+              {
+                "x": 330,
+                "y": 1335.7499186197917
+              },
+              {
+                "x": 440,
+                "y": 1345.5000813802083
+              },
+              {
+                "x": 550,
+                "y": 1355.2500406901042
+              },
+              {
+                "x": 660,
+                "y": 1365
+              },
+              {
+                "x": 770,
+                "y": 1374.7499593098958
+              },
+              {
+                "x": 880,
+                "y": 1384.4999186197917
+              },
+              {
+                "x": 990,
+                "y": 1394.2500813802083
+              },
+              {
+                "x": 1100,
+                "y": 1404.0000406901042
+              }
+            ],
+            "color": "#e6483d",
+            "width": 10,
+            "text": "",
+            "fontSize": 66.66666666666667
+          },
+          {
+            "type": "text",
+            "points": [
+              {
+                "x": 330,
+                "y": 1014.0000406901041
+              }
+            ],
+            "color": "#e6483d",
+            "width": 1,
+            "fontSize": 93.33333333333334,
+            "text": "Check this area"
+          }
+        ]
+      }
+    ],
+    "index": 7
+  },
+  "requestFrozen": true,
+  "bytes": 213300,
+  "digest": "ded9902677159edb8e2d35d9ffa7ebd674bf416f802e7696be6f651ca35630a5",
+  "pageUrl": "https://app.notion.com/p/431d8c3ba71581478611ca0add01d767",
+  "session": {
+    "notionUserId": "401d872b-594c-81a8-93a1-00029135b518",
+    "personName": "Umer Javed",
+    "workspaceId": "d6caf3b2-2c7d-453e-a7b3-091050cda9ac",
+    "workspaceName": "BlueNest"
+  },
+  "apiMetrics": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "wallMs": 64
+    },
+    {
+      "method": "POST",
+      "path": "/v1/auth/start",
+      "status": 200,
+      "wallMs": 318
+    },
+    {
+      "method": "GET",
+      "path": "/v1/auth/notion/callback",
+      "status": 302,
+      "wallMs": 1299
+    },
+    {
+      "method": "POST",
+      "path": "/v1/auth/complete",
+      "status": 200,
+      "wallMs": 253
+    },
+    {
+      "method": "GET",
+      "path": "/v1/proof/config",
+      "status": 200,
+      "wallMs": 221
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/assets/07633760-aa20-4158-81c0-39e3ffb743a4",
+      "status": 200,
+      "wallMs": 2400
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chirps",
+      "status": 200,
+      "wallMs": 6522
+    }
+  ],
+  "verification": {
+    "oneMatchingNotionRow": true,
+    "imageBytesExactlyMatch": true,
+    "contextMatchesFrozenRequest": true,
+    "authErrorsBeforeAndAfter": 6,
+    "newCaptureEditorSendErrors": 0,
+    "diagnosticIPv4": "104.21.90.161",
+    "liveScope": "Rectangle, Move, Circle, Arrow, Line, Pencil, Text, Undo/Redo and close/reopen; live diagnostic stopped after text. Pixelation/nested crop only covered by separate synthetic native test.",
+    "cpuCollected": false,
+    "sourceOriginalUploaded": false
+  }
+}
