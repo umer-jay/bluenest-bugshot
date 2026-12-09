@@ -1,4 +1,4 @@
-# Proposed separate Figma reference — approval needed before editing design
+# Separate Figma reference proposal — approved 2026-12-10
 
 The original frame remains untouched. This proposal describes a separate frame aligned only to
 choices Umer already approved; it is not a replacement for the raw original comparison.
@@ -19,3 +19,7 @@ reported honestly; an aligned semantic reference does not itself produce an exac
 gate:18,967 changed pixels,3,115,204 absolute channel error. No masks/tolerance/exclusions.
 This proposal is concrete but not applied: creating/changing the design reference needs the user's
 choice because the existing instruction was to keep the approved spec and record differences.
+
+## Approved and created
+
+Umer approved this proposal on2026-12-10. [Separate editable frame and both comparisons](../aligned-reference-2026-12-10/README.md) are now available. The original is pixel-for-pixel unchanged; all remaining rendering differences stay counted.

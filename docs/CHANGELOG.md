@@ -4,6 +4,8 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Create the approved separate editable Figma reference; original preserved, both strict gates retained.
+
 - Refine native editor shadow rendering; exact Figma diff improves to18,967 but remains failed.
 
 - Prevent repeated sticky/fixed content in v2 full-page captures; verify exact native pixels,

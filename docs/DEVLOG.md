@@ -1,5 +1,21 @@
 # Dev log
 
+## 2026-12-10: Create the approved separate editable Figma reference
+
+- User explicitly approved the prepared semantic-reference proposal. Clone44:14 preserves the
+  original and changes only the approved labels/Medium/destination/Phase2 actions, including the
+  automatic reporter.107 editable native layers, all text Inter Tight; no flattened UI.
+- MCP originally lacks the source font. Canonical load fails before mutations; account UI upload
+  of existing OFL Regular/Medium files makes both faces available. No substitute, install or billing
+  change. Initial reporter label enlargement shifted its value; correcting its own row gap keeps
+  the source field column. Final composition/font/structure audit passes.
+- Original tree and export preserved exactly (0 pixels). Both full comparisons remain: original
+ 18,967/error3,115,204; aligned17,430/error374,583. No masks/tolerance/resizing/waived controls.
+  The aligned reference removes semantic conflict, not renderer acceptance; strict gate still fails.
+- [Frame link, final screenshot, source map, font manifest and reports](design/aligned-reference-2026-12-10/README.md).
+  Case study updated, browser tab closed; existing238 tests plus native CSS follow-up2 remain valid.
+  No product code, capture/send, deployment, permission, paid or production change in this design step.
+
 ## 2026-12-10: Refine shadow rendering; strict Figma gate still fails
 
 - Official MCP refresh/context/metadata and read-only paint/font audit confirm unchanged decoded

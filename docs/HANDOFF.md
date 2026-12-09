@@ -8,13 +8,22 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Approved aligned Figma frame created:** [frame/link/audit](design/aligned-reference-2026-12-10/README.md).
+  Native clone44:14 contains107 editable layers and only the approved semantic changes; original
+  structure/export unchanged (0 pixels). Uploaded existing OFL Inter Tight faces to personal account
+  after MCP lacked them; exact Regular/Medium now load. No substitution/paid change. Corrected own
+  reporter row preserves field column. Raw original18,967 and aligned17,430 remain failed; no masks,
+  tolerance or reference waiver. Browser tab closed, case study updated. Continue rendering against
+  aligned frame; a native button paint/origin/inset fix is being checked separately.
+
+
 - **Two blockers fixed; exact Figma gate still open:** [current evidence/proposal](design/rendering-blockers-2026-12-10/README.md).
   Download recoveryfab55fa verifies all six files; once-only captureaba52cb verifies real Pastael,
   exact native fixtures and safe restoration. Full238 checks/types/build pass. Source Figma pixels
   unchanged; correct font/fill metadata confirmed. Native shadow calibration improves19,754→18,967
   changed pixels/channel error3,115,204. CSS follow-up build/editor+proof2 pass. Gate still fails;
   approved semantics plus other rendering residuals remain. No masks/tolerance/reference edits.
-  Separate semantic-reference proposal is prepared; user choice pending before any design edit.
+  Separate semantic-reference proposal is prepared; approved frame created; source original remains unchanged.
   No unrelated feature work, new grant/deploy/paid/production/version change; owned browsers closed.
 
 
@@ -284,7 +293,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Figma remaining rendering differences | Codex | docs/notion-project-context | 2026-12-09 | apps/extension/src/editor/Editor.tsx, editor.css, assets.ts if needed; tests/e2e/editor.spec.ts, strict source/review audit and docs. Official MCP session4e99f296;18,967 strict pixels remain after verified shadow improvement. Proposal for a separate spec-aligned reference prepared; user choice pending before any Figma edit. Preserve native controls; no masks/tolerance. |
+| Figma remaining rendering differences | Codex | docs/notion-project-context | 2026-12-09 | apps/extension/src/editor/Editor.tsx, editor.css, assets.ts if needed; tests/e2e/editor.spec.ts, strict source/review audit and docs. Official MCP session4e99f296;18,967 strict pixels remain after verified shadow improvement. User approved frame44:14 now created/verified; original preserved. Continuing native button paint/origin/inset comparison against aligned source; CSS/tests/evidence/docs. No masks/tolerance. Preserve native controls; no masks/tolerance. |
 
 ## Next steps
 

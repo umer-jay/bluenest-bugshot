@@ -1,0 +1,23 @@
+{
+  "family": "Inter Tight",
+  "styles": [
+    "Regular",
+    "Medium"
+  ],
+  "accountScope": "Personal uploaded fonts used by Figma MCP",
+  "licence": "SIL Open Font License 1.1; existing bundled copyright/license retained",
+  "files": [
+    {
+      "path": "apps/extension/src/editor/assets/inter-tight-400.ttf",
+      "sha256": "27350bc95b961b9b4e1a80d872f49e903fe727f290f6b2a079e67ceb1685fb1f"
+    },
+    {
+      "path": "apps/extension/src/editor/assets/inter-tight-500.ttf",
+      "sha256": "c2a4bdafb30500a3bd0843f95ad659ad38492f025837803e6a8ef8672c575e8e"
+    }
+  ],
+  "initialMcpFontCount": 8927,
+  "initialInterTightFaces": 0,
+  "afterUploadBothFacesLoad": true,
+  "billingOrPlanChange": false
+}

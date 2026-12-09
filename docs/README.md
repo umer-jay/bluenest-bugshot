@@ -116,3 +116,5 @@ Other docs at the repo root:
 - [Fixed/sticky full-page fix](staging/sticky-full-page-2026-12-09/README.md): exact native pixels, real once-only Pastael output, safe source restoration and full receipts.
 
 - [Remaining rendering blocker and reference proposal](design/rendering-blockers-2026-12-10/README.md): original-reference raw diff18,967, official fill/font audit and unchanged source.
+
+- [Approved editable Figma reference](design/aligned-reference-2026-12-10/README.md): separate frame44:14, source preservation, font setup and both strict comparisons.

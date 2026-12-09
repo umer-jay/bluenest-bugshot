@@ -8,6 +8,20 @@ Last updated: 2026-12-10. Living case study; v2 is in development.
 with238 full checks passing. Exact Figma matching remains failed at18,967 pixels after rendering
 improvements. Approved source conflicts remain; a separate reference proposal awaits user choice.
 
+## Aligning the design with approved choices — 2026-12-10
+
+Umer approved a separate editable reference frame. It preserves the original and updates only the
+approved labels, Medium default, destination text and Phase2 action scope. All107 layers stay native
+and editable. Missing Inter Tight fonts were resolved through account upload of the existing OFL
+font files, with no substitution or plan change.
+
+![Actual editable aligned Figma frame.](design/aligned-reference-2026-12-10/aligned-reference.png)
+
+The original export is unchanged at every pixel. Both comparisons remain strict and failed:
+17,430 pixels differ against the aligned frame, with all rendering differences still counted.
+[Open the new frame and review both reports](design/aligned-reference-2026-12-10/README.md).
+This creates a consistent reference; it does not itself complete pixel matching.
+
 ## Fixing blockers before more features — 2026-12-10
 
 Downloads and repeated headers are now independently fixed. The visual work refreshes the official
