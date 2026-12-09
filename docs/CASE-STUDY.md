@@ -8,6 +8,19 @@ Last updated: 2026-12-10. Living case study; v2 is in development.
 reference now exists and the original is unchanged. Native button-paint fixes reproduce in the
 production build; exact aligned matching remains failed at16,913 pixels, without masks or tolerance.
 
+## Recovering an upload after the worker disappears — 2026-12-10
+
+The native test stops the worker after a real file-send HTTP200while local progress still says
+inflight. Reopening keeps the report; Retry starts a new upload generation and creates exactly1card.
+Both complete3,339,768-byte downloads match, and all30earlier report summaries stay unchanged.
+There are no captured extension or site errors in this sample. No product change was needed.
+
+![Actual interrupted-upload report after the new worker opens it.](staging/upload-recovery-2026-12-10/upload-retry.png)
+
+[Actual sent screen, durable progress/worker-stop evidence and exact files](staging/upload-recovery-2026-12-10/README.md).
+This proves one single-file acknowledgement-loss/worker-stop scenario, not all crashes or multipart
+video recovery. Strict Figma and broader acceptance remain open.
+
 ## Rolling the compatibility fix into staging — 2026-12-10
 
 The relay counterpart is deployed to Axel's staging Worker as05f1c6f3 after target/settings/rollback

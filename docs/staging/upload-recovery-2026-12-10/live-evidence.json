@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-09T23:34:54.120Z",
+  "networkMode": "ordinary",
+  "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+  "ownedStagingOnly": true,
+  "realProvider": true,
+  "modes": [
+    {
+      "mode": "fullPage",
+      "tabId": 914621156,
+      "before": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "frameBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1024
+      },
+      "afterCapture": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "restored": true,
+      "chirpId": "da5318a8c8504c50847ba0fb1ffd0dc0",
+      "rawCapture": {
+        "bytes": 3339768,
+        "width": 1440,
+        "height": 3972,
+        "sha256": "6201a4b7c89ace46fa0a7d154b0d9d92b910b2f542c5257e91220c41e0504e0b"
+      },
+      "draftBeforeRestart": {
+        "fields": {
+          "title": "[TEST] Pastael fullPage capture acceptance",
+          "description": "Real public Pastael storefront, v2 staging only. Capture mode fullPage. No Shopify writes, personal inputs, checkout or collector.",
+          "priority": "Medium",
+          "assigneeId": "401d872b-594c-81a8-93a1-00029135b518"
+        },
+        "captureImage": {
+          "bytes": 3339768,
+          "width": 1440,
+          "height": 3972,
+          "sha256": "6201a4b7c89ace46fa0a7d154b0d9d92b910b2f542c5257e91220c41e0504e0b"
+        },
+        "originalImage": {
+          "bytes": 3339768,
+          "width": 1440,
+          "height": 3972,
+          "sha256": "6201a4b7c89ace46fa0a7d154b0d9d92b910b2f542c5257e91220c41e0504e0b"
+        }
+      },
+      "workerStopObserved": true,
+      "workerInstanceChanged": true,
+      "workerRestartPreservesDraft": true,
+      "editorBounds": {
+        "x": 135,
+        "y": 174,
+        "width": 1153,
+        "height": 679
+      },
+      "uploadInterruption": {
+        "paused": 1,
+        "serverStatus": 200,
+        "uploadId": "431d8c3b-a715-8137-a74f-00b2ac8c29ae",
+        "error": null,
+        "durableInflightVerified": true,
+        "workerStopObserved": true,
+        "workerInstanceChanged": true,
+        "draftPreserved": true,
+        "newGenerationVerified": true
+      },
+      "sentUrl": "https://app.notion.com/p/TEST-Pastael-fullPage-capture-acceptance-431d8c3ba715818096a0d6536b461ba6",
+      "galleryButtonClickable": true,
+      "complete": true
+    }
+  ],
+  "extensionErrors": [],
+  "siteErrors": [],
+  "startupReloadVerified": true,
+  "loginReused": true,
+  "originalReportsCompared": 30,
+  "oldReportsUnchanged": true,
+  "complete": true
+}

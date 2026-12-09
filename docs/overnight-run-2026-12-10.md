@@ -51,6 +51,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Relay rollout complete: sourcea2c28c8→staging05f1c6f3, rollback/settings verified unchanged, ordinary IPv6/h3 smoke passes. [Evidence](staging/relay-projection-2026-12-10/README.md). No failed owned legacy case available;5are sent. Next direct upload worker-stop/resume check; no completed ledger/report altered.
 
+- Upload interruption passes: real worker stopped after HTTP200with inflight progress; same-ID Retry uses a new upload generation, exactly1card and both3,339,768-byte files match.30old summaries unchanged,0errors. [Evidence](staging/upload-recovery-2026-12-10/README.md). Next native rapid button/keyboard double-submit; no product change.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

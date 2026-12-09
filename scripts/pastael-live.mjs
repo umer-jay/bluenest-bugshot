@@ -3,19 +3,21 @@ import {chromium,expect} from '@playwright/test';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {exerciseAnnotations} from '../tests/e2e/annotation-actions.ts';
+import {pauseFirstUpload} from './upload-pause.mjs';
 import {loseOneReceipt} from './receipt-loss.mjs';
 import {LiveAnnotationGuard} from './live-annotation-guard.ts';
 process.env.PW_CHROMIUM_ATTACH_TO_OTHER='1';
 const id='gmknjfdedebmobcefndohefichghmdfj',source='431d8c3b-a715-81fe-8efc-000bcd4e435e';
 const url='https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363';
 const modes=(process.env.CHIRP_PASTAEL_MODES??'visible,region,fullPage').split(',');if(!modes.length||new Set(modes).size!==modes.length||modes.some(m=>!['visible','region','fullPage'].includes(m)))throw Error('Invalid Pastael modes');
-const loseReceipt=process.env.CHIRP_LOSE_RECEIPT==='1';if(loseReceipt&&modes.length!==1)throw Error('Receipt-loss check requires one mode');
+const stopUpload=process.env.CHIRP_STOP_UPLOAD==='1';
+const loseReceipt=process.env.CHIRP_LOSE_RECEIPT==='1';if((loseReceipt||stopUpload)&&modes.length!==1||loseReceipt&&stopUpload)throw Error('Fault checks require one mode and one fault');
 const networkMode=process.env.CHIRP_NETWORK_MODE??'diagnostic-ipv4';
 if(!['ordinary','diagnostic-ipv4'].includes(networkMode))throw Error('Invalid network mode');
 const networkArgs=networkMode==='ordinary'?[]:['--disable-quic','--disable-http2','--host-resolver-rules=MAP chirp-v2-staging.axel-ece.workers.dev 104.21.90.161'];
 const output=resolve(process.env.CHIRP_PASTAEL_DIR??'secrets/chirp-staging/pastael-live');
 await mkdir(output,{recursive:true,mode:0o700});
-let context,worker,debug,settings,page,expected,tabId,receiptFault;
+let context,worker,debug,settings,page,expected,tabId,receiptFault,uploadPause;
 const result={date:new Date().toISOString(),networkMode,url,ownedStagingOnly:true,realProvider:true,modes:[],extensionErrors:[],siteErrors:[]},guard=new LiveAnnotationGuard();
 const safe=s=>String(s).replace(/(?:https?|chrome-extension):\/\/[^\s]+/g,'[URL]').slice(0,220);
 async function progress(stage,mode){await writeFile(join(output,'progress.json'),JSON.stringify({stage,mode}),{mode:0o600});console.log(JSON.stringify({stage,mode}));}
@@ -56,7 +58,20 @@ try{
   try{await control.send('ServiceWorker.enable');await expect.poll(()=>[...versions.values()].some(v=>v.runningStatus==='running'&&v.status==='activated'),{timeout:5000}).toBe(true);const version=[...versions.values()].find(v=>v.runningStatus==='running'&&v.status==='activated');await control.send('ServiceWorker.stopWorker',{versionId:version.versionId});await expect.poll(()=>versions.get(version.versionId)?.runningStatus,{timeout:10000}).toBe('stopped');r.workerStopObserved=true;}finally{await control.detach();}
   frame=await open();await runningWorker(marker);r.workerInstanceChanged=true;
   await frame.getByLabel('Deadline',{exact:true}).waitFor();await expect(frame.getByLabel('Title',{exact:true})).toHaveValue(title);const afterRestart=await saved();if(JSON.stringify(afterRestart.fields)!==JSON.stringify(beforeRestart.fields)||JSON.stringify(afterRestart.annotations)!==JSON.stringify(beforeRestart.annotations)||afterRestart.captureImage.sha256!==beforeRestart.captureImage.sha256||afterRestart.originalImage.sha256!==beforeRestart.originalImage.sha256)throw Error('Worker restart changed the saved draft');r.workerRestartPreservesDraft=true;
-  await frame.getByText('Loading report fields…',{exact:true}).waitFor({state:'hidden'});r.editorBounds=await frame.getByRole('dialog').boundingBox();expect(r.editorBounds).toEqual({x:135,y:174,width:1153,height:679});await page.screenshot({path:join(folder,'editor.png')});guard.assertSend(capture.chirpId);if(loseReceipt)receiptFault=await loseOneReceipt(context,id,capture.chirpId);await progress('send',mode);await frame.getByRole('button',{name:'Create card',exact:true}).click({timeout:60000});if(loseReceipt){
+  await frame.getByText('Loading report fields…',{exact:true}).waitFor({state:'hidden'});r.editorBounds=await frame.getByRole('dialog').boundingBox();expect(r.editorBounds).toEqual({x:135,y:174,width:1153,height:679});await page.screenshot({path:join(folder,'editor.png')});guard.assertSend(capture.chirpId);if(loseReceipt)receiptFault=await loseOneReceipt(context,id,capture.chirpId);if(stopUpload)uploadPause=await pauseFirstUpload(context,id);await progress('send',mode);await frame.getByRole('button',{name:'Create card',exact:true}).click({timeout:60000});if(stopUpload){
+   await expect.poll(()=>uploadPause.state.error??uploadPause.state.paused,{timeout:180000}).toBe(1);
+   r.uploadInterruption={...uploadPause.state};
+   const pending=await worker.evaluate(async({tabId,chirpId,uploadId})=>{const db=await new Promise((ok,bad)=>{const q=indexedDB.open('chirp-proof');q.onsuccess=()=>ok(q.result);q.onerror=()=>bad(q.error)});try{const read=(store,key)=>new Promise(ok=>{const q=db.transaction(store).objectStore(store).get(key);q.onsuccess=()=>ok(q.result)});const d=await read('drafts',tabId),p=await read('direct',chirpId);const file=p?.files[d?.request.screenshot.assetId];return {owned:d?.request.chirpId===chirpId&&d?.request.destination.dataSourceId==='431d8c3b-a715-81fe-8efc-000bcd4e435e',sending:d?.state==='sending',frozen:d?.requestFrozen===true,inflight:file?.uploadId===uploadId&&file?.inflight===1&&!file?.complete};}finally{db.close()}},{tabId,chirpId:capture.chirpId,uploadId:uploadPause.state.uploadId});
+   if(!Object.values(pending).every(Boolean))throw Error('Upload pause did not match the owned durable inflight report');r.uploadInterruption.durableInflightVerified=true;
+   const prior=await worker.evaluate(()=>globalThis.__chirpLiveWorkerInstance??=crypto.randomUUID());
+   const ctl=await context.newCDPSession(settings),seen=new Map();ctl.on('ServiceWorker.workerVersionUpdated',v=>{for(const x of v.versions)if(x.scriptURL.startsWith('chrome-extension://'+id+'/'))seen.set(x.versionId,x)});
+   try{await ctl.send('ServiceWorker.enable');await expect.poll(()=>[...seen.values()].some(x=>x.status==='activated'&&x.runningStatus==='running')).toBe(true);const version=[...seen.values()].find(x=>x.status==='activated'&&x.runningStatus==='running');await ctl.send('ServiceWorker.stopWorker',{versionId:version.versionId});await expect.poll(()=>seen.get(version.versionId)?.runningStatus,{timeout:10000}).toBe('stopped');r.uploadInterruption.workerStopObserved=true;}finally{await ctl.detach()}
+   await uploadPause.close(true);uploadPause=null;
+   await frame.getByRole('dialog').press('Escape');await page.locator('[data-chirp-host]').waitFor({state:'detached'});frame=await open();await runningWorker(prior);r.uploadInterruption.workerInstanceChanged=true;
+   await frame.getByRole('button',{name:'Retry',exact:true}).waitFor();const restored=await saved();if(restored.chirpId!==capture.chirpId||JSON.stringify(restored.fields)!==JSON.stringify(afterRestart.fields)||restored.captureImage.sha256!==afterRestart.captureImage.sha256||restored.originalImage.sha256!==afterRestart.originalImage.sha256)throw Error('Upload interruption changed the saved report');r.uploadInterruption.draftPreserved=true;
+   await page.screenshot({path:join(folder,'upload-retry.png')});await progress('retry-interrupted-upload',mode);await frame.getByRole('button',{name:'Retry',exact:true}).click();
+  }
+  if(loseReceipt){
    await expect.poll(()=>receiptFault.state.error??receiptFault.state.dropped,{timeout:180000}).toBe(1);
    await frame.getByRole('button',{name:'Retry',exact:true}).waitFor({timeout:30000});
    r.receiptLoss={...receiptFault.state};await receiptFault.close();receiptFault=null;
@@ -66,10 +81,11 @@ try{
    await frame.getByRole('button',{name:'Retry',exact:true}).waitFor();r.reopenedFailedReport=true;
    await progress('retry-same-report',mode);await frame.getByRole('button',{name:'Retry',exact:true}).click();
   }
-  await frame.getByRole('heading',{name:'Card created',exact:true}).waitFor({timeout:180000});r.sentUrl=await frame.getByRole('link',{name:'Open in Notion',exact:true}).getAttribute('href');if(loseReceipt){if(r.sentUrl!==r.receiptLoss.pageUrl)throw Error('Retry returned a different page');r.retryReturnedSamePage=true;}await page.screenshot({path:join(folder,'sent.png')});await frame.getByRole('button',{name:'Close Chirp',exact:true}).click();await page.locator('[data-chirp-host]').waitFor({state:'detached'});
+  await frame.getByRole('heading',{name:'Card created',exact:true}).waitFor({timeout:180000});if(stopUpload){r.uploadInterruption.newGenerationVerified=await worker.evaluate(async({tabId,chirpId,oldId})=>{const db=await new Promise(ok=>{const q=indexedDB.open('chirp-proof');q.onsuccess=()=>ok(q.result)});try{const read=(s,k)=>new Promise(ok=>{const q=db.transaction(s).objectStore(s).get(k);q.onsuccess=()=>ok(q.result)});const d=await read('drafts',tabId),p=await read('direct',chirpId),f=p?.files[d?.request.screenshot.assetId];return Boolean(f?.complete&&f.uploadId!==oldId&&f.inflight===null);}finally{db.close()}},{tabId,chirpId:capture.chirpId,oldId:r.uploadInterruption.uploadId});if(!r.uploadInterruption.newGenerationVerified)throw Error('Interrupted upload generation did not restart safely');}
+  r.sentUrl=await frame.getByRole('link',{name:'Open in Notion',exact:true}).getAttribute('href');if(loseReceipt){if(r.sentUrl!==r.receiptLoss.pageUrl)throw Error('Retry returned a different page');r.retryReturnedSamePage=true;}await page.screenshot({path:join(folder,'sent.png')});await frame.getByRole('button',{name:'Close Chirp',exact:true}).click();await page.locator('[data-chirp-host]').waitFor({state:'detached'});
   const gallery=page.getByRole('button',{name:'Load image 2 in gallery view',exact:true});if(await gallery.count()){await gallery.click();await expect(page.getByRole('heading',{name:/^Packing Cubes$/i,level:1})).toBeVisible();r.galleryButtonClickable=true;}r.complete=true;
   const receipt={complete:true,networkMode,mode,chirpId:capture.chirpId,destination:afterRestart.destination,captureImage:afterRestart.captureImage,originalImage:afterRestart.originalImage,expectedTitle:title,sentPerson:expected.notionUserId,sanitizedUrl:afterRestart.page.url,sentUrl:r.sentUrl,privacyRedacted:afterRestart.privacyRedacted};await writeFile(join(folder,'evidence.json'),JSON.stringify(receipt,null,2),{mode:0o600});await page.close();
  }
  const final=await reports();result.oldReportsUnchanged=original.every(d=>JSON.stringify(final.find(v=>v.id===d.id))===JSON.stringify(d));result.complete=result.modes.length===modes.length&&result.modes.every(r=>r.complete)&&result.oldReportsUnchanged&&!result.extensionErrors.length;
 }catch(error){result.complete=false;result.failure=safe(error.message);if(page)await page.screenshot({path:join(output,'failure.png')}).catch(()=>undefined);process.exitCode=1;}
-finally{await receiptFault?.close().catch(()=>undefined);await context?.close();await writeFile(join(output,'evidence.json'),JSON.stringify(result,null,2),{mode:0o600});console.log(JSON.stringify({complete:result.complete,failure:result.failure,modes:result.modes.map(m=>({mode:m.mode,complete:m.complete})),extensionErrors:result.extensionErrors.length,siteErrors:result.siteErrors.length,oldReportsUnchanged:result.oldReportsUnchanged}));}
+finally{await uploadPause?.close().catch(()=>undefined);await receiptFault?.close().catch(()=>undefined);await context?.close();await writeFile(join(output,'evidence.json'),JSON.stringify(result,null,2),{mode:0o600});console.log(JSON.stringify({complete:result.complete,failure:result.failure,modes:result.modes.map(m=>({mode:m.mode,complete:m.complete})),extensionErrors:result.extensionErrors.length,siteErrors:result.siteErrors.length,oldReportsUnchanged:result.oldReportsUnchanged}));}

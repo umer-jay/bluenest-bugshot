@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-10: Verify actual worker termination during a direct screenshot upload
+
+- Pause first real Notion file-send HTTP200; exact owned state/progress confirms sending/frozen/
+  inflight1 before actual observed worker stop. New execution context reopens same ID/fields/hashes;
+  Retry uses a different complete upload generation and creates exactly1card. Both3,339,768-byte
+  downloads independently match.30old summaries unchanged,0extension/0site errors.
+- [Actual interrupted/sent screenshots, stop/progress and receipt proof](staging/upload-recovery-2026-12-10/README.md).
+  Node syntax/diff and actual native/verifier pass; product code unchanged, existing238checks remain
+  valid without redundant suite run. No deploy/permission/paid/production/version or collector change.
+- Case study updated; owned browser closed/login retained. Rewrote HANDOFF around current facts
+  and pointers, keeping history here. Next actual rapid button/keyboard double-submit safety.
+
 ## 2026-12-10: Deploy relay identity-projection compatibility to staging
 
 - Verified Axel account/live variables/D1/compatibility, retained2b4873cb rollback and passed actual
