@@ -14,7 +14,7 @@ verified: selected fields/destination, both screenshots, image/TXT/22MB PDF and 
 real refresh, and restart/repeat with no provider requests.44 controls measured1–5ms CPU, fitting10ms
 in this sample. Old frozen drafts retain relay; no general Free/cold-OAuth/quota guarantee. Continue
 strict Figma parity and remaining context acceptance, while keeping broader
-networking/recovery/CI/beta acceptance open. No paid upgrade or feature/safety waiver.
+networking/recovery/beta acceptance open. Hosted foundation checks are now [verified](staging/phase1-acceptance-2026-12-10/README.md); live provider CI is separate. No paid upgrade or feature/safety waiver.
 
 ## Work in this order
 
@@ -26,6 +26,8 @@ comparisons still fail. No masks/tolerance/reference waiver; remaining native re
 The 2026-12-10 [overnight run](overnight-run-2026-12-10.md) is now explicitly authorized to time-box
 remaining visual investigation and continue screenshot-to-Notion checks with failures recorded.
 Pixel requirements remain unchanged. Do not ask for the same semantic/reference approval again.
+Current [Phase1 evidence matrix](staging/phase1-acceptance-2026-12-10/README.md) reconciles actual results
+and remaining gates. Next native lost-receipt Retry safety; do not repeat successful sends blindly.
 Older phase/CPU results below remain historical checkpoints, not waivers of the spec.
 
 - [x] **1. Verify the existing OAuth send.** Verified on 2026-12-08 after reloading the local build:
@@ -47,14 +49,14 @@ Older phase/CPU results below remain historical checkpoints, not waivers of the 
   P0-A local workspace/type-check/build/manifest tests/Chromium reload smoke verified
   ([results](FOUNDATION-RESULTS.md)). P0-B local contracts/draft recovery/workerd boundary tests also pass
   ([scope](BACKEND-FOUNDATION.md)). [P0-C CI/staging preparation](STAGING-PREP.md) is ready locally:
-  workflow lint and staging dry-run pass; GitHub execution/deployment remain unverified.
+  workflow lint and staging dry-run pass. [Hosted GitHub foundation checks and dry-run](staging/phase1-acceptance-2026-12-10/README.md) now pass at6d29c14; deployment and real provider evidence remain separate.
   [Local OAuth/session lifecycle](AUTH-RESULTS.md) and [screenshot proof preparation](SCREENSHOT-PROOF.md)
   now pass83 tests. Isolated test grants approved; native capture/storage/reload/retry verified.
   The [direct Notion relay](DIRECT-UPLOAD.md) removes the R2 gate. Axel account/R2 access is verified;
   company D1/schema/callback are prepared and the approved staging Worker/host are deployed.
   The [real screenshot card](staging/LIVE-SUCCESS.md) is independently verified under an isolated
   IPv4 diagnostic condition; general IPv6 and free-plan CPU reliability remain open. Original D1 remains in Umer’s account. See [staging inventory](STAGING-SETUP.md). Live
-  P0-D narrow live receipt is verified; GitHub CI/free-plan CPU and broader acceptance remain open.
+  P0-D narrow live receipt and hosted foundation CI are verified; general free-plan CPU and broader acceptance remain open.
   Continue the WXT + TypeScript monorepo from D21, shared
   contracts, CI, Vitest/Playwright and Worker tests, a staging Worker and test database. Establish the
   real end-to-end chirp test required by SPEC §6. CI/staging/live-send infrastructure remains Planned.

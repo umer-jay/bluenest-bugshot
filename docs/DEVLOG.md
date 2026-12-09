@@ -1,5 +1,16 @@
 # Dev log
 
+## 2026-12-10: Reconcile Phase1 acceptance and verify hosted foundation CI
+
+- Read SPEC/code/existing local/live evidence and created [current matrix](staging/phase1-acceptance-2026-12-10/README.md).
+  GitHub run48424809584 at6d29c14 proves successful pnpm check and staging dry-run; corrected stale
+  unverified GitHub execution wording without claiming current/future HEAD or credentialed live CI.
+- Core screenshots/fields/files/restart have actual proofs; Slack setup, broader theme/beta/timing,
+  network reliability and strict Figma remain open. Automated guest choice/Phase2 Copy retained.
+  Next native direct receipt-response loss then Retry, same ID/exactly1card, driver-only injection.
+- Docs/job status/source links reviewed and whitespace checked; no new runtime behavior or tests/
+  provider sends/deployments/permissions. Case study updated; existing actual screenshots retained.
+
 ## 2026-12-10: Verify a real ordinary-network full-page Notion receipt
 
 - Helper/verifier can explicitly use ordinary DNS/protocols; diagnostic defaults remain. One native

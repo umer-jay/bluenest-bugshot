@@ -8,6 +8,15 @@ Last updated: 2026-12-10. Living case study; v2 is in development.
 reference now exists and the original is unchanged. Native button-paint fixes reproduce in the
 production build; exact aligned matching remains failed at16,913 pixels, without masks or tolerance.
 
+## Separating proven behavior from remaining acceptance — 2026-12-10
+
+The Phase1 audit ties each requirement to local tests and real-provider evidence, keeping the two
+separate. Hosted GitHub foundation checks and staging dry-run are already green at6d29c14; the
+old unverified-execution wording is corrected. Slack setup, wider themes/beta, performance/network
+reliability and exact Figma matching remain open. The next useful test is native direct Retry after
+a lost receipt response, proving the same report yields one card. [Matrix and exact CI steps](staging/phase1-acceptance-2026-12-10/README.md).
+This is a nonvisual audit; the preceding actual screenshots remain current.
+
 ## Sending without the network workaround — 2026-12-10
 
 A real full-page Pastael capture now reaches one owned Notion card using ordinary DNS/protocols.

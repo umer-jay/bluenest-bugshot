@@ -8,6 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Phase1 acceptance reconciled:** [matrix/hosted CI proof](staging/phase1-acceptance-2026-12-10/README.md).
+  GitHub6d29c14 foundation pnpm check/staging dry-run pass; stale unverified execution gate corrected.
+  Slack setup adapter, three real themes, beta/performance and exact Figma remain open. Automated
+  guest choice retained; no renewed login request. Next native direct lost-receipt response/Retry
+  with exactly one card and file proof, using driver-only fault injection and the same Chirp ID.
+
 - **Ordinary-network actual send verified:** [Pastael full-page receipt](staging/ordinary-send-2026-12-10/README.md)
   uses retained login, real worker stop/reopen, one owned card and both exact3,341,083-byte downloads
   without DNS/protocol overrides. MCP confirms Triage/fields/readable body/files and collector-off
