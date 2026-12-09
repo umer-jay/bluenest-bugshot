@@ -115,6 +115,10 @@ interface PageBody {
   children: unknown[];
 }
 function provider() {
+  let receiptDestinationId=base.destination.dataSourceId;
+  const pageReceipt=()=>({...receipt(),parent:{type:'data_source_id',data_source_id:receiptDestinationId}});
+  const sources=new Map<string,unknown>([[base.destination.dataSourceId,{id:base.destination.dataSourceId,title:[{plain_text:'Staging Bugs'}],properties}]]);
+  const searches=new Map<string,unknown>();
   let creates = 0;
   let files = 0;
   let mode: 'normal' | 'save503' | 'empty503' | 'file503' | 'send503' | 'badExpiry' = 'normal';
@@ -134,8 +138,8 @@ function provider() {
       );
       const parsedUrl=new URL(String(url));const path = parsedUrl.pathname;
       if(path==='/v1/users')return Response.json(directory.get(parsedUrl.searchParams.get('start_cursor')??'')??{results:[],has_more:false,next_cursor:null});
-      if (path === `/v1/data_sources/${base.destination.dataSourceId}`)
-        return Response.json({ id: base.destination.dataSourceId, properties });
+      if(path==='/v1/search')return Response.json(searches.get(JSON.parse(String(init?.body)).start_cursor??'')??{results:[...sources.values()],has_more:false,next_cursor:null});
+      if(path.startsWith('/v1/data_sources/')&&!path.endsWith('/query'))return sources.has(path.split('/')[3]!)?Response.json(sources.get(path.split('/')[3]!)):new Response('inaccessible',{status:404});
       if (path === `/v1/users/${personId}`)
         return Response.json({ id: personId, type: 'person' });
       if (path.endsWith('/query'))
@@ -157,13 +161,13 @@ function provider() {
         creates++;
         bodies.push(JSON.parse(init!.body as string));
         if (mode === 'save503') {
-          pages = [receipt()];
+          pages = [pageReceipt()];
           return new Response('private-create-error', { status: 503 });
         }
         if (mode === 'empty503')
           return new Response('private-create-error', { status: 503 });
-        pages = [receipt()];
-        return Response.json(receipt());
+        pages = [pageReceipt()];
+        return Response.json(pageReceipt());
       }
       throw Error('Unexpected provider path: ' + path);
     });
@@ -178,6 +182,9 @@ function provider() {
     get files() {
       return files;
     },
+    setSource(id:string,value:unknown){sources.set(id,value);},
+    setSearch(cursor:string,value:unknown){searches.set(cursor,value);},
+    setReceiptDestination(id:string){receiptDestinationId=id;},
     setPeople(value:Map<string,unknown>){directory=value;},
     setMode(value: typeof mode) {
       mode = value;
@@ -717,4 +724,50 @@ it('fails closed on a looping people cursor without creating context or a page',
   ['',{results:[],has_more:true,next_cursor:'loop'}],['loop',{results:[],has_more:true,next_cursor:'loop'}],
  ]));await upload();
  expect((await send({...report,assigneeId:personId})).status).toBe(503);expect(outgoing.creates).toBe(0);expect(outgoing.uploads.has('chirp-context.json')).toBe(false);
+});
+
+const otherSourceId='77777777-7777-4777-8777-777777777777';
+const sourceInfo=(id=otherSourceId)=>({id,title:[{plain_text:'Other Bugs'}],properties:{...structuredClone(properties),Project:{type:'select',select:{options:[{name:'Client A'},{name:'Client B'}]}}}});
+it('discovers safe database summaries and exact schema issues through paginated search',async()=>{
+ const out=provider();out.setSearch('',{results:[sourceInfo()],has_more:true,next_cursor:'next&cursor'});
+ const res=await worker.fetch(request('/v1/destinations','GET',undefined,credential),env);expect(res.status).toBe(200);
+ expect(await res.json()).toMatchObject({destinationVersion:1,destinations:[{id:otherSourceId,name:'Other Bugs',projects:['Client A','Client B'],issues:[]}],nextCursor:'next&cursor'});
+ const call=out.spy.mock.calls.find(([url])=>String(url).endsWith('/search'))!;expect(JSON.parse(String(call[1]?.body))).toEqual({filter:{property:'object',value:'data_source'},page_size:100});
+ const broken=sourceInfo();delete (broken.properties as Record<string,unknown>).Name;out.setSource(otherSourceId,broken);
+ const detail=await worker.fetch(request('/v1/destinations/'+otherSourceId,'GET',undefined,credential),env);expect((await detail.json() as {issues:string[]}).issues).toContain('Name: needs title; found missing.');
+});
+it('rejects database discovery without a session or outside the pinned workspace',async()=>{
+ const out=provider();expect((await worker.fetch(request('/v1/destinations','GET'),env)).status).toBe(401);
+ await bindings.AUTH_DB.prepare("UPDATE connections SET workspace_id='88888888-8888-4888-8888-888888888888'").run();
+ expect((await worker.fetch(request('/v1/destinations','GET',undefined,credential),env)).status).toBe(403);expect(out.spy).not.toHaveBeenCalled();
+});
+it('rejects search cursor loops and malformed cursors before exposing partial lists',async()=>{
+ const out=provider();out.setSearch('loop',{results:[],has_more:true,next_cursor:'loop'});
+ const req=request('/v1/destinations','GET',undefined,credential);req.headers.set('X-Chirp-Cursor','loop');expect((await worker.fetch(req,env)).status).toBe(503);
+ const bad=request('/v1/destinations','GET',undefined,credential);bad.headers.set('X-Chirp-Cursor','bad cursor');const calls=out.spy.mock.calls.length;expect((await worker.fetch(bad,env)).status).toBe(400);expect(out.spy.mock.calls.length).toBe(calls);
+});
+it('sends to a newly selected accessible source and project and reconciles one immutable card',async()=>{
+ const out=provider();out.setSource(otherSourceId,sourceInfo());out.setReceiptDestination(otherSourceId);await upload();
+ const value={...report,destinationVersion:1 as const,destination:{dataSourceId:otherSourceId,project:'Client B'}};
+ expect((await send(value)).status).toBe(200);expect((await send(value)).status).toBe(200);expect(out.creates).toBe(1);
+ expect(out.bodies[0]?.properties.Project).toEqual({select:{name:'Client B'}});
+ expect((await send({...value,destination:{...value.destination,project:'Client A'}})).status).toBe(409);
+ expect((await send({...value,destination:report.destination})).status).toBe(409);
+ expect((await send(report)).status).toBe(409);expect(out.creates).toBe(1);
+});
+it('does not auto-create missing project or status options in a selected database',async()=>{
+ const out=provider();const broken=sourceInfo();(broken.properties as Record<string,unknown>).Status={type:'status',status:{options:[{name:'Triage'}]}};out.setSource(otherSourceId,broken);await upload();
+ const value={...report,destinationVersion:1 as const,destination:{dataSourceId:otherSourceId,project:'Client B'}};
+ expect((await send(value)).status).toBe(422);expect(out.creates).toBe(0);expect(out.uploads.has('chirp-context.json')).toBe(false);
+});
+it('omits absent optional fields without losing required properties or allowing hidden saved choices',async()=>{
+ const out=provider();const source=sourceInfo();for(const key of ['Priority','Deadline','Assignee'])delete (source.properties as Record<string,unknown>)[key];out.setSource(otherSourceId,source);out.setReceiptDestination(otherSourceId);await upload();
+ const value={...report,destinationVersion:1 as const,destination:{dataSourceId:otherSourceId,project:'Client A'}};
+ expect((await send(value)).status).toBe(200);expect(out.bodies[0]?.properties).not.toHaveProperty('Priority');expect(out.bodies[0]?.properties).toHaveProperty('Reported by');
+});
+it('refuses inaccessible sources and invalid projects before context upload or page creation',async()=>{
+ const out=provider();await upload();
+ const value={...report,destinationVersion:1 as const,destination:{dataSourceId:otherSourceId,project:'missing'}};
+ expect((await send(value)).status).toBe(503);out.setSource(otherSourceId,sourceInfo());expect((await send(value)).status).toBe(422);
+ expect(out.creates).toBe(0);expect(out.uploads.has('chirp-context.json')).toBe(false);
 });

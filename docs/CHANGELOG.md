@@ -4,6 +4,10 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Prepare saved database/project selection with paginated source/schema discovery, exact schema
+  issues, explicit unsupported-field recovery and destination-locked retries. Add atomic prevention
+  of cross-database Chirp-ID replay.145 local checks pass; staging verification pending.
+
 - Deploy and independently verify Deadline/Assignee in one real staging report with exact two-file
   downloads. Reload the retained-profile test extension with a replacement worker listener ready;
   retain login across reload/restart. Send CPU19ms still exceeds recorded10ms.

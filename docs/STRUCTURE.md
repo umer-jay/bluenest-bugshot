@@ -2,6 +2,14 @@
 
 _Last updated: 2026-12-08 (v1.6.0 and local v2 foundation)_
 
+## Latest v2 destination slice
+
+`packages/shared/src/destinations.ts` defines catalog/detail/selection contracts.
+`apps/worker/src/destinations.ts` discovers and validates accessible sources/projects/schema; the
+saved-editor contract/background handles revisioned selection. New send requests negotiate support,
+and the existing ledger prevents replaying a Chirp ID into a second source without a new migration.
+[Scope and evidence](design/destination-review-2026-12-09/README.md).
+
 ## Latest v2 field slice
 
 `packages/shared/src/fields.ts` validates date/person choices, cursors and field options.

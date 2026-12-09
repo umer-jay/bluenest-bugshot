@@ -4,7 +4,7 @@ import { AuthFailure } from './auth';
 import { NotionFailure, type NotionClient } from './notion';
 const person = z.object({ id:z.uuid(), type:z.string(), name:z.string().max(200).nullable().optional() });
 const pageSchema = z.object({ results:z.array(person).max(100), has_more:z.boolean(), next_cursor:cursorSchema.nullable() });
-async function peoplePage(notion:NotionClient,cursor?:string) {
+export async function peoplePage(notion:NotionClient,cursor?:string) {
   const path='/users?page_size=100'+(cursor ? '&start_cursor='+encodeURIComponent(cursor) : '');
   const page=pageSchema.parse(await notion(path));
   if (page.has_more&&(!page.next_cursor||page.next_cursor===cursor)) throw new NotionFailure(502);

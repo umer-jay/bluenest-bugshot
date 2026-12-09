@@ -145,6 +145,10 @@ test('native saved editor retains edited fields and retries the same capture aft
   let originalId = '';
   let failFieldOptions=false;
   let omitAssignee=false;
+  let failCatalog=false;
+  const currentInfo={destinationVersion:1,id:destination.dataSourceId,name:'Staging Bugs',projects:[destination.project],editable:['priority','deadline','assignee'],issues:[],statusType:'select'};
+  const alternativeInfo={...currentInfo,id:'88888888-8888-4888-8888-888888888888',name:'Client Bugs',projects:['Client A','Client B']};
+  const brokenInfo={...currentInfo,id:'99999999-9999-4999-8999-999999999999',name:'Broken Bugs',issues:['Name: needs title; found missing.']};
   try {
     await new Promise<void>((resolve, reject) => {
       server.once('error', reject);
@@ -167,6 +171,20 @@ test('native saved editor retains edited fields and retries the same capture aft
     await context.route(api + '/**', async (route) => {
       const request = route.request();
       const url = new URL(request.url());
+      if(url.pathname==='/v1/destinations'){
+        if(failCatalog){await route.fulfill({status:503,body:'Synthetic database-list outage'});return;}
+        const second=request.headers()['x-chirp-cursor']==='databases-page-2';
+        await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({destinationVersion:1,destinations:second?[alternativeInfo,brokenInfo]:[currentInfo],nextCursor:second?null:'databases-page-2'})});return;
+      }
+      if(url.pathname.startsWith('/v1/destinations/')){
+        const info=url.pathname.includes(alternativeInfo.id)?alternativeInfo:currentInfo;
+        if(url.pathname.endsWith('/fields')){
+          if(failFieldOptions){await route.fulfill({status:503,body:'Synthetic field-options outage'});return;}
+          const second=request.headers()['x-chirp-cursor']==='page-2';
+          await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...info,people:second?(omitAssignee?[]:[{id:'77777777-7777-4777-8777-777777777777',name:'Synthetic assignee'}]):[{id:identity.notionUserId,name:identity.personName}],nextCursor:second?null:'page-2'})});
+        }else await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(info)});
+        return;
+      }
       if (url.pathname === '/v1/proof/fields') {
         if(failFieldOptions){await route.fulfill({status:503,body:'Synthetic field-options outage'});return;}
         const second=request.headers()['x-chirp-cursor']==='page-2';
@@ -436,6 +454,37 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(otherEditor.getByLabel('Description', { exact: true })).toHaveValue(fields.description);
     await otherEditor.close();
 
+    await editor.getByRole('button',{name:'Change',exact:true}).click();
+    await expect(editor.getByLabel('Database',{exact:true}).locator(`option[value="${brokenInfo.id}"]`)).toBeDisabled();
+    await editor.getByLabel('Database',{exact:true}).selectOption(alternativeInfo.id);
+    await expect(editor.getByLabel('Project',{exact:true})).toHaveValue('Client A');
+    await expect(editor.getByRole('button',{name:'Create card',exact:true})).toBeEnabled();
+    await editor.getByLabel('Project',{exact:true}).selectOption('Client B');
+    await expect.poll(async()=>(await saved(worker))?.request.destination).toEqual({dataSourceId:alternativeInfo.id,project:'Client B'});
+    await expect(editor.getByRole('button',{name:'Create card',exact:true})).toBeEnabled();
+    expect((await saved(worker))?.editor?.fields).toEqual(fields);
+    expect((await saved(worker))?.digest).toBe(expectedImage.digest);
+    alternativeInfo.editable=['priority'];await editor.reload();
+    await expect(editor.getByRole('button',{name:'Clear unsupported fields',exact:true})).toBeVisible();
+    await expect(editor.getByLabel('Deadline',{exact:true})).toHaveCount(0);
+    await expect(editor.getByRole('button',{name:'Create card',exact:true})).toBeDisabled();
+    expect((await saved(worker))?.editor?.fields).toEqual(fields);
+    await editor.getByRole('button',{name:'Clear unsupported fields',exact:true}).click();
+    await expect.poll(async()=>(await saved(worker))?.editor?.fields).toEqual({title:fields.title,description:fields.description,priority:fields.priority});
+    alternativeInfo.editable=['priority','deadline','assignee'];await editor.reload();
+    await editor.getByLabel('Deadline',{exact:true}).fill(fields.deadline);
+    await editor.getByLabel('Assignee',{exact:true}).selectOption(fields.assigneeId);
+    await expect.poll(async()=>(await saved(worker))?.editor?.fields).toEqual(fields);
+    failCatalog=true;await editor.reload();
+    await expect(editor.getByRole('button',{name:'Retry loading databases',exact:true})).toBeVisible();
+    await expect(editor.getByLabel('Project',{exact:true})).toHaveValue('Client B');
+    await expect(editor.getByLabel('Deadline',{exact:true})).toHaveValue(fields.deadline);
+    await expect(editor.getByLabel('Assignee',{exact:true})).toHaveValue(fields.assigneeId);
+    failCatalog=false;await editor.getByRole('button',{name:'Retry loading databases',exact:true}).click();
+    await expect(editor.getByRole('button',{name:'Retry loading databases',exact:true})).toHaveCount(0);
+    await expect(editor.getByRole('button',{name:'Create card',exact:true})).toBeEnabled();
+    await editor.screenshot({path:test.info().outputPath('saved-destination-selected.png'),caret:'hide'});
+
     await editor.getByRole('button', { name: 'Close editor', exact: true }).click();
     await expect(editor.getByRole('heading', { name: 'Screenshot saved' })).toBeVisible();
     await editor.getByRole('button', { name: 'Reopen editor', exact: true }).click();
@@ -463,7 +512,8 @@ test('native saved editor retains edited fields and retries the same capture aft
     expect(outgoingBodies).toHaveLength(1);
     expect(uploadCount).toBe(4);
     expect((await saved(worker))?.digest).toBe(expectedImage.digest);
-    expect((await saved(worker))?.request).toMatchObject(fields);
+    expect((await saved(worker))?.request).toMatchObject({...fields,destinationVersion:1,destination:{dataSourceId:alternativeInfo.id,project:'Client B'}});
+    await expect(editor.getByRole('button',{name:'Change',exact:true})).toBeDisabled();
     await editor.screenshot({ path: test.info().outputPath('saved-editor-uncertain-retry.png'), caret: 'hide' });
     await editor.close();
     if (!popup.isClosed()) await popup.close();

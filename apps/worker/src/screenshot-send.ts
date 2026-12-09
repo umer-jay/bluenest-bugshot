@@ -5,6 +5,7 @@ import {
   type SendRequest,
   type SendResult,
 } from '@chirp/shared/send';
+import { readDestination, assertDestination } from './destinations';
 import { assertWorkspaceAssignee } from './composer-fields';
 import { AuthFailure } from './auth';
 import { createNotionClient, NotionFailure, type NotionClient } from './notion';
@@ -203,6 +204,12 @@ async function checkDestination(
   notion: NotionClient,
 ) {
   const configured = authorize(env, session);
+  if(report.destinationVersion===1){
+    const info=await readDestination(notion,report.destination.dataSourceId);assertDestination(info,report.destination.project,report);
+    const user=z.object({id:uuid,type:z.literal('person')}).parse(await notion(`/users/${session.notionUserId}`));
+    if(user.id!==session.notionUserId)throw new AuthFailure(403,'INVALID_REQUEST','Could not verify the reporting person.');
+    return {statusType:info.statusType!,editable:info.editable};
+  }
   if (
     report.destination.dataSourceId !== configured.dataSourceId ||
     report.destination.project !== configured.project
@@ -252,7 +259,7 @@ async function checkDestination(
       'INVALID_REQUEST',
       'Could not verify the reporting person.',
     );
-  return source.properties.Status!.type;
+  return {statusType:source.properties.Status!.type,editable:['priority','deadline','assignee']};
 }
 const pageSchema = z.object({
   id: uuid,
@@ -369,6 +376,7 @@ function pageBody(
   context: string,
   statusType: string,
   original = screenshot,
+  editable: string[] = ['priority','deadline','assignee'],
 ) {
   const c = captureSchema.parse(report.capture);
   const values = [
@@ -468,7 +476,7 @@ function pageBody(
     properties: {
       Name: { title: text(report.title) },
       Project: { select: { name: report.destination.project } },
-      Priority: { select: { name: report.priority } },
+      ...(editable.includes('priority')?{Priority: { select: { name: report.priority } }}:{}),
       ...(report.deadline ? { Deadline: { date: { start:report.deadline } } } : {}),
       ...(report.assigneeId ? { Assignee: { people: [{id:report.assigneeId}] } } : {}),
       Status: { [statusType]: { name: 'Triage' } },
@@ -543,8 +551,8 @@ export async function sendScreenshot(
   const configured = authorize(env, session);
   const notion = createNotionClient(env, session);
   if (
-    input.destination.dataSourceId !== configured.dataSourceId ||
-    input.destination.project !== configured.project
+    input.destinationVersion!==1 && (input.destination.dataSourceId !== configured.dataSourceId ||
+    input.destination.project !== configured.project)
   )
     throw new AuthFailure(
       403,
@@ -572,16 +580,19 @@ export async function sendScreenshot(
     capture: capture.data,
   };
   const hash = await sha256(JSON.stringify(report));
+  // The atomic reservation also prevents replaying one Chirp ID into a different database.
   // RETURNING avoids a second D1 round trip for a fresh reservation. Conflicts still read and
   // validate the existing immutable owner/hash/state before any provider action.
   const inserted = await env.AUTH_DB.prepare(
-    `INSERT INTO chirp_sends(data_source_id,chirp_id,connection_id,request_hash,state) VALUES(?,?,?,?,'prepared') ON CONFLICT DO NOTHING RETURNING connection_id,request_hash,state,page_url`,
+    `INSERT INTO chirp_sends(data_source_id,chirp_id,connection_id,request_hash,state) SELECT ?,?,?,?,'prepared' WHERE NOT EXISTS(SELECT 1 FROM chirp_sends WHERE chirp_id=? AND data_source_id<>?) ON CONFLICT DO NOTHING RETURNING connection_id,request_hash,state,page_url`,
   )
     .bind(
       report.destination.dataSourceId,
       report.chirpId,
       session.connectionId,
       hash,
+      report.chirpId,
+      report.destination.dataSourceId,
     )
     .first<SendRow>();
   const row = inserted ?? await env.AUTH_DB.prepare(
@@ -599,7 +610,7 @@ export async function sendScreenshot(
       'INVALID_REQUEST',
       'This Chirp ID belongs to another saved report.',
     );
-  const statusType = await checkDestination(env, session, report, notion);
+  const {statusType,editable} = await checkDestination(env, session, report, notion);
   if (row.state === 'done')
     return sendResultSchema.parse({
       ok: true,
@@ -682,7 +693,7 @@ export async function sendScreenshot(
     const created = await notion(
       '/pages',
       'POST',
-      pageBody(report, session, screenshot, context.id, statusType, original),
+      pageBody(report, session, screenshot, context.id, statusType, original, editable),
     );
     const result = await saveReceipt(receipt(created, report, session));
     return result;

@@ -191,6 +191,18 @@ try {
         annotationGuard.complete(draft.request.chirpId);
         result = { annotated:true,crop };
       }
+      else if(cmd.action==='editor-destination'){
+        if(!editor||editor.isClosed()||typeof cmd.dataSourceId!=='string'||!/^[a-fA-F0-9-]{36}$/.test(cmd.dataSourceId)||typeof cmd.project!=='string'||!cmd.project.trim()||cmd.project.length>100)throw Error('Invalid destination command');
+        const previous=await saved();if(!previous||previous.requestFrozen||previous.state!=='draft')throw Error('Saved report is locked');
+        if(previous.request.destination.dataSourceId!==cmd.dataSourceId){
+          await editor.getByRole('button',{name:'Change',exact:true}).click();await editor.getByLabel('Database',{exact:true}).selectOption(cmd.dataSourceId);
+          await editor.getByRole('button',{name:'Create card',exact:true}).waitFor({state:'visible'});
+        }
+        if(await editor.getByLabel('Project',{exact:true}).inputValue()!==cmd.project)await editor.getByLabel('Project',{exact:true}).selectOption(cmd.project);
+        let confirmed=false;
+        for(let i=0;i<80;i++){const next=await saved();if(next?.request.destination.dataSourceId===cmd.dataSourceId&&next.request.destination.project===cmd.project){confirmed=true;break;}await new Promise(ok=>setTimeout(ok,100));}
+        if(!confirmed)throw Error('Destination not confirmed saved');result={saved:true,destination:{dataSourceId:cmd.dataSourceId,project:cmd.project}};
+      }
       else if(cmd.action==='editor-options') {
         if(!editor||editor.isClosed())throw Error('Editor missing');
         await editor.getByLabel('Assignee',{exact:true}).waitFor({state:'visible'});

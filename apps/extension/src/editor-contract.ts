@@ -1,3 +1,4 @@
+import { selectedDestinationSchema,type DestinationInfo,type destinationPageSchema } from '@chirp/shared/destinations';
 import { deadlineSchema, assigneeSchema, cursorSchema, type ProofFieldOptions } from '@chirp/shared/fields';
 import { validAnnotations, type AnnotationDocument } from './editor/annotations';
 export interface EditableReport {
@@ -9,6 +10,8 @@ export interface EditableReport {
 }
 export interface SavedEditorFields { revision: number; fields: EditableReport }
 export type EditorMessage =
+  | { type: 'EDITOR_DESTINATION';tabId:number;chirpId:string;revision:number;destination:{dataSourceId:string;project:string} }
+  | { type:'EDITOR_DESTINATIONS';tabId:number;chirpId:string;cursor?:string }
   | { type: 'EDITOR_LOAD'; tabId: number; chirpId: string }
   | { type: 'EDITOR_OPTIONS'; tabId: number; chirpId: string; cursor?: string }
   | { type: 'EDITOR_SAVE'; tabId: number; chirpId: string; revision: number; fields: EditableReport }
@@ -33,7 +36,8 @@ function validPngMessage(value:unknown):value is string { return typeof value ==
 export function parseEditorMessage(value: unknown): EditorMessage | null {
   if (!record(value) || typeof value.tabId !== 'number' || !Number.isSafeInteger(value.tabId) || value.tabId < 0 ||
     typeof value.chirpId !== 'string' || !/^[A-Za-z0-9_-]{16,32}$/.test(value.chirpId)) return null;
-  if (value.type==='EDITOR_OPTIONS' && exactKeys(value,value.cursor===undefined?['type','tabId','chirpId']:['type','tabId','chirpId','cursor']) && (value.cursor===undefined||cursorSchema.safeParse(value.cursor).success)) return value as EditorMessage;
+  if(value.type==='EDITOR_DESTINATION'&&exactKeys(value,['type','tabId','chirpId','revision','destination'])&&validRevision(value.revision)&&selectedDestinationSchema.safeParse(value.destination).success)return value as EditorMessage;
+  if ((value.type==='EDITOR_DESTINATIONS'||value.type==='EDITOR_OPTIONS') && exactKeys(value,value.cursor===undefined?['type','tabId','chirpId']:['type','tabId','chirpId','cursor']) && (value.cursor===undefined||cursorSchema.safeParse(value.cursor).success)) return value as EditorMessage;
   if (value.type === 'EDITOR_LOAD' && exactKeys(value, ['type', 'tabId', 'chirpId'])) return value as EditorMessage;
   if (value.type === 'EDITOR_SAVE' && exactKeys(value, ['type', 'tabId', 'chirpId', 'revision', 'fields']) && validRevision(value.revision) && validEditableReport(value.fields)) return value as EditorMessage;
   if (value.type === 'EDITOR_ANNOTATE' && exactKeys(value, ['type', 'tabId', 'chirpId', 'revision', 'annotations', 'png', 'originalPng', 'privacyRedacted']) && validRevision(value.revision) && validAnnotations(value.annotations) && validPngMessage(value.png) && validPngMessage(value.originalPng) && typeof value.privacyRedacted === 'boolean') return value as EditorMessage;
@@ -55,6 +59,9 @@ export interface SavedEditorView {
   state: 'draft' | 'failed' | 'sent';
   message: string;
   pageUrl: string;
+  destinationVersion?:1;
   options?: ProofFieldOptions;
+  selectedDestination?:DestinationInfo;
+  catalog?:typeof destinationPageSchema._output;
 }
 export type EditorReply = { ok: true; view: SavedEditorView } | { ok: false; message: string };

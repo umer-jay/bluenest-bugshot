@@ -1,3 +1,4 @@
+import { destinationInfoSchema,destinationPageSchema,destinationFieldsSchema } from '@chirp/shared/destinations';
 import { browser } from 'wxt/browser';
 import { samePerson } from '@chirp/shared/auth';
 import { proofFieldOptionsSchema } from '@chirp/shared/fields';
@@ -5,7 +6,7 @@ import { api, getConnection } from './auth';
 import { readProof, writeProof, type ProofDraft } from './proof-store';
 import { sendSavedProof } from './proof';
 import { sceneOf } from './editor/annotations';
-import { fieldsEqual, type EditorMessage, type EditorReply, type SavedEditorView } from './editor-contract';
+import { fieldsEqual, validRevision, type EditorMessage, type EditorReply, type SavedEditorView } from './editor-contract';
 
 class EditorFailure extends Error {}
 export function isEditorSender(sender: { id?: string; url?: string; origin?: string; frameId?: number; tab?: unknown }, message: EditorMessage): boolean {
@@ -35,6 +36,7 @@ function view(draft: ProofDraft): SavedEditorView {
     revision: draft.editor?.revision ?? 0,
     fields: draft.editor?.fields ?? { title: draft.request.title, description: draft.request.description, priority: draft.request.priority, ...(draft.request.deadline?{deadline:draft.request.deadline}:{}), ...(draft.request.assigneeId?{assigneeId:draft.request.assigneeId}:{}) },
     destination: draft.request.destination,
+    ...(draft.request.destinationVersion===1?{destinationVersion:1 as const}:{}),
     reporter: { id: draft.identity.notionUserId, name: draft.identity.personName },
     locked: Boolean(draft.requestFrozen || draft.state !== 'draft'),
     state: draft.state === 'sending' ? 'failed' : draft.state,
@@ -47,7 +49,21 @@ function view(draft: ProofDraft): SavedEditorView {
 export async function handleEditorMessage(message: EditorMessage): Promise<EditorReply> {
   try {
     let draft = await ownedDraft(message);
+    if(message.type==='EDITOR_DESTINATIONS'){
+      const connection=await getConnection();if(!connection)throw new EditorFailure('Reconnect to load databases.');
+      const response=await api('/v1/destinations',{headers:message.cursor?{'X-Chirp-Cursor':message.cursor}:{}},connection.credential);
+      if(!response.ok)throw new EditorFailure('Could not load databases. Your report is saved. Retry.');
+      return {ok:true,view:{...view(draft),catalog:destinationPageSchema.parse(await response.json())}};
+    }
     if (message.type==='EDITOR_OPTIONS') {
+      if(draft.request.destinationVersion===1){
+        const connection=await getConnection();if(!connection)throw new EditorFailure('Reconnect to load report fields.');
+        const response=await api(`/v1/destinations/${draft.request.destination.dataSourceId}/fields`,{headers:message.cursor?{'X-Chirp-Cursor':message.cursor}:{}},connection.credential);
+        if(!response.ok)throw new EditorFailure('Could not load report fields. Your saved choices are kept. Retry.');
+        const selected=destinationFieldsSchema.parse(await response.json());
+        if(selected.id!==draft.request.destination.dataSourceId||selected.issues.length||!selected.projects.includes(draft.request.destination.project))throw new EditorFailure('The database schema or project changed. Your report is saved.');
+        return {ok:true,view:{...view(draft),selectedDestination:(({people,nextCursor,...info})=>destinationInfoSchema.parse(info))(selected),options:proofFieldOptionsSchema.parse({...draft.request.destination,fieldVersion:1,editable:selected.editable.filter(x=>x!=='priority'),people:selected.people,nextCursor:selected.nextCursor})}};
+      }
       const connection=await getConnection(); if(!connection)throw new EditorFailure('Reconnect to load report fields. Your saved choices are kept.');
       const response=await api('/v1/proof/fields',{headers:message.cursor?{'X-Chirp-Cursor':message.cursor}:{}},connection.credential);
       if(!response.ok)throw new EditorFailure('Could not load report fields. Your saved choices are kept. Retry.');
@@ -56,6 +72,18 @@ export async function handleEditorMessage(message: EditorMessage): Promise<Edito
       return {ok:true,view:{...view(draft),options}};
     }
     if (message.type !== 'EDITOR_LOAD' && message.revision !== (draft.editor?.revision ?? 0)) throw new EditorFailure('Another editor saved a newer version. Your local edits are kept open; reload the saved draft before continuing.');
+    if(message.type==='EDITOR_DESTINATION'){
+      if(draft.requestFrozen||draft.state!=='draft')throw new EditorFailure('This report is locked for retry. Its destination cannot change.');
+      const connection=await getConnection();if(!connection)throw new EditorFailure('Reconnect to choose a database.');
+      const response=await api(`/v1/destinations/${message.destination.dataSourceId}`,{},connection.credential);
+      if(!response.ok)throw new EditorFailure('Could not verify this database. Your saved report was kept.');
+      const info=destinationInfoSchema.parse(await response.json()),fields=draft.editor?.fields??draft.request;
+      if(info.id!==message.destination.dataSourceId||info.issues.length||!info.projects.includes(message.destination.project))throw new EditorFailure(info.issues.join(' ')||'Choose a project available in this database.');
+      if(fields.deadline&&!info.editable.includes('deadline')||fields.assigneeId&&!info.editable.includes('assignee'))throw new EditorFailure('Clear Deadline or Assignee before choosing a database that cannot keep them.');
+      const revision=(draft.editor?.revision??0)+1;if(!validRevision(revision))throw new EditorFailure('This saved draft cannot accept another revision.');
+      draft={...draft,request:{...draft.request,destinationVersion:1,destination:message.destination},editor:{revision,fields:{title:fields.title,description:fields.description,priority:fields.priority,...(fields.deadline?{deadline:fields.deadline}:{}),...(fields.assigneeId?{assigneeId:fields.assigneeId}:{})}}};
+      await writeProof(draft);return {ok:true,view:{...view(draft),selectedDestination:info}};
+    }
     if (message.type === 'EDITOR_ANNOTATE') {
       if (draft.requestFrozen || draft.state !== 'draft') throw new EditorFailure('This report is locked after its first send attempt. Retry the saved version.');
       const source = draft.sourceScreenshot ?? draft.screenshot;

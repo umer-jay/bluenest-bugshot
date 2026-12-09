@@ -4,9 +4,26 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** Deadline and Assignee are deployed and verified in a real staging report,
-including retained login and both exact screenshot downloads.135 source checks pass; send CPU19ms
-still exceeds budget. Strict Figma parity and broader product acceptance remain open.
+**Current checkpoint:** Database/project selection is ready locally, with145 checks passing and a
+prepared Worker deployment. Deadline/Assignee already have a real verified staging receipt. Latest
+live send19ms remains above budget; strict Figma parity and broader product acceptance stay open.
+
+## Choosing where a report goes — 2026-12-09
+
+The existing Change control now discovers accessible Notion databases and projects. The editor
+explains incompatible schemas, saves selections without losing fields/images, and locks the selected
+destination for retries. If optional columns disappear, saved choices remain until explicitly cleared.
+The Worker rechecks access/schema/project and prevents one reserved Chirp ID creating another card
+in a second database. No missing Notion options are silently created.
+
+![Actual saved editor after selecting Client Bugs and Client B; synthetic native test session/provider.](design/destination-review-2026-12-09/saved-destination.png)
+
+All145 checks/types/builds and company dry-run pass. Native tests cover selection/reopen, directory
+outage, removed-column recovery and identical retry after extension restart. Fresh official Figma
+strict diff remains21,196 pixels; no1:1 pass. This slice is not deployed or real-provider verified yet.
+Next: approve the staging Worker update and verify a selected database/project report with the retained
+login. Settings database creation/repair, shared mappings, guest assignment, extra attachments and
+in-page capture remain. [Review and evidence](design/destination-review-2026-12-09/README.md).
 
 ## Real Deadline and Assignee report — 2026-12-09
 

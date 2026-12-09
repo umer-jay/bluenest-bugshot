@@ -12,6 +12,9 @@ import {
   uploadAsset,
   sendScreenshot,
 } from './screenshot-send';
+import { listDestinations, readDestination } from './destinations';
+import { peoplePage } from './composer-fields';
+import { destinationFieldsSchema } from '@chirp/shared/destinations';
 import { composerFields } from './composer-fields';
 import { createNotionClient } from './notion';
 import { cursorSchema } from '@chirp/shared/fields';
@@ -44,8 +47,10 @@ export default {
         { headers },
       );
     const assetMatch = path.match(/^\/v1\/assets\/([a-fA-F0-9-]{36})$/);
+    const destinationsRoute=path==='/v1/destinations';
+    const destinationMatch=path.match(/^\/v1\/destinations\/([a-fA-F0-9-]{36})(\/fields)?$/);
     const fieldsRoute = path === '/v1/proof/fields';
-    const configRoute = fieldsRoute || path === '/v1/proof/config' || path === '/v1/proof/outputs';
+    const configRoute = destinationsRoute || Boolean(destinationMatch) || fieldsRoute || path === '/v1/proof/config' || path === '/v1/proof/outputs';
     if (path !== '/v1/chirps' && !assetMatch && !configRoute)
       return fail('INVALID_REQUEST', 'Route not found.', 404);
     if (
@@ -76,6 +81,16 @@ export default {
           'Reconnect to Notion. Your draft is saved.',
           401,
         );
+      if(destinationsRoute||destinationMatch){
+        proofDestination(env,session); // Retain the approved workspace/staging feature gate.
+        const raw=request.headers.get('X-Chirp-Cursor');const parsed=raw===null?null:cursorSchema.safeParse(raw);
+        if(parsed&&!parsed.success)return fail('INVALID_REQUEST','Invalid database-list cursor.',400);
+        const cursor=parsed?.success?parsed.data:undefined,notion=createNotionClient(env,session);
+        if(destinationsRoute)return Response.json(await listDestinations(notion,cursor),{headers});
+        const id=destinationMatch![1]!;if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))return fail('INVALID_REQUEST','Invalid database.',400);
+        const info=await readDestination(notion,id);
+        return Response.json(destinationMatch![2]?destinationFieldsSchema.parse({...info,...(info.editable.includes('assignee')?await peoplePage(notion,cursor):{people:[],nextCursor:null})}):info,{headers});
+      }
       if (fieldsRoute) {
         const raw=request.headers.get('X-Chirp-Cursor');
         const parsedCursor=raw===null?null:cursorSchema.safeParse(raw);

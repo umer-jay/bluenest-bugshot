@@ -12,6 +12,7 @@ const httpUrl = z.string().max(2000).url().refine(value => {
 export const pngReferenceSchema = z.strictObject({ assetId: z.uuid(), contentType: z.literal('image/png'), bytes: z.number().int().positive().max(Number.MAX_SAFE_INTEGER) });
 const screenshotFields = {
   chirpId: id,
+  destinationVersion: z.literal(1).optional(),
   destination: z.strictObject({ dataSourceId: z.uuid(), project: nonempty }),
   title: nonempty,
   description: z.string(),

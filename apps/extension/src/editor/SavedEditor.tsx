@@ -1,3 +1,4 @@
+import { destinationPageSchema,type DestinationInfo } from '@chirp/shared/destinations';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { browser } from 'wxt/browser';
 import { proofFieldOptionsSchema, type ProofFieldOptions } from '@chirp/shared/fields';
@@ -31,6 +32,22 @@ function formDraft(view: SavedEditorView): EditorDraft {
 const safeError = (error: unknown) => error instanceof Error ? error.message : 'Could not save this report. Keep the editor open.';
 
 export function SavedEditor({ target }: { target: Target | null }) {
+  const [catalog,setCatalog]=useState<DestinationInfo[]|null>(null);
+  const [catalogError,setCatalogError]=useState('');
+  const [selectedInfo,setSelectedInfo]=useState<DestinationInfo|null>(null);
+  const catalogEpoch=useRef(0);
+  async function loadCatalog(){
+    if(!target)return;const epoch=++catalogEpoch.current;setCatalogError('');
+    try{
+      let cursor:string|undefined;const seen=new Set<string>(),items=new Map<string,DestinationInfo>();
+      for(let page=0;page<20;page++){
+        const reply=await request({type:'EDITOR_DESTINATIONS',...target,...(cursor?{cursor}:{})});
+        const data=destinationPageSchema.parse(reply.catalog);data.destinations.forEach(item=>items.set(item.id,item));
+        if(!data.nextCursor){if(alive.current&&catalogEpoch.current===epoch)setCatalog([...items.values()]);return;}
+        if(seen.has(data.nextCursor))throw Error('Database pagination repeated.');seen.add(data.nextCursor);cursor=data.nextCursor;
+      }throw Error('Too many databases.');
+    }catch{if(alive.current&&catalogEpoch.current===epoch)setCatalogError('Could not finish loading databases. Your selected database and report are kept. Retry.');}
+  }
   const [fieldOptions,setFieldOptions]=useState<{editable:ProofFieldOptions['editable'];people:ProofFieldOptions['people']}|null>(null);
   const [fieldError,setFieldError]=useState('');
   const [loadingFields,setLoadingFields]=useState(false);
@@ -43,9 +60,9 @@ export function SavedEditor({ target }: { target: Target | null }) {
         const reply=await request({type:'EDITOR_OPTIONS',...target,...(cursor?{cursor}:{})});
         const options=proofFieldOptionsSchema.parse(reply.options);
         if(options.dataSourceId!==reply.destination.dataSourceId||options.project!==reply.destination.project)throw Error('Report destination changed. Retry loading fields.');
-        if(first&&JSON.stringify(options.editable)!==JSON.stringify(first.editable))throw Error('Report fields changed. Retry loading fields.');
+        if(first&&(options.dataSourceId!==first.dataSourceId||options.project!==first.project||JSON.stringify(options.editable)!==JSON.stringify(first.editable)))throw Error('Report fields changed. Retry loading fields.');
         first??=options;options.people.forEach(person=>people.set(person.id,person));
-        if(!options.nextCursor){if(alive.current&&epoch===optionsEpoch.current)setFieldOptions({editable:first.editable,people:[...people.values()]});return;}
+        if(!options.nextCursor){if(alive.current&&epoch===optionsEpoch.current){setFieldOptions({editable:first.editable,people:[...people.values()]});setSelectedInfo(reply.selectedDestination??null);}return;}
         if(seen.has(options.nextCursor))throw Error('Could not load workspace people.');seen.add(options.nextCursor);cursor=options.nextCursor;
       }
       throw Error('Could not finish loading workspace people.');
@@ -83,10 +100,10 @@ export function SavedEditor({ target }: { target: Target | null }) {
         if ((saved.editor?.revision ?? 0) !== next.revision) throw Error('The saved draft changed while loading. Retry opening it.');
         url = URL.createObjectURL(saved.sourceScreenshot ?? saved.screenshot);
         if (!alive.current) { URL.revokeObjectURL(url); return; }
-        current.current = next; setView(next); setDraft(formDraft(next)); setAnnotations(saved.annotations ?? null); setSourceBlob(saved.sourceScreenshot ?? saved.screenshot); setPrepareOriginal(saved.request.transportVersion===1&&!next.locked); setMedia(url);void loadFields();
+        current.current = next; setView(next); setDraft(formDraft(next)); setAnnotations(saved.annotations ?? null); setSourceBlob(saved.sourceScreenshot ?? saved.screenshot); setPrepareOriginal(saved.request.transportVersion===1&&!next.locked); setMedia(url);void loadFields();void loadCatalog();
       } catch (error) { if (alive.current) setFatal(safeError(error)); }
     })();
-    return () => { alive.current = false; optionsEpoch.current++; if (url) URL.revokeObjectURL(url); };
+    return () => { alive.current = false; optionsEpoch.current++;catalogEpoch.current++; if (url) URL.revokeObjectURL(url); };
   }, [target?.tabId, target?.chirpId, loadAttempt]);
 
   function enqueue(message: (revision:number)=>Promise<EditorMessage>) {
@@ -112,8 +129,12 @@ export function SavedEditor({ target }: { target: Target | null }) {
     void enqueue(async revision=>({type:'EDITOR_ANNOTATE',...target!,revision,annotations:doc,...await outputs}));
   }
   function change(next: EditorDraft) {
+    const changed=next.destinationId!==draft?.destinationId||next.projectId!==draft?.projectId;
     setDraft(next);
-    void persist(formFields(next));
+    if(changed){
+      optionsEpoch.current++;setFieldOptions(null);setSelectedInfo(null);
+      void enqueue(async revision=>({type:'EDITOR_DESTINATION',...target!,revision,destination:{dataSourceId:next.destinationId,project:next.projectId}})).then(()=>loadFields()).catch(()=>{});
+    }else void persist(formFields(next));
   }
   async function close() {
     try { await queue.current; if (alive.current) setOpen(false); }
@@ -155,12 +176,22 @@ export function SavedEditor({ target }: { target: Target | null }) {
   const receipt = sendResultSchema.safeParse({ ok: true, chirpId: view.chirpId, pageUrl: view.pageUrl });
   if (view.state === 'sent') return <section class="saved-screen"><h1>Card created</h1><p>Your saved report has been sent.</p>{receipt.success && receipt.data.ok && <a href={receipt.data.pageUrl} target="_blank" rel="noreferrer">Open in Notion</a>}</section>;
   if (!open) return <section class="saved-screen"><h1>Screenshot saved</h1><p>{transmitting ? 'Sending your saved report…' : 'Your report is kept on this device.'}</p><button onClick={() => setOpen(true)}>Reopen editor</button></section>;
-  const destination: Destination = { id: view.destination.dataSourceId, name: 'Staging Bugs', projects: [{ id: view.destination.project, name: view.destination.project }], people: fieldOptions?.people??[], editable: ['priority',...(fieldOptions?.editable??[])] };
+  const infos=new Map((catalog??[]).map(info=>[info.id,info]));if(selectedInfo)infos.set(selectedInfo.id,selectedInfo);
+  const activeInfo=infos.get(draft.destinationId);
+  const fallback:Destination={id:view.destination.dataSourceId,name:view.destinationVersion===1?'Saved database':'Staging Bugs',projects:[{id:view.destination.project,name:view.destination.project}],people:[],editable:['priority']};
+  const destinations:Destination[]=[...infos.values()].map(info=>({id:info.id,name:info.name,projects:info.projects.map(project=>({id:project,name:project})),editable:info.editable,issues:[...info.issues,...((draft.deadline&&!info.editable.includes('deadline')||draft.assigneeId&&!info.editable.includes('assignee'))?['Clear saved Deadline or Assignee before choosing this database.']:[])],people:info.id===draft.destinationId?fieldOptions?.people??[]:[]}));
+  if(!destinations.some(item=>item.id===view.destination.dataSourceId))destinations.unshift(fallback);
+  const unsupportedSaved=Boolean(fieldOptions&&(draft.deadline&&!fieldOptions.editable.includes('deadline')||draft.assigneeId&&!fieldOptions.editable.includes('assignee')));
+  const active=destinations.find(item=>item.id===draft.destinationId);
+  if(active){active.people=fieldOptions?.people??[];active.editable=[...(activeInfo?.editable.includes('priority')??true?['priority' as const]:[]),...(fieldOptions?.editable??[])];}
   return <>
-    <AnnotatedEditor key={loadAttempt} source={media} sourceBlob={sourceBlob} prepareOriginal={prepareOriginal} document={annotations} onAnnotation={annotate} onInteraction={setInteracting} draft={draft} destinations={[destination]} reporter={view.reporter} onChange={change} onClose={() => void close()} onSubmit={send}
-      readOnly={view.locked || Boolean(saveError) || transmitting} allowAttachments={false} submitDisabled={Boolean(saveError) || transmitting || interacting || (Boolean(draft.deadline||draft.assigneeId)&&!fieldOptions) || Boolean(draft.assigneeId&&fieldOptions&&!fieldOptions.people.some(person=>person.id===draft.assigneeId))} submitLabel={transmitting ? 'Creating card…' : view.state === 'failed' ? 'Retry' : 'Create card'} limits={{ title: 200, description: 2000 }} />
+    <AnnotatedEditor key={loadAttempt} source={media} sourceBlob={sourceBlob} prepareOriginal={prepareOriginal} document={annotations} onAnnotation={annotate} onInteraction={setInteracting} draft={draft} destinations={destinations} reporter={view.reporter} onChange={change} onClose={() => void close()} onSubmit={send}
+      readOnly={view.locked || Boolean(saveError) || transmitting} allowAttachments={false} submitDisabled={Boolean(saveError) || saving || transmitting || interacting || unsupportedSaved || Boolean(view.destinationVersion===1&&!fieldOptions) || Boolean(activeInfo&&(activeInfo.issues.length||!activeInfo.projects.includes(draft.projectId))) || (Boolean(draft.deadline||draft.assigneeId)&&!fieldOptions) || Boolean(draft.assigneeId&&fieldOptions&&!fieldOptions.people.some(person=>person.id===draft.assigneeId))} submitLabel={transmitting ? 'Creating card…' : view.state === 'failed' ? 'Retry' : 'Create card'} limits={{ title: 200, description: 2000 }} />
     <aside class="saved-status" aria-live="polite">
       <p role={saveError ? 'alert' : 'status'}>{saveError || (saving ? 'Saving changes…' : view.locked ? view.message || 'This report is locked for retry. Its screenshot and fields are saved.' : 'All changes saved. Full capture attaches without drawings; pixelated areas stay hidden in both images.')}</p>
+      {unsupportedSaved&&<><p role="status">This database no longer supports your saved Deadline or Assignee. Clear those choices or choose another database.</p><button disabled={saving||transmitting||view.locked} onClick={()=>change({...draft,deadline:fieldOptions?.editable.includes('deadline')?draft.deadline:'',assigneeId:fieldOptions?.editable.includes('assignee')?draft.assigneeId:''})}>Clear unsupported fields</button></>}
+      {catalogError&&<p role="status">{catalogError}</p>}
+      {catalogError&&<button onClick={()=>void loadCatalog()}>Retry loading databases</button>}
       {loadingFields&&<p role="status">Loading report fields…</p>}
       {fieldError&&<p role="status">{fieldError}</p>}
       {fieldError&&<button onClick={()=>void loadFields()}>Retry loading fields</button>}

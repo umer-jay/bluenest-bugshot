@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-09",
+  "status": "local-only-awaiting-staging-deployment-approval",
+  "baseCommit": "a56959f",
+  "checks": {
+    "root": 20,
+    "extension": 41,
+    "worker": 81,
+    "nativeChromium": 3,
+    "total": 145,
+    "typechecks": "pass",
+    "builds": "pass",
+    "liveHelperSyntax": "pass"
+  },
+  "dryRun": {
+    "sizeKiB": 838.54,
+    "gzipKiB": 135.3
+  },
+  "providerEvidence": "Native real Chromium extension; synthetic provider/session; no new live receipt",
+  "nativeProof": [
+    "paginated database list and schema issues",
+    "database and project selection",
+    "keep optional choices and media through selection",
+    "close/reopen, reload, catalog outage and retry",
+    "removed optional columns preserve choices until explicit clear",
+    "stale window rejection and immutable failed-send retry",
+    "extension reload and service worker console clean"
+  ],
+  "workerProof": [
+    "authenticated workspace-scoped discovery",
+    "opaque bounded cursor and looping-cursor rejection",
+    "source access/schema/project validation",
+    "missing optional properties omitted",
+    "missing Status option never auto-created",
+    "same Chirp ID cannot move to a second source after reservation, including legacy downgrade",
+    "one receipt and immutable payload retries"
+  ],
+  "strictPixelComparison": {
+    "pass": false,
+    "width": 1440,
+    "height": 1024,
+    "totalPixels": 1474560,
+    "changedPixels": 21196,
+    "changedPercent": 1.437445746527778,
+    "absoluteChannelError": 3245240,
+    "meanAbsoluteChannelError": 0.5502048068576388,
+    "maxChannelError": 255,
+    "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+    "actualSha256": "f4834f3712cddda3e1358020b507a2b2ef08ff3700556d33b59bddad2f427731",
+    "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance"
+  },
+  "scope": "Configured staging workspace and owned fixture only. Settings/database creation/repair/shared site mappings/guests remain open.",
+  "lastRecordedActiveWorker": "efaf6706-fec8-4c0e-abf4-f9e59c9bb4c0",
+  "cpuGate": "Open; previous deployed field-filled send19ms exceeded recorded10ms budget. No new live CPU measurement."
+}

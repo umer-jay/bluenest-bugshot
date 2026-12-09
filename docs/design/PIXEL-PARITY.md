@@ -3,6 +3,14 @@
 Umer requires1:1 Figma matching with pixel diffs. This replaces the earlier provisional visual-only
 review criterion. The editor is implemented; strict pixel parity has not passed.
 
+## Latest destination slice — 2026-12-09
+
+[Official MCP refresh and native selection review](destination-review-2026-12-09/README.md):145
+checks/types/builds pass. Final full-frame diff21,196 pixels (1.437446%), absolute channel error
+3,245,240; source-size actual hash matches the preceding review. No masks/resizing/tolerance or1:1
+pass. Existing picker/components/assets reused; selected saved-editor screenshot is functional,
+synthetic-provider evidence. No CSS or asset changes.
+
 ## Latest field slice — 2026-12-09
 
 [Fresh official MCP source and native field review](fields-review-2026-12-09/README.md):135 local

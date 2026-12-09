@@ -7,7 +7,8 @@
     ".": "./src/index.ts",
     "./send": "./src/send.ts",
     "./auth": "./src/auth.ts",
-    "./fields": "./src/fields.ts"
+    "./fields": "./src/fields.ts",
+    "./destinations": "./src/destinations.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

@@ -10,6 +10,7 @@ export interface Destination {
   people: Person[];
   editable: ('priority' | 'deadline' | 'assignee')[];
   slackChannel?: string;
+  issues?:string[];
 }
 export interface Attachment {
   id: string;
@@ -159,9 +160,9 @@ export function Editor(props: EditorProps) {
         {choosingDestination && <div class="destination-picker"><label>Database<select aria-label="Database" value={draft.destinationId} onChange={(event) => {
           const next = props.destinations.find((item) => item.id === event.currentTarget.value);
           if (!next) return;
-          patch({ destinationId: next.id, projectId: next.projects[0]?.id ?? '', assigneeId: '', postToSlack: Boolean(next.slackChannel) });
+          patch({ destinationId: next.id, projectId: next.projects[0]?.id ?? '', ...(props.allowAttachments===false?{}:{assigneeId:''}), postToSlack: Boolean(next.slackChannel) });
           setChoosingDestination(false);
-        }}>{props.destinations.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}</select></label></div>}
+        }}>{props.destinations.map((item) => <option value={item.id} key={item.id} disabled={Boolean(item.issues?.length)}>{item.name}{item.issues?.length?` — ${item.issues.join(' ')}`:''}</option>)}</select></label></div>}
         <div class="writing-area">
           <label class="sr-only" for="chirp-title">Title</label><input id="chirp-title" class="report-title" placeholder="Title" required maxLength={props.limits?.title ?? 2000} value={draft.title} onInput={(event) => patch({ title: event.currentTarget.value })} disabled={pending} readOnly={props.readOnly} />
           <label class="sr-only" for="chirp-description">Description</label><textarea id="chirp-description" class="report-description" maxLength={props.limits?.description ?? 2000} placeholder="Write a description or paste files" value={draft.description} onInput={(event) => patch({ description: event.currentTarget.value })} onPaste={(event) => { const files = Array.from(event.clipboardData?.files ?? []); if (files.length) { event.preventDefault(); addFiles(files); } }} disabled={pending} readOnly={props.readOnly} />
@@ -174,7 +175,7 @@ export function Editor(props: EditorProps) {
         <div class="composer-bottom">
           <img class="properties-divider" src={icons.propertiesDivider} alt="" />
           <div class="properties">
-            <label class="property"><span>Project<span class="required">*</span></span><select aria-label="Project" required value={draft.projectId} onChange={(event) => patch({ projectId: event.currentTarget.value })} disabled={fieldsDisabled || (destination?.projects.length ?? 0) < 2}><option value="" disabled>Choose project</option>{destination?.projects.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select><img src={icons.caret} alt="" /></label>
+            <label class="property"><span>Project<span class="required">*</span></span><select aria-label="Project" required value={draft.projectId} onChange={(event) => patch({ projectId: event.currentTarget.value })} disabled={fieldsDisabled || ((destination?.projects.length ?? 0) < 2&&Boolean(project))}><option value="" disabled>Choose project</option>{draft.projectId&&!project&&<option value={draft.projectId} disabled>Unavailable project</option>}{destination?.projects.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select><img src={icons.caret} alt="" /></label>
             {destination?.editable.includes('priority') && <label class="property"><span>Priority</span><select aria-label="Priority" value={draft.priority} onChange={(event) => patch({ priority: event.currentTarget.value as EditorDraft['priority'] })} disabled={fieldsDisabled}>{['Low', 'Medium', 'High', 'Critical'].map((value) => <option key={value}>{value}</option>)}</select><img src={icons.caret} alt="" /></label>}
             {destination?.editable.includes('deadline') && <label class="property"><span>Deadline</span><input type="date" class={draft.deadline ? '' : 'empty-date'} aria-label="Deadline" value={draft.deadline} onChange={(event) => patch({ deadline: event.currentTarget.value })} disabled={fieldsDisabled} /><img src={icons.calendar} alt="" /></label>}
             <div class="property reporter"><span>Reported by</span><span>{props.reporter.name}</span></div>

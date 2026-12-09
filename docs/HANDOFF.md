@@ -1,12 +1,21 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (Deadline/Assignee deployed and real receipt verified; CPU/fidelity gates open)_
+_Last updated: 2026-12-09 by Codex (database/project selection locally verified; staging approval pending)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
 belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
+
+- **Latest local slice:** [database/project selection](design/destination-review-2026-12-09/README.md).
+  All145 checks/types/builds pass; dry-run838.54 KiB/135.30 KiB gzip. Existing Change picker now uses
+  paginated authenticated source/schema/project discovery. Atomic revisioned selection, optional-field
+  recovery and cross-database Chirp-ID reservation guard preserve drafts/retries/identity/media.
+  New destination requests negotiate before uploads; legacy requests remain compatible. **Not deployed.**
+  Native screenshot/provider evidence is synthetic; no new live receipt/CPU. Fresh official Figma
+  strict diff21,196, no1:1 pass. Next: explicit Worker approval, then retained-profile real selection/
+  two-file receipt and CPU measurement. Settings/repair/mappings/guests remain separate work.
 
 - **Latest deployed slice:** [real Deadline/Assignee receipt](staging/fields-live-2026-12-09/README.md).
   Umer approvedd5b5ca1; activeefaf6706, settings unchanged, rollback7fba9d17 retained. Exactly1
@@ -123,9 +132,10 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Continue from the [verified Deadline/Assignee receipt](staging/fields-live-2026-12-09/README.md):
-   general destination/schema/guest/file support and remaining Figma fidelity, then in-page/client
-   capture. General product acceptance remains open; Copy for agent stays Phase2.
+1. Approve the [prepared database/project staging update](design/destination-review-2026-12-09/README.md),
+   then independently verify a real selected destination/project, both images and CPU using the retained
+   login. Continue Settings/schema repair/site mappings/guests/files and fidelity, then in-page capture.
+   General product acceptance remains open; Copy for agent stays Phase2.
 2. Review CPU-budget feasibility after the [D1 live result](staging/d1-live-2026-12-09/README.md),
    before further micro-optimizations. Latest field-filled send19ms still exceeds the recorded10-ms budget;
    modes/image sizes differ, no causal improvement accepted. No paid upgrade authorized or made.

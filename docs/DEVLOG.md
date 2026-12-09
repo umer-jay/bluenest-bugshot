@@ -1,5 +1,25 @@
 # Dev log
 
+## 2026-12-09: Database/project selection prepared
+
+- Existing saved-editor Change/Project controls now use authenticated paginated Notion source/schema
+  discovery. Exact required-column/option issues block candidates. Optional controls reflect schema;
+  saved unsupported choices persist until explicit clear. No provider schema/option mutation.
+- Revisioned selection preserves fields, annotations, reporter and both images. Stale/frozen editors
+  cannot move destinations. Atomic existing-table reservation prevents a Chirp ID moving across
+  databases, including a legacy downgrade; no new migration or fresh legacy D1 statement.
+- New capability negotiation keeps unsupported destination requests editable before uploads; legacy
+  requests/retry JSON remain compatible. Pinned workspace/owned fixture gates and current-token
+  access retained; no metadata cache. Settings creation/repair/shared mappings/guests remain open.
+- All145 checks/types/builds pass; native capture/reopen/selection/removed-column recovery/catalog
+  failure/restart/identical retry and clean worker console verified with synthetic session/provider.
+  Company dry-run838.54 KiB/135.30 KiB gzip. Helper destination command syntax checked, live pending.
+- Fresh official Figma source unchanged; final full-frame diff21,196 pixels, no1:1 pass. Real native
+  screenshots and asset audit archived; repository/Notion case study updated. No deployment or new
+  actual CPU/Notion receipt. Prior send19ms still above10ms; new guard's ledger scaling needs measurement.
+- Commit/push; explicit staging Worker approval next, then actual selected-source receipt and CPU.
+  No permission/version/secret/migration/paid change. [Review](design/destination-review-2026-12-09/README.md).
+
 ## 2026-12-09: Deadline/Assignee deployed and real receipt verified
 
 - Umer approvedd5b5ca1. Authenticated version/settings precheck passed; deployedefaf6706

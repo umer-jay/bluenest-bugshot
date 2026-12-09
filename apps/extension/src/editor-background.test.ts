@@ -202,3 +202,28 @@ it('an unavailable field-options request preserves the selected choices and save
  expect(await handleEditorMessage({type:'EDITOR_OPTIONS',tabId,chirpId})).toMatchObject({ok:false});
  const restored=(await readProof(tabId))!;expect(restored.editor!.fields).toEqual(extended);expect(await restored.screenshot.arrayBuffer()).toEqual(png.buffer);expect(restored.requestFrozen).not.toBe(true);
 });
+
+const alternative={destinationVersion:1 as const,id:'77777777-7777-4777-8777-777777777777',name:'Client Bugs',projects:['Client A','Client B'],editable:['priority','deadline','assignee'] as const,issues:[],statusType:'select' as const};
+it('changes database/project atomically with revision, identity, fields and image preservation',async()=>{
+ const fetcher=vi.mocked(fetch).mockResolvedValue(Response.json(alternative));
+ await handleEditorMessage(save);const before=(await readProof(tabId))!;
+ const change={type:'EDITOR_DESTINATION',tabId,chirpId,revision:1,destination:{dataSourceId:alternative.id,project:'Client B'}} as const;
+ expect(parseEditorMessage(change)).toEqual(change);
+ expect(await handleEditorMessage(change)).toMatchObject({ok:true,view:{revision:2,destination:change.destination,fields}});
+ const after=(await readProof(tabId))!;expect(after.request.destinationVersion).toBe(1);expect(after.request.destination).toEqual(change.destination);expect(after.identity).toEqual(before.identity);expect(await after.screenshot.arrayBuffer()).toEqual(await before.screenshot.arrayBuffer());
+ expect(await handleEditorMessage(change)).toMatchObject({ok:false});expect(fetcher).toHaveBeenCalledTimes(1);
+ after.requestFrozen=true;after.request={...after.request,...fields};await writeProof(after);
+ expect(await handleEditorMessage({...change,revision:2})).toMatchObject({ok:false,message:expect.stringContaining('locked')});
+});
+it('keeps the original destination on inaccessible schemas, unknown projects or incompatible saved choices',async()=>{
+ await handleEditorMessage({...save,fields:{...fields,deadline:'2026-12-31'}});
+ const change={type:'EDITOR_DESTINATION',tabId,chirpId,revision:1,destination:{dataSourceId:alternative.id,project:'Client B'}} as const;
+ for(const data of [{...alternative,issues:['Name: needs title.']},{...alternative,projects:['Other']},{...alternative,editable:['priority']}]){
+ vi.mocked(fetch).mockResolvedValue(Response.json(data));expect(await handleEditorMessage(change)).toMatchObject({ok:false});expect((await readProof(tabId))?.request.destination.project).toBe('Test');expect((await readProof(tabId))?.editor?.fields.deadline).toBe('2026-12-31');
+ }
+});
+it('keeps a selected destination editable when an older Worker lacks the capability',async()=>{
+ vi.mocked(fetch).mockResolvedValue(Response.json(alternative));await handleEditorMessage({type:'EDITOR_DESTINATION',tabId,chirpId,revision:0,destination:{dataSourceId:alternative.id,project:'Client A'}});
+ const fetcher=vi.mocked(fetch).mockReset().mockResolvedValue(new Response('',{status:404}));expect(await handleEditorMessage(send)).toMatchObject({ok:false});
+ const kept=(await readProof(tabId))!;expect(kept.state).toBe('draft');expect(kept.requestFrozen).not.toBe(true);expect(fetcher.mock.calls.some(([,init])=>init?.method==='PUT'||init?.method==='POST')).toBe(false);
+});

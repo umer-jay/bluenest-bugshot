@@ -1,3 +1,4 @@
+import { destinationInfoSchema } from '@chirp/shared/destinations';
 import { browser } from 'wxt/browser';
 import {
   assetReplySchema,
@@ -150,13 +151,18 @@ export async function sendSavedProof(tabId: number): Promise<void> {
     throw Error(
       'Reconnect with the person and workspace that captured this draft.',
     );
-  if(draft.request.transportVersion===2){
+  if(draft.request.destinationVersion===1){
+    let destination;
+    try{const response=await api(`/v1/destinations/${draft.request.destination.dataSourceId}`,{},connection.credential);destination=response.ok?destinationInfoSchema.safeParse(await response.json()):null;}catch{/* Keep an unsupported/unavailable destination editable. */}
+    if(!destination?.success||destination.data.id!==draft.request.destination.dataSourceId||destination.data.issues.length||!destination.data.projects.includes(draft.request.destination.project)||(draft.request.deadline&&!destination.data.editable.includes('deadline'))||(draft.request.assigneeId&&!destination.data.editable.includes('assignee')))throw Error('Could not verify the selected database and project. Your report and images are saved.');
+  }
+  if(draft.request.transportVersion===2&&draft.request.destinationVersion!==1){
     // Old deployed Workers must reject capability negotiation before any image is forwarded.
     let capabilities:ReturnType<typeof proofOutputConfigSchema.safeParse>|null=null;
     try { const response=await api('/v1/proof/outputs',{},connection.credential); capabilities=response.ok ? proofOutputConfigSchema.safeParse(await response.json()) : null; } catch { /* Keep provider/transport details out of the UI. */ }
     if(!capabilities?.success || capabilities.data.dataSourceId!==draft.request.destination.dataSourceId || capabilities.data.project!==draft.request.destination.project)throw Error('Could not enable two-image output in staging yet. Both screenshots are saved.');
   }
-  if(draft.request.deadline||draft.request.assigneeId) {
+  if(draft.request.destinationVersion!==1&&(draft.request.deadline||draft.request.assigneeId)) {
     let fields;
     try {const response=await api('/v1/proof/fields',{},connection.credential);fields=response.ok?proofFieldOptionsSchema.safeParse(await response.json()):null;}catch{/* Preserve the saved request on unavailable servers. */}
     if(!fields?.success||fields.data.dataSourceId!==draft.request.destination.dataSourceId||fields.data.project!==draft.request.destination.project||
