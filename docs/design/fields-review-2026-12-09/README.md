@@ -1,6 +1,8 @@
 # Saved Deadline and Assignee — prepared staging review
 
-2026-12-09. Implemented and verified locally; **not deployed or verified against live Notion yet**.
+2026-12-09. Prepared review below records the pre-deployment checkpoint. **Subsequently approved,
+deployed and independently live-verified:** [actual receipt and CPU limits](../../staging/fields-live-2026-12-09/README.md).
+The remaining sections preserve what was ready before that approval.
 
 The saved editor now loads the configured staging schema and workspace member options through an
 owned, authenticated Worker route. Deadline and Assignee persist through edits, close/reopen,

@@ -72,11 +72,18 @@ try {
   await setup.evaluate('chrome.developerPrivate.updateProfileConfiguration({inDeveloperMode:true})');
   const installed = await setup.evaluate(id=>new Promise(resolve=>chrome.developerPrivate.getExtensionsInfo({includeDisabled:true},items=>resolve(items.some(item=>item.id===id)))),expectedId);
   debug = await context.browser().newBrowserCDPSession();
-  // --load-extension starts this build with the browser; reloading here can race its SW target.
-  if (installed) id=expectedId;
-  else ({ id } = await debug.send('Extensions.loadUnpacked', { path: resolve('apps/extension/.output/chrome-mv3') }));
+  if (installed) {
+    id=expectedId;
+    // A retained profile can keep an older registered background script even when page assets
+    // come from the new unpacked build. Arm the replacement listener before reloading.
+    const replacement=context.waitForEvent('serviceworker',{predicate:worker=>worker.url().startsWith(`chrome-extension://${id}/`)});
+    await setup.evaluate(id=>new Promise((ok,bad)=>chrome.developerPrivate.reload(id,{failQuietly:true},()=>chrome.runtime.lastError?bad(Error(chrome.runtime.lastError.message)):ok())),id);
+    worker=await replacement;
+  } else {
+    ({ id } = await debug.send('Extensions.loadUnpacked', { path: resolve('apps/extension/.output/chrome-mv3') }));
+    worker = context.serviceWorkers().find(worker=>worker.url().startsWith(`chrome-extension://${id}/`)) ?? await context.waitForEvent('serviceworker',{predicate:worker=>worker.url().startsWith(`chrome-extension://${id}/`)});
+  }
   await setup.close();
-  worker = context.serviceWorkers().find(worker=>worker.url().startsWith(`chrome-extension://${id}/`)) ?? await context.waitForEvent('serviceworker',{predicate:worker=>worker.url().startsWith(`chrome-extension://${id}/`)});
   fixture = await context.newPage(); await fixture.goto('http://127.0.0.1:4173/fixture.html');
   let preservedPendingDrafts=0;
   while (true) {

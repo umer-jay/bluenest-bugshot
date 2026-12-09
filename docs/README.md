@@ -18,6 +18,7 @@ Read the relevant [SPEC.md](SPEC.md) checks when implementing a slice.
 | File | What it holds | Update when |
 |---|---|---|
 | [design/fields-review-2026-12-09/README.md](design/fields-review-2026-12-09/README.md) | Saved Deadline/Assignee behavior,135 local checks, native screenshots, strict diff and prepared staging deployment | Field support or live verification changes |
+| [staging/fields-live-2026-12-09/README.md](staging/fields-live-2026-12-09/README.md) | Actual Deadline/Assignee receipt, image hashes, retained-login reload fix and remaining CPU limits | Live field/deployment verification changes |
 | [CASE-STUDY.md](CASE-STUDY.md) | Living project story, screenshots, verified results, setbacks and next steps; linked Notion edition | Every project step, including blockers and visual milestones |
 | [CONTEXT.md](CONTEXT.md) | What the project is, who's involved, where things live, current state | The project's direction, owners, or status changes |
 | [HANDOFF.md](HANDOFF.md) | Where things stand *now*, who's working on what, next steps, gotchas | Every time work starts, stops, or changes hands (rewrite, don't append) |

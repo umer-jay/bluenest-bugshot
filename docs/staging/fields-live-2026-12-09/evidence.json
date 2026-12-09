@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-09",
+  "workerSourceCommit": "d5b5ca1",
+  "version": "efaf6706-fec8-4c0e-abf4-f9e59c9bb4c0",
+  "deploymentId": "689e67ca-ee5d-4a86-a57f-f272d9a519f3",
+  "rollbackVersion": "7fba9d17-9896-467c-9776-b020ba33429d",
+  "settingsReadbackUnchanged": true,
+  "workerStartupMs": 39,
+  "startupIsRequestCpu": false,
+  "checks": {
+    "source": 135,
+    "typechecks": "pass",
+    "builds": "pass",
+    "liveHelperSyntax": "pass"
+  },
+  "noSeededSessionOrProviderMocks": true,
+  "fixtureContent": "owned synthetic fixture; provider and auth real",
+  "browserMode": "headless; staging-only IPv4 diagnostic",
+  "retainedLogin": {
+    "initialConnectSkippedOAuth": true,
+    "afterExplicitExtensionReload": true,
+    "afterBrowserCloseRelaunch": true,
+    "profileKeptPrivateAndIgnored": true
+  },
+  "initialAttempt": {
+    "chirpId": "5a8123e0221942adb026523de5971142",
+    "reason": "Retained profile ran older registered background with current editor assets. Field options failed safely; no send attempted. Explicit extension reload with listener armed first resolves it.",
+    "matchingNotionRows": 0,
+    "draftKeptLocal": true
+  },
+  "cardId": "431d8c3ba715819fad9adc3f455a237f",
+  "chirpId": "af3c5028c9c64834b49dd3ac2a817759",
+  "matchingNotionRows": 1,
+  "fields": {
+    "title": "[TEST] Chirp deadline and assignee verification",
+    "description": "Owned synthetic fixture. Verify saved Deadline and Assignee through editor reopen, annotations and real Notion send.",
+    "priority": "High",
+    "deadline": "2026-12-31",
+    "assigneeId": "401d872b-594c-81a8-93a1-00029135b518"
+  },
+  "fieldsPreservedThroughCloseReopenAndAnnotation": true,
+  "reporterMatchesSession": true,
+  "notionPropertiesIndependentlyMatch": true,
+  "contextIndependentlyMatches": true,
+  "annotationsRevision": 19,
+  "media": [
+    {
+      "role": "annotated",
+      "bytes": 47355,
+      "dimensions": [
+        792,
+        562
+      ],
+      "sha256": "7d16bbe516f7b6f0175c1ce8e245dc2fa5b93c609d4736ee63553d671180c832",
+      "matchesExport": true,
+      "fileId": "5f5ef9bd-2314-4077-9578-7b9053669e3c"
+    },
+    {
+      "role": "original",
+      "bytes": 29244,
+      "dimensions": [
+        1100,
+        780
+      ],
+      "sha256": "9be2d441223b984f0c54f21730b88f49a0274f3103a51182d6fa13182d2ef347",
+      "matchesExport": true,
+      "fileId": "35adbe9c-dcb2-4616-a694-785458c9e53a"
+    }
+  ],
+  "metrics": [
+    {
+      "method": "GET",
+      "path": "/v1/proof/fields",
+      "cpuMs": 10,
+      "wallMs": 1962,
+      "outcome": "ok",
+      "version": "efaf6706-fec8-4c0e-abf4-f9e59c9bb4c0"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/proof/fields",
+      "cpuMs": 6,
+      "wallMs": 1796,
+      "outcome": "ok",
+      "version": "efaf6706-fec8-4c0e-abf4-f9e59c9bb4c0"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/assets/REDACTED",
+      "cpuMs": 9,
+      "wallMs": 1935,
+      "outcome": "ok",
+      "version": "efaf6706-fec8-4c0e-abf4-f9e59c9bb4c0"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/assets/REDACTED",
+      "cpuMs": 7,
+      "wallMs": 1749,
+      "outcome": "ok",
+      "version": "efaf6706-fec8-4c0e-abf4-f9e59c9bb4c0"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chirps",
+      "cpuMs": 19,
+      "wallMs": 5472,
+      "outcome": "ok",
+      "version": "efaf6706-fec8-4c0e-abf4-f9e59c9bb4c0"
+    }
+  ],
+  "errorCount": 0,
+  "errors": [],
+  "freeBudgetAccepted": false,
+  "sendCpuMs": 19,
+  "limits": [
+    "configured staging destination/schema; member picker excludes guests",
+    "single successful field-filled receipt; no generalized client acceptance",
+    "strict Figma21196 differing pixels; no UI change or new parity pass",
+    "native IPv6 unresolved; diagnostic IPv4 used",
+    "10ms CPU budget remains failed"
+  ],
+  "cleanup": "Owned browsers, fixture server and Wrangler tail stopped; private saved profile retained",
+  "freshProfileControl": {
+    "markerRetained": false,
+    "connectionPresent": false,
+    "session": null,
+    "draft": null,
+    "apiRequests": 0,
+    "errors": 0,
+    "temporaryProfileCleaned": true
+  }
+}

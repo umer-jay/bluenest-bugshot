@@ -4,10 +4,25 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** Deadline and Assignee work in the saved editor locally;135 checks pass.
-The Worker slice awaits explicit staging deployment approval. Existing real two-image receipts and
-retained-login testing work; send CPU remains above budget. Strict Figma parity and broader product
-acceptance remain open.
+**Current checkpoint:** Deadline and Assignee are deployed and verified in a real staging report,
+including retained login and both exact screenshot downloads.135 source checks pass; send CPU19ms
+still exceeds budget. Strict Figma parity and broader product acceptance remain open.
+
+## Real Deadline and Assignee report — 2026-12-09
+
+The approved Worker update is live. We selected Umer as his own assignee and31 December as the
+deadline, reopened the editor, added annotations/privacy/crop, and sent through the real retained
+connection. Independent Notion checks found exactly1 report with correct fields, reporter and context;
+both downloaded screenshot files match their saved bytes. No new console/request errors.
+
+![Actual editor with real member options before the successful staging send.](staging/fields-live-2026-12-09/editor.png)
+
+The first run exposed an old background script retained by the test profile. It failed loading fields
+safely and sent nothing. The helper now explicitly reloads the installed extension with a replacement
+worker listener ready first. Login survives that reload and another browser restart; fresh-profile
+control stays isolated. No sign-in requested. Send CPU19ms still exceeds the recorded10-ms budget;
+this is one run, not a demonstrated optimization. [Real receipt, images and limits](staging/fields-live-2026-12-09/README.md).
+Guest assignment/general destinations/files/in-page capture and strict Figma parity remain open.
 
 ## Saving a deadline and assigning a report — 2026-12-09
 

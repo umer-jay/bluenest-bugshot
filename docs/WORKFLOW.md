@@ -69,6 +69,9 @@ The owned `scripts/live-proof.mjs` helper normally reuses
 connection storage after shutdown. It closes only its own browser/fixture server. It loads
 the same extension identity at each browser startup and checks an existing connection with the Worker before starting OAuth;
 a network error must not discard it or trigger needless sign-in. Expiry/revocation may require reconnect.
+The helper explicitly reloads an already-installed unpacked extension so retained profiles cannot
+silently pair new editor assets with an old registered background. It arms the replacement worker
+listener before reload; credentials and draft data stay intact. [Actual check](staging/fields-live-2026-12-09/README.md).
 Only one helper can use that profile at a time. Keep it separate from personal Chrome; never commit,
 upload or copy its credentials into fixtures. Fixture draft reads/exports bind to the current tab.
 

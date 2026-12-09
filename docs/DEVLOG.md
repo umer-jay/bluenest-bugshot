@@ -1,5 +1,23 @@
 # Dev log
 
+## 2026-12-09: Deadline/Assignee deployed and real receipt verified
+
+- Umer approvedd5b5ca1. Authenticated version/settings precheck passed; deployedefaf6706
+  (deployment689e67ca), unchanged settings readback, rollback7fba9d17 retained. Startup39ms is not CPU.
+- Actual member options/date edits survive reopen and annotation saves; one real card has correct
+  Deadline2026-12-31/self-assignee/High/session reporter. Independent query/context and distinct
+  annotated47,355-byte/protected29,244-byte downloads match. All-tools/privacy/crop pass;0 errors.
+- First saved-profile run had older registered background with current page assets; metadata failed
+  safely and no send/0 rows. Helper reloads installed extension with replacement listener armed first.
+  Login survives reload and another browser restart; authenticated200 skips OAuth. Fresh control has
+  no session/marker/draft/API requests/errors, temporary profile cleaned. Saved profile kept private.
+- Options CPU10/6ms, upload9/7ms, send19ms: recorded10-ms budget still fails; no causal improvement
+  claim.135 source checks/types/builds remain valid; helper syntax/native reload/restart/fresh checks
+  pass. No product code, migration, permission, version or paid change in this step.
+- Archived real screenshots/receipt and updated repository/Notion case study. Browser/server/tail
+  stopped. Commit/push. General destinations/schema/guests/files, in-page capture, strict Figma and
+  other beta gates remain. [Evidence](staging/fields-live-2026-12-09/README.md).
+
 ## 2026-12-09: Saved Deadline and Assignee prepared
 
 - Added authenticated paginated member/schema options, durable optional date/person edits and Notion

@@ -4,6 +4,10 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Deploy and independently verify Deadline/Assignee in one real staging report with exact two-file
+  downloads. Reload the retained-profile test extension with a replacement worker listener ready;
+  retain login across reload/restart. Send CPU19ms still exceeds recorded10ms.
+
 - Prepare saved-editor Deadline/Assignee, authenticated paginated member options, durable choices,
   Worker membership validation and Notion properties/context.135 local checks pass; live staging
   verification pending. Preserve legacy payloads, reporter identity and immutable retries.
