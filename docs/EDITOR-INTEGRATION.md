@@ -7,6 +7,13 @@ after capture. It remains restricted to the existing staging proof, not arbitrar
 
 ![Native editor showing the actual captured fixture and durably edited report fields.](case-study/assets/2026-12-09-saved-editor-draft.png)
 
+## Real staging verification
+
+The new editor now also has a [real native OAuth/staging/Notion receipt](staging/LIVE-EDITOR-RESULT.md).
+Edited fields survive close/reopen and match the created card; downloaded screenshot bytes match
+exactly. The synthetic evidence below remains separate. IPv4 diagnostic required; CPU, IPv6 and
+broader acceptance remain open.
+
 ## How to use this slice
 
 Build/load the v2 extension, start `node scripts/proof-fixture.mjs`, open the owned fixture at
@@ -91,13 +98,13 @@ after this correction. An additional test-source typing error was corrected befo
 ## Remaining work
 
 No Worker deployment, backend route widening, new permission, version or extension identity change.
-No new live receipt/free-plan CPU/IPv6 acceptance. Existing capture collector/CI/beta gates remain.
+A real saved-editor receipt is verified under the linked conditions; no free-plan CPU/IPv6 acceptance. Existing capture collector/CI/beta gates remain.
 The [known Figma pixel differences](design/editor-review-2026-12-09/README.md) stay explicit; dynamic
 fixture content and new send/closed states are not a new whole-screen parity pass.
 
 Next implement annotation tools and the reviewed general destination/schema/field/file transport,
-then real storefront/in-page capture with its permission review. Verify the new editor against a
-real staging receipt before beta. Full S-2/S-3/S-6/S-8 remains open.
+then real storefront/in-page capture with its permission review. The narrow live editor receipt
+is verified; broader beta acceptance remains pending. Full S-2/S-3/S-6/S-8 remains open.
 
 **Copy for agent remains required in Phase2**, reaffirmed by Umer after its purpose was explained:
 copy a report link, summary and captured diagnostics into a prompt usable in an AI coding tool.

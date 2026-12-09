@@ -4,10 +4,10 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** a real native screenshot now reaches the deployed Worker and Notion;
-image bytes, fields and reporter are independently verified. All83 local checks pass. The controlled
-live run needed an IPv4 override; general IPv6 and free-plan CPU reliability remain open. The live
-screenshot prerequisite for the Phase1 Figma shell/composer is demonstrated.
+**Current checkpoint:** the real saved editor now creates a verified Notion card. Edited fields
+survive close/reopen, reporter matches OAuth identity, and downloaded screenshot bytes match exactly.
+All 97 local checks passed for the source build. The live run required an isolated IPv4 diagnostic;
+general IPv6, free-plan CPU and broader product acceptance remain open.
 
 ## Turning a screenshot into a useful bug report
 
@@ -361,7 +361,7 @@ The parent preserves sending state through close/reopen, preventing a second sub
 
 ![Native retry screen after a synthetic uncertain-create503, preserving locked fields and media. No new live Notion receipt is claimed.](case-study/assets/2026-12-09-saved-editor-retry.png)
 
-All97 checks plus types/builds pass. Native Chrome verifies actual capture/IndexedDB/UI/worker reload,
+All 97 checks plus types/builds pass. Native Chrome verifies actual capture/IndexedDB/UI/worker reload,
 concurrent-window conflicts, in-flight close/reopen, double-submit protection and identical serialized
 request bodies on Retry. Final image hash equals the original capture. Zero observed console/page
 errors. A native failure revealed that extension tabs also set sender.tab; the bridge now validates
@@ -375,3 +375,23 @@ pixel-parity or full beta acceptance. [Scope, metrics, screenshots and remaining
 Next annotations, general schema/fields/files and reviewed in-page/client capture, plus a real live
 receipt using the integrated editor. Umer reaffirmed **Copy for agent**: keep its Phase2 delivery of
 an AI-ready report/link/diagnostics prompt; it is not implemented by this step.
+
+## Sending a real report through the new editor — 2026-12-09
+
+Umer completed native Notion consent. The new editor loaded an actual saved capture, retained edited
+title/description/High priority after close/reopen, and created a real staging card. Independent Notion
+query found exactly one matching report with the correct reporter, fields and attachments. Downloaded
+PNG bytes matched the local capture exactly: 60,139 bytes, 2200×1560. Context JSON matched the saved report.
+
+![Real edited draft restored after closing and reopening.](case-study/assets/2026-12-09-live-editor-draft.png)
+
+![Actual sent screen after the live Notion response.](case-study/assets/2026-12-09-live-editor-sent.png)
+
+[Verified card](https://app.notion.com/p/431d8c3ba715817cb6bedce89b6081a8) · [Detailed evidence and limitations](staging/LIVE-EDITOR-RESULT.md)
+
+This used the owned fixture and real native OAuth/provider responses. Default native network failed;
+the successful browser used an isolated staging-host IPv4 mapping. 11 provider/auth errors occurred
+before capture, with none added by capture/editor/send. Wall timings do not establish CPU acceptance.
+No live uncertain-create recovery, storefront/DPI or new pixel-parity pass is claimed. Browser/profile/
+fixture cleanup completed. Next: annotation tools, broader schema/fields/files and reviewed in-page
+capture, while resolving the existing visual/infrastructure/acceptance gates. Copy for agent stays Phase2.

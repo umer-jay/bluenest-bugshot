@@ -40,7 +40,8 @@ Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF
   real end-to-end chirp test required by SPEC §6. CI/staging/live-send infrastructure remains Planned.
 - [ ] **5. Phase 1 — screenshot to card (2 weeks).** Follow the [Figma implementation handoff](design/README.md#implementation-handoff-after-preview-review):
   first isolated shell/composer and native behavior review is implemented; [actual UI and strict pixel differences](design/editor-review-2026-12-09/README.md) are recorded, without a1:1 pass.
-  The [owned capture/draft/send integration](EDITOR-INTEGRATION.md) now works with durable edits and immutable retries; its native HTTP/session responses are synthetic.
+  The [owned capture/draft/send integration](EDITOR-INTEGRATION.md) now works with durable edits and immutable retries; its automated native HTTP/session responses are synthetic. A separate [real saved-editor receipt](staging/LIVE-EDITOR-RESULT.md)
+  verifies actual OAuth, close/reopen, edited fields and exact uploaded image bytes under an IPv4 diagnostic.
   Next add annotations, general schema/fields/files and reviewed in-page entry, then integrate all screenshot modes
   and annotation tools, composer, Settings, per-person OAuth and shared destination mapping. Send via
   the Worker into the complete Bugs schema with safe retries, saved drafts and the sent screen.

@@ -3,6 +3,20 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Real edited report independently verified in Notion
+
+- Extended live diagnostic helper with editor edit/save/close/reopen/send/screenshots and wall metrics.
+  Umer completed actual native OAuth/consent; no seeded session/provider mocks. One real card created.
+- Independent query/page/file checks confirm edited fields, authenticated reporter and exact downloaded
+  PNG bytes (60,139;2200×1560; SHA256c94b…91f). Context matches frozen revision3. Archived live draft,
+  sent screen and downloaded image; [result](staging/LIVE-EDITOR-RESULT.md).
+- Default native fetch failed; isolated IPv4 diagnostic succeeded.11 auth/provider errors, no new
+  capture/editor/send errors. Wall times only, no CPU or generalIPv6/recovery/DPI/parity acceptance.
+  97 checks/types/builds passed for tested build; helper syntax and actual live flow verified. No
+  product/deploy/permission/version change. Owned browser/profile/server cleaned up.
+- Living repo/Notion case study updated. Next annotations/general schema/fields/files and reviewed
+  in-page capture; retain existing infra/pixel/collector/CI gates and required Phase2 Copy for agent.
+
 ## 2026-12-09: Saved capture connected to the real editor/background path
 
 - Added Open saved editor to proof controls; editor target pins source tab/Chirp ID and uses the actual

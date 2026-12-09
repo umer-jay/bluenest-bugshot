@@ -69,7 +69,8 @@ Figma assets/fonts and demonstration props; it deliberately rejects submission. 
 from proof.html instead pins tabId/Chirp ID and connects the actual saved PNG/identity, durable edits
 and existing staging send path. [Integration and limits](docs/EDITOR-INTEGRATION.md). It supports only
 title/description/priority and the fixed staging project; other fields/files are hidden. Annotations,
-general schema/fields/files and in-page entry remain to wire. No new live editor receipt yet.
+general schema/fields/files and in-page entry remain to wire. A [real saved-editor receipt](docs/staging/LIVE-EDITOR-RESULT.md)
+is verified with independent image/field checks under the isolated IPv4 diagnostic condition.
 [UI evidence and limits](docs/design/editor-review-2026-12-09/README.md); native test `tests/e2e/editor.spec.ts`.
 No1:1 pass:21,341 full-frame pixels differ. Umer chose spec semantics over historical design fields.
 

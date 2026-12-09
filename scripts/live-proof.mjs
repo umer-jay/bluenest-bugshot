@@ -8,7 +8,7 @@ import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 process.env.PW_CHROMIUM_ATTACH_TO_OTHER = '1';
 const profile = await mkdtemp(join(tmpdir(), 'chirp-live-owned-'));
-const output = resolve('secrets/chirp-staging/live-proof');
+const output = resolve('secrets/chirp-staging', process.env.CHIRP_LIVE_KIND === 'editor' ? 'live-editor' : 'live-proof');
 await mkdir(output, { recursive: true, mode: 0o700 });
 const html = await readFile('tests/fixtures/fixture.html');
 const server = createServer((req, res) => {
@@ -16,7 +16,9 @@ const server = createServer((req, res) => {
   if (req.url !== '/fixture.html') { res.writeHead(404).end(); return; }
   res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' }).end(html);
 });
-let context, popup, worker, debug, fixture, id, authUrl = '';
+let context, popup, editor, worker, debug, fixture, id, authUrl = '';
+const apiMetrics = [];
+const startedRequests = new WeakMap();
 const errors = [];
 let closed = false;
 async function cleanup() {
@@ -34,7 +36,7 @@ async function saved() {
       const row = rows[0]; if (!row) return null;
       const bytes = new Uint8Array(await row.screenshot.arrayBuffer());
       const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-      return { state: row.state, request: row.request, pageUrl: row.pageUrl || '', bytes: bytes.length, digest: Array.from(hash, v => v.toString(16).padStart(2, '0')).join('') };
+      return { state: row.state, request: row.request, editor: row.editor || null, requestFrozen: !!row.requestFrozen, pageUrl: row.pageUrl || '', bytes: bytes.length, digest: Array.from(hash, v => v.toString(16).padStart(2, '0')).join('') };
     } finally { db.close(); }
   });
 }
@@ -54,7 +56,8 @@ try {
   context.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text().slice(0, 200)); });
   context.on('weberror', error => errors.push(error.error().message.slice(0, 200)));
   context.on('requestfailed', req => errors.push(new URL(req.url()).origin + new URL(req.url()).pathname + ': ' + req.failure()?.errorText));
-  context.on('request', req => { const u = new URL(req.url()); if (u.origin + u.pathname === 'https://api.notion.com/v1/oauth/authorize') authUrl = req.url(); });
+  context.on('response', res => { const req = res.request(); const u = new URL(req.url()); if (u.origin === 'https://chirp-v2-staging.axel-ece.workers.dev') apiMetrics.push({ method: req.method(), path: u.pathname, status: res.status(), wallMs: Date.now() - (startedRequests.get(req) || Date.now()) }); });
+  context.on('request', req => { startedRequests.set(req, Date.now()); const u = new URL(req.url()); if (u.origin + u.pathname === 'https://api.notion.com/v1/oauth/authorize') authUrl = req.url(); });
   const setup = await context.newPage(); await setup.goto('chrome://extensions/');
   await setup.evaluate('chrome.developerPrivate.updateProfileConfiguration({inDeveloperMode:true})'); await setup.close();
   debug = await context.browser().newBrowserCDPSession();
@@ -103,9 +106,53 @@ try {
         if (popup.isClosed()) await openAction();
         await popup.getByRole('button', { name: cmd.action === 'send' ? 'Send / Retry' : 'capture', exact: true }).click(); result = { started: true };
       }
+      else if (cmd.action === 'editor-open') {
+        if (!popup || popup.isClosed()) await openAction();
+        const opened = context.waitForEvent('page', { timeout: 10000 });
+        await popup.getByRole('button', { name: 'Open saved editor', exact: true }).click();
+        editor = await opened;
+        await editor.waitForURL(u => u.pathname === '/editor.html');
+        await editor.getByRole('dialog', { name: 'Report a bug' }).waitFor();
+        result = { opened: true };
+      }
+      else if (cmd.action === 'editor-edit') {
+        if (!editor || editor.isClosed() || typeof cmd.title !== 'string' || !cmd.title.trim() || cmd.title.length > 200 || typeof cmd.description !== 'string' || cmd.description.length > 2000 || !['Low','Medium','High','Critical'].includes(cmd.priority)) throw Error('Invalid editor command');
+        await editor.getByLabel('Title', { exact: true }).fill(cmd.title);
+        await editor.getByLabel('Description', { exact: true }).fill(cmd.description);
+        await editor.getByLabel('Priority', { exact: true }).selectOption(cmd.priority);
+        const expected = { title: cmd.title, description: cmd.description, priority: cmd.priority };
+        let confirmed = false;
+        for (let i=0;i<40;i++) { const value = await saved(); if (JSON.stringify(value?.editor?.fields) === JSON.stringify(expected)) { confirmed = true; break; } await new Promise(ok => setTimeout(ok, 100)); }
+        if (!confirmed) throw Error('Fields not confirmed saved');
+        result = { saved: true, fields: expected };
+      }
+      else if (cmd.action === 'editor-inspect') {
+        if (!editor || editor.isClosed()) throw Error('Editor missing');
+        result = { text: await editor.locator('body').innerText(), title: await editor.getByLabel('Title', { exact: true }).inputValue().catch(() => ''), description: await editor.getByLabel('Description', { exact: true }).inputValue().catch(() => ''), priority: await editor.getByLabel('Priority', { exact: true }).inputValue().catch(() => '') };
+      }
+      else if (cmd.action === 'editor-close') { await editor.getByRole('button', { name: 'Close editor', exact: true }).click(); await editor.getByRole('heading', { name: 'Screenshot saved' }).waitFor(); result = { closed: true }; }
+      else if (cmd.action === 'editor-reopen') { await editor.getByRole('button', { name: 'Reopen editor', exact: true }).click(); await editor.getByRole('dialog').waitFor(); result = { reopened: true }; }
+      else if (cmd.action === 'editor-send') {
+        await editor.getByRole('button', { name: /^(Create card|Retry)$/, exact: true }).click();
+        let state = 'sending';
+        for (let i=0;i<260;i++) { const value = await saved(); state = value?.state || ''; if (state === 'sent' || state === 'failed') break; await new Promise(ok => setTimeout(ok, 250)); }
+        result = { state };
+      }
+      else if (cmd.action === 'editor-screenshot') {
+        if (!editor || editor.isClosed() || !/^[a-z0-9-]{1,40}$/.test(cmd.label || '')) throw Error('Invalid screenshot command');
+        await editor.locator('img').evaluateAll(async images => Promise.all(images.map(image => image.decode())));
+        await editor.screenshot({ path: join(output, 'editor-' + cmd.label + '.png'), caret: 'hide' }); result = { saved: true };
+      }
+      else if (cmd.action === 'dump-image') {
+        const encoded = await worker.evaluate(async () => {
+          const db = await new Promise((ok,bad) => {const r=indexedDB.open('chirp-proof');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});
+          try {const rows=await new Promise((ok,bad)=>{const r=db.transaction('drafts').objectStore('drafts').getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});if(!rows[0])throw Error('No draft');const bytes=new Uint8Array(await rows[0].screenshot.arrayBuffer());let chars='';for(let i=0;i<bytes.length;i+=32768)chars+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(chars);}finally{db.close()}
+        });
+        const bytes = Buffer.from(encoded, 'base64'); await writeFile(join(output, 'captured.png'), bytes, {mode:0o600}); result = { saved: true, bytes: bytes.length };
+      }
       else if (cmd.action === 'status') {
         const session = await worker.evaluate(async () => { const v = (await chrome.storage.local.get('chirp:connection'))['chirp:connection']; return v ? v.session : null; });
-        result = { session, draft: await saved(), ui: popup.isClosed() ? 'closed' : await popup.locator('main').innerText(), errorCount: errors.length, errors: errors.map(e => e.replace(/https?:\/\/[^\s]+/g, u => { try { const p = new URL(u); return p.origin + p.pathname; } catch { return '[URL]'; } })) };
+        result = { session, draft: await saved(), ui: popup.isClosed() ? 'closed' : await popup.locator('main').innerText(), apiMetrics, errorCount: errors.length, errors: errors.map(e => e.replace(/https?:\/\/[^\s]+/g, u => { try { const p = new URL(u); return p.origin + p.pathname; } catch { return '[URL]'; } })) };
         await writeFile(join(output, 'status.json'), JSON.stringify(result, null, 2), { mode: 0o600 });
       }
       else if (cmd.action === 'screenshot') {
