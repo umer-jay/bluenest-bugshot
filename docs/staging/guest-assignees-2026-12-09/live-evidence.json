@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-09",
+  "realProvider": true,
+  "ownedStagingOnly": true,
+  "errors": [],
+  "metrics": [
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/v1/site-mappings",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "loginReused": true,
+  "initialPreference": {
+    "dataSourceId": "431d8c3b-a715-81b1-97ec-000bd8ed0713",
+    "project": "Setup QA"
+  },
+  "savedMapping": {
+    "domain": "127.0.0.1",
+    "pathPrefix": "/fixture.html",
+    "destination": {
+      "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+      "project": "Destination B"
+    },
+    "revision": 7
+  },
+  "secondSettingsView": true,
+  "capture": {
+    "id": "76db4410ad2342d9ad52ad60820d0b28",
+    "destination": {
+      "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+      "project": "Destination B"
+    },
+    "delivery": "direct",
+    "state": "draft"
+  },
+  "reportsUnchanged": true,
+  "databasePeopleLoaded": true,
+  "availablePeople": 11,
+  "sentUrl": "https://app.notion.com/p/TEST-Chirp-teammate-setup-and-existing-assignee-proof-431d8c3ba715818fab13ef47c777c6cc",
+  "sentPerson": "401d872b-594c-81a8-93a1-00029135b518",
+  "liveGuest": false,
+  "mappingSurvivesRestart": true,
+  "fixtureMappingRemoved": true,
+  "captureStaysPinned": true,
+  "personalPreferenceUnchanged": true,
+  "complete": true,
+  "sourceCommit": "331a1fa",
+  "guestTestKind": "Automated only, as requested; live assignment uses a workspace member",
+  "workerVersionUnchanged": "2b4873cb-5bdf-4ebb-92db-e6785562ed66"
+}

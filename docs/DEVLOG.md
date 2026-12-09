@@ -1,5 +1,19 @@
 # Dev log
 
+## 2026-12-09: Connected teammate setup-to-send passes; guests automated by request
+
+- Actual retained-login Settings selection/mapping/native capture/database-assignee loading/member
+  assignment/direct send pass. Independent connector read and provider query find exactly1 correct
+  card431d8c3b; project/Medium/assignee/reporter/Chirp ID verified. No new errors, saved reports and
+  personal default unchanged; restart/removal preserve mapping/report pinning. No fresh consent or
+  second-human/guest claim. Umer chose automated guest tests;209 checks valid.
+- Archive real editor/sent/mapping screenshots, independent result and strict static Figma comparison
+  (21,194 differences; no parity). Update repo/Notion case study. Native helper fixes startup and
+  hidden-option waits; no product-boundary relaxation. Test mapping removed, earlier drafts/login
+  kept, browsers/server stopped. Source331a1fa; Worker2b4873cb unchanged, no deployment/grant/billing/
+  version change. Next in-page/unmapped composer flow, Slack and broad beta acceptance.
+  [Evidence and limits](staging/guest-assignees-2026-12-09/README.md).
+
 ## 2026-12-09: Guest discovery and validation prepared
 
 - Explicit selected-source Assignee discovery, source-bound row/property cursors and partial-user

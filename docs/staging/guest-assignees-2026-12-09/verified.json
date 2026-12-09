@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-09",
+  "method": "Independent real provider filtered query",
+  "pageId": "431d8c3b-a715-818f-ab13-ef47c777c6cc",
+  "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+  "chirpId": "76db4410ad2342d9ad52ad60820d0b28",
+  "count": 1,
+  "assignee": "401d872b-594c-81a8-93a1-00029135b518",
+  "reportedBy": "401d872b-594c-81a8-93a1-00029135b518",
+  "project": "Destination B",
+  "priority": "Medium",
+  "liveGuest": false
+}

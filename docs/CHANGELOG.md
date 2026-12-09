@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Verify connected Settings→mapping→capture→existing-assignee loading→member assignment→Notion
+  send with one independently verified card. Guest cases automated by request; Figma remains open.
+
 - Support existing database guest assignees for direct reports, saved-person lookup and exact
   person validation before upload.209 checks valid; live guest acceptance explicitly deferred.
 

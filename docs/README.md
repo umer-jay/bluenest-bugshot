@@ -91,6 +91,8 @@ Other docs at the repo root:
 
 - [Shared site mappings](staging/site-mappings-2026-12-09/README.md): actual Settings save/read/restart/native capture, CPU samples and remaining scope.
 
+- [Guest assignees and teammate setup](staging/guest-assignees-2026-12-09/README.md): automated guest support, actual connected setup-to-send receipt and screenshots.
+
 ## Rules for keeping these current
 
 1. **One fact, one home.** Link to another doc instead of copying from it.

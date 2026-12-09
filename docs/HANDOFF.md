@@ -1,12 +1,24 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (shared mapping capture/restart verified; guests/unmapped prompt next)_
+_Last updated: 2026-12-09 by Codex (guest support automated; setup-to-send live verified; in-page next)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
 belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
+
+- **Guest support and setup-to-send verified:** [actual result/limits](staging/guest-assignees-2026-12-09/README.md).
+  Source331a1fa,209 checks valid. Explicit selected-source existing-assignee discovery with paginated
+  property values, partial-user resolution and source-bound cursors. Known guest survives reopen;
+  direct send verifies exact person before upload. No invitations/emails/broad page scans. Actual
+  audit11 members/0guests; Umer explicitly chose automated guest tests, no live-guest acceptance.
+  Real connected Settings→mapping→native capture→database people→member assignment→send passes;
+  independent read/query finds1 correct card431d8c3ba715818fab13ef47c777c6cc. Existing saved reports/
+  personal default unchanged/0errors; mapping survives restart and is removed, report stays pinned.
+  Browser/server stopped; saved login and owned drafts kept. No Worker deploy/grant/billing/version
+  change; active2b4873cb. Fresh static Figma diff21,194 remains failed; helper has no reference.
+  Next general in-page flow/unmapped save prompt; Slack and broader beta/recovery remain open.
 
 - **Shared site mappings verified:** [actual result](staging/site-mappings-2026-12-09/README.md).
   Runtimeedfd4c5 active2b4873cb, additive0005 applied; bindings unchanged, rollback025ced5f.202 checks
@@ -186,12 +198,11 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Guest assignees and teammate setup check | Codex | docs/notion-project-context | 2026-12-09 | Shared people discovery/validation, trusted direct metadata and editor integration, tests, owned staging proof and docs/case study. No invitations or production changes. |
 
 ## Next steps
 
 1. Continue from the [verified direct saved editor](staging/direct-editor-2026-12-09/README.md):
-   Guest discovery, unmapped-site composer prompt and in-page capture; keep old frozen retries pinned.
+   General in-page capture/composer and unmapped-site save prompt; keep old frozen retries pinned.
    Direct staging stays enabled; the isolated research export remains disabled.
 2. Resume Settings/schema repair/site mappings/guests and in-page capture after the send architecture
    is resolved. General acceptance/Figma remain open; Copy for agent stays Phase2.

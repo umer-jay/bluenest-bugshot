@@ -1,0 +1,15 @@
+// Read-only independent provider verification of the owned setup receipt; no session seeding.
+import {chromium} from '@playwright/test';
+import {readFile,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+const folder=resolve('secrets/chirp-staging/teammate-setup-live'),saved=JSON.parse(await readFile(folder+'/evidence.json','utf8'));
+if(!saved.complete||saved.capture.destination.dataSourceId!=='431d8c3b-a715-81fe-8efc-000bcd4e435e')throw Error('Owned successful setup receipt required');
+const context=await chromium.launchPersistentContext(resolve('secrets/chirp-staging/browser-profile'),{channel:'chromium',headless:true,ignoreDefaultArgs:['--disable-extensions'],args:['--load-extension='+resolve('apps/extension/.output/chrome-mv3'),'--disable-quic','--disable-http2','--host-resolver-rules=MAP chirp-v2-staging.axel-ece.workers.dev 104.21.90.161']});
+try{
+ const page=await context.newPage();await page.goto('chrome-extension://gmknjfdedebmobcefndohefichghmdfj/settings.html');const worker=context.serviceWorkers()[0]??await context.waitForEvent('serviceworker');
+ const result=await worker.evaluate(async({source,chirpId,person})=>{
+  const c=(await chrome.storage.local.get('chirp:connection'))['chirp:connection'];if(c?.session.notionUserId!==person||c?.session.workspaceId!=='d6caf3b2-2c7d-453e-a7b3-091050cda9ac')throw Error('Saved owned identity mismatch');
+  const access=await fetch('https://chirp-v2-staging.axel-ece.workers.dev/v1/direct/access',{method:'POST',headers:{Authorization:'Bearer '+c.credential},credentials:'omit',redirect:'error'});if(!access.ok)throw Error('Staging access unavailable');const permit=await access.json();
+  const response=await fetch('https://api.notion.com/v1/data_sources/'+source+'/query?filter_properties=Assignee&filter_properties=Reported%20by&filter_properties=Project&filter_properties=Priority&filter_properties=Chirp%20ID',{method:'POST',headers:{Authorization:'Bearer '+permit.accessToken,'Notion-Version':'2026-12-01','Content-Type':'application/json'},body:JSON.stringify({page_size:100,filter:{property:'Chirp ID',rich_text:{equals:chirpId}}}),credentials:'omit',redirect:'error'});if(!response.ok)throw Error('Verification query rejected');const data=await response.json();if(data.has_more||data.results.length!==1)throw Error('Expected exactly one owned card');const p=data.results[0],v=p.properties;if(p.parent.data_source_id!==source||v.Assignee.people[0]?.id!==person||v['Reported by'].people[0]?.id!==person||v.Project.select.name!=='Destination B'||v.Priority.select.name!=='Medium')throw Error('Actual card field mismatch');return {date:'2026-12-09',method:'Independent real provider filtered query',pageId:p.id,dataSourceId:source,chirpId,count:1,assignee:person,reportedBy:person,project:'Destination B',priority:'Medium',liveGuest:false};
+ },{source:saved.capture.destination.dataSourceId,chirpId:saved.capture.id,person:saved.sentPerson});await writeFile(folder+'/verified.json',JSON.stringify(result,null,2),{mode:0o600});console.log(JSON.stringify({verified:true,count:result.count,pageId:result.pageId,liveGuest:false}));
+}finally{await context.close();}

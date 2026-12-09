@@ -1,6 +1,6 @@
 # Build checklist
 
-_Last updated: 2026-12-09. Durable attachments real receipt verified;161 checks pass; CPU/fidelity and general v2 acceptance remain open._
+_Last updated: 2026-12-09. Guest support automated; connected setup-to-send verified;209 checks valid. In-page/Figma/beta remain open._
 
 This is the short route through the work. [SPEC.md](SPEC.md) v1.1 keeps the signed-off product scope with D28’s approved transport amendment;
 its acceptance checks, schema, limits and exclusions still apply. This checklist changes no requirement.
@@ -13,15 +13,19 @@ Axel’s dashboard confirms Workers Free; Umer requires staying on it. The
 verified: selected fields/destination, both screenshots, image/TXT/22MB PDF and exact context downloads,
 real refresh, and restart/repeat with no provider requests.44 controls measured1–5ms CPU, fitting10ms
 in this sample. Old frozen drafts retain relay; no general Free/cold-OAuth/quota guarantee. Continue
-Settings/schema repair/mappings/guests and in-page capture, while keeping strict Figma and broader
+general in-page capture/composer and unmapped-site prompt, while keeping strict Figma and broader
 networking/recovery/CI/beta acceptance open. No paid upgrade or feature/safety waiver.
 
 ## Work in this order
 
-Latest deployed slice: [actual attachment receipt](staging/attachments-live-2026-12-09/README.md).
-161 source checks/types/builds pass. Real image/TXT/>20MiB PDF and both screenshot downloads/context
-match; retained login works. Large part CPU158/163ms and send30ms fail recorded10ms. In-page capture,
-CPU feasibility, Settings/mappings/guests, fidelity and broad failure recovery remain open.
+Current checkpoint: [database create/select/repair](design/settings-setup-2026-12-09/README.md),
+[shared mappings](staging/site-mappings-2026-12-09/README.md) and
+[guest support/connected setup-to-send](staging/guest-assignees-2026-12-09/README.md).209 checks valid;
+actual one-card mapping/capture/member assignment/send passes. Guests automated by Umer's choice;
+no fresh/second-human onboarding acceptance. Worker2b4873cb remains active on Free.16 observed
+mapping controls1–8ms CPU; broad cold/traffic/quota guarantees remain unproven. Next in-page entry,
+unmapped-site prompt, remaining strict Figma, Slack and general beta/recovery/networking gates.
+Older relay CPU and attachment results remain historical in their linked evidence.
 
 - [x] **1. Verify the existing OAuth send.** Verified on 2026-12-08 after reloading the local build:
   annotated region capture, OAuth-only send, Notion image/metadata, and service-worker console.

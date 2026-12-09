@@ -8,6 +8,26 @@ Last updated: 2026-12-09. Living case study; v2 is in development.
 protected images, image/TXT/22MB PDF attachments and context are independently verified.44backend
 controls measured1–5ms CPU, including refresh5ms.183 local checks pass. General beta/Figma remain open.
 
+## Existing guests can enter the assignee picker — 2026-12-09
+
+Notion omits guests from its user list. Chirp now explicitly loads people already assigned in the
+selected database and resolves a known saved person when reopening. Direct sends check that person
+before uploading, while Reported by remains automatic. No invitations, added permissions or broad
+content scans. A guest must already appear in the database's Assignee field to be discovered.
+
+The owned staging audit found no guest fixtures; Umer chose automated guest tests. Those pass for
+pagination, partial people, guest reopen/assignment and bots/access failures. This is not live guest
+or second-human acceptance.209 checks valid, types/builds pass.
+
+![Actual saved editor after existing database-assignee discovery.](staging/guest-assignees-2026-12-09/editor.png)
+
+The real retained-login flow passes Settings→shared mapping→native capture→database-assignee
+loading→member selection→send. Independent reads find exactly1 correct card, project/Medium/assignee/
+reporter/Chirp ID. Existing reports and personal default stay unchanged; restart/removal preserve
+report pinning,0 errors. Browser/server stopped, private login/drafts kept. No Worker/paid/production/
+permission/version change. Strict static Figma comparison still differs21,194 pixels; no1:1 claim.
+[Receipt, screenshots, tests and limits](staging/guest-assignees-2026-12-09/README.md).
+
 ## Websites now choose a shared report destination — 2026-12-09
 
 Settings stores site mappings for the workspace. Each new direct capture reads the current list,
