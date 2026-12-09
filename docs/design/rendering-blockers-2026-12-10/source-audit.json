@@ -1,0 +1,152 @@
+{
+  "fileKey": "wDPf3PQbym860jK1TwrA6s",
+  "nodeId": "2:17532",
+  "sessionId": "4e99f296-2300-414b-b8a5-18dfc5c67fc4",
+  "referenceSha256": "85914f13d0c166a26322f0862aabdf2f833421c9da81d2960009f196dc82ff38",
+  "decodedReferenceSha256": "ee3f83bac185e92a10963b3eb6a466b3ce433ba0112d57aa67b321a3b59c57ae",
+  "referencePixelsUnchanged": true,
+  "sourceEdits": 0,
+  "paintAndFontInspection": [
+    {
+      "id": "2:17640",
+      "type": "FRAME",
+      "width": 48,
+      "height": 48,
+      "fills": [
+        {
+          "type": "IMAGE",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "ef069285478bc6c3950f4129c1655bf02f2643e2"
+        }
+      ],
+      "cornerRadius": 8
+    },
+    {
+      "id": "2:17626",
+      "type": "TEXT",
+      "segments": [
+        {
+          "characters": "Title",
+          "start": 0,
+          "end": 5,
+          "fontSize": 20,
+          "fontName": {
+            "family": "Inter Tight",
+            "style": "Medium"
+          },
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 20
+          },
+          "letterSpacing": {
+            "unit": "PIXELS",
+            "value": -0.10000000149011612
+          }
+        }
+      ],
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 0.20000000298023224,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+          },
+          "boundVariables": {}
+        }
+      ]
+    },
+    {
+      "id": "2:17627",
+      "type": "TEXT",
+      "segments": [
+        {
+          "characters": "Write a description or paste files",
+          "start": 0,
+          "end": 34,
+          "fontSize": 14,
+          "fontName": {
+            "family": "Inter Tight",
+            "style": "Medium"
+          },
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 20
+          },
+          "letterSpacing": {
+            "unit": "PIXELS",
+            "value": -0.10000000149011612
+          }
+        }
+      ],
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 0.30000001192092896,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+          },
+          "boundVariables": {}
+        }
+      ]
+    },
+    {
+      "id": "2:17536",
+      "type": "FRAME",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "radius": 4,
+          "boundVariables": {},
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.10000000149011612
+          },
+          "offset": {
+            "x": 0,
+            "y": 2
+          },
+          "spread": 0,
+          "blendMode": "NORMAL",
+          "showShadowBehindNode": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Build checklist
 
-_Last updated: 2026-12-09. Pastael three-mode client flow/gutter fix; download verification open.234 checks valid._
+_Last updated: 2026-12-10. Downloads and sticky repetitions fixed; raw Figma diff18,967 still fails.238 checks valid._
 
 This is the short route through the work. [SPEC.md](SPEC.md) v1.1 keeps the signed-off product scope with D28’s approved transport amendment;
 its acceptance checks, schema, limits and exclusions still apply. This checklist changes no requirement.
@@ -18,12 +18,12 @@ networking/recovery/CI/beta acceptance open. No paid upgrade or feature/safety w
 
 ## Work in this order
 
-Current checkpoint: [Pastael real-storefront check](staging/pastael-live-2026-12-09/README.md).
-Three modes, all tools and native worker recovery/send pass after fixing15px gutter misalignment.
-234 checks valid across combined runs. Independent metadata and file verification are separate;
-Notion file-host timeouts block exact download acceptance, and sticky full-page repeats remain.
-Raw static Figma baseline19,754 still fails. More client themes/context/privacy/network/timing/
-CI/beta gates remain; no deployment or paid change.
+Current checkpoint: [remaining rendering blocker](design/rendering-blockers-2026-12-10/README.md).
+All six Pastael files match exact lengths/hashes; fixed/sticky content appears once with safe source
+restoration. Full238 checks/types/build pass; CSS follow-up native editor/proof2 pass. Raw Figma
+diff18,967 remains failed, including approved content conflicts and other rendering residuals.
+No masks/waiver/reference change. A separate semantic-reference proposal awaits user choice.
+Fix this gate before unrelated client/context/privacy/network/timing/CI/beta feature work.
 Older phase/CPU results below remain historical checkpoints, not waivers of the spec.
 
 - [x] **1. Verify the existing OAuth send.** Verified on 2026-12-08 after reloading the local build:

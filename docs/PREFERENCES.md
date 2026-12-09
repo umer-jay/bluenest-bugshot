@@ -1,6 +1,6 @@
 # Preferences and conventions
 
-_Last updated: 2026-12-09_
+_Last updated: 2026-12-10_
 
 Standing preferences for anyone, human or AI, working on this project. Each item notes where it came
 from, so it's clear what's a stated wish and what's established practice. Add new preferences here
@@ -24,6 +24,7 @@ when someone states one.
 | When the historical Figma conflicts with the approved spec, keep Reported by/Assignee, Medium priority and Phase2 Copy for agent; record those pixel differences. | Umer, 2026-12-09 |
 | Reuse a dedicated local staging browser profile so routine tests keep the login; reserve fresh profiles for explicit OAuth isolation checks. Keep it separate from the everyday browser and out of Git. | Umer asked to prevent repeated sign-in, 2026-12-09 |
 | Keep Chirp on Workers Free. Revise architecture around the Free limits; do not upgrade or silently weaken safety/feature requirements. | Umer, 2026-12-09 |
+| Fix timed-out file verification, repeated full-page sticky headers and remaining Figma matching before advancing unrelated work. | Umer, 2026-12-09 |
 | Short, direct communication | Observed |
 | Keep one current workflow and a short build checklist; link to the signed-off spec for detail. | Umer, 2026-12-08 |
 | Plan the capture measurement redesign before proceeding to video/upload work. | Umer, 2026-12-08 |

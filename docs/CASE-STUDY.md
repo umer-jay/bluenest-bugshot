@@ -2,11 +2,24 @@
 
 [Notion edition](https://app.notion.com/p/430d8c3ba7158135bb89cc4bf905d3b0)
 
-Last updated: 2026-12-09. Living case study; v2 is in development.
+Last updated: 2026-12-10. Living case study; v2 is in development.
 
-**Current checkpoint:** Pastael’s real three-mode capture/edit/restart/send flow passes after fixing
-its15px scrollbar-gutter bug. Independent card metadata and native file-byte verification are separate;
-all six files now match exact lengths/hashes. Literal Figma matching remains unaccepted at19,754 pixels.
+**Current checkpoint:** All six Pastael files are verified and fixed/sticky content now appears once,
+with238 full checks passing. Exact Figma matching remains failed at18,967 pixels after rendering
+improvements. Approved source conflicts remain; a separate reference proposal awaits user choice.
+
+## Fixing blockers before more features — 2026-12-10
+
+Downloads and repeated headers are now independently fixed. The visual work refreshes the official
+Figma source, confirms its actual fills/font styles, and improves native shadow sampling. The strict
+diff drops19,754→18,967 pixels; it still fails and has no masks, tolerance or reference edits.
+
+![Actual rebuilt native editor, keeping the approved product choices.](design/rendering-blockers-2026-12-10/comparison/actual.png)
+
+The old design still conflicts with the approved labels, Medium default and Phase2 Copy scope;
+other renderer differences also remain. A separate design-reference proposal is prepared, with
+no design changes made. [Raw diff, rejected alternatives, source audit and exact proposed changes](design/rendering-blockers-2026-12-10/README.md).
+No unrelated feature work proceeds past this gate. CSS follow-up native editor/proof checks pass.
 
 ## Keeping page headers from repeating — 2026-12-09
 

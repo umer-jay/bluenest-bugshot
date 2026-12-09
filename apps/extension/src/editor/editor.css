@@ -9,12 +9,13 @@ button:disabled { cursor: default; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid #646edf; outline-offset: 3px; }
 .editor-dialog { display: grid; grid-template-columns: minmax(0, 869px) 284px; width: min(1153px, calc(100vw - 32px)); height: min(679px, calc(100dvh - 32px)); min-height: 520px; outline: none; }
 .media-panel { position: relative; overflow: hidden; background: #f4f5f4; border-radius: 24px 0 0 24px; }
-.close-editor { position: absolute; left: 16px; top: 16px; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid #dee0e3; border-radius: 10px; background: #fff; box-shadow: 0 2px 4px #0000001a; z-index: 1; }
+/* Chromium blur sampling is calibrated against the unscaled native Figma render. */
+.close-editor { position: absolute; left: 16px; top: 16px; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid #dee0e3; border-radius: 10px; background: #fff; box-shadow: 0 2px 3.5px #0000001a; z-index: 1; }
 .close-editor img { display: block; }
 .media-viewport { position: absolute; left: 16px; top: 116px; width: min(810px, calc(100% - 32px)); height: calc(100% - 211px); overflow: hidden; }
 .media-viewport > .reference-capture { position: absolute; width: 388px; height: 447px; left: calc(50% - 226px); top: 0; object-fit: cover; }
 .media-viewport > .saved-capture { display: block; width: 100%; height: 100%; object-fit: contain; }
-.annotation-toolbar { position: absolute; left: calc(50% - 189.5px); bottom: 24px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 7px 9px; border: 1px solid #dee0e3; border-radius: 14px; background: #fff; box-shadow: 0 2px 4px #0000001a; }
+.annotation-toolbar { position: absolute; left: calc(50% - 189.5px); bottom: 24px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 7px 9px; border: 1px solid #dee0e3; border-radius: 14px; background: #fff; box-shadow: 0 2px 3.9px #0000001a; }
 .annotation-toolbar button { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 4px; background: transparent; flex: 0 0 auto; }
 .annotation-toolbar .color-tool { width: 20px; height: 20px; }
 .annotation-toolbar .selected-tool { background: transparent; }

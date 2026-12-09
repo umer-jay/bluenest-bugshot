@@ -1,5 +1,20 @@
 # Dev log
 
+## 2026-12-10: Refine shadow rendering; strict Figma gate still fails
+
+- Official MCP refresh/context/metadata and read-only paint/font audit confirm unchanged decoded
+  source pixels, correct visible thumbnail fill and text styles. Original Figma is untouched.
+- Calibrate native close/toolbar shadow sampling without geometry/content changes. Rebuilt actual
+  native screenshot lowers19,754→18,967 pixels and3,118,724→3,115,204 channel error. Strict CLI
+  exits1; no masks, tolerance, source edits, flattened UI or exact-match acceptance.
+- Reject unchanged/worse alpha, font/position, editable-block, thumbnail-quality and shadow options.
+  Full238 checks/types/build pass for capture/download; CSS follow-up build and native editor/proof2
+  pass. Source assets/bounds audited;0browser errors, no new provider send/deploy/grant/paid change.
+- [Actual screenshot, strict report, audit and proposal](design/rendering-blockers-2026-12-10/README.md).
+  First two blockers are independently fixed/committed. Literal Figma gate remains open: approved
+  semantic conflicts and other rendering residuals remain. Separate reference-alignment proposal
+  is reviewable; waiting on user choice before changing any design/reference. No unrelated features.
+
 ## 2026-12-09: Remove fixed/sticky repetitions from full-page capture
 
 - Sticky content stays at its document position; viewport-fixed overlays appear in first tile only.

@@ -1,12 +1,22 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (Pastael three-mode flow/gutter fix; file downloads and sticky repeats remain open)_
+_Last updated: 2026-12-10 by Codex (downloads/sticky fixed; literal Figma gate18,967 still open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
 belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
+
+- **Two blockers fixed; exact Figma gate still open:** [current evidence/proposal](design/rendering-blockers-2026-12-10/README.md).
+  Download recoveryfab55fa verifies all six files; once-only captureaba52cb verifies real Pastael,
+  exact native fixtures and safe restoration. Full238 checks/types/build pass. Source Figma pixels
+  unchanged; correct font/fill metadata confirmed. Native shadow calibration improves19,754→18,967
+  changed pixels/channel error3,115,204. CSS follow-up build/editor+proof2 pass. Gate still fails;
+  approved semantics plus other rendering residuals remain. No masks/tolerance/reference edits.
+  Separate semantic-reference proposal is prepared; user choice pending before any design edit.
+  No unrelated feature work, new grant/deploy/paid/production/version change; owned browsers closed.
+
 
 - **Full-page sticky/fixed repetitions fixed:** [actual screenshots and receipt](staging/sticky-full-page-2026-12-09/README.md).
   Full238 checks/types/build pass, exact independent native fixed/sticky pixels and safe success/
@@ -274,17 +284,16 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Figma remaining rendering differences | Codex | docs/notion-project-context | 2026-12-09 | apps/extension/src/editor/Editor.tsx, editor.css, assets.ts if needed; tests/e2e/editor.spec.ts, strict source/review audit and docs. Official MCP session4e99f296; preserve approved semantics and native controls, no masks/tolerance/source edits. |
+| Figma remaining rendering differences | Codex | docs/notion-project-context | 2026-12-09 | apps/extension/src/editor/Editor.tsx, editor.css, assets.ts if needed; tests/e2e/editor.spec.ts, strict source/review audit and docs. Official MCP session4e99f296;18,967 strict pixels remain after verified shadow improvement. Proposal for a separate spec-aligned reference prepared; user choice pending before any Figma edit. Preserve native controls; no masks/tolerance. |
 
 ## Next steps
 
-1. Retry the three Pastael screenshot downloads when Notion file-host connectivity recovers;
-   independent card metadata already passes. Do not resend or accept partial download bodies.
-2. Resolve the visible fixed/sticky repetitions in full-page stitching; then extend real client-theme
-   coverage. Keep existing saved drafts/retries pinned and the research collector disabled.
-3. Continue the strict Figma comparison (19,754 static changed pixels, not accepted), then remaining
-   context/privacy, performance, normal networking/IPv6, CI, S-8 recovery and beta gates. Copy for
-   agent remains Phase2; no paid upgrade.
+1. Resolve the pending reference-consistency choice using the concrete separate-frame proposal;
+   keep the original reference. Do not repeat the earlier spec semantics decision or waive pixels.
+2. Continue remaining native text/icon/thumbnail/effect matching and report both approved conflicts
+   and unresolved rendering. The raw original gate remains failed; aligned content alone is no pass.
+3. Keep broader theme/context/privacy/timing/network/CI/recovery/beta/Slack work behind this priority.
+   Research collector stays off; Workers stays Free. Original and corrected real receipts are retained.
 
 Historical pre-optimization two-image run: actual native OAuth/Notion, revision17 and both exact PNG/context checks.
 9 auth/provider errors, no new capture/editor/send errors. All tools/pixelation/crop now live-verified

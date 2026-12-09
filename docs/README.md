@@ -114,3 +114,5 @@ Other docs at the repo root:
 - [Complete Pastael downloads](staging/download-verification-2026-12-09/README.md): all six lengths/hashes verified, bounded strict-range recovery.
 
 - [Fixed/sticky full-page fix](staging/sticky-full-page-2026-12-09/README.md): exact native pixels, real once-only Pastael output, safe source restoration and full receipts.
+
+- [Remaining rendering blocker and reference proposal](design/rendering-blockers-2026-12-10/README.md): original-reference raw diff18,967, official fill/font audit and unchanged source.
