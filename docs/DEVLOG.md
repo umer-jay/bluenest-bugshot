@@ -3,6 +3,22 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Saved capture connected to the real editor/background path
+
+- Added Open saved editor to proof controls; editor target pins source tab/Chirp ID and uses the actual
+  IndexedDB PNG and captured identity. Title/description/priority autosave with revisions. Unsupported
+  stage fields/files stay hidden; existing proof transport/destination remains restricted.
+- Frozen request and parent submission lifecycle keep body/bytes/ID stable through failures, close/
+  reopen, concurrent windows and worker reload. Stale edits remain on screen until explicit discard/
+  reload. Typed drafts may have an empty title; send validation and durable freeze precede upload.
+- Actual Chrome sender.tab is present on extension tabs; initial guard denied them. Fixed with exact
+  extension origin/URL/top-frame checks.97 checks/types/builds pass (15/28/51/3; native5.3s). Final
+  native body-byte/evidence check3.2s. No observed console/page errors. Session/HTTP are synthetic;
+  no new live Notion receipt claimed. Archived draft/retry/synthetic-sent images and JSON evidence.
+- No Worker/permission/action/version/deploy change. Annotation, general schema/fields/files, in-page
+  capture and live editor receipt remain open. Umer reaffirmed Copy for agent; retain Phase2 scope.
+  Commit this integrated slice and update case study; [details](EDITOR-INTEGRATION.md).
+
 ## 2026-12-09: First reusable Figma editor shell and composer
 
 - Built isolated editor.html with live Preact form and shadow styles: local Figma SVGs, Inter Tight,

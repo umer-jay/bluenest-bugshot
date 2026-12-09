@@ -347,3 +347,31 @@ Font licensing is bundled. No new permission/deployment/version/push change.
 [Full UI review, source/actual hashes, reports and limits](design/editor-review-2026-12-09/README.md).
 Next connect real captured media, durable drafts, identity/schema and send state, then annotations
 and real in-page client-theme checks. The current component is a reviewable slice, not full beta.
+
+
+### 2026-12-09 — Actual saved capture, durable edits and sending connected
+
+The captured screenshot can now open the new editor with its original tab/report ID and saved
+identity. The source image comes from IndexedDB. Title, description and priority persist before
+close; a stale second editor cannot overwrite a newer draft. After the first send starts, the
+request is frozen so an interrupted attempt, reload or Retry keeps the same report ID and payload.
+The parent preserves sending state through close/reopen, preventing a second submission.
+
+![Actual native Chrome editor using its captured fixture and durably saved fields. Session/staging HTTP are synthetic in this integration test.](case-study/assets/2026-12-09-saved-editor-draft.png)
+
+![Native retry screen after a synthetic uncertain-create503, preserving locked fields and media. No new live Notion receipt is claimed.](case-study/assets/2026-12-09-saved-editor-retry.png)
+
+All97 checks plus types/builds pass. Native Chrome verifies actual capture/IndexedDB/UI/worker reload,
+concurrent-window conflicts, in-flight close/reopen, double-submit protection and identical serialized
+request bodies on Retry. Final image hash equals the original capture. Zero observed console/page
+errors. A native failure revealed that extension tabs also set sender.tab; the bridge now validates
+its exact extension origin/URL/top frame. Captured credentials never enter the bridge's view reply.
+
+This remains the owned-page, screenshot-only staging path. Unsupported fields/extra files are hidden
+rather than silently dropped. No Worker deployment or permission/version change. HTTP/session and
+receipt are synthetic here; the earlier actual live proof remains separately documented. No new
+pixel-parity or full beta acceptance. [Scope, metrics, screenshots and remaining work](EDITOR-INTEGRATION.md).
+
+Next annotations, general schema/fields/files and reviewed in-page/client capture, plus a real live
+receipt using the integrated editor. Umer reaffirmed **Copy for agent**: keep its Phase2 delivery of
+an AI-ready report/link/diagnostics prompt; it is not implemented by this step.

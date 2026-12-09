@@ -30,6 +30,7 @@ when someone states one.
 |---|---|
 | The product is called **Chirp** (Axel's name). Use it everywhere a person reads it. Technical identifiers stay as they are (D9). | Umer, 2026-11-15 |
 | Target the behavior and feel of jam.dev for v2. Capture appears in an in-page popup. | Axel, spec 2026-11-09 |
+| Retain Copy for agent: copy the bug report/link/diagnostics for an AI coding tool; keep its planned Phase2 scope. | Umer, reaffirmed 2026-12-09 |
 | Errors must be readable and must never lose the tester's work | `plan.md` section 13 |
 | Speed: from spotting a bug to a finished card in under 30 seconds | `plan.md` section 13 |
 | Redaction must be truly irreversible: pixelation, not blur | D2 |

@@ -64,9 +64,12 @@ general IPv6 compatibility and the Free10-ms CPU budget remain open. No R2/paid 
 [ONBOARDING](docs/ONBOARDING.md#v2-foundation-development), [workspace result](docs/FOUNDATION-RESULTS.md), [backend result](docs/BACKEND-FOUNDATION.md).
 The toolbar now opens the isolated Phase0 proof screen; the old readiness page remains at popup.html.
 Neither is the final Figma in-page editor. v1 remains the team build below.
-The isolated `editor.html` review now renders `src/editor/Editor.tsx` in a shadow root, with local
-Figma assets/fonts and an interactive composer. It uses demonstration props and deliberately rejects
-submission; annotations and real capture/durable draft/schema/session/send adapters remain to wire.
+The query-free `editor.html` review renders `src/editor/Editor.tsx` in a shadow root, with local
+Figma assets/fonts and demonstration props; it deliberately rejects submission. **Open saved editor**
+from proof.html instead pins tabId/Chirp ID and connects the actual saved PNG/identity, durable edits
+and existing staging send path. [Integration and limits](docs/EDITOR-INTEGRATION.md). It supports only
+title/description/priority and the fixed staging project; other fields/files are hidden. Annotations,
+general schema/fields/files and in-page entry remain to wire. No new live editor receipt yet.
 [UI evidence and limits](docs/design/editor-review-2026-12-09/README.md); native test `tests/e2e/editor.spec.ts`.
 No1:1 pass:21,341 full-frame pixels differ. Umer chose spec semantics over historical design fields.
 

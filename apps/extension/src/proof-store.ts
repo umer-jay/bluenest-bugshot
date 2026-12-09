@@ -1,5 +1,6 @@
 import { sendRequestSchema, type SendRequest } from '@chirp/shared/send';
 import { identitySchema, type Identity } from '@chirp/shared/auth';
+import { fieldsEqual, validEditableReport, validRevision, type SavedEditorFields } from './editor-contract';
 export interface ProofDraft {
   tabId: number;
   request: SendRequest;
@@ -8,6 +9,8 @@ export interface ProofDraft {
   state: 'draft' | 'sending' | 'failed' | 'sent';
   message?: string;
   pageUrl?: string;
+  editor?: SavedEditorFields;
+  requestFrozen?: boolean;
 }
 const DATABASE = 'chirp-proof';
 async function open(): Promise<IDBDatabase> {
@@ -32,6 +35,11 @@ function validate(value: ProofDraft): ProofDraft {
     throw Error('Saved screenshot is invalid.');
   sendRequestSchema.parse(value.request);
   identitySchema.parse(value.identity);
+  if (value.requestFrozen !== undefined && typeof value.requestFrozen !== 'boolean') throw Error('Saved screenshot is invalid.');
+  if (value.editor !== undefined && (!value.editor || !validRevision(value.editor.revision) || !validEditableReport(value.editor.fields) ||
+    ((value.requestFrozen || value.state !== 'draft') && !fieldsEqual(value.editor.fields, value.request)))) {
+    throw Error('Saved report fields are invalid; they were not erased.');
+  }
   return value;
 }
 export async function writeProof(value: ProofDraft): Promise<void> {

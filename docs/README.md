@@ -23,6 +23,7 @@ Read the relevant [SPEC.md](SPEC.md) checks when implementing a slice.
 | [ONBOARDING.md](ONBOARDING.md) | New-developer guide: what to read, access, setup, first change | Setup steps or access change |
 | [STRUCTURE.md](STRUCTURE.md) | Repo layout, what each file does, data flow, where to put things | Files are added, moved, or change role |
 | [DIRECT-UPLOAD.md](DIRECT-UPLOAD.md) | Screenshot relay without R2, expiration/retry tradeoffs, current checks and live gates | Upload architecture or verification changes |
+| [EDITOR-INTEGRATION.md](EDITOR-INTEGRATION.md) | Saved capture/editor/durable edit/send integration, native evidence and general-product limits | Editor controller, persistence or send integration changes |
 | [SCREENSHOT-PROOF.md](SCREENSHOT-PROOF.md) | Local extension/Worker screenshot path, test evidence, exact pending grants and live gates | Screenshot proof or activation changes |
 | [AUTH-RESULTS.md](AUTH-RESULTS.md) | Local transactional OAuth/session implementation, replay/refresh/expiry evidence and live gaps | Auth lifecycle or verification changes |
 | [STAGING-SETUP.md](STAGING-SETUP.md) | Actual staging resource IDs, OAuth/schema setup, verification and remaining R2/deploy gates | Staging provisioning or live readiness changes |

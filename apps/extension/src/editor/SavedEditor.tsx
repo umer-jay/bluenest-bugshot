@@ -1,0 +1,133 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { browser } from 'wxt/browser';
+import { sendResultSchema } from '@chirp/shared/send';
+import { readProof } from '../proof-store';
+import { validEditableReport, validRevision, type EditableReport, type EditorMessage, type EditorReply, type SavedEditorView } from '../editor-contract';
+import { Editor, type Destination, type EditorDraft } from './Editor';
+
+export function savedEditorTarget(search: string, hash = '') {
+  const params = new URLSearchParams(search);
+  const tab = params.get('tabId'); const chirpId = params.get('chirpId');
+  if (hash || [...params.keys()].length !== 2 || !tab || !/^(0|[1-9]\d*)$/.test(tab) || !Number.isSafeInteger(Number(tab)) || !chirpId || !/^[A-Za-z0-9_-]{16,32}$/.test(chirpId)) return null;
+  return { tabId: Number(tab), chirpId };
+}
+type Target = NonNullable<ReturnType<typeof savedEditorTarget>>;
+async function request(message: EditorMessage): Promise<SavedEditorView> {
+  let result: EditorReply;
+  try { result = await browser.runtime.sendMessage(message) as EditorReply; }
+  catch { throw Error('Could not reach Chirp. Keep this editor open and retry.'); }
+  if (!result || typeof result.ok !== 'boolean') throw Error('Could not reach Chirp. Keep this editor open and retry.');
+  if (!result.ok) throw Error(result.message);
+  if (result.view.tabId !== message.tabId || result.view.chirpId !== message.chirpId || !validRevision(result.view.revision) || !validEditableReport(result.view.fields)) throw Error('The saved report changed. Reopen it from the capture page.');
+  return result.view;
+}
+const formFields = (draft: EditorDraft): EditableReport => ({ title: draft.title, description: draft.description, priority: draft.priority });
+function formDraft(view: SavedEditorView): EditorDraft {
+  return { ...view.fields, destinationId: view.destination.dataSourceId, projectId: view.destination.project, deadline: '', assigneeId: '', postToSlack: false, attachments: [] };
+}
+const safeError = (error: unknown) => error instanceof Error ? error.message : 'Could not save this report. Keep the editor open.';
+
+export function SavedEditor({ target }: { target: Target | null }) {
+  const [view, setView] = useState<SavedEditorView | null>(null);
+  const [draft, setDraft] = useState<EditorDraft | null>(null);
+  const [media, setMedia] = useState('');
+  const [open, setOpen] = useState(true);
+  const [fatal, setFatal] = useState('');
+  const [saveError, setSaveError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [transmitting, setTransmitting] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const sending = useRef(false);
+  const current = useRef<SavedEditorView | null>(null);
+  const queue = useRef(Promise.resolve());
+  const pendingSaves = useRef(0);
+  const alive = useRef(true);
+
+  useEffect(() => {
+    alive.current = true;
+    let url = '';
+    void (async () => {
+      if (!target) { setFatal('This saved editor link is invalid. Reopen it from the capture page.'); return; }
+      try {
+        const next = await request({ type: 'EDITOR_LOAD', ...target });
+        const saved = await readProof(target.tabId);
+        if (!saved || saved.request.chirpId !== next.chirpId) throw Error('The saved screenshot changed. Reopen it from the capture page.');
+        url = URL.createObjectURL(saved.screenshot);
+        if (!alive.current) { URL.revokeObjectURL(url); return; }
+        current.current = next; setView(next); setDraft(formDraft(next)); setMedia(url);
+      } catch (error) { if (alive.current) setFatal(safeError(error)); }
+    })();
+    return () => { alive.current = false; if (url) URL.revokeObjectURL(url); };
+  }, [target?.tabId, target?.chirpId, loadAttempt]);
+
+  function persist(fields: EditableReport) {
+    if (!target) return Promise.reject(Error('The saved editor link is invalid.'));
+    pendingSaves.current++; setSaving(true);
+    const task = queue.current.then(async () => {
+      const previous = current.current;
+      if (!previous) throw Error('The report is still loading.');
+      const next = await request({ type: 'EDITOR_SAVE', ...target, revision: previous.revision, fields });
+      current.current = next;
+      if (alive.current) setView(next);
+    });
+    queue.current = task;
+    // Keep the rejected queue rejected: later edits must not overwrite a newer window's draft.
+    void task.catch((error) => { if (alive.current) setSaveError(safeError(error)); }).finally(() => {
+      pendingSaves.current--; if (alive.current && pendingSaves.current === 0) setSaving(false);
+    });
+    return task;
+  }
+  function change(next: EditorDraft) {
+    setDraft(next);
+    void persist(formFields(next));
+  }
+  async function close() {
+    try { await queue.current; if (alive.current) setOpen(false); }
+    catch { /* Keep unsaved local edits on screen; the recovery action is explicit. */ }
+  }
+  async function reloadSaved() {
+    if (!target) return;
+    try {
+      const next = await request({ type: 'EDITOR_LOAD', ...target });
+      queue.current = Promise.resolve(); current.current = next;
+      setView(next); setDraft(formDraft(next)); setSaveError('');
+    } catch (error) { setSaveError(safeError(error)); }
+  }
+  async function send(nextDraft: EditorDraft) {
+    if (!target) throw Error('Invalid saved editor link.');
+    if (sending.current) throw Error('This saved report is already sending.');
+    sending.current = true; setTransmitting(true);
+    try {
+      await queue.current;
+      if (!current.current?.locked) { setDraft(nextDraft); await persist(formFields(nextDraft)); }
+      const previous = current.current;
+      if (!previous) throw Error('The report is still loading.');
+      current.current = { ...previous, locked: true, message: 'Creating the card from this saved report…' };
+      setView(current.current);
+      let next: SavedEditorView;
+      try { next = await request({ type: 'EDITOR_SEND', ...target, revision: previous.revision }); }
+      catch (error) { if (alive.current) setSaveError(safeError(error)); throw error; }
+      current.current = next;
+      if (!alive.current) return;
+      setView(next); setDraft(formDraft(next));
+      if (next.state !== 'sent') throw Error('The saved report needs another send attempt.');
+    } finally {
+      sending.current = false; if (alive.current) setTransmitting(false);
+    }
+  }
+
+  if (fatal) return <section class="saved-screen"><h1>Chirp</h1><p role="alert">{fatal}</p><button onClick={() => { setFatal(''); setLoadAttempt((value) => value + 1); }}>Retry opening saved screenshot</button></section>;
+  if (!view || !draft || !media) return <section class="saved-screen"><h1>Chirp</h1><p role="status">Opening saved screenshot…</p></section>;
+  const receipt = sendResultSchema.safeParse({ ok: true, chirpId: view.chirpId, pageUrl: view.pageUrl });
+  if (view.state === 'sent') return <section class="saved-screen"><h1>Card created</h1><p>Your saved report has been sent.</p>{receipt.success && receipt.data.ok && <a href={receipt.data.pageUrl} target="_blank" rel="noreferrer">Open in Notion</a>}</section>;
+  if (!open) return <section class="saved-screen"><h1>Screenshot saved</h1><p>{transmitting ? 'Sending your saved report…' : 'Your report is kept on this device.'}</p><button onClick={() => setOpen(true)}>Reopen editor</button></section>;
+  const destination: Destination = { id: view.destination.dataSourceId, name: 'Staging Bugs', projects: [{ id: view.destination.project, name: view.destination.project }], people: [], editable: ['priority'] };
+  return <>
+    <Editor draft={draft} destinations={[destination]} reporter={view.reporter} media={<img class="saved-capture" src={media} alt="Captured screenshot" />} onChange={change} onClose={() => void close()} onSubmit={send}
+      readOnly={view.locked || Boolean(saveError) || transmitting} allowAttachments={false} submitDisabled={Boolean(saveError) || transmitting} submitLabel={transmitting ? 'Creating card…' : view.state === 'failed' ? 'Retry' : 'Create card'} limits={{ title: 200, description: 2000 }} />
+    <aside class="saved-status" aria-live="polite">
+      <p role={saveError ? 'alert' : 'status'}>{saveError || (saving ? 'Saving changes…' : view.locked ? view.message || 'This report is locked for retry. Its screenshot and fields are saved.' : 'All changes saved. Screenshot-only staging destination.')}</p>
+      {saveError && <button disabled={saving || transmitting} onClick={() => void reloadSaved()}>Discard local edits and reload saved draft</button>}
+    </aside>
+  </>;
+}

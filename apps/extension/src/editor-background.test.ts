@@ -1,0 +1,125 @@
+import 'fake-indexeddb/auto';
+import { beforeEach, expect, it, vi } from 'vitest';
+import { fakeBrowser } from 'wxt/testing/fake-browser';
+import { sha256 } from '@chirp/shared/auth';
+import { readProof, writeProof } from './proof-store';
+import { handleEditorMessage, isEditorSender } from './editor-background';
+import { parseEditorMessage } from './editor-contract';
+import { savedEditorTarget } from './editor/SavedEditor';
+
+const identity = { workspaceId: '55555555-5555-4555-8555-555555555555', notionUserId: '44444444-4444-4444-8444-444444444444', workspaceName: 'Synthetic workspace', personName: 'Synthetic reporter' };
+const credential = 'a'.repeat(43);
+const chirpId = 'c'.repeat(32);
+const tabId = 9;
+const assetId = '22222222-2222-4222-8222-222222222222';
+const png = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6f3sAAAAASUVORK5CYII='), (c) => c.charCodeAt(0));
+const load = { type: 'EDITOR_LOAD', tabId, chirpId } as const;
+const fields = { title: 'Edited title', description: 'Edited description', priority: 'High' as const };
+const save = { type: 'EDITOR_SAVE', tabId, chirpId, revision: 0, fields } as const;
+const send = { type: 'EDITOR_SEND', tabId, chirpId, revision: 1 } as const;
+
+beforeEach(async () => {
+  vi.restoreAllMocks(); fakeBrowser.reset();
+  Object.defineProperty(fakeBrowser.runtime, 'id', { configurable: true, value: 'b'.repeat(32) });
+  vi.spyOn(fakeBrowser.runtime, 'getURL').mockImplementation((path) => `chrome-extension://${fakeBrowser.runtime.id}/${path.replace(/^\//, '')}`);
+  await new Promise<void>((resolve, reject) => { const r = indexedDB.deleteDatabase('chirp-proof'); r.onsuccess = () => resolve(); r.onerror = () => reject(r.error); });
+  await fakeBrowser.storage.local.set({ 'chirp:connection': { credential, session: identity } });
+  await writeProof({ tabId, screenshot: new Blob([png], { type: 'image/png' }), identity, state: 'draft', request: {
+    transportVersion: 1, chirpId,
+    destination: { dataSourceId: '11111111-1111-4111-8111-111111111111', project: 'Test' },
+    title: 'Original title', description: '', priority: 'Medium',
+    page: { url: 'http://127.0.0.1:4173/fixture.html', title: 'Chirp proof fixture' },
+    screenshot: { assetId, contentType: 'image/png', bytes: png.length },
+  } });
+  vi.spyOn(globalThis, 'fetch').mockRejectedValue(Error('Synthetic unavailable transport'));
+});
+
+it('accepts only bounded field edits and pinned source links', () => {
+  expect(parseEditorMessage(save)).toEqual(save);
+  expect(parseEditorMessage({ ...save, fields: { ...fields, title: '' } })).not.toBeNull();
+  for (const value of [{ ...save, reporter: identity }, { ...save, tabId: -1 }, { ...save, revision: .5 }, { ...save, fields: { ...fields, title: 'x'.repeat(201) } }, { ...save, fields: { ...fields, destination: 'foreign' } }]) expect(parseEditorMessage(value)).toBeNull();
+  expect(savedEditorTarget(`?tabId=9&chirpId=${chirpId}`)).toEqual({ tabId, chirpId });
+  for (const search of [`?tabId=09&chirpId=${chirpId}`, `?tabId=9&tabId=9&chirpId=${chirpId}`, '?tabId=9&chirpId=bad', `?tabId=9&chirpId=${chirpId}&url=https://example.com`]) expect(savedEditorTarget(search)).toBeNull();
+});
+
+it('rejects content scripts, other extension pages and mismatched target URLs', () => {
+  const sender = { id: fakeBrowser.runtime.id, origin: `chrome-extension://${fakeBrowser.runtime.id}`, url: fakeBrowser.runtime.getURL(`/editor.html?tabId=9&chirpId=${chirpId}`) };
+  expect(isEditorSender(sender, load)).toBe(true);
+  expect(isEditorSender({ ...sender, tab: { id: 9 } }, load)).toBe(true);
+  expect(isEditorSender({ ...sender, origin: 'https://client.example', tab: { id: 9 } }, load)).toBe(false);
+  expect(isEditorSender({ ...sender, frameId: 1 }, load)).toBe(false);
+  expect(isEditorSender({ ...sender, id: 'foreign' }, load)).toBe(false);
+  expect(isEditorSender({ ...sender, url: 'https://client.example/editor.html' }, load)).toBe(false);
+  expect(isEditorSender({ ...sender, url: fakeBrowser.runtime.getURL('/proof.html') }, load)).toBe(false);
+  expect(isEditorSender(sender, { ...load, tabId: 10 })).toBe(false);
+});
+
+it('returns only view data and binds it to the original report and reporter', async () => {
+  const result = await handleEditorMessage(load);
+  expect(result).toMatchObject({ ok: true, view: { reporter: { name: identity.personName, id: identity.notionUserId }, revision: 0, locked: false } });
+  expect(JSON.stringify(result)).not.toContain(credential);
+  expect(JSON.stringify(result)).not.toMatch(/credential|screenshot|assetId/);
+  expect(await handleEditorMessage({ ...load, chirpId: 'd'.repeat(32) })).toMatchObject({ ok: false });
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+it('persists empty in-progress titles and rejects a stale writer without losing newer edits', async () => {
+  const before = (await readProof(tabId))!;
+  expect(await handleEditorMessage({ ...save, fields: { ...fields, title: '' } })).toMatchObject({ ok: true, view: { fields: { title: '' }, revision: 1 } });
+  expect(await handleEditorMessage(save)).toMatchObject({ ok: false, message: expect.stringContaining('newer version') });
+  const restored = (await readProof(tabId))!;
+  expect(restored.editor?.fields.title).toBe('');
+  expect(restored.request.chirpId).toBe(before.request.chirpId);
+  expect(await restored.screenshot.arrayBuffer()).toEqual(await before.screenshot.arrayBuffer());
+  expect(await handleEditorMessage(send)).toMatchObject({ ok: false, message: expect.stringContaining('Add a title') });
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+it('seals normalized fields before upload and rejects editing an interrupted send', async () => {
+  await handleEditorMessage({ ...save, fields: { ...fields, title: '  Edited title  ' } });
+  const result = await handleEditorMessage(send);
+  expect(result).toMatchObject({ ok: true, view: { state: 'failed', locked: true, fields } });
+  const frozen = (await readProof(tabId))!;
+  expect(frozen.requestFrozen).toBe(true);
+  expect(frozen.request).toMatchObject(fields);
+  expect(await handleEditorMessage({ ...save, revision: 1 })).toMatchObject({ ok: false, message: expect.stringContaining('locked') });
+  await writeProof({ ...frozen, state: 'sending' });
+  expect(await handleEditorMessage(load)).toMatchObject({ ok: true, view: { locked: true, state: 'failed', message: expect.stringContaining('interrupted') } });
+});
+
+it('retries an uncertain POST with exactly the same report body and skips sent repeats', async () => {
+  await handleEditorMessage(save);
+  const bodies: string[] = [];
+  const fetcher = vi.mocked(fetch);
+  fetcher.mockImplementation(async (url, init) => {
+    if (String(url).includes('/assets/')) return Response.json({ ok: true, assetId, bytes: png.length, digest: await sha256(png) });
+    bodies.push(String(init?.body));
+    if (bodies.length === 1) throw Error('Synthetic lost receipt after POST');
+    return Response.json({ ok: true, chirpId, pageUrl: 'https://app.notion.com/synthetic-receipt' });
+  });
+  expect(await handleEditorMessage(send)).toMatchObject({ ok: true, view: { state: 'failed', locked: true } });
+  expect(await handleEditorMessage(send)).toMatchObject({ ok: true, view: { state: 'sent' } });
+  expect(bodies).toHaveLength(2);
+  expect(bodies[0]).toBe(bodies[1]);
+  expect(JSON.parse(bodies[0]!)).toMatchObject({ ...fields, chirpId });
+  const count = fetcher.mock.calls.length;
+  expect(await handleEditorMessage(send)).toMatchObject({ ok: true, view: { state: 'sent' } });
+  expect(fetcher.mock.calls).toHaveLength(count);
+});
+
+it('refuses a different person or workspace before loading or sending', async () => {
+  await handleEditorMessage(save);
+  for (const session of [{ ...identity, notionUserId: '88888888-8888-4888-8888-888888888888' }, { ...identity, workspaceId: '77777777-7777-4777-8777-777777777777' }]) {
+    await fakeBrowser.storage.local.set({ 'chirp:connection': { credential, session } });
+    expect(await handleEditorMessage(load)).toMatchObject({ ok: false, message: expect.stringContaining('Reconnect') });
+    expect(await handleEditorMessage(send)).toMatchObject({ ok: false });
+  }
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+it('refuses tampering with a frozen local snapshot and keeps the last valid record', async () => {
+  await handleEditorMessage(save); await handleEditorMessage(send);
+  const frozen = (await readProof(tabId))!;
+  await expect(writeProof({ ...frozen, editor: { revision: 2, fields: { ...fields, title: 'Changed after POST' } } })).rejects.toThrow('invalid');
+  expect((await readProof(tabId))?.request.title).toBe(fields.title);
+});

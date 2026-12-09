@@ -6,7 +6,7 @@ import {
   type Worker,
 } from '@playwright/test';
 import { createServer } from 'node:http';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -53,9 +53,14 @@ async function saved(worker: Worker) {
         Array<{
           request: {
             chirpId: string;
+            title: string;
+            description: string;
+            priority: string;
             page: { url: string };
             capture: { width: number; height: number; pixelRatio: number };
           };
+          editor?: { revision: number; fields: { title: string; description: string; priority: string } };
+          requestFrozen?: boolean;
           screenshot: Blob;
           state: string;
           pageUrl?: string;
@@ -79,6 +84,8 @@ async function saved(worker: Worker) {
       return {
         request: row.request,
         state: row.state,
+        editor: row.editor,
+        requestFrozen: row.requestFrozen,
         pageUrl: row.pageUrl || '',
         firstPixel,
         bytes: bytes.byteLength,
@@ -93,7 +100,7 @@ async function saved(worker: Worker) {
   });
 }
 
-test('approved native capture and IndexedDB draft survive extension reload and retry exact bytes', async () => {
+test('native saved editor retains edited fields and retries the same capture after reload', async () => {
   test.setTimeout(45_000);
   // Chrome exposes action popups as 'other' targets; include them in this owned test driver.
   const oldAttachOther = process.env.PW_CHROMIUM_ATTACH_TO_OTHER;
@@ -118,7 +125,12 @@ test('approved native capture and IndexedDB draft survive extension reload and r
   let context;
   let listening = false;
   const errors: string[] = [];
-  let failedUpload = true;
+  let uncertainCreate = true;
+  let uploadCount = 0;
+  let releaseCreate: () => void = () => undefined;
+  const createGate = new Promise<void>((resolve) => { releaseCreate = resolve; });
+  const outgoingBodies: unknown[] = [];
+  const outgoingSerialized: string[] = [];
   let uploaded: Buffer | undefined;
   let outgoingReport: unknown;
   let originalId = '';
@@ -153,15 +165,7 @@ test('approved native capture and IndexedDB draft survive extension reload and r
         return;
       }
       if (url.pathname.startsWith('/v1/assets/')) {
-        if (failedUpload) {
-          failedUpload = false;
-          await route.fulfill({
-            status: 503,
-            contentType: 'application/json',
-            body: '{"ok":false}',
-          });
-          return;
-        }
+        uploadCount++;
         uploaded = request.postDataBuffer()!;
         await route.fulfill({
           status: 200,
@@ -177,6 +181,14 @@ test('approved native capture and IndexedDB draft survive extension reload and r
       }
       if (url.pathname === '/v1/chirps') {
         outgoingReport = request.postDataJSON();
+        outgoingBodies.push(outgoingReport);
+        outgoingSerialized.push(request.postData()!);
+        if (uncertainCreate) {
+          uncertainCreate = false;
+          await createGate;
+          await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, error: { code: 'UNAVAILABLE', message: 'The card result is uncertain. Your screenshot is saved. Retry to check again.', retryable: true } }) });
+          return;
+        }
         await route.fulfill({
           status: 200,
           contentType: 'application/json',
@@ -293,10 +305,65 @@ test('approved native capture and IndexedDB draft survive extension reload and r
     expect(first.bytes).toBeGreaterThan(1000);
     expect(first.firstPixel).toEqual([238, 242, 255, 255]);
     expect(first.request.page.url).toBe('http://127.0.0.1:4173/fixture.html');
-    await popup.getByRole('button', { name: 'Send / Retry' }).click();
+    async function openEditor(popup: Page): Promise<Page> {
+      const opened = context!.waitForEvent('page');
+      await popup.getByRole('button', { name: 'Open saved editor', exact: true }).click();
+      const page = await opened;
+      await page.waitForURL((url: URL) => url.pathname === '/editor.html' && url.searchParams.get('chirpId') === originalId);
+      await expect(page.getByRole('dialog', { name: 'Report a bug' })).toBeVisible();
+      return page;
+    }
+    let editor = await openEditor(popup);
+    await expect(editor.getByText('Synthetic person', { exact: true })).toBeVisible();
+    await expect(editor.getByLabel('Assignee', { exact: true })).toHaveCount(0);
+    await expect(editor.getByLabel('Deadline', { exact: true })).toHaveCount(0);
+    await expect(editor.getByRole('button', { name: 'Add attachments', exact: true })).toHaveCount(0);
+    const fields = { title: '[TEST] Packing cube image overlaps title', description: 'Edited in the actual saved screenshot editor.', priority: 'High' };
+    await editor.getByLabel('Title', { exact: true }).fill(fields.title);
+    await editor.getByLabel('Description', { exact: true }).fill(fields.description);
+    await editor.getByLabel('Priority', { exact: true }).selectOption(fields.priority);
+    await expect.poll(async () => (await saved(worker))?.editor?.fields).toEqual(fields);
+    const otherEditor = await context.newPage();
+    await otherEditor.goto(editor.url());
+    await expect(otherEditor.getByLabel('Title', { exact: true })).toHaveValue(fields.title);
+    fields.description += ' Saved with a second editor open.';
+    await editor.getByLabel('Description', { exact: true }).fill(fields.description);
+    await expect.poll(async () => (await saved(worker))?.editor?.fields).toEqual(fields);
+    await otherEditor.getByLabel('Title', { exact: true }).fill('Stale local edits must not replace the saved report');
+    await expect(otherEditor.getByRole('alert')).toContainText('newer version');
+    expect((await saved(worker))?.editor?.fields.title).toBe(fields.title);
+    await otherEditor.getByRole('button', { name: 'Discard local edits and reload saved draft', exact: true }).click();
+    await expect(otherEditor.getByLabel('Title', { exact: true })).toHaveValue(fields.title);
+    await expect(otherEditor.getByLabel('Description', { exact: true })).toHaveValue(fields.description);
+    await otherEditor.close();
+
+    await editor.getByRole('button', { name: 'Close editor', exact: true }).click();
+    await expect(editor.getByRole('heading', { name: 'Screenshot saved' })).toBeVisible();
+    await editor.getByRole('button', { name: 'Reopen editor', exact: true }).click();
+    await expect(editor.getByLabel('Title', { exact: true })).toHaveValue(fields.title);
+    await editor.locator('img').evaluateAll(async (images) => Promise.all(images.map((image) => (image as HTMLImageElement).decode())));
+    await editor.screenshot({ path: test.info().outputPath('saved-editor-before-send.png'), caret: 'hide' });
+    await editor.locator('form').evaluate((form) => { (form as HTMLFormElement).requestSubmit(); (form as HTMLFormElement).requestSubmit(); });
+    await expect.poll(() => outgoingBodies.length).toBe(1);
+    await editor.getByRole('button', { name: 'Close editor', exact: true }).click();
+    await editor.getByRole('button', { name: 'Reopen editor', exact: true }).click();
+    await expect(editor.getByLabel('Title', { exact: true })).toHaveJSProperty('readOnly', true);
+    await expect(editor.getByRole('button', { name: 'Creating card…', exact: true })).toBeDisabled();
+    await editor.locator('form').evaluate((form) => (form as HTMLFormElement).requestSubmit());
+    expect(outgoingBodies).toHaveLength(1);
+    releaseCreate();
+
     await expect.poll(async () => (await saved(worker))?.state).toBe('failed');
+    await expect(editor.getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
+    await expect(editor.getByLabel('Title', { exact: true })).toHaveJSProperty('readOnly', true);
+    await expect(editor.getByLabel('Priority', { exact: true })).toBeDisabled();
+    expect(outgoingBodies).toHaveLength(1);
+    expect(uploadCount).toBe(1);
     expect((await saved(worker))?.digest).toBe(first.digest);
-    await popup.close();
+    expect((await saved(worker))?.request).toMatchObject(fields);
+    await editor.screenshot({ path: test.info().outputPath('saved-editor-uncertain-retry.png'), caret: 'hide' });
+    await editor.close();
+    if (!popup.isClosed()) await popup.close();
     const closed = new Promise<void>((resolve) =>
       worker.once('close', () => resolve()),
     );
@@ -311,7 +378,11 @@ test('approved native capture and IndexedDB draft survive extension reload and r
     const restored = (await saved(worker))!;
     expect(restored.digest).toBe(first.digest);
     expect(restored.request.chirpId).toBe(originalId);
-    await popup.getByRole('button', { name: 'Send / Retry' }).click();
+    editor = await openEditor(popup);
+    await expect(editor.getByLabel('Title', { exact: true })).toHaveValue(fields.title);
+    await expect(editor.getByLabel('Priority', { exact: true })).toHaveValue(fields.priority);
+    await expect(editor.getByLabel('Title', { exact: true })).toHaveJSProperty('readOnly', true);
+    await editor.getByRole('button', { name: 'Retry', exact: true }).click();
     await expect.poll(async () => (await saved(worker))?.state).toBe('sent');
     expect(uploaded).toBeDefined();
     expect(createHash('sha256').update(uploaded!).digest('base64url')).toBe(
@@ -330,10 +401,27 @@ test('approved native capture and IndexedDB draft survive extension reload and r
       /synthetic-private-marker|synthetic-secret-marker/,
     );
     await expect(
-      popup.getByRole('link', { name: 'Open in Notion' }),
+      editor.getByRole('link', { name: 'Open in Notion' }),
     ).toHaveAttribute('href', 'https://app.notion.com/chirp-local-proof');
+    expect(outgoingBodies).toHaveLength(2);
+    expect(outgoingBodies[0]).toEqual(outgoingBodies[1]);
+    expect(outgoingSerialized[0]).toBe(outgoingSerialized[1]);
+    await expect(editor.getByRole('heading', { name: 'Card created' })).toBeVisible();
+    await editor.screenshot({ path: test.info().outputPath('saved-editor-sent.png'), caret: 'hide' });
     expect(errors).toEqual([]);
+    const finalDraft = (await saved(worker))!;
+    await writeFile(test.info().outputPath('integration-evidence.json'), JSON.stringify({
+      scope: 'Actual Chromium capture, IndexedDB, editor, background bridge and reload; synthetic session and staging HTTP responses. No new live Notion card.',
+      viewport: editor.viewportSize(), capturedImageBytes: first.bytes, capturedImageDigest: first.digest,
+      chirpId: originalId, fields: finalDraft.editor?.fields, revision: finalDraft.editor?.revision,
+      requestFrozen: finalDraft.requestFrozen, state: finalDraft.state,
+      uploadRequests: uploadCount, createRequests: outgoingBodies.length,
+      identicalRequestBodies: outgoingSerialized[0] === outgoingSerialized[1],
+      requestBodySha256: createHash('sha256').update(outgoingSerialized[0]!).digest('hex'),
+      finalImageDigest: finalDraft.digest, sourceUrl: first.request.page.url, consolePageErrors: errors,
+    }, null, 2) + '\n');
   } finally {
+    releaseCreate();
     await context?.close();
     if (listening) {
       server.closeAllConnections();

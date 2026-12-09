@@ -55,11 +55,11 @@ Later opt-ins and ideas below are outside the signed-off release.
 | Feature | Phase | Status |
 |---|---|---|
 | Foundation: WXT + TypeScript, tests, CI, staging and production | 0 | In progress: P0-A workspace and P0-B local contracts/draft/Worker checks verified; CI/staging/live send remain Planned ([evidence](FOUNDATION-RESULTS.md)) |
-| In-page popup, new composer, new schema, send through the Worker | 1 | Planned |
+| In-page popup, new composer, new schema, send through the Worker | 1 | In progress: owned-fixture capture/editor/durable edit/send integration verified locally; annotations/general fields/in-page entry/live editor receipt remain ([scope](EDITOR-INTEGRATION.md)) |
 | Console, network, actions, DOM, and Shopify capture (from the click) | 2 | Planned |
 | Tab video with trim | 3 | Planned |
 | Opt-in always-on buffer, and deep capture through `debugger` | After v2; no budget set | Planned |
-| Copy for agent | 2 | Planned |
+| Copy for agent | 2 | Planned; Umer reaffirmed it is required (2026-12-09). Copies the report link/summary/diagnostics for an AI coding tool. |
 | Shared `chirp-fix` skill | 3 | Planned |
 | Destination picker (database and project) with per-site defaults; Settings can create a database or connect an existing one, with "Add the missing columns" (D17) | 1 | Planned |
 | Slack channel setup and composer toggle (D13) | 1 | Planned |

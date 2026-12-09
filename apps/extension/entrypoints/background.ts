@@ -2,11 +2,14 @@ import { FOUNDATION_PING } from '@chirp/shared';
 import { browser } from 'wxt/browser';
 import { defineBackground } from 'wxt/utils/define-background';
 import { connect, disconnect } from '../src/auth';
+import { parseEditorMessage } from '../src/editor-contract';
+import { handleEditorMessage, isEditorSender } from '../src/editor-background';
 import {
   captureProof,
   proofAvailable,
   proofStatus,
   sendProof,
+  openProofEditor,
 } from '../src/proof';
 
 export default defineBackground(() => {
@@ -22,6 +25,15 @@ export default defineBackground(() => {
       reply({ ready: true });
       return false;
     }
+    const editorMessage = parseEditorMessage(message);
+    if (editorMessage && isEditorSender(sender, editorMessage)) {
+      if (!proofAvailable() || !navigator.locks) {
+        reply({ ok: false, message: 'Chirp cannot open the saved editor in this Chrome build.' });
+        return false;
+      }
+      void navigator.locks.request('chirp-proof-flow', async () => reply(await handleEditorMessage(editorMessage)));
+      return true;
+    }
     // Content-script messages cannot start auth/capture or receive session credentials.
     if (
       sender.tab ||
@@ -36,6 +48,7 @@ export default defineBackground(() => {
         'PROOF_CAPTURE',
         'PROOF_SEND',
         'PROOF_STATUS',
+        'PROOF_OPEN_EDITOR',
       ].includes(String(message.type))
     )
       return false;
@@ -59,6 +72,11 @@ export default defineBackground(() => {
         if (message.type === 'PROOF_DISCONNECT') await disconnect();
         if (message.type === 'PROOF_CAPTURE') await captureProof();
         if (message.type === 'PROOF_SEND') await sendProof();
+        if (message.type === 'PROOF_OPEN_EDITOR') {
+          await openProofEditor();
+          reply({ ok: true });
+          return;
+        }
         reply({ ok: true, status: await proofStatus() });
       } catch {
         reply({

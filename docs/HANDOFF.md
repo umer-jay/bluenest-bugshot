@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (first editor review slice verified; real integration and visual fidelity remain open)_
+_Last updated: 2026-12-09 by Codex (owned capture/editor/durable draft/send path integrated; general product gates remain open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -10,16 +10,19 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 - **Real v2 screenshot receipt verified (2026-12-09):** native OAuth/action/capture→company Worker→Notion,
   independently checked properties/reporter and downloaded image hash; [live result](staging/LIVE-SUCCESS.md).
-  All89 local checks pass after the first isolated editor shell/composer slice. [UI review and actual
+  All97 local checks pass after the saved-editor integration. [UI review and actual
   pixel result](design/editor-review-2026-12-09/README.md):21,341 differing pixels, no1:1 pass.
-  Real editor capture/draft/send wiring and annotation controller remain next. IPv4 diagnostic,
+  [Owned capture/editor integration](EDITOR-INTEGRATION.md) now persists edits and retries the same
+  payload through the background; its new native session/HTTP test is synthetic. Annotations, general
+  fields/files/destinations and in-page integration remain next. IPv4 diagnostic,
   native IPv6/free-plan CPU (12/22 ms first,9/16 warm) and infra/recovery/CI beta gates remain open.
 
 - **Living case study:** [repository story and screenshot archive](CASE-STUDY.md) and
   [Notion edition](https://app.notion.com/p/430d8c3ba7158135bb89cc4bf905d3b0). Umer requests an update
   after every step. Follow WORKFLOW; include real screenshots for visual milestones and explicit limits.
   Axel account access is verified (2026-12-09), with R2 already enabled. Direct Notion relay
-  now removes the screenshot R2 requirement; existing staging D1 remains in the old account.
+  now removes the screenshot R2 requirement. Company staging Worker/D1 are active; old-account
+  resources remain untouched.
 
 - **v1.6.0 is the latest release** (2026-11-04) and is used by the team as an unpacked extension.
 - **Team OAuth:** verified end to end on 2026-12-08, including a real annotated screenshot sent
@@ -74,9 +77,10 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Wire the reviewed shell/composer to real capture, durable drafts, authenticated schema/reporter
-   and send state; then add annotation/in-page integration. [Current UI, tests and pixel differences](design/editor-review-2026-12-09/README.md). Umer chose approved spec semantics over historical Figma.
-   The narrow proof remains separate: [real card and image bytes](staging/LIVE-SUCCESS.md).
+1. Continue from [saved editor integration and evidence](EDITOR-INTEGRATION.md): add annotations and
+   general destination/schema/fields/files, then reviewed real storefront/in-page capture. Verify the
+   new editor with a real live receipt; the existing real Phase0 receipt is separate. Umer reaffirmed
+   Copy for agent, still Phase2. Keep [remaining pixel differences](design/editor-review-2026-12-09/README.md).
 2. Optimize/measure CPU before guaranteeing Workers Free. Upload/send used12/22 ms first and9/16 ms
    warm against the documented10-ms budget. No upgrade authorized or made. Native IPv6 TLS remains
    unresolved; the successful owned test browser had an IPv4-only diagnostic resolver override.

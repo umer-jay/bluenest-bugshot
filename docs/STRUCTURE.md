@@ -85,12 +85,17 @@ icon / shortcut / right-click menu
   live shell/composer and bundled design assets/fonts. It receives media/schema/reporter/draft/send
   callbacks; it does not call Notion or manage service-worker flow state.
 - `apps/extension/entrypoints/editor/` mounts an isolated shadow-root preview with demonstration data
-  and an intentionally rejected send. The approved toolbar entry remains `proof.html`.
+  and an intentionally rejected send for query-free review mode. Open saved editor from proof.html
+  uses the saved tab/Chirp ID to mount `src/editor/SavedEditor.tsx` with the actual IndexedDB PNG.
+  `editor-contract.ts`/`editor-background.ts` validate and serialize bounded revisioned edits/send
+  under the existing background Web Lock. `proof-store.ts` retains optional fields/revision/freeze
+  metadata without a DB migration. [Integration](EDITOR-INTEGRATION.md). The toolbar entry remains `proof.html`.
 - `apps/extension/public/licenses/` distributes Inter Tight's OFL with the build.
 - `tests/e2e/editor.spec.ts` verifies native behavior/reload; `scripts/pixel-diff.ts` compares exact
   decoded source/actual PNGs. [Review/evidence](design/editor-review-2026-12-09/README.md).
-- The foundation section above describes earlier slices. Actual staging/auth/send are now verified
-  separately; this editor is not yet wired to them or injected into storefronts.
+- The foundation section above describes earlier slices. Actual staging/auth/send are verified
+  separately; the editor is now wired to the narrow owned-fixture proof, with storefront injection
+  and general product adapters still pending.
 
 ## Target v2 product layout (D21; product features still Planned)
 

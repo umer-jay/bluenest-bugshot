@@ -5,6 +5,7 @@ import { loadEditorFonts } from '../../src/editor/assets';
 import styles from '../../src/editor/editor.css?inline';
 import screenshot from '../../src/editor/assets/capture-layer.png';
 import attachment from '../../src/editor/assets/4b6e8.png';
+import { SavedEditor, savedEditorTarget } from '../../src/editor/SavedEditor';
 
 // Isolated review entrypoint, intentionally separate from the real capture/send proof.
 // The reusable Editor receives its media, destination schema, owner and send controller.
@@ -36,4 +37,4 @@ shadow.append(sheet);
 const mount = document.createElement('div');
 shadow.append(mount);
 await loadEditorFonts();
-render(<Preview />, mount);
+render(location.search || location.hash ? <SavedEditor target={savedEditorTarget(location.search, location.hash)} /> : <Preview />, mount);

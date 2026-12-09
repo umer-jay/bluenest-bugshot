@@ -1,0 +1,25 @@
+{
+  "scope": "Actual Chromium capture, IndexedDB, editor, background bridge and reload; synthetic session and staging HTTP responses. No new live Notion card.",
+  "viewport": {
+    "width": 1100,
+    "height": 780
+  },
+  "capturedImageBytes": 28002,
+  "capturedImageDigest": "bnKlETaVueiEwFxdetOrpnpOIqp74kD9PNYWCt3NH3I",
+  "chirpId": "b9440a8807084f638d330dc42d0c0c9b",
+  "fields": {
+    "title": "[TEST] Packing cube image overlaps title",
+    "description": "Edited in the actual saved screenshot editor. Saved with a second editor open.",
+    "priority": "High"
+  },
+  "revision": 4,
+  "requestFrozen": true,
+  "state": "sent",
+  "uploadRequests": 2,
+  "createRequests": 2,
+  "identicalRequestBodies": true,
+  "requestBodySha256": "424a0f1e472f58b985ee7008ba49d4571422e07b648a952da803bb2cbff3d16e",
+  "finalImageDigest": "bnKlETaVueiEwFxdetOrpnpOIqp74kD9PNYWCt3NH3I",
+  "sourceUrl": "http://127.0.0.1:4173/fixture.html",
+  "consolePageErrors": []
+}

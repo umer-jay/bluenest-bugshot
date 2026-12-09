@@ -46,8 +46,8 @@ function App() {
       <p class="eyebrow">Phase 0 developer proof</p>
       <h1>Chirp</h1>
       <p>
-        This tests one owned fixture screenshot. The final editor comes in Phase
-        1.
+        Capture the owned test page, then open the saved editor. Sending uses
+        the approved staging destination.
       </p>
       {!enabled && (
         <p role="status">
@@ -63,6 +63,7 @@ function App() {
           {action === 'SEND' ? 'Send / Retry' : action.toLowerCase()}
         </button>
       ))}
+      <button disabled={!enabled || busy} onClick={() => run('PROOF_OPEN_EDITOR')}>Open saved editor</button>
       {pageUrl && (
         <p>
           <a href={pageUrl} target="_blank" rel="noreferrer">

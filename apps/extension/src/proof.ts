@@ -112,8 +112,28 @@ export async function captureProof(): Promise<void> {
 }
 export async function sendProof(): Promise<void> {
   const tab = await activeTab();
+  await sendSavedProof(tab.id!);
+}
+export async function openProofEditor(): Promise<void> {
+  const tab = await activeTab();
   const draft = await readProof(tab.id!);
   if (!draft) throw Error('Capture a screenshot first.');
+  const url = new URL(browser.runtime.getURL('/editor.html'));
+  url.searchParams.set('tabId', String(tab.id));
+  url.searchParams.set('chirpId', draft.request.chirpId);
+  await browser.tabs.create({ url: url.href });
+}
+// The editor pins the source tab/Chirp ID; its own tab must never become the capture target.
+// Callers hold the same background Web Lock used by the original proof actions.
+export async function sendSavedProof(tabId: number): Promise<void> {
+  const saved = await readProof(tabId);
+  if (!saved) throw Error('Capture a screenshot first.');
+  const request = saved.requestFrozen || saved.state !== 'draft' || !saved.editor
+    ? saved.request
+    : sendRequestSchema.parse({ ...saved.request, ...saved.editor.fields });
+  const draft = { ...saved, request, requestFrozen: true,
+    ...(saved.editor ? { editor: { revision: saved.editor.revision, fields: { title: request.title, description: request.description, priority: request.priority } } } : {}),
+  };
   if (draft.state === 'sent') return;
   const connection = await getConnection();
   if (!connection || !samePerson(connection.session, draft.identity))
