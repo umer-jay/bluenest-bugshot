@@ -82,8 +82,8 @@ function AttachmentTile({ attachment, onRemove, disabled }: { attachment: Attach
     return()=>{active=false;image.src='';if(imageFile)URL.revokeObjectURL(original);if(thumbnail)URL.revokeObjectURL(thumbnail);};
   }, [attachment.file,attachment.previewUrl]);
   return <li class="attachment" title={attachment.name}>
-    {url ? <img class="attachment-image" data-preview-ready={String(previewReady)} src={url} alt={attachment.name} /> : <span class="file-tile">{attachment.type === 'application/pdf' ? <img src={icons.pdf} alt="" /> : <span class="file-extension">{attachment.name.includes('.') ? attachment.name.split('.').at(-1)?.slice(0, 4).toUpperCase() : 'FILE'}</span>}<span class="sr-only">{attachment.name}</span></span>}
-    <button type="button" class="remove-attachment" aria-label={`Remove ${attachment.name}`} disabled={disabled} onClick={onRemove}><img src={icons.remove} alt="" /></button>
+    {url ? <img class="attachment-image" data-preview-ready={String(previewReady)} src={url} alt={attachment.name} /> : <span class="file-tile">{attachment.type === 'application/pdf' ? <DesignIcon src={icons.pdf}/> : <span class="file-extension">{attachment.name.includes('.') ? attachment.name.split('.').at(-1)?.slice(0, 4).toUpperCase() : 'FILE'}</span>}<span class="sr-only">{attachment.name}</span></span>}
+    <button type="button" class="remove-attachment" aria-label={`Remove ${attachment.name}`} disabled={disabled} onClick={onRemove}><DesignIcon src={icons.remove}/></button>
   </li>;
 }
 

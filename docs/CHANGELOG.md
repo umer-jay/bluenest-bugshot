@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Refine PDF/remove icons and verify real capture/edit/date/member/files/reopen/Notion delivery,
+  including4 exact original downloads.229 checks pass; raw Figma diff19,754 remains failed.
+
 - Refine v2 editor date format, source-native icons/dense vectors and bounded thumbnails.229 checks
   pass; strict Figma comparison still fails at19,935 pixels and remains the priority.
 

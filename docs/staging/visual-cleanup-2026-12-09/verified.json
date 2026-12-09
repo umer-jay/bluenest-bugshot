@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-09",
+  "method": "Independent real provider filtered query",
+  "pageId": "431d8c3b-a715-81f2-9f32-ea9786f0e503",
+  "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+  "chirpId": "3b1b3c554f384affb9483b9b887cc728",
+  "count": 1,
+  "assignee": "401d872b-594c-81a8-93a1-00029135b518",
+  "reportedBy": "401d872b-594c-81a8-93a1-00029135b518",
+  "project": "Destination B",
+  "priority": "Medium",
+  "deadline": "2026-12-12",
+  "title": "[TEST] Chirp visual cleanup and native date",
+  "liveGuest": false,
+  "screenshotDownloads": [
+    {
+      "role": "annotated",
+      "bytes": 219670,
+      "sha256": "7c9af7c41c39b03e44a4d3ae95d131cf0ec1eb76d7bd7214e176e3c2d0f03670",
+      "match": true
+    },
+    {
+      "role": "attachment",
+      "name": "visual-original.png",
+      "bytes": 62009,
+      "sha256": "df0236c40eaa1276a0bcb4c3e34f6a52628af7bfb292943e8535005ff7c0f225",
+      "match": true
+    },
+    {
+      "role": "attachment",
+      "name": "visual-notes.pdf",
+      "bytes": 597,
+      "sha256": "3d4f96ad0f93e2eb7091985ccd146c22fa4b1d336d09789ae0610145c3c76b64",
+      "match": true
+    },
+    {
+      "role": "protectedOriginal",
+      "bytes": 219670,
+      "sha256": "7c9af7c41c39b03e44a4d3ae95d131cf0ec1eb76d7bd7214e176e3c2d0f03670",
+      "match": true
+    }
+  ]
+}

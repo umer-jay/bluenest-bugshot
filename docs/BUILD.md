@@ -1,6 +1,6 @@
 # Build checklist
 
-_Last updated: 2026-12-09. Figma matching is first; raw diff19,935 still fails.229 checks valid; other features wait._
+_Last updated: 2026-12-09. Visual cleanup and actual date/file flow verified; raw diff19,754 still fails.229 checks valid._
 
 This is the short route through the work. [SPEC.md](SPEC.md) v1.1 keeps the signed-off product scope with D28’s approved transport amendment;
 its acceptance checks, schema, limits and exclusions still apply. This checklist changes no requirement.
@@ -18,10 +18,11 @@ networking/recovery/CI/beta acceptance open. No paid upgrade or feature/safety w
 
 ## Work in this order
 
-Current priority: [strict Figma matching](design/fidelity-priority-2026-12-09/README.md). Visual fixes
-and native behavior pass; exact raw comparison remains failed at19,935 pixels. Keep approved spec
-changes; resolve remaining reference/rendering differences before other feature work.229 checks
-valid; Worker2b4873cb stays unchanged on Free. Region/full-page receipts remain verified below.
+Current checkpoint: [visual cleanup and actual date/file receipt](staging/visual-cleanup-2026-12-09/README.md).
+229 checks valid. Real capture→edit→reopen→Notion passes with exactly1 correct card and all4
+file downloads byte-exact. Raw Figma diff remains failed at19,754; approved spec choices stay and
+other rendering differences are not waived. No deploy/paid/production change. Exact matching and
+broader client-theme/context/privacy/network/recovery/timing/CI/beta gates remain open.
 Older phase/CPU results below remain historical checkpoints, not waivers of the spec.
 
 - [x] **1. Verify the existing OAuth send.** Verified on 2026-12-08 after reloading the local build:

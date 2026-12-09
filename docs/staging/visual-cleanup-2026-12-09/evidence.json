@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-09",
+  "realProvider": true,
+  "ownedStagingOnly": true,
+  "errors": [],
+  "loginReused": true,
+  "originalReportsCompared": 19,
+  "tabId": 914616091,
+  "expectedFiles": [
+    {
+      "name": "visual-original.png",
+      "bytes": 62009,
+      "sha256": "df0236c40eaa1276a0bcb4c3e34f6a52628af7bfb292943e8535005ff7c0f225"
+    },
+    {
+      "name": "visual-notes.pdf",
+      "bytes": 597,
+      "sha256": "3d4f96ad0f93e2eb7091985ccd146c22fa4b1d336d09789ae0610145c3c76b64"
+    }
+  ],
+  "expectedDeadline": "2026-12-12",
+  "expectedTitle": "[TEST] Chirp visual cleanup and native date",
+  "chirpId": "3b1b3c554f384affb9483b9b887cc728",
+  "destination": {
+    "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+    "project": "Destination B"
+  },
+  "captureImage": {
+    "bytes": 219670,
+    "sha256": "7c9af7c41c39b03e44a4d3ae95d131cf0ec1eb76d7bd7214e176e3c2d0f03670"
+  },
+  "sanitizedUrl": "http://127.0.0.1:4194/inpage-fixture.html",
+  "sentPerson": "401d872b-594c-81a8-93a1-00029135b518",
+  "originalFilesPreserved": true,
+  "thumbnail": {
+    "width": 48,
+    "height": 48
+  },
+  "reopenPreservesFields": true,
+  "sentUrl": "https://app.notion.com/p/TEST-Chirp-visual-cleanup-and-native-date-431d8c3ba71581f29f32ea9786f0e503",
+  "oldReportsUnchanged": true,
+  "complete": true
+}

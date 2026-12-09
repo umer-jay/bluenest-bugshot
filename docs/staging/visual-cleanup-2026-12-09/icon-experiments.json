@@ -1,0 +1,300 @@
+{
+  "note": "Independent exact control-icon diagnostics on the preceding built editor. Every pixel is included; no masks or tolerance. Only PDF/remove improvements in both metrics were selected. Final result uses rebuilt source without overrides.",
+  "errors": [],
+  "results": [
+    {
+      "name": "baseline",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 19935,
+      "changedPercent": 1.3519287109375,
+      "absoluteChannelError": 3144829,
+      "meanAbsoluteChannelError": 0.533180914984809,
+      "maxChannelError": 255,
+      "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+      "actualSha256": "121d068bd639ca3a8b84cab69a36e570e4dd40698f94fb213e493802d8595dd0",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 3691,
+          "error": 16306
+        },
+        "close": {
+          "changed": 745,
+          "error": 2728
+        },
+        "toolbar": {
+          "changed": 2876,
+          "error": 12364
+        },
+        "title": {
+          "changed": 216,
+          "error": 2730
+        },
+        "description": {
+          "changed": 1251,
+          "error": 38835
+        },
+        "attachments": {
+          "changed": 1777,
+          "error": 50116
+        },
+        "project": {
+          "changed": 495,
+          "error": 31132
+        },
+        "deadline": {
+          "changed": 740,
+          "error": 28306
+        }
+      }
+    },
+    {
+      "name": "pdf-native",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 19887,
+      "changedPercent": 1.3486735026041667,
+      "absoluteChannelError": 3139650,
+      "meanAbsoluteChannelError": 0.5323028564453125,
+      "maxChannelError": 255,
+      "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+      "actualSha256": "228af076d8eb0f4b5a0aa6503cdfc15d566b15e61f4048d189050263458f46bb",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 3691,
+          "error": 16306
+        },
+        "close": {
+          "changed": 745,
+          "error": 2728
+        },
+        "toolbar": {
+          "changed": 2876,
+          "error": 12364
+        },
+        "title": {
+          "changed": 216,
+          "error": 2730
+        },
+        "description": {
+          "changed": 1251,
+          "error": 38835
+        },
+        "attachments": {
+          "changed": 1729,
+          "error": 44937
+        },
+        "project": {
+          "changed": 495,
+          "error": 31132
+        },
+        "deadline": {
+          "changed": 740,
+          "error": 28306
+        }
+      }
+    },
+    {
+      "name": "caret-native",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 19935,
+      "changedPercent": 1.3519287109375,
+      "absoluteChannelError": 3144762,
+      "meanAbsoluteChannelError": 0.5331695556640625,
+      "maxChannelError": 255,
+      "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+      "actualSha256": "399c93308389593914fe1d11402c79f58c2da878cfea2324ed0b7b8ed8ad4cba",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 3691,
+          "error": 16306
+        },
+        "close": {
+          "changed": 745,
+          "error": 2728
+        },
+        "toolbar": {
+          "changed": 2876,
+          "error": 12364
+        },
+        "title": {
+          "changed": 216,
+          "error": 2730
+        },
+        "description": {
+          "changed": 1251,
+          "error": 38835
+        },
+        "attachments": {
+          "changed": 1777,
+          "error": 50116
+        },
+        "project": {
+          "changed": 495,
+          "error": 31150
+        },
+        "deadline": {
+          "changed": 740,
+          "error": 28306
+        }
+      }
+    },
+    {
+      "name": "calendar-native",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 19941,
+      "changedPercent": 1.3523356119791667,
+      "absoluteChannelError": 3145246,
+      "meanAbsoluteChannelError": 0.5332516140407986,
+      "maxChannelError": 255,
+      "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+      "actualSha256": "570c3ea9eaa160eb6dcf5129cf7b44151a285383e1ac972fad511eab40a44e18",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 3691,
+          "error": 16306
+        },
+        "close": {
+          "changed": 745,
+          "error": 2728
+        },
+        "toolbar": {
+          "changed": 2876,
+          "error": 12364
+        },
+        "title": {
+          "changed": 216,
+          "error": 2730
+        },
+        "description": {
+          "changed": 1251,
+          "error": 38835
+        },
+        "attachments": {
+          "changed": 1777,
+          "error": 50116
+        },
+        "project": {
+          "changed": 495,
+          "error": 31132
+        },
+        "deadline": {
+          "changed": 744,
+          "error": 28537
+        }
+      }
+    },
+    {
+      "name": "remove-native",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 19802,
+      "changedPercent": 1.3429090711805556,
+      "absoluteChannelError": 3123903,
+      "meanAbsoluteChannelError": 0.5296330769856771,
+      "maxChannelError": 255,
+      "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+      "actualSha256": "5a3e9fc908eacf417c1cb03ac61b523f1ee736849e0a71c0e675671e5ed8e526",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 3691,
+          "error": 16306
+        },
+        "close": {
+          "changed": 745,
+          "error": 2728
+        },
+        "toolbar": {
+          "changed": 2876,
+          "error": 12364
+        },
+        "title": {
+          "changed": 216,
+          "error": 2730
+        },
+        "description": {
+          "changed": 1251,
+          "error": 38835
+        },
+        "attachments": {
+          "changed": 1644,
+          "error": 29190
+        },
+        "project": {
+          "changed": 495,
+          "error": 31132
+        },
+        "deadline": {
+          "changed": 740,
+          "error": 28306
+        }
+      }
+    },
+    {
+      "name": "all-control-icons",
+      "pass": false,
+      "width": 1440,
+      "height": 1024,
+      "totalPixels": 1474560,
+      "changedPixels": 19760,
+      "changedPercent": 1.3400607638888888,
+      "absoluteChannelError": 3119074,
+      "meanAbsoluteChannelError": 0.5288143581814236,
+      "maxChannelError": 255,
+      "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+      "actualSha256": "ff88ff8f5e209f3e6032ee61ce427fa152dffdebc05502539515c5f9b1f99ee8",
+      "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance",
+      "regions": {
+        "media": {
+          "changed": 3691,
+          "error": 16306
+        },
+        "close": {
+          "changed": 745,
+          "error": 2728
+        },
+        "toolbar": {
+          "changed": 2876,
+          "error": 12364
+        },
+        "title": {
+          "changed": 216,
+          "error": 2730
+        },
+        "description": {
+          "changed": 1251,
+          "error": 38835
+        },
+        "attachments": {
+          "changed": 1596,
+          "error": 24011
+        },
+        "project": {
+          "changed": 495,
+          "error": 31150
+        },
+        "deadline": {
+          "changed": 744,
+          "error": 28537
+        }
+      }
+    }
+  ]
+}

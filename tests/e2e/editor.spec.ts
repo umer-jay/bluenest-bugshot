@@ -150,6 +150,8 @@ test('editor preserves its draft, isolates styles, and uses the real bundled des
       const cursor=page.getByRole('button',{name:'Move',exact:true}).locator('img');
       await expect(cursor).toBeVisible();
       expect(await cursor.evaluate((image:HTMLImageElement)=>({vector:image.currentSrc.endsWith('.svg'),width:image.getBoundingClientRect().width,height:image.getBoundingClientRect().height}))).toEqual({vector:true,width:28,height:28});
+      const pdf=page.locator('.file-tile img');
+      expect(await pdf.evaluate((image:HTMLImageElement)=>({vector:image.currentSrc.endsWith('.svg'),width:image.getBoundingClientRect().width,height:image.getBoundingClientRect().height}))).toEqual({vector:true,width:24,height:24});
       await cdp.send('Emulation.clearDeviceMetricsOverride');
     });
 

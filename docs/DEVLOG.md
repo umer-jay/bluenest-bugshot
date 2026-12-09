@@ -1,5 +1,19 @@
 # Dev log
 
+## 2026-12-09: Control-icon cleanup and actual date/file receipt verified
+
+- Source-native PDF/remove icons at DPR1 improve both metrics; dense-screen SVGs retain24px sizing.
+  Calendar PNG worsens the gate and caret does not improve changed count, so neither is promoted.
+  Fresh official reference unchanged. Raw static diff19,754/channel error3,118,724 still fails;
+  no masks, source edits, waived pixels or claim of1:1.229 checks/types/builds pass.
+- Actual retained-login toolbar capture→explicit source/project→date/member/PNG/PDF→Escape/reopen
+  →send passes. Independent1-card query confirms fields and all4 downloaded file hashes/lengths.
+  The original512×192 PNG is preserved despite48×48 display thumbnail.19 old report summaries
+  unchanged/0errors. No mapping/new permission/deploy/paid/production/key/version change.
+- Browser/server stopped, private login/owned fixtures retained. Repo/Notion case study refreshed.
+  [Screenshots, receipt and exact comparisons](staging/visual-cleanup-2026-12-09/README.md).
+  Literal parity and broader acceptance remain open; research collector stays off.
+
 ## 2026-12-09: Prioritized Figma visuals; literal gate remains failed
 
 - Read official context/native reference and exact layer paints/effects. Corrected empty date text,

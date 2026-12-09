@@ -1,12 +1,24 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (visual refinement verified; strict parity still failed and remains the priority)_
+_Last updated: 2026-12-09 by Codex (control-icon cleanup and connected date/file flow verified; strict parity remains failed)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
 belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
+
+- **Visual cleanup and real capture/edit/send verified:** [current evidence](staging/visual-cleanup-2026-12-09/README.md).
+  PDF/remove source icons improve both raw metrics; dense SVGs retained. Calendar/caret variants
+  rejected.229 checks/types/builds pass, including dense24px PDF. Current static diff19,754 and
+  channel error3,118,724; raw gate still fails, no masks/waiver/reference edits. Actual retained-
+  login toolbar→destination→date/member/files→Escape/reopen→send passes. Independent query finds
+  exactly1 card431d8c3ba71581f29f32ea9786f0e503 with correct title/date/person/project/Medium/URL;
+  both screenshot roles and original PNG/PDF downloads are byte-exact.19 prior report summaries
+  unchanged,0errors. No shared mapping/new grant/deploy/paid/production/version/key change. All
+  owned browsers/server stopped, drafts/files/private login retained. Repo/Notion case study updated.
+  Approved content and other rendering differences remain; no literal1:1 acceptance. Broader client
+  themes, context/privacy, performance/network/CI/recovery/beta and Slack remain separate gates.
 
 - **Figma matching is the current priority, not complete:** [visual refinement and failed gate](design/fidelity-priority-2026-12-09/README.md).
   Native source icons at DPR1/dense-screen vectors, designed empty date format, placeholder opacity
@@ -233,7 +245,6 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Strict Figma editor matching — partial | Codex | docs/notion-project-context | 2026-12-09 | Visual fixes verified; raw parity still fails19,935 pixels. Editor/assets/thumbnail helper, probes/evidence/docs. Next source/reference and remaining renderer differences; keep this priority, no other features. No new permissions/deploy. |
 
 ## Next steps
 

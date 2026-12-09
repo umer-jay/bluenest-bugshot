@@ -1,3 +1,5 @@
+import pdfNative from './assets/figma-native/pdf.png';
+import removeNative from './assets/figma-native/remove.png';
 import closeNative from './assets/figma-native/close.png';
 import colorNative from './assets/figma-native/color.png';
 import cursorNative from './assets/figma-native/cursor.png';
@@ -49,7 +51,9 @@ export const nativeIconSources:Record<string,{srcSet:string;width:number;height:
   [text,textNative,28],
   [pixelate,pixelateNative,28],
   [undo,undoNative,28],
-  [redo,redoNative,28]
+  [redo,redoNative,28],
+  [pdf,pdfNative,24],
+  [remove,removeNative,24]
 ] as [string,string,number][]).map(([vector,raster,size])=>[vector,{srcSet:`${raster} 1x, ${vector} 2x`,width:size,height:size}]));
 
 // FontFace rules inside a shadow root are not consistently registered by browsers.

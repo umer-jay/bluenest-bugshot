@@ -153,3 +153,5 @@ v1 remains in `bluenest-bugshot/` until v2 replaces it.
   `scripts/capture-modes-live.mjs`: owned two-mode retained-login staging delivery check.
 
 - `apps/extension/src/editor/thumbnail.ts`: bounded display-only square image downsampling; uploaded Files remain unchanged. `assets/figma-native/` supplies source PNG icons at DPR1 with SVG fallback for dense screens.
+
+- `scripts/visual-cleanup-live.mjs`: retained-login native capture/date/PNG/PDF/reopen/send verification on owned staging. `verify-teammate-setup.mjs` optionally verifies exact expected title/deadline and each original attachment download.

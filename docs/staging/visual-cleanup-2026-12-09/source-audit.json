@@ -1,0 +1,40 @@
+{
+  "fileKey": "wDPf3PQbym860jK1TwrA6s",
+  "nodeId": "2:17532",
+  "sessionId": "0731c9a1-5229-4a4b-89fc-4a811eb501a0",
+  "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+  "icons": [
+    {
+      "name": "pdf",
+      "nodeId": "2:17664",
+      "width": 24,
+      "height": 24,
+      "sha256": "1911bbd49423c3b08bf13d4272318b6ccbb54fbd88540cf9e53f876e35c18cf4",
+      "selected": true
+    },
+    {
+      "name": "caret",
+      "nodeId": "2:17585",
+      "width": 12,
+      "height": 12,
+      "sha256": "8edca795b5f4b7f1d6bb17e428f1d89d50e3348dc72c13b73da05a1c999148c8",
+      "selected": false
+    },
+    {
+      "name": "calendar",
+      "nodeId": "2:17597",
+      "width": 12,
+      "height": 12,
+      "sha256": "f10b0f99173de61e18a49d79ca8150d4bcb14aae58d79c49ddb143f002ad8bce",
+      "selected": false
+    },
+    {
+      "name": "remove",
+      "nodeId": "2:17656",
+      "width": 24,
+      "height": 24,
+      "sha256": "f6185d509329bed6ea9d8759bc53dafe9fd94c94c2c760842a36bc1d2560866c",
+      "selected": true
+    }
+  ]
+}

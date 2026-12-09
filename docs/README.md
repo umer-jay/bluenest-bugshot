@@ -99,6 +99,8 @@ Other docs at the repo root:
 
 - [Figma matching priority](design/fidelity-priority-2026-12-09/README.md): current visual corrections, source icon audit, exact failed gate and remaining reference/rendering differences.
 
+- [Visual cleanup and connected date/file flow](staging/visual-cleanup-2026-12-09/README.md): control icon diagnostics, failed raw gate, actual saved editor/receipt and4 exact file downloads.
+
 ## Rules for keeping these current
 
 1. **One fact, one home.** Link to another doc instead of copying from it.

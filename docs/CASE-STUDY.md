@@ -4,9 +4,27 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** Figma matching is first. Date, icon and thumbnail visuals are improved and
-229 checks pass, but the strict raw comparison still fails at19,935 pixels. Broader feature work
-waits; approved spec differences are preserved.
+**Current checkpoint:** Visual cleanup and the real date/attachment capture→edit→Notion flow are
+verified.229 checks pass; all4 downloaded files match their originals. Strict Figma parity remains
+unaccepted at19,754 pixels; intentional spec changes and rendering differences remain.
+
+## Verifying the refined UI with a real report — 2026-12-09
+
+The remaining PDF/remove icon samples improve the strict comparison while dense screens retain
+vectors. Calendar/caret variants were rejected rather than promoting a worse or unchanged count.
+The raw static review now differs by19,754 pixels; no masks, tolerance or source edits and no1:1 pass.
+
+![Actual connected in-page editor after date, assignee, PNG and PDF survived closing/reopening.](staging/visual-cleanup-2026-12-09/editor.png)
+
+The real toolbar captured an owned page, then title/description, Medium, deadline and self-assignee
+were edited and two original files added. Escape/reopen preserved everything. Independent Notion
+verification finds exactly1 correct card; both screenshot roles and original PNG/PDF downloads
+match every byte. A48×48 display thumbnail does not replace the512×192 original upload.
+
+All19 earlier report summaries stayed unchanged;0 errors and no repeated login.229 checks/types/
+builds pass. No Worker deployment, new grant, paid plan or production change. Case study updated
+with this actual screenshot; source reference, rejected variants and remaining limits are in the
+[detailed evidence](staging/visual-cleanup-2026-12-09/README.md). Broader product acceptance remains.
 
 ## Prioritizing the visual match — 2026-12-09
 
