@@ -5,7 +5,8 @@ import type { Env,Session } from './session';
 // Tombstones preserve revisions across delete/recreate, preventing an old window from overwriting.
 export async function siteMappings(request:Request,env:Env,session:Session,headers:Headers){
  proofDestination(env,session);
- if(request.headers.get('Origin')!==env.EXTENSION_ORIGIN)throw new AuthFailure(403,'ORIGIN_DENIED','An extension origin is required.');
+ // Chrome extension GET may omit Origin; session auth still gates every read. Writes require it.
+ if((request.method==='POST'||request.headers.has('Origin'))&&request.headers.get('Origin')!==env.EXTENSION_ORIGIN)throw new AuthFailure(403,'ORIGIN_DENIED','An extension origin is required.');
  if(new URL(request.url).search)throw new AuthFailure(400,'INVALID_REQUEST','Site mappings take no query.');
  if(request.method==='POST'){
   if(request.headers.get('Content-Type')?.split(';')[0]?.trim()!=='application/json')throw new AuthFailure(415,'INVALID_REQUEST','Send mapping details as JSON.');

@@ -28,7 +28,7 @@ restricted to the owned local fixture. General unmapped-site prompting remains s
 
 ## Verification and deployment
 
-201 checks pass (35root/61extension/102Worker/3Chromium), types/builds pass. Actual D1 tests verify
+202 checks pass (35root/61extension/103Worker/3Chromium), types/builds pass. Actual D1 tests verify
 two distinct authenticated teammate identities see the same updated list, workspace isolation,
 revision conflicts/delete/recreate, input/origin/auth gates and no Notion relay. Native regressions
 pass. Source uses no new host/permission, secret, manifest version/key or billing change.
@@ -40,3 +40,8 @@ No production rollout or general Workers Free CPU acceptance yet.
 
 Official Figma MCP session4e2c62b4-b696-4878-9b47-fbf213dbb04e rechecked Page1: no Settings/mapping
 frame. Existing functional Settings styles reused; no1:1 reference/diff/pass. Editor styling untouched.
+
+First staging attempt bd710b82 read403 because native extension GET omitted Origin; no mutation.
+Authenticated GET now permits an absent Origin, matching native behavior. Foreign origins are
+rejected and POST still requires the exact extension origin. Dedicated regression and103 Worker
+tests/types pass; repeat staging verification follows.

@@ -1,5 +1,14 @@
 # Dev log
 
+## 2026-12-09: Native mapping GET origin compatibility
+
+- First actual retained-login mapping read403: Chrome omits Origin on extension GET. No mappings
+  or saved reports changed. Allow missing Origin only on authenticated reads; writes still require
+  the exact extension origin, and foreign origins remain rejected. Add actual-behavior regression.
+- Worker types and103 tests pass; previous other98 checks remain valid (202 total). Add live helper
+  for UI save/second-view/native capture/restart/removal without sending or seeding credentials.
+  Next redeploy routine staging fix and repeat owned proof.
+
 ## 2026-12-09: Shared site mapping slice prepared
 
 - Workspace-scoped D1 mapping catalog and authenticated GET/POST routes, additive0005. Exact domain/

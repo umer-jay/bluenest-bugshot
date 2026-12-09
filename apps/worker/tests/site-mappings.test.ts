@@ -28,3 +28,9 @@ it('isolates workspaces and rejects unauthenticated, wrong-origin, malformed and
  await call('POST',input);const other=crypto.randomUUID();await bindings.AUTH_DB.prepare('UPDATE connections SET workspace_id=? WHERE notion_user_id=?').bind(other,personId).run();
  const catalog:any=await (await call('GET',undefined,credential,{...env,PROOF_WORKSPACE_ID:other})).json();expect(catalog.mappings).toEqual([]);
 });
+
+it('accepts native extension GET without Origin only after authentication, while writes still require Origin',async()=>{
+ await seedSession();const read=request('/v1/site-mappings','GET',undefined,credential);read.headers.delete('Origin');expect((await worker.fetch(read,env)).status).toBe(200);
+ const write=request('/v1/site-mappings','POST',input,credential);write.headers.delete('Origin');expect((await worker.fetch(write,env)).status).toBe(403);
+ const noAuth=request('/v1/site-mappings','GET');noAuth.headers.delete('Origin');expect((await worker.fetch(noAuth,env)).status).toBe(401);
+});
