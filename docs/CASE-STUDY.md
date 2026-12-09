@@ -8,6 +8,17 @@ Last updated: 2026-12-09. Living case study; v2 is in development.
 protected images, image/TXT/22MB PDF attachments and context are independently verified.44backend
 controls measured1–5ms CPU, including refresh5ms.183 local checks pass. General beta/Figma remain open.
 
+## Building teammate database setup — 2026-12-09
+
+The Settings flow now discovers databases and parent pages, checks their schema, creates a full Bugs
+database and adds missing columns safely. Unknown creation results pause for recovery; existing
+columns/types/options are preserved. Preferred destinations are personal defaults for new captures,
+with old reports unchanged; shared mappings remain next.194 local checks/types/builds pass.
+
+Figma has only editor frames, so the functional Settings layout reuses existing styles and has no
+1:1 acceptance claim. Live creation/repair/restart and actual screenshots are next. Repair may require
+Notion Update content capability; no permission was changed. [Scope and local results](design/settings-setup-2026-12-09/README.md).
+
 ## The saved editor sends directly to Notion — 2026-12-09
 
 The real editor discovered the owned test database/members, saved the chosen project, deadline,

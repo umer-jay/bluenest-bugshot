@@ -3,6 +3,20 @@
 Each record gives the decision, its date, why it was made, and what was rejected. Don't edit a past
 decision; add a new one that replaces it, and mark the old one `Superseded by Dn`.
 
+## D29: Database setup uses additive repair and durable creation intent (2026-12-09)
+
+- Implement approved S-1.1–3 with full inline Bugs creation, schema inspection and one-action
+  missing-column additions. No conversion/removal/renaming or option-list replacement. Compare
+  the preview fingerprint against a fresh read and re-check after patch; external edit races remain.
+- Current Notion documentation permits Status option updates. This supersedes D17’s old API
+  limitation as a technical fact, while retaining its approved manual Status-option correction flow.
+  This avoids deleting existing options via a complete replacement list.
+- Persist creation intent before POST. Unknown creation is never blindly repeated; known database
+  IDs resume verification. After success select the verified source/project. Defaults remain scoped
+  to the connected person/workspace and affect only new captures; shared mappings are separate.
+- [Design and validation](design/settings-setup-2026-12-09/README.md). No broader feature/permission
+  change or renewed product sign-off implied.
+
 ## D28: Direct v2 Notion delivery, with Free OAuth and coordination backend (2026-12-09)
 
 - Umer requires staying on Workers Free, proposed bypassing the relay and approved the successful

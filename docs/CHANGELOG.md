@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Prepare Settings database discovery, full-schema inline creation, safe missing-column repair
+  and personal defaults for new captures.194 local checks pass; actual staging proof pending.
+
 - Verify direct saved-editor delivery in company staging: real fields, protected screenshot roles,
   image/TXT/22MB PDF/context byte matches, actual refresh and restart/repeat without provider calls.
   44 observed controls1–5ms CPU; broader Free/Figma/beta acceptance remains open.

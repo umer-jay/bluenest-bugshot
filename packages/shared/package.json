@@ -13,7 +13,8 @@
     "./notion": "./src/notion.ts",
     "./notion-destinations": "./src/notion-destinations.ts",
     "./notion-composer-fields": "./src/notion-composer-fields.ts",
-    "./notion-report": "./src/notion-report.ts"
+    "./notion-report": "./src/notion-report.ts",
+    "./setup": "./src/setup.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

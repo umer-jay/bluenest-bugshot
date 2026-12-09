@@ -48,6 +48,7 @@ Read the relevant [SPEC.md](SPEC.md) checks when implementing a slice.
 | [design/README.md](design/README.md) | Recovered actual Figma frame previews, sources and crawl limitations | Design access or reference changes |
 | [FOUNDATION-RESULTS.md](FOUNDATION-RESULTS.md) | P0-A local workspace/build/manifest/Chromium reload evidence and remaining Phase0 gates | Foundation implementation or verification changes |
 | [PHASE-0-PLAN.md](PHASE-0-PLAN.md) | Foundation slices, dependencies and evidence for the one-week Phase0 budget | Foundation planning or implementation gates change |
+| [design/settings-setup-2026-12-09/README.md](design/settings-setup-2026-12-09/README.md) | Settings database creation/inspection/additive repair, personal defaults, design provenance and checks | Settings setup behavior or evidence changes |
 | [staging/direct-editor-2026-12-09/README.md](staging/direct-editor-2026-12-09/README.md) | Direct saved-editor transport, credential/refresh/ledger boundaries and validation | Direct editor delivery changes |
 | [staging/direct-notion-live-2026-12-09/README.md](staging/direct-notion-live-2026-12-09/README.md) | Real direct browser receipt, exact downloads,2–8ms broker samples and cleanup verification | Direct send live evidence changes |
 | [../spikes/direct-notion/README.md](../spikes/direct-notion/README.md) | Isolated direct-browser sender, credential boundary, checks and guarded live procedure | Direct Notion feasibility changes |

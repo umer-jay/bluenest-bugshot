@@ -64,6 +64,7 @@ function App() {
         </button>
       ))}
       <button disabled={!enabled || busy} onClick={() => run('PROOF_OPEN_EDITOR')}>Open saved editor</button>
+      <button disabled={busy} onClick={()=>void browser.runtime.openOptionsPage()}>Settings</button>
       {pageUrl && (
         <p>
           <a href={pageUrl} target="_blank" rel="noreferrer">

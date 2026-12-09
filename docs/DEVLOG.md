@@ -1,5 +1,23 @@
 # Dev log
 
+## 2026-12-09: Settings database setup prepared locally
+
+- Add native Settings entry/proof link, connected identity, paginated source/parent discovery,
+  schema inspection, full12-field inline creation and additive missing-column repair. Unknown
+  creates pause rather than duplicate; known IDs resume verification. Person/workspace guards
+  stop stale-account mutations; no raw credentials/UI proxy. Personal preferred source/project
+  applies only to new direct captures, keeping existing reports unchanged. Shared mappings remain.
+-194 local checks/types/builds pass (32root/59extension/100Worker/3Chromium). New schema/creation/
+  repair/account/persistence tests pass; native existing flows unchanged. Live helper syntax passes.
+- Official Figma Page1 has3editor frames, no Settings reference. Reuse existing fonts/styles for
+  functional setup; no1:1 Settings claim or new editor parity pass. Fresh source context read.
+- Current Notion API supports Status option changes, contrary to the old technical assumption.
+  Keep approved manual option correction; automatic repair never replaces existing options/types.
+- Next real retained-profile Settings proof on owned staging databases; verify content capability
+  before claiming live repair. No Worker deploy, permission, release-version/key or production change.
+  [Scope/design/validation](design/settings-setup-2026-12-09/README.md).
+
+
 ## 2026-12-09: Actual direct editor receipt, refresh and Free-sized controls verified
 
 - Runtime0c7f12f/activationc216835 deployed as025ced5f; only DIRECT_SEND_ENABLED=1 changes.

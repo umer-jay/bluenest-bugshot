@@ -13,7 +13,8 @@ export async function directControl(path:string,input:unknown,identity:Identity)
 export function directNotion(identity:Identity,clock:DirectClock):NotionClient{
  return async(path,method='GET',body)=>{
   const people=method==='GET'&&/^\/users\?page_size=100(?:&start_cursor=[A-Za-z0-9%_.!~*'()-]+)?$/.test(path)&&path.length<=1100;
-  if(!(path==='/search'&&method==='POST')&&!people&&!/^\/(?:data_sources|file_uploads|pages|users)(?:\/[a-fA-F0-9-]{36})?(?:\/(?:query|send|complete))?$/.test(path))throw new NotionFailure(400);
+  const setup=method==='POST'&&path==='/databases'||method==='GET'&&/^\/databases\/[a-fA-F0-9-]{36}$/.test(path);
+  if(!setup&&!(path==='/search'&&method==='POST')&&!people&&!/^\/(?:data_sources|file_uploads|pages|users)(?:\/[a-fA-F0-9-]{36})?(?:\/(?:query|send|complete))?$/.test(path))throw new NotionFailure(400);
   async function run(){
    while(clock.retryAt>Date.now())await new Promise(r=>setTimeout(r,Math.min(30000,clock.retryAt-Date.now())));
    await restrictStorage();

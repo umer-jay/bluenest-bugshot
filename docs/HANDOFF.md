@@ -8,6 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Settings database setup prepared:** [local result](design/settings-setup-2026-12-09/README.md)
+  passes194 checks/types/builds. Connected identity, source/parent discovery, full inline creation,
+  additive repair and per-person defaults for new captures; old reports unchanged. Unknown-create
+  and stale-account guards preserve safety. Native Settings uses existing style tokens; Figma has
+  no Settings frame, so no1:1 claim. Actual owned staging proof/capability check and screenshots next.
+
 - **Direct saved editor deployed and verified:** [actual result](staging/direct-editor-2026-12-09/README.md).
   Source0c7f12f/activationc216835 active as025ced5f; only flagDIRECT_SEND_ENABLED=1, other bindings
   unchanged, no migration, research export off, rollbackdef1306f. New captures pin direct; old/frozen
@@ -166,6 +172,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
+| Teammate database setup | Codex | docs/notion-project-context | 2026-12-09 | Own extension Settings entry/components/background contracts, direct API operation whitelist, preferred destination/capture wiring, shared schema setup, tests, design evidence and docs. Only owned staging fixtures; preserve frozen drafts and current direct delivery. |
 
 ## Next steps
 

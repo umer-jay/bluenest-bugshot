@@ -1,3 +1,5 @@
+import { handleSettingsMessage, settingsSender } from '../src/settings-background';
+import { settingsMessageSchema } from '../src/settings-contract';
 import { FOUNDATION_PING } from '@chirp/shared';
 import { browser } from 'wxt/browser';
 import { defineBackground } from 'wxt/utils/define-background';
@@ -24,6 +26,10 @@ export default defineBackground(() => {
     if (message.type === FOUNDATION_PING) {
       reply({ ready: true });
       return false;
+    }
+    if(settingsMessageSchema.safeParse(message).success&&settingsSender(sender)){
+      if(!navigator.locks){reply({ok:false,message:'Could not open Settings in this Chrome build.'});return false;}
+      void navigator.locks.request('chirp-proof-flow',async()=>reply(await handleSettingsMessage(message)));return true;
     }
     const editorMessage = parseEditorMessage(message);
     if (editorMessage && isEditorSender(sender, editorMessage)) {

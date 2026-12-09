@@ -24,6 +24,7 @@ export default defineConfig({
     content_security_policy: {
       extension_pages: "script-src 'self'; object-src 'self'",
     },
+    options_ui: { page: 'settings.html', open_in_tab: true },
     action: { default_title: 'Open Chirp', default_popup: 'proof.html' },
   },
   hooks: {

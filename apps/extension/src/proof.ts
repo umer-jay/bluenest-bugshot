@@ -1,3 +1,4 @@
+import { preferredDestination } from './settings-store';
 import { sendDirect } from './direct-send';
 import { readAttachment } from './local-attachments';
 import { attachmentCapabilitySchema,attachmentStateSchema,ATTACHMENT_PART_BYTES,ATTACHMENT_SINGLE_BYTES } from '@chirp/shared/attachments';
@@ -47,7 +48,9 @@ export async function captureProof(): Promise<void> {
   if (!configured.ok) throw Error('The staging proof is not configured.');
   const parsedDestination=proofOutputConfigSchema.safeParse(await configured.json());
   if(!parsedDestination.success)throw Error('The two-image output is not available in staging yet. Your saved reports were kept.');
-  const {outputVersion:_,directSendVersion,...destination}=parsedDestination.data;
+  const {outputVersion:_,directSendVersion,...fallbackDestination}=parsedDestination.data;
+  const preferred=directSendVersion===1?await preferredDestination(connection.session):null;
+  const destination=preferred??fallbackDestination;
   if(directSendVersion===1&&!browser.runtime.getManifest().host_permissions?.includes('https://api.notion.com/*'))throw Error('Could not enable direct Notion access. Reload the updated extension; your saved reports are kept.');
   const data = await browser.tabs.captureVisibleTab(tab.windowId, {
     format: 'png',
@@ -96,6 +99,7 @@ export async function captureProof(): Promise<void> {
   });
   const request = sendRequestSchema.parse({
     transportVersion: 2,
+    ...(preferred?{destinationVersion:1}:{}),
     chirpId: crypto.randomUUID().replaceAll('-', ''),
     destination,
     title: '[TEST] Chirp screenshot proof',

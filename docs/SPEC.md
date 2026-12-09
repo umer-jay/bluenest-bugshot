@@ -91,8 +91,9 @@ are recorded only from the moment Chirp is opened (D10).
 - [ ] Settings lists the databases the connection can see.
 - [ ] Choosing one runs a schema check that lists any missing or wrong-type columns.
 - [ ] **Add the missing columns** adds them in one action and re-checks.
-- [ ] If Status lacks "Triage" or "In review", Chirp names the exact option to add by hand (Notion's
-      API can't add status options), and blocks sending to that database until it's fixed.
+- [ ] If Status lacks "Triage" or "In review", Chirp names the exact option to add by hand and
+      blocks sending until fixed. D29 retains this safe manual flow; current Notion APIs can update
+      Status options, but complete option-list replacement can remove existing choices.
 
 **S-1.4 Site mapping, shared by the team** (D17, D19)
 - [ ] An admin or any teammate can map a site (domain, optionally a path prefix) to a database, a
