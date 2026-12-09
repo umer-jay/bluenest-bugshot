@@ -84,7 +84,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Separate screenshot outputs | Codex | docs/notion-project-context | 2026-12-09 | Implemented/tested; prepared checkpoint ready for publication. Await explicit staging Worker deployment approval, then real two-image receipt/hash/CPU check. Own shared/Worker/proof/editor/tests/evidence/docs. |
+| Separate screenshot outputs | Codex | docs/notion-project-context | 2026-12-09 | Umer approved; staging deployed e3255be8 with bindings/settings preserved. Owned native OAuth/two-image receipt/hash/CPU check in progress. Own shared/Worker/proof/editor/scripts/tests/evidence/docs. |
 
 ## Next steps
 

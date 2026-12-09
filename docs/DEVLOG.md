@@ -3,6 +3,19 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Approved two-image Worker deployed to staging
+
+- Umer explicitly approved. Read remote settings/deployment; company config variables/D1, compatibility,
+  secrets names, usage model and unrelated settings match. Rollback0d04837d retained.
+- Deployed source d2a9568 to chirp-v2-staging; active version e3255be8-84e4-485f-a98e-f4f417944786,
+  deployment bac7e64b-a821-4f63-ae95-3e445941d35f. Readback confirms settings/bindings unchanged.
+- Owned native browser uses a reverified104.21.90.161 staging-only mapping. Health200. Fresh native
+  OAuth required for real two-image receipt; verification remains in flight. Tail is connected for
+  runtime evidence. No live success/CPU acceptance claimed yet. Helper adds a private live-dual output
+  folder; node syntax check passes.107 runtime checks remain the prior source-build evidence.
+- Updated deployment review/case study; commit and push this deployment step. Next actual report and
+  independent original/annotated downloads. No new screenshot: this step changes infrastructure only.
+
 ## 2026-12-09: Separate annotated and protected original outputs prepared
 
 - Added strict transport2 with separate asset IDs/privacy flag and authenticated /v1/proof/outputs

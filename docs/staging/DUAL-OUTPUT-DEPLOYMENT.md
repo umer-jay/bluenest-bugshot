@@ -1,6 +1,10 @@
 # Two-image staging deployment review — 2026-12-09
 
-**Prepared; awaiting Umer's explicit Worker deployment go-ahead.**
+**Approved and deployed on2026-12-09.** Active version
+`e3255be8-84e4-485f-a98e-f4f417944786`, deployment`bac7e64b-a821-4f63-ae95-3e445941d35f`.
+Remote bindings, secrets names, compatibility, usage model and unrelated settings match the
+pre-deployment snapshot. Previous version`0d04837d-c140-42da-aeca-f3c8673321c1` is the rollback reference.
+Real two-image receipt verification is in progress. The prepared review below is retained.
 [Implementation/evidence](../DUAL-OUTPUT.md) · [AGENTS.md](../../AGENTS.md)
 
 ## Concrete change

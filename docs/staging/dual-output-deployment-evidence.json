@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-09",
+  "approvedBy": "Umer",
+  "worker": "chirp-v2-staging",
+  "sourceCommit": "d2a9568",
+  "version": "e3255be8-84e4-485f-a98e-f4f417944786",
+  "deploymentId": "bac7e64b-a821-4f63-ae95-3e445941d35f",
+  "rollbackVersion": "0d04837d-c140-42da-aeca-f3c8673321c1",
+  "url": "https://chirp-v2-staging.axel-ece.workers.dev",
+  "remoteBindingsAndSettingsPreserved": true,
+  "newDatabaseMigration": false,
+  "permissionOrVersionChange": false,
+  "liveTwoImageReceipt": "In progress; owned native OAuth required."
+}

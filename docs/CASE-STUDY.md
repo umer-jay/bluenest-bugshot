@@ -458,3 +458,11 @@ capability before forwarding. Real two-file receipt/hash verification follows de
 under AGENTS.md. Earlier real cards demonstrate the prior one-PNG path. Figma's exact source-size
 diff remains21,339 pixels; no parity pass. IPv6/Free CPU, client/DPI/performance, CI and broader recovery
 remain open. No migration, new permission, version, secret, R2 or paid-plan change was made.
+
+## Deploying the approved two-image update — 2026-12-09
+
+Umer approved the staging update. Remote settings matched the review; the Worker deployed as
+versione3255be8-84e4-485f-a98e-f4f417944786 with the previous version retained for rollback. Readback
+confirms existing bindings and settings remain intact. The actual native two-image report is next,
+following fresh Notion consent. No new screenshot applies to this infrastructure checkpoint; the
+prepared UI/export images above remain the relevant visual evidence.
