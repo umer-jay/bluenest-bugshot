@@ -1,3 +1,4 @@
+import { mappedDestination } from './site-mappings';
 import { preferredDestination } from './settings-store';
 import { sendDirect } from './direct-send';
 import { readAttachment } from './local-attachments';
@@ -49,7 +50,8 @@ export async function captureProof(): Promise<void> {
   const parsedDestination=proofOutputConfigSchema.safeParse(await configured.json());
   if(!parsedDestination.success)throw Error('The two-image output is not available in staging yet. Your saved reports were kept.');
   const {outputVersion:_,directSendVersion,...fallbackDestination}=parsedDestination.data;
-  const preferred=directSendVersion===1?await preferredDestination(connection.session):null;
+  const mapped=directSendVersion===1?await mappedDestination(connection.session,url.href):null;
+  const preferred=mapped??(directSendVersion===1?await preferredDestination(connection.session):null);
   const destination=preferred??fallbackDestination;
   if(directSendVersion===1&&!browser.runtime.getManifest().host_permissions?.includes('https://api.notion.com/*'))throw Error('Could not enable direct Notion access. Reload the updated extension; your saved reports are kept.');
   const data = await browser.tabs.captureVisibleTab(tab.windowId, {

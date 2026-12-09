@@ -3,7 +3,7 @@ import {beforeEach,it,expect,vi} from 'vitest';
 import {fakeBrowser} from 'wxt/testing/fake-browser';
 import {bugsProperties} from '@chirp/shared/setup';
 import {handleSettingsMessage,settingsSender} from './settings-background';
-import {preferredDestination,readCreation} from './settings-store';
+import {preferredDestination,readCreation,savePreferredDestination} from './settings-store';
 import {captureProof} from './proof';
 import {readProof,writeProof} from './proof-store';
 const identity={workspaceId:'55555555-5555-4555-8555-555555555555',notionUserId:'44444444-4444-4444-8444-444444444444',workspaceName:'Test workspace',personName:'Test person'};
@@ -15,6 +15,7 @@ beforeEach(async()=>{vi.restoreAllMocks();fakeBrowser.reset();vi.spyOn(fakeBrows
 function provider(){let lost=false,failRead=false,created=0,patches=0;let properties:any=Object.fromEntries(Object.entries(bugsProperties(input.project)).map(([name,v])=>[name,{id:name,type:Object.keys(v)[0],...v}]));
  const source=()=>({id:sourceId,title:[{plain_text:input.title}],properties});
  const network=vi.spyOn(globalThis,'fetch').mockImplementation(async(url,init)=>{const u=new URL(String(url)),path=u.pathname;
+  if(path==='/v1/site-mappings')return Response.json({workspaceId:identity.workspaceId,mappings:[]});
   if(u.hostname==='chirp-v2-staging.axel-ece.workers.dev')return Response.json(path.endsWith('/outputs')?{outputVersion:2,directSendVersion:1,dataSourceId:sourceId,project:'Default'}:{directVersion:1,accessToken:'synthetic-private-access',session:identity,dataSourceId:sourceId,project:'Default'});
   if(path==='/v1/databases'&&init?.method==='POST'){created++;const v=JSON.parse(String(init.body));expect(v.is_inline).toBe(true);expect(v.parent.page_id).toBe(parentId);expect(Object.keys(v.initial_data_source.properties)).toHaveLength(12);if(lost){lost=false;throw Error('synthetic lost create');}return Response.json({id:databaseId});}
   if(path==='/v1/databases/'+databaseId)return Response.json({id:databaseId,parent:{type:'page_id',page_id:parentId},data_sources:[{id:sourceId}]});
@@ -46,4 +47,19 @@ it('uses saved setup only for a new capture and never replaces an unfinished rep
  vi.spyOn(fakeBrowser.runtime,'getManifest').mockReturnValue({manifest_version:3,name:'Chirp',version:'1.6.0',permissions:['activeTab','storage','identity'],host_permissions:['https://api.notion.com/*','https://chirp-v2-staging.axel-ece.workers.dev/*']});
  vi.spyOn(fakeBrowser.tabs,'query').mockResolvedValue([{id:9,windowId:1,url:'http://127.0.0.1:4173/fixture.html',width:1,height:1}] as any);vi.spyOn(fakeBrowser.tabs,'captureVisibleTab').mockImplementation(async()=>'data:image/png;base64,'+png);
  await captureProof();const saved=await readProof(9);expect(saved?.request.destination).toEqual({dataSourceId:sourceId,project:input.project});expect(saved?.request.destinationVersion).toBe(1);expect(saved?.delivery).toBe('direct');await expect(captureProof()).rejects.toThrow('unsent');expect((await readProof(9))?.request.chirpId).toBe(saved?.request.chirpId);
+});
+it('validates shared mapping destinations and pins workspace/person before mutation',async()=>{
+ const p=provider();const result=await handleSettingsMessage({type:'SETTINGS_MAPPING_WRITE',expected,input:{action:'save',domain:'example.com',pathPrefix:'/',destination:{dataSourceId:sourceId,project:input.project},expectedRevision:0}});expect(result.ok).toBe(true);
+ const mutation=p.network.mock.calls.find(([url,init])=>new URL(String(url)).pathname==='/v1/site-mappings'&&init?.method==='POST');expect(mutation).toBeDefined();
+ const before=p.network.mock.calls.length;expect((await handleSettingsMessage({type:'SETTINGS_MAPPINGS',expected:{...expected,workspaceId:crypto.randomUUID()}})).ok).toBe(false);expect(p.network.mock.calls).toHaveLength(before);
+ const failed=await handleSettingsMessage({type:'SETTINGS_MAPPING_WRITE',expected,input:{action:'save',domain:'example.com',pathPrefix:'/',destination:{dataSourceId:sourceId,project:'Not available'},expectedRevision:0}});expect(failed.ok).toBe(false);expect(p.network.mock.calls.filter(([url,init])=>new URL(String(url)).pathname==='/v1/site-mappings'&&init?.method==='POST')).toHaveLength(1);
+});
+it('applies the fresh shared mapping before personal defaults and retains it in an unfinished capture',async()=>{
+ const p=provider();await handleSettingsMessage({type:'SETTINGS_SELECT',expected,destination:{dataSourceId:sourceId,project:input.project}});
+ await savePreferredDestination(identity,{dataSourceId:sourceId,project:'Personal default'});
+ const base=p.network.getMockImplementation()!;p.network.mockImplementation(async(url,init)=>new URL(String(url)).pathname==='/v1/site-mappings'?Response.json({workspaceId:identity.workspaceId,mappings:[{domain:'127.0.0.1',pathPrefix:'/fixture.html',destination:{dataSourceId:sourceId,project:input.project},revision:2}]}):base(url,init));
+ vi.spyOn(fakeBrowser.runtime,'getManifest').mockReturnValue({manifest_version:3,name:'Chirp',version:'1.6.0',permissions:['activeTab','storage','identity'],host_permissions:['https://api.notion.com/*','https://chirp-v2-staging.axel-ece.workers.dev/*']});
+ vi.spyOn(fakeBrowser.tabs,'query').mockResolvedValue([{id:9,windowId:1,url:'http://127.0.0.1:4173/fixture.html',width:1,height:1}] as any);vi.spyOn(fakeBrowser.tabs,'captureVisibleTab').mockImplementation(async()=>'data:image/png;base64,'+png);
+ await captureProof();const saved=await readProof(9);expect(saved?.request.destination).toEqual({dataSourceId:sourceId,project:input.project});expect(saved?.request.destinationVersion).toBe(1);
+ const calls=p.network.mock.calls.length;await expect(captureProof()).rejects.toThrow('unsent');expect(p.network.mock.calls).toHaveLength(calls);
 });

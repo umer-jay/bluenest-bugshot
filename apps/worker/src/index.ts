@@ -1,3 +1,4 @@
+import { siteMappings } from './site-mappings';
 import { directSendRoute } from './direct-send';
 import { directProofAccess } from './direct-proof';
 import { startAttachment, uploadAttachmentPart, completeAttachment } from './attachment-assets';
@@ -55,11 +56,12 @@ export default {
     const attachmentConfig=path==='/v1/attachments/config';
     const attachmentMatch=path.match(/^\/v1\/attachments\/([a-fA-F0-9-]{36})(?:\/(parts)\/(\d+)|\/(complete))?$/);
     const assetMatch = path.match(/^\/v1\/assets\/([a-fA-F0-9-]{36})$/);
+    const mappingsRoute=path==='/v1/site-mappings';
     const destinationsRoute=path==='/v1/destinations';
     const destinationMatch=path.match(/^\/v1\/destinations\/([a-fA-F0-9-]{36})(\/fields)?$/);
     const fieldsRoute = path === '/v1/proof/fields';
     const configRoute = attachmentConfig || destinationsRoute || Boolean(destinationMatch) || fieldsRoute || path === '/v1/proof/config' || path === '/v1/proof/outputs';
-    if (!directRoute && !directProofRoute && path !== '/v1/chirps' && !assetMatch && !attachmentMatch && !configRoute)
+    if (!mappingsRoute && !directRoute && !directProofRoute && path !== '/v1/chirps' && !assetMatch && !attachmentMatch && !configRoute)
       return fail('INVALID_REQUEST', 'Route not found.', 404);
     if (
       !env.AUTH_DB ||
@@ -71,7 +73,7 @@ export default {
         return fail('ORIGIN_DENIED', 'An extension origin is required.', 403);
       headers.set(
         'Access-Control-Allow-Methods',
-        assetMatch || attachmentMatch?.[2] ? 'PUT' : configRoute ? 'GET' : 'POST',
+        mappingsRoute ? 'GET, POST' : assetMatch || attachmentMatch?.[2] ? 'PUT' : configRoute ? 'GET' : 'POST',
       );
       headers.set(
         'Access-Control-Allow-Headers',
@@ -79,7 +81,7 @@ export default {
       );
       return new Response(null, { status: 204, headers });
     }
-    if (request.method !== (assetMatch || attachmentMatch?.[2] ? 'PUT' : configRoute ? 'GET' : 'POST'))
+    if (!(mappingsRoute && ['GET','POST'].includes(request.method)) && request.method !== (assetMatch || attachmentMatch?.[2] ? 'PUT' : configRoute ? 'GET' : 'POST'))
       return fail('INVALID_REQUEST', 'Use POST for this route.', 405);
     try {
       const session = await authenticate(request, env);
@@ -89,6 +91,7 @@ export default {
           'Reconnect to Notion. Your draft is saved.',
           401,
         );
+      if (mappingsRoute) return await siteMappings(request,env,session,headers);
       if (directRoute) return await directSendRoute(request, env, session, headers);
       if (directProofRoute) return await directProofAccess(request, env, session, headers);
       if(attachmentConfig){proofDestination(env,session);return Response.json(attachmentCapabilitySchema.parse({attachmentVersion:1,partBytes:ATTACHMENT_PART_BYTES,maxBytes:ATTACHMENT_MAX_BYTES,maxFiles:ATTACHMENT_MAX_FILES}),{headers});}

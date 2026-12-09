@@ -175,6 +175,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
+| Shared site mappings | Codex | docs/notion-project-context | 2026-12-09 | Shared mapping schema/store/routes/migration, Settings and capture defaults, tests and evidence/docs. Preserve frozen reports; owned staging only. |
 
 ## Next steps
 

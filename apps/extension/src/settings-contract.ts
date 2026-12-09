@@ -1,3 +1,4 @@
+import { mappingWriteSchema,type SiteMapping } from '@chirp/shared/site-mappings';
 import { z } from 'zod';
 import { cursorSchema } from '@chirp/shared/fields';
 import { createDatabaseSchema,projectNameSchema,type SetupReview } from '@chirp/shared/setup';
@@ -7,6 +8,8 @@ const source=z.uuid();
 const expected=z.strictObject({workspaceId:z.uuid(),notionUserId:z.uuid()});
 export const settingsMessageSchema=z.discriminatedUnion('type',[
  z.strictObject({type:z.literal('SETTINGS_STATUS')}),
+ z.strictObject({type:z.literal('SETTINGS_MAPPINGS'),expected}),
+ z.strictObject({type:z.literal('SETTINGS_MAPPING_WRITE'),expected,input:mappingWriteSchema}),
  z.strictObject({type:z.literal('SETTINGS_CONNECT')}),
  z.strictObject({type:z.literal('SETTINGS_DISCONNECT'),expected}),
  z.strictObject({type:z.literal('SETTINGS_DATABASES'),cursor:cursorSchema.optional()}),
@@ -21,4 +24,4 @@ type WithoutExpected<T>=T extends unknown?Omit<T,'expected'>:never;
 export type SettingsAction=WithoutExpected<SettingsMessage>;
 export interface Creation extends z.infer<typeof createDatabaseSchema>{state:'prepared'|'creating'|'uncertain'|'created'|'ready'|'resolved';databaseId?:string|undefined;dataSourceId?:string|undefined}
 export interface SettingsView {session:Identity|null;selected:{dataSourceId:string;project:string}|null;creation:Creation|null}
-export interface SettingsResult {ok:boolean;message?:string;view?:SettingsView;catalog?:z.infer<typeof destinationPageSchema>;parents?:{pages:{id:string;name:string}[];nextCursor:string|null};review?:SetupReview}
+export interface SettingsResult {mappings?:SiteMapping[];ok:boolean;message?:string;view?:SettingsView;catalog?:z.infer<typeof destinationPageSchema>;parents?:{pages:{id:string;name:string}[];nextCursor:string|null};review?:SetupReview}

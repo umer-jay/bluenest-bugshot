@@ -14,7 +14,7 @@ export function databaseHooks() {
   beforeAll(async () => { await applyD1Migrations(bindings.AUTH_DB, bindings.AUTH_MIGRATIONS); });
   beforeEach(async () => {
     vi.restoreAllMocks();
-    await bindings.AUTH_DB.batch(['attachment_assets','chirp_sends','screenshot_assets','notion_queue','sessions','connections','handoffs','oauth_attempts','login_limits'].map(table => bindings.AUTH_DB.prepare(`DELETE FROM ${table}`)));
+    await bindings.AUTH_DB.batch(['site_mappings','attachment_assets','chirp_sends','screenshot_assets','notion_queue','sessions','connections','handoffs','oauth_attempts','login_limits'].map(table => bindings.AUTH_DB.prepare(`DELETE FROM ${table}`)));
   });
 }
 export async function seedSession(expiresAt = Date.now() + INACTIVITY_MS) {

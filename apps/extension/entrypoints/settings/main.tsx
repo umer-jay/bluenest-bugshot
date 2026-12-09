@@ -1,3 +1,4 @@
+import { domainSchema,pathPrefixSchema,type SiteMapping } from '@chirp/shared/site-mappings';
 import { render } from 'preact';
 import { useEffect,useState,useRef } from 'preact/hooks';
 import { browser } from 'wxt/browser';
@@ -11,12 +12,14 @@ function App(){
  const [databases,setDatabases]=useState<DestinationInfo[]>([]),[databaseCursor,setDatabaseCursor]=useState<string|null>(null),[parents,setParents]=useState<{id:string;name:string}[]>([]),[pageCursor,setPageCursor]=useState<string|null>(null);
  const [selectedId,setSelectedId]=useState(''),[project,setProject]=useState(''),[review,setReview]=useState<SetupReview|null>(null),[mode,setMode]=useState<'existing'|'create'>('existing');
  const [parentId,setParentId]=useState(''),[title,setTitle]=useState('Bugs'),[newProject,setNewProject]=useState('General'),[operationId,setOperationId]=useState<string>(()=>crypto.randomUUID());
+ const [mappings,setMappings]=useState<SiteMapping[]|null>(null),[domain,setDomain]=useState(''),[pathPrefix,setPathPrefix]=useState('/');
  const epochRef=useRef(0);
  async function run(action:SettingsAction,success=''){
   const epoch=++epochRef.current;
   setBusy(true);setMessage('');
-  try{const mutation=['SETTINGS_CREATE','SETTINGS_REPAIR','SETTINGS_SELECT','SETTINGS_DISCONNECT'].includes(action.type);if(mutation&&!view?.session)throw Error('Connect to Notion first.');const message=mutation?{...action,expected:{workspaceId:view!.session!.workspaceId,notionUserId:view!.session!.notionUserId}}:action;const result=await browser.runtime.sendMessage(message) as SettingsResult;if(epoch!==epochRef.current)return false;if(!result||typeof result.ok!=='boolean')throw Error('Could not reach Chirp. Reload this page and retry.');
-   if(result.view){if(view?.session?.workspaceId!==result.view.session?.workspaceId||view?.session?.notionUserId!==result.view.session?.notionUserId){setDatabases([]);setDatabaseCursor(null);setParents([]);setPageCursor(null);setReview(null);setSelectedId('');setProject('');setParentId('');setTitle('Bugs');setNewProject('General');setOperationId(crypto.randomUUID());}setView(result.view);const creation=result.view.creation;if(creation&&(['prepared','creating','uncertain','created'].includes(creation.state)||action.type==='SETTINGS_STATUS'&&creation.state==='ready')){setOperationId(creation.operationId);setParentId(creation.parentPageId);setTitle(creation.title);setNewProject(creation.project);}}
+  try{const mutation=['SETTINGS_CREATE','SETTINGS_REPAIR','SETTINGS_SELECT','SETTINGS_DISCONNECT','SETTINGS_MAPPINGS','SETTINGS_MAPPING_WRITE'].includes(action.type);if(mutation&&!view?.session)throw Error('Connect to Notion first.');const message=mutation?{...action,expected:{workspaceId:view!.session!.workspaceId,notionUserId:view!.session!.notionUserId}}:action;const result=await browser.runtime.sendMessage(message) as SettingsResult;if(epoch!==epochRef.current)return false;if(!result||typeof result.ok!=='boolean')throw Error('Could not reach Chirp. Reload this page and retry.');
+   if(result.view){if(view?.session?.workspaceId!==result.view.session?.workspaceId||view?.session?.notionUserId!==result.view.session?.notionUserId){setMappings(null);setDomain('');setPathPrefix('/');setDatabases([]);setDatabaseCursor(null);setParents([]);setPageCursor(null);setReview(null);setSelectedId('');setProject('');setParentId('');setTitle('Bugs');setNewProject('General');setOperationId(crypto.randomUUID());}setView(result.view);const creation=result.view.creation;if(creation&&(['prepared','creating','uncertain','created'].includes(creation.state)||action.type==='SETTINGS_STATUS'&&creation.state==='ready')){setOperationId(creation.operationId);setParentId(creation.parentPageId);setTitle(creation.title);setNewProject(creation.project);}}
+   if(result.mappings)setMappings(result.mappings);
    if(result.catalog){setDatabases(old=>[...new Map([...old,...result.catalog!.destinations].map(item=>[item.id,item])).values()]);setDatabaseCursor(result.catalog.nextCursor);}
    if(result.parents){setParents(old=>[...new Map([...old,...result.parents!.pages].map(item=>[item.id,item])).values()]);setPageCursor(result.parents.nextCursor);}
    if(result.review){setReview(result.review);setSelectedId(result.review.id);setProject(old=>result.review!.projects.includes(old)?old:result.view?.selected?.dataSourceId===result.review!.id?result.view.selected.project:result.review!.projects[0]??'');}
@@ -59,6 +62,23 @@ function App(){
     </div>}
    </section>
   </>}
+  {view?.session&&<section aria-labelledby="mappings-heading"><h2 id="mappings-heading">Shared site mappings</h2>
+   <p>Choose the database and project above, then map a site. Every teammate in this workspace uses the same list. The longest matching path wins; subdomains are separate sites.</p>
+   <div class="form-stack">
+    <button class="secondary" disabled={busy} onClick={()=>void run({type:'SETTINGS_MAPPINGS'})}>Reload site mappings</button>
+    {mappings!==null&&<>
+     <div class="field"><label for="site-domain">Site domain</label><input id="site-domain" value={domain} placeholder="example.com" disabled={busy} onInput={e=>setDomain(e.currentTarget.value)}/></div>
+     <div class="field"><label for="site-path">Path prefix (optional)</label><input id="site-path" value={pathPrefix} placeholder="/" disabled={busy} onInput={e=>setPathPrefix(e.currentTarget.value)}/></div>
+     <p>{review?.compatible&&project?<>Map to <strong>{review.name} · {project}</strong>.</>:'Check a database and select its project above first.'}</p>
+     <button class="primary" disabled={busy||!domain.trim()||!review?.compatible||!review.projects.includes(project)} onClick={()=>{
+      const host=domainSchema.safeParse(domain),path=pathPrefixSchema.safeParse(pathPrefix);if(!host.success||!path.success){setMessage('Enter a domain such as example.com and a path such as /shop.');return;}
+      const prior=mappings.find(m=>m.domain===host.data&&m.pathPrefix===path.data);
+      void run({type:'SETTINGS_MAPPING_WRITE',input:{action:'save',domain:host.data,pathPrefix:path.data,destination:{dataSourceId:review!.id,project},expectedRevision:prior?.revision??0}},'Shared site mapping saved. New captures will use it.');
+     }}>Save site mapping</button>
+     {mappings.length===0?<p>No sites mapped yet.</p>:<ul class="mapping-list">{mappings.map(m=><li key={m.domain+m.pathPrefix}><div><strong>{m.domain}{m.pathPrefix==='/'?'':m.pathPrefix}</strong><p>{m.destination.project}</p><p class="hint">Database: {m.destination.dataSourceId}</p></div><div class="actions"><button class="secondary" disabled={busy} onClick={()=>{setDomain(m.domain);setPathPrefix(m.pathPrefix);void run({type:'SETTINGS_INSPECT',dataSourceId:m.destination.dataSourceId}).then(ok=>{if(ok)setProject(m.destination.project);});}}>Edit mapping</button><button class="secondary" disabled={busy} onClick={()=>void run({type:'SETTINGS_MAPPING_WRITE',input:{action:'remove',domain:m.domain,pathPrefix:m.pathPrefix,expectedRevision:m.revision}},'Shared site mapping removed. Existing reports are unchanged.')}>Remove mapping</button></div></li>)}</ul>}
+    </>}
+   </div>
+  </section>}
   <p class="status" role="status" aria-live="polite">{busy?'Working…':message}</p>
  </main>;
 }

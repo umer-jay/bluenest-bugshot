@@ -1,5 +1,16 @@
 # Dev log
 
+## 2026-12-09: Shared site mapping slice prepared
+
+- Workspace-scoped D1 mapping catalog and authenticated GET/POST routes, additive0005. Exact domain/
+  longest path matching, revision conflict guards and bounded metadata. Settings checks Notion access
+  before saving; each new direct capture reads fresh and validates its own access. Existing reports
+  frozen; unavailable mapping service blocks new capture instead of silently using wrong defaults.
+-201 checks/types/builds pass, including two-person D1 sharing/isolation/conflicts and unchanged
+  native regressions. Official Figma has no Settings reference; no parity claim.
+- Next routine approved company-staging migration/deploy and actual saved-login UI proof. Slack,
+  unmapped composer prompt/guest/in-page remain open. [Scope/evidence](staging/site-mappings-2026-12-09/README.md).
+
 ## 2026-12-09: Approved staging capability enables actual Settings repair
 
 - Umer approved Update content for staging only. Enabled on staging client430d872b, verified after

@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Prepare shared workspace site mappings in Settings and fresh per-capture destination selection;
+  revision guards, personal fallback and existing-report preservation.201 local checks pass.
+
 - Verify Settings missing-column repair after approved staging-only Update content capability;
   independent full schema readback, saved choice after restart, unchanged reports and reused login.
 

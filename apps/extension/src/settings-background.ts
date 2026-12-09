@@ -1,3 +1,4 @@
+import { sharedMappings } from './site-mappings';
 import { browser } from 'wxt/browser';
 import { z } from 'zod';
 import { createDatabaseSchema,bugsProperties,accessibleParentPages,inspectSetupSource,repairMissingColumns,type CreateDatabaseInput } from '@chirp/shared/setup';
@@ -44,7 +45,7 @@ export async function handleSettingsMessage(raw:unknown):Promise<SettingsResult>
   if(message.type==='SETTINGS_CONNECT'){await connect();return {ok:true,view:await settingsView()};}
   if(message.type==='SETTINGS_DISCONNECT'){const c=await getConnection();if(!c||c.session.workspaceId!==message.expected.workspaceId||c.session.notionUserId!==message.expected.notionUserId)throw Error('Reconnect this Settings page before changing the connected account.');await disconnect();return {ok:true,view:await settingsView()};}
   if(message.type==='SETTINGS_STATUS')return {ok:true,view:await settingsView()};
-  const connection=await getConnection();if(!connection)throw Error('Connect to Notion to finish setup.');const identity=connection.session;if('expected' in message&&(message.expected.workspaceId!==identity.workspaceId||message.expected.notionUserId!==identity.notionUserId))throw Error('Reconnect this Settings page before changing the connected account.');const notion=await metadataNotion(identity);
+  const connection=await getConnection();if(!connection)throw Error('Connect to Notion to finish setup.');const identity=connection.session;if('expected' in message&&(message.expected.workspaceId!==identity.workspaceId||message.expected.notionUserId!==identity.notionUserId))throw Error('Reconnect this Settings page before changing the connected account.');if(message.type==='SETTINGS_MAPPINGS'||message.type==='SETTINGS_MAPPING_WRITE'){const catalog=await sharedMappings(identity,message.type==='SETTINGS_MAPPING_WRITE'?message.input:undefined);return {ok:true,mappings:catalog.mappings,view:await settingsView()};}const notion=await metadataNotion(identity);
   if(message.type==='SETTINGS_DATABASES')return {ok:true,catalog:await listDestinations(notion,message.cursor),view:await settingsView()};
   if(message.type==='SETTINGS_PAGES')return {ok:true,parents:await accessibleParentPages(notion,message.cursor),view:await settingsView()};
   if(message.type==='SETTINGS_INSPECT')return {ok:true,review:await inspectSetupSource(notion,message.dataSourceId),view:await settingsView()};
