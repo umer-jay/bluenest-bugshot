@@ -1,0 +1,1118 @@
+{
+  "date": "2026-12-09",
+  "runtimeSource": "0c7f12f",
+  "stagingEnableCommit": "c216835",
+  "clientSentReopenFix": "63fb250",
+  "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96",
+  "rollbackVersion": "def1306f-6636-48c7-a0d7-309e9ca43ddf",
+  "onlyBindingChange": "DIRECT_SEND_ENABLED=1",
+  "researchExportDisabled": true,
+  "noNewMigration": true,
+  "noPaidOrProductionChange": true,
+  "checks": {
+    "root": 27,
+    "extension": 53,
+    "worker": 100,
+    "chromium": 3,
+    "total": 183,
+    "sentGuardFollowup": "extension types/build and all3 native regressions rerun; actual reload/repeat passes"
+  },
+  "profile": "saved staging profile",
+  "loginPromptRequired": false,
+  "actualRefresh": {
+    "status": 200,
+    "cpuMs": 5,
+    "providerRotation": true,
+    "noRefreshTokenExposed": true,
+    "automatic401Retry": "automated, not an actual live expired-token injection"
+  },
+  "delivery": "direct",
+  "chirpId": "2771b37ee6b74202ad2d5c76aef4c741",
+  "pageUrl": "https://app.notion.com/p/TEST-Chirp-direct-editor-and-attachments-431d8c3ba715813b9e91c3929816767b",
+  "request": {
+    "transportVersion": 2,
+    "chirpId": "2771b37ee6b74202ad2d5c76aef4c741",
+    "destinationVersion": 1,
+    "destination": {
+      "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+      "project": "Destination B"
+    },
+    "title": "[TEST] Chirp direct editor and attachments",
+    "description": "Owned staging fixture: direct editor fields, protected screenshots, resumable file upload and duplicate-safe card receipt.",
+    "priority": "High",
+    "deadline": "2026-12-31",
+    "assigneeId": "401d872b-594c-81a8-93a1-00029135b518",
+    "page": {
+      "url": "http://127.0.0.1:4173/fixture.html",
+      "title": "Chirp proof fixture"
+    },
+    "capture": {
+      "capturedAt": "2026-12-09T13:45:19.199Z",
+      "timezone": "Asia/Karachi",
+      "browser": "Chrome/159.0.0.0",
+      "os": "macOS",
+      "width": 1100,
+      "height": 780,
+      "pixelRatio": 1,
+      "locale": "en-GB"
+    },
+    "screenshot": {
+      "assetId": "d2fa48d5-e390-4f1f-9f1c-6f0f564b1eb8",
+      "contentType": "image/png",
+      "bytes": 47355
+    },
+    "attachments": [
+      {
+        "assetId": "5e5a8a72-f3bf-49a0-bb7c-2fb758901683",
+        "name": "reference.png",
+        "contentType": "image/png",
+        "bytes": 29244,
+        "digest": "dklz25iAcD_3WZ_ucN3jlTIiINW401uEmLE5BWehJSM"
+      },
+      {
+        "assetId": "8749f730-0cfd-410c-9db6-03208ab1dc95",
+        "name": "notes.txt",
+        "contentType": "text/plain",
+        "bytes": 29,
+        "digest": "q7cJipcqlUiJ5_FszPICUhUS0IC2vED6LfPQ30AThAI"
+      },
+      {
+        "assetId": "dedc70b5-ed1d-4518-b1f7-d1c957ddf3e4",
+        "name": "large-fixture.pdf",
+        "contentType": "application/pdf",
+        "bytes": 22020523,
+        "digest": "KAS306VuVMh4V5NLLs1DpQHAwzMCUYXFQTkZAPpeVYU"
+      }
+    ],
+    "originalScreenshot": {
+      "assetId": "c8229d13-95e3-46ad-abc4-7026b52c1180",
+      "contentType": "image/png",
+      "bytes": 29244,
+      "privacyRedacted": true
+    }
+  },
+  "selectedCount": 1,
+  "oldDefaultCount": 0,
+  "fieldsIndependentlyMatch": true,
+  "downloads": [
+    {
+      "name": "annotated.png",
+      "bytes": 47355,
+      "sha256": "7d16bbe516f7b6f0175c1ce8e245dc2fa5b93c609d4736ee63553d671180c832",
+      "exactMatch": true
+    },
+    {
+      "name": "reference.png",
+      "bytes": 29244,
+      "sha256": "9be2d441223b984f0c54f21730b88f49a0274f3103a51182d6fa13182d2ef347",
+      "exactMatch": true
+    },
+    {
+      "name": "notes.txt",
+      "bytes": 29,
+      "sha256": "a655a0fe620001fdfcb1251730bbaa5af6bd0fed6fcee603f064a3de11edefdf",
+      "exactMatch": true
+    },
+    {
+      "name": "large-fixture.pdf",
+      "bytes": 22020523,
+      "sha256": "855aad71012178db3be314b3ef3727c2bc503aaa7179749f12b9395c73a26832",
+      "exactMatch": true
+    },
+    {
+      "name": "screenshot.png",
+      "bytes": 29244,
+      "sha256": "9be2d441223b984f0c54f21730b88f49a0274f3103a51182d6fa13182d2ef347",
+      "exactMatch": true
+    },
+    {
+      "name": "chirp-context.json",
+      "bytes": 1617,
+      "sha256": "3bffc284414fede2b74b4c01fcbf0e9aadc93c842c1937c9b8ecea5b95bb1b9c",
+      "exactMatch": true
+    }
+  ],
+  "progress": {
+    "id": "2771b37ee6b74202ad2d5c76aef4c741",
+    "hash": "sWuPq8o2Nz0MFeKe1xg54nQIvzBBvm43GH3cVdCHlm8",
+    "retryAt": 0,
+    "files": {
+      "d2fa48d5-e390-4f1f-9f1c-6f0f564b1eb8": {
+        "digest": "cJp6ZLTKyluy76Ta4qDIa1kKhkVrV9X0tQYsn9YvzvY",
+        "expiresAt": 1796827560000,
+        "parts": [
+          1
+        ],
+        "inflight": null,
+        "complete": true,
+        "uploadId": "431d8c3b-a715-816b-b828-00b2751f5cb7"
+      },
+      "c8229d13-95e3-46ad-abc4-7026b52c1180": {
+        "digest": "1MgOponbiuHRQjFa4VaArDXrrqFv9K0Tw7lQ2sopywE",
+        "expiresAt": 1796827560000,
+        "parts": [
+          1
+        ],
+        "inflight": null,
+        "complete": true,
+        "uploadId": "431d8c3b-a715-8160-98af-00b2dde986d0"
+      },
+      "5e5a8a72-f3bf-49a0-bb7c-2fb758901683": {
+        "digest": "dklz25iAcD_3WZ_ucN3jlTIiINW401uEmLE5BWehJSM",
+        "expiresAt": 1796827560000,
+        "parts": [
+          1
+        ],
+        "inflight": null,
+        "complete": true,
+        "uploadId": "431d8c3b-a715-8194-ab37-00b2613e9e70"
+      },
+      "8749f730-0cfd-410c-9db6-03208ab1dc95": {
+        "digest": "q7cJipcqlUiJ5_FszPICUhUS0IC2vED6LfPQ30AThAI",
+        "expiresAt": 1796827560000,
+        "parts": [
+          1
+        ],
+        "inflight": null,
+        "complete": true,
+        "uploadId": "431d8c3b-a715-81c8-bffe-00b27f5d91d9"
+      },
+      "dedc70b5-ed1d-4518-b1f7-d1c957ddf3e4": {
+        "digest": "KAS306VuVMh4V5NLLs1DpQHAwzMCUYXFQTkZAPpeVYU",
+        "expiresAt": 1796827560000,
+        "parts": [
+          1,
+          2,
+          3
+        ],
+        "inflight": null,
+        "complete": true,
+        "uploadId": "431d8c3b-a715-81ab-bd34-00b2cc701548"
+      },
+      "context": {
+        "digest": "_4O-PxU9h5hDQ4Bkbwvur6TSBbHNsXrgxPZ_0OsQOac",
+        "expiresAt": 1796827560000,
+        "parts": [
+          1
+        ],
+        "inflight": null,
+        "complete": true,
+        "uploadId": "431d8c3b-a715-81ad-9f77-00b28919ebfc"
+      }
+    }
+  },
+  "ledger": {
+    "data_source_id": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+    "chirp_id": "2771b37ee6b74202ad2d5c76aef4c741",
+    "state": "done",
+    "request_hash": "sWuPq8o2Nz0MFeKe1xg54nQIvzBBvm43GH3cVdCHlm8",
+    "page_url": "https://app.notion.com/p/TEST-Chirp-direct-editor-and-attachments-431d8c3ba715813b9e91c3929816767b",
+    "lease": null,
+    "lease_expires": null
+  },
+  "repeat": {
+    "reloaded": true,
+    "reusedStoredLogin": true,
+    "chirpId": "2771b37ee6b74202ad2d5c76aef4c741",
+    "pageUrl": "https://app.notion.com/p/TEST-Chirp-direct-editor-and-attachments-431d8c3ba715813b9e91c3929816767b",
+    "repeatProviderRequests": [],
+    "errors": []
+  },
+  "allToolsPrivacyCropAndReopen": true,
+  "browserErrors": [],
+  "apiMetrics": [
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "GET",
+      "path": "/v1/proof/outputs",
+      "status": 200,
+      "wallMs": 357
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 397
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/refresh",
+      "status": 200,
+      "wallMs": 855
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "GET",
+      "path": "/v1/proof/outputs",
+      "status": 200,
+      "wallMs": 188
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 364
+    },
+    {
+      "host": "api.notion.com",
+      "method": "GET",
+      "path": "/v1/data_sources/430d8c3b-a715-8107-8800-000b3681e3c8",
+      "status": 200,
+      "wallMs": 1568
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 371
+    },
+    {
+      "host": "api.notion.com",
+      "method": "GET",
+      "path": "/v1/users",
+      "status": 200,
+      "wallMs": 662
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 368
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/search",
+      "status": 200,
+      "wallMs": 519
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 377
+    },
+    {
+      "host": "api.notion.com",
+      "method": "GET",
+      "path": "/v1/data_sources/431d8c3b-a715-81fe-8efc-000bcd4e435e",
+      "status": 200,
+      "wallMs": 632
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 357
+    },
+    {
+      "host": "api.notion.com",
+      "method": "GET",
+      "path": "/v1/data_sources/431d8c3b-a715-81fe-8efc-000bcd4e435e",
+      "status": 200,
+      "wallMs": 1329
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 382
+    },
+    {
+      "host": "api.notion.com",
+      "method": "GET",
+      "path": "/v1/users",
+      "status": 200,
+      "wallMs": 709
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 360
+    },
+    {
+      "host": "api.notion.com",
+      "method": "GET",
+      "path": "/v1/data_sources/431d8c3b-a715-81fe-8efc-000bcd4e435e",
+      "status": 200,
+      "wallMs": 625
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 357
+    },
+    {
+      "host": "api.notion.com",
+      "method": "GET",
+      "path": "/v1/data_sources/431d8c3b-a715-81fe-8efc-000bcd4e435e",
+      "status": 200,
+      "wallMs": 634
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 352
+    },
+    {
+      "host": "api.notion.com",
+      "method": "GET",
+      "path": "/v1/users",
+      "status": 200,
+      "wallMs": 637
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 520
+    },
+    {
+      "host": "api.notion.com",
+      "method": "GET",
+      "path": "/v1/data_sources/431d8c3b-a715-81fe-8efc-000bcd4e435e",
+      "status": 200,
+      "wallMs": 747
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 377
+    },
+    {
+      "host": "api.notion.com",
+      "method": "GET",
+      "path": "/v1/users/401d872b-594c-81a8-93a1-00029135b518",
+      "status": 200,
+      "wallMs": 646
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 363
+    },
+    {
+      "host": "api.notion.com",
+      "method": "GET",
+      "path": "/v1/users",
+      "status": 200,
+      "wallMs": 722
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/reserve",
+      "status": 200,
+      "wallMs": 288
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 371
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/data_sources/431d8c3b-a715-81fe-8efc-000bcd4e435e/query",
+      "status": 200,
+      "wallMs": 421
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 366
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/file_uploads",
+      "status": 200,
+      "wallMs": 381
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 419
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/file_uploads/431d8c3b-a715-816b-b828-00b2751f5cb7/send",
+      "status": 200,
+      "wallMs": 575
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 394
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/file_uploads",
+      "status": 200,
+      "wallMs": 422
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 355
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/file_uploads/431d8c3b-a715-8160-98af-00b2dde986d0/send",
+      "status": 200,
+      "wallMs": 591
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 385
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/file_uploads",
+      "status": 200,
+      "wallMs": 382
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 388
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/file_uploads/431d8c3b-a715-8194-ab37-00b2613e9e70/send",
+      "status": 200,
+      "wallMs": 447
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 357
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/file_uploads",
+      "status": 200,
+      "wallMs": 431
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 357
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/file_uploads/431d8c3b-a715-81c8-bffe-00b27f5d91d9/send",
+      "status": 200,
+      "wallMs": 436
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 357
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/file_uploads",
+      "status": 200,
+      "wallMs": 436
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 359
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/file_uploads/431d8c3b-a715-81ab-bd34-00b2cc701548/send",
+      "status": 200,
+      "wallMs": 8233
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 361
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/file_uploads/431d8c3b-a715-81ab-bd34-00b2cc701548/send",
+      "status": 200,
+      "wallMs": 2598
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 353
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/file_uploads/431d8c3b-a715-81ab-bd34-00b2cc701548/send",
+      "status": 200,
+      "wallMs": 1446
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 360
+    },
+    {
+      "host": "api.notion.com",
+      "method": "GET",
+      "path": "/v1/file_uploads/431d8c3b-a715-81ab-bd34-00b2cc701548",
+      "status": 200,
+      "wallMs": 643
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 363
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/file_uploads/431d8c3b-a715-81ab-bd34-00b2cc701548/complete",
+      "status": 200,
+      "wallMs": 593
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 411
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/file_uploads",
+      "status": 200,
+      "wallMs": 413
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 363
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/file_uploads/431d8c3b-a715-81ad-9f77-00b28919ebfc/send",
+      "status": 200,
+      "wallMs": 546
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 358
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/data_sources/431d8c3b-a715-81fe-8efc-000bcd4e435e/query",
+      "status": 200,
+      "wallMs": 372
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/claim",
+      "status": 200,
+      "wallMs": 453
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/access",
+      "status": 200,
+      "wallMs": 365
+    },
+    {
+      "host": "api.notion.com",
+      "method": "POST",
+      "path": "/v1/pages",
+      "status": 200,
+      "wallMs": 731
+    },
+    {
+      "host": "chirp-v2-staging.axel-ece.workers.dev",
+      "method": "POST",
+      "path": "/v1/direct/receipt",
+      "status": 200,
+      "wallMs": 362
+    }
+  ],
+  "cpuSamples": [
+    {
+      "path": "/v1/proof/outputs",
+      "method": "GET",
+      "status": 200,
+      "cpuMs": 4,
+      "wallMs": 271,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 4,
+      "wallMs": 366,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/refresh",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 5,
+      "wallMs": 842,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/proof/outputs",
+      "method": "GET",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 171,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 350,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 342,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 336,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 346,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 344,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 354,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 340,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 342,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 338,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 464,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 361,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 350,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/reserve",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 273,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 348,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 343,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 348,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 349,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 337,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 339,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 349,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 338,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 339,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 336,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 341,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 344,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 338,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 345,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 346,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 343,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 348,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 344,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/claim",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 350,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 351,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/receipt",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 3,
+      "wallMs": 348,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 422,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 1,
+      "wallMs": 339,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 3,
+      "wallMs": 365,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 432,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 349,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    },
+    {
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "status": 200,
+      "cpuMs": 2,
+      "wallMs": 343,
+      "outcome": "ok",
+      "version": "025ced5f-3a1d-48c7-a01b-090bcfd4ab96"
+    }
+  ],
+  "cpuInterpretation": "44 successful observed control requests1\u20135ms; real refresh5ms. Media/card calls bypass Worker. Not a guarantee for other regions, cold auth, traffic or all Free limits.",
+  "downloadVerification": "Five smaller files exact; initial90s full PDF download guard expired. PDF re-read in11 nonoverlapping206 ranges with exact Content-Range/size, reassembled and compared byte-for-byte. Verification tooling only; product sends succeeded.",
+  "firstRepeat": "No duplicate create, but already-sent editor unnecessarily read source/users/search. Fixed by63fb250; final repeat0 provider requests/0errors.",
+  "limits": [
+    "owned local fixture and staging workspace only",
+    "normal IPv6 remains open",
+    "cold consent/general traffic/quota scaling not measured",
+    "logout/revocation failure paths automated; actual saved login retained",
+    "full automatic ambiguous-create recovery remains open",
+    "Figma strict parity remains failed",
+    "general Settings/guests/in-page capture/CI/beta remain open"
+  ]
+}

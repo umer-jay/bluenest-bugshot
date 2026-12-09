@@ -2,18 +2,19 @@
 
 _Last updated: 2026-12-09. Durable attachments real receipt verified;161 checks pass; CPU/fidelity and general v2 acceptance remain open._
 
-This is the short route through the work. [SPEC.md](SPEC.md) v1.0 is the frozen build contract;
+This is the short route through the work. [SPEC.md](SPEC.md) v1.1 keeps the signed-off product scope with D28’s approved transport amendment;
 its acceptance checks, schema, limits and exclusions still apply. This checklist changes no requirement.
 Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF.md) for live status.
 
 ## Immediate priority: stay on Free
 
 Axel’s dashboard confirms Workers Free; Umer requires staying on it. The
-[isolated direct Chrome→Notion proof](staging/direct-notion-live-2026-12-09/README.md) succeeds with
-exact PNG/22MB PDF downloads and15remaining broker requests2–8ms CPU. The product editor still
-uses the relay. Next prepare the provider credential/revocation/refresh and SPEC/host-policy change,
-then migrate saved-editor sends before more backend feature work. Keep the research export disabled.
-No general Free guarantee, upgrade or feature/safety waiver; broader OAuth/refresh CPU is unmeasured.
+[direct saved editor](staging/direct-editor-2026-12-09/README.md) is now deployed and real-provider
+verified: selected fields/destination, both screenshots, image/TXT/22MB PDF and exact context downloads,
+real refresh, and restart/repeat with no provider requests.44 controls measured1–5ms CPU, fitting10ms
+in this sample. Old frozen drafts retain relay; no general Free/cold-OAuth/quota guarantee. Continue
+Settings/schema repair/mappings/guests and in-page capture, while keeping strict Figma and broader
+networking/recovery/CI/beta acceptance open. No paid upgrade or feature/safety waiver.
 
 ## Work in this order
 

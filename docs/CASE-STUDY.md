@@ -4,9 +4,32 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** Direct browser-to-Notion feasibility is verified with a real screenshot/22MB
-PDF receipt and15small backend requests at2–8ms CPU. Temporary token export is disabled and the
-original extension restored. Product editor migration, security/revocation/refresh and Figma remain open.
+**Current checkpoint:** The saved editor now sends directly to Notion in staging. Real fields,
+protected images, image/TXT/22MB PDF attachments and context are independently verified.44backend
+controls measured1–5ms CPU, including refresh5ms.183 local checks pass. General beta/Figma remain open.
+
+## The saved editor sends directly to Notion — 2026-12-09
+
+The real editor discovered the owned test database/members, saved the chosen project, deadline,
+assignee and priority, retained annotations/privacy/crop/files through close/reopen and sent one card.
+The saved login worked without a prompt and a real backend refresh succeeded. Independent Notion
+queries find one card in the chosen source and none in the old default. All six native downloads
+match exactly: annotated image, protected original, extra PNG, text note,22MB PDF and context JSON.
+
+![Actual direct editor before the successful report; owned synthetic fixture and real session.](staging/direct-editor-2026-12-09/editor.png)
+
+44successful backend controls measured1–5ms CPU, including refresh5ms; media/card requests went
+straight from Chrome to Notion. This sample fits the Free budget, without proving every cold auth,
+region, traffic or quota case. The PDF verification read hit a90sec timeout; reassembling all11signed
+ranges verified every byte. Uploading itself succeeded. An already-sent view needlessly reloaded
+metadata; that was fixed. Final browser/extension restart and repeat returned the same card with
+zero provider requests and zero errors. The global ledger is done and all file progress complete.
+
+183 checks remain valid. Only the direct staging flag changed; research export stays off. Old frozen
+reports retain their original relay. No paid upgrade, production activation, key/version change or
+Figma pass. Saved login is kept privately; owned browsers/server/tail stopped. Next Settings/schema
+repair/mappings/guests and in-page entry; broad recovery/networking/CI/beta and strict Figma remain.
+[Evidence, screenshots and limits](staging/direct-editor-2026-12-09/README.md).
 
 ## Connecting direct delivery to the saved editor — 2026-12-09
 

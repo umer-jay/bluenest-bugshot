@@ -92,8 +92,8 @@ No1:1 pass: latest [exact comparison](docs/design/annotation-review-2026-12-09/r
   Mode → "Load unpacked").
 - After any change, reload the extension in `chrome://extensions` and re-check the service worker
   console (the "service worker" link on the extension's card) for errors.
-- Start with `docs/BUILD.md` and follow the single loop in `docs/WORKFLOW.md`. `docs/SPEC.md` v1.0
-  is the frozen v2 contract; `plan.md`'s original six build steps are complete.
+- Start with `docs/BUILD.md` and follow the single loop in `docs/WORKFLOW.md`. `docs/SPEC.md` v1.1
+  includes the approved D28 transport amendment to the signed-off v2 scope; `plan.md`'s original six build steps are complete.
 - Full v1 manual test checklist lives in `plan.md` section 8; run the relevant checks for a change
   and the full checklist before a release touching capture, crop math or sending.
 
@@ -123,8 +123,9 @@ only for definite rejection. Lost create/claim/receipt results must never reopen
 Local IDBv3 retains old drafts/files and direct progress. Shared `notion-*` builders preserve schema,
 card/context and receipt semantics for both paths. No media bytes travel through direct control
 routes. Research `DIRECT_NOTION_PROOF_ENABLED` stays disabled; `spikes/direct-notion` remains isolated.
-183 local checks/types/builds/native checks pass; staging live/CPU verification is next. No general
-Free or Figma acceptance. The latest real direct research receipt is linked in the migration record.
+183 local checks/types/builds/native checks pass; actual saved-editor files/fields, refresh and
+restart/repeat are verified.44successful controls1–5ms CPU fit10ms in that sample; no general Free
+or Figma acceptance. The latest real direct research receipt is linked in the migration record.
 
 ## Architecture
 

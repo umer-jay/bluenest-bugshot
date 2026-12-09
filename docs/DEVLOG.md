@@ -1,5 +1,27 @@
 # Dev log
 
+## 2026-12-09: Actual direct editor receipt, refresh and Free-sized controls verified
+
+- Runtime0c7f12f/activationc216835 deployed as025ced5f; only DIRECT_SEND_ENABLED=1 changes.
+  Post-readback matches other bindings, research export off, rollbackdef1306f, no migration.
+- Retained login; actual provider refresh200/5ms, no secret export. New capture pins direct.
+  Direct DB/member discovery, selected source/project/High/date/self-assignee, all native tools/
+  privacy/crop/files and close/reopen pass.1 actual card selected source/0 old default, matching
+  properties/reporter/ID. Both screenshots, PNG/TXT/22MB PDF and context downloads byte-exact.
+  PDF3parts/all6 IDs complete; global ledgerdone, immutable hash matches, no remaining lease.
+- All44 observed successful controls1–5ms CPU; media/card requests bypass relay. This sample fits
+  10ms, not general cold consent/region/traffic/quota acceptance. Actual401/disconnect failure paths
+  are automated evidence; saved login was deliberately retained. No broad S-8/Figma/beta pass.
+- First PDF verification read hit90sec guard;11nonoverlapping206ranges with exact lengths/content
+  ranges reassemble to the complete expected file. Tooling only; no upload failure. First restart
+  repeated no create but fetched metadata;63fb250 removes those reads. Final reload/repeat0 provider
+  requests/0 errors.183 checks/types/builds valid; client follow-up reran3 native regressions/types.
+- Archive real screenshots and sanitized receipt/trace; update repo/Notion case study. Browser/
+  server/tail stopped, private profile/owned fixtures retained. Commit/push. No paid/production/
+  release/key change; next Settings/mappings/guests/in-page and remaining networking/CI/beta/Figma.
+  [Evidence](staging/direct-editor-2026-12-09/README.md).
+
+
 ## 2026-12-09: Keep completed editor reloads local
 
 - Actual integrated direct send succeeded. Reload/repeat returned the same receipt, but reopening

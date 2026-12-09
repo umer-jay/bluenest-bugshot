@@ -4,6 +4,10 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Verify direct saved-editor delivery in company staging: real fields, protected screenshot roles,
+  image/TXT/22MB PDF/context byte matches, actual refresh and restart/repeat without provider calls.
+  44 observed controls1–5ms CPU; broader Free/Figma/beta acceptance remains open.
+
 - Keep reopening an already-sent editor local; avoid unnecessary database/member discovery.
   Actual retained-profile reload/repeat returns the same receipt with no provider requests.
 

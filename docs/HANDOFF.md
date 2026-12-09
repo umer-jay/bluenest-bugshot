@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (direct sending proof passes; temporary token export disabled; product migration open)_
+_Last updated: 2026-12-09 by Codex (direct saved editor verified;44 controls1–5ms; general beta/Figma remain)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -8,11 +8,16 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Direct editor integration prepared:** [D28 migration](staging/direct-editor-2026-12-09/README.md)
-  passes183 checks/types/builds/native tests. New direct captures and metadata preserve fields,
-  both image roles, files/context, refresh and global atomic duplicate claims; old frozen drafts
-  retain relay. Narrow v2 Notion host authorized; key/version and released v1 unchanged. Source
-  committed before staging activation; actual refresh/full editor/download/remaining route CPU next.
+- **Direct saved editor deployed and verified:** [actual result](staging/direct-editor-2026-12-09/README.md).
+  Source0c7f12f/activationc216835 active as025ced5f; only flagDIRECT_SEND_ENABLED=1, other bindings
+  unchanged, no migration, research export off, rollbackdef1306f. New captures pin direct; old/frozen
+  drafts retain relay.183 local checks valid; native all-tools/privacy/crop and close/reopen pass.
+  Actual retained login and refresh200, chosen second source/fields,1 card there/0 old default;
+  all6 downloaded screenshot/file/context bytes independently exact, PDF3parts complete, ledgerdone.
+ 44 successful controls1–5ms CPU including refresh5; no universal Free/cold-OAuth/quota acceptance.
+  Client63fb250 avoids metadata loading for sent views; final restart/repeat0 provider requests/0errors.
+  PDF verification required ranged download after a90s diagnostic timeout; product upload succeeded.
+  Browser/server/tail stopped, private login/fixture kept. No paid/production/key/version change.
 
 - **Direct sending feasibility verified:** [real Chrome→Notion result](staging/direct-notion-live-2026-12-09/README.md).
   Umer requires Workers Free and approved this isolated test. Saved real login, exact synthetic PNG/
@@ -161,13 +166,12 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Direct editor transport migration | Codex | docs/notion-project-context | 2026-12-09 | Own shared Notion contracts/errors, extension auth/proof/store/editor-background/manifest tests, Worker direct broker/ledger/auth routing/tests, staging helper and docs. Preserve legacy frozen drafts and global duplicate ledger; no production/version change. |
 
 ## Next steps
 
-1. Continue from the [successful direct proof](staging/direct-notion-live-2026-12-09/README.md):
-   prepare product credential/revocation/refresh + SPEC/host-policy change, then migrate saved editor.
-   Research export stays disabled until needed; current editor remains on the relay.
+1. Continue from the [verified direct saved editor](staging/direct-editor-2026-12-09/README.md):
+   Settings/schema repair, shared mappings/guests and in-page capture; keep old frozen retries pinned.
+   Direct staging stays enabled; the isolated research export remains disabled.
 2. Resume Settings/schema repair/site mappings/guests and in-page capture after the send architecture
    is resolved. General acceptance/Figma remain open; Copy for agent stays Phase2.
 3. Keep CI, S-8 recovery, final capture/DPI/performance and beta checks open. Native IPv6 remains
@@ -194,7 +198,7 @@ Main, force-push and shared-history changes still require explicit approval.
 Use the linked live result and living case study for current evidence; earlier failed checks remain
 historical. No R2, paid-plan activation, production Worker edit, new permission or version change.
 
-[SPEC.md](SPEC.md) v1.0 is signed off (2026-11-16) and frozen. D9–D21 settle the product and
+[SPEC.md](SPEC.md) v1.1 records the Umer-approved D28 transport amendment; product scope1.0 was signed off on2026-11-16. D9–D21 settle the product and
 codebase decisions; D22 consolidates the process. No Created by test or new spec sign-off is pending.
 
 ## Watch out for
