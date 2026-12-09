@@ -17,8 +17,9 @@ Start with [BUILD.md](BUILD.md) for the ordered work. [SPEC.md](SPEC.md) is the 
 3. **Test.** Run the relevant checks below and record the result, including failures and anything
    not run. For v2 code, use a regression test for a bug fix and the SPEC acceptance checks.
 4. **Review.** Check the diff against the selected requirements, privacy rules and CLAUDE.md traps.
-   Prepare a small PR with the behavior changed, SPEC IDs, evidence and open issues. Commit, push
-   or open the PR when authorized; do not push to main or rewrite shared history without approval.
+   Prepare a small PR with the behavior changed, SPEC IDs, evidence and open issues. Umer authorizes
+   committing and pushing every completed step to the current project feature branch. Verify the
+   working tree and upstream after pushing. Do not push to main or rewrite shared history without approval.
 5. **Demo and hand off.** Check on a real site; demo progress to Axel weekly. Update affected docs
    and DEVLOG, then remove your claim or leave its status and next step. If a budget runs out,
    propose scope/budget changes; signed-off requirements change only with Axel's OK in SPEC's log.

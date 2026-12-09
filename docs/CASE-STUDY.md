@@ -425,3 +425,11 @@ there is no1:1 pass or comparison for dynamic states without source frames. The 
 flattened PNG, so separate original attachment S-3.3 remains open. General schema/fields/files and
 in-page/client capture follow. IPv4/CPU, CI, full recovery and release gates remain; no deployment,
 new permission or version change. Copy for agent remains Phase2.
+
+## Keeping GitHub current after every step — 2026-12-09
+
+Umer clarified that updating Git means both committing and pushing each completed project step.
+The standing workflow now publishes code, evidence and docs to the current feature branch without
+another push request. Main and shared-history protections remain. The26 local commits accumulated
+since the previous push are being published with this checkpoint. No product behavior changed;
+no new screenshot is needed for this workflow-only update.

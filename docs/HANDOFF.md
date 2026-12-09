@@ -100,7 +100,9 @@ Umer completed native consent and no session was seeded. Local sent-state repeat
 this does not claim live ambiguous-failure recovery. Provider login had6 console/network errors;
 no new capture/send errors. Owned profile/browser/fixture/tail cleanup completed.
 
-Standing instruction: commit each completed step. Last pushed remainsd02a9c3; push only when asked.
+Standing instruction: commit and push each completed step to the current project feature branch.
+No separate push request needed. Verify upstream sync before reporting GitHub is up to date.
+Main, force-push and shared-history changes still require explicit approval.
 Use the linked live result and living case study for current evidence; earlier failed checks remain
 historical. No R2, paid-plan activation, production Worker edit, new permission or version change.
 

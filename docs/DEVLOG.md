@@ -3,6 +3,14 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Publish each completed step to GitHub
+
+- Umer expanded the standing Git instruction: commit and push each completed project step to the
+  current feature branch without another push request. Main/history protections remain unchanged.
+- Updated preferences/workflow/handoff and case study. Publishing the26-commit local backlog plus
+  this documentation checkpoint; verify upstream sync after push. No runtime change or new screenshot;
+  existing annotation evidence remains unchanged. Documentation diff checked; runtime tests not rerun.
+
 ## 2026-12-09: Working annotation tools and real annotated receipt
 
 - Added image-coordinate color/Move/Pencil/Rectangle/Circle/Arrow/Line/Text(size)/Pixelate/Crop and
