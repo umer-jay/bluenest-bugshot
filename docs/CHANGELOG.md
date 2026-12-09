@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Verify Settings missing-column repair after approved staging-only Update content capability;
+  independent full schema readback, saved choice after restart, unchanged reports and reused login.
+
 - Verify actual Settings create/select/restart with retained login and unchanged saved reports;
   archive screenshots/readback. Repair remains blocked by Notion403 pending capability approval.
 

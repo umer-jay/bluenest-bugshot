@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-09: Approved staging capability enables actual Settings repair
+
+- Umer approved Update content for staging only. Enabled on staging client430d872b, verified after
+  developer-page reload. Existing read/insert/basic users unchanged; comments off. Production untouched.
+- Real Settings PATCH200 adds11 missing fields; independent readback confirms all12 fields/options.
+  Repaired destination survives full browser restart. All8 saved reports unchanged/0 new errors;
+  retained login picks up grant without new sign-in/consent. Prior creation reused, not repeated.
+- Preserve original creation screenshot on reruns; helper syntax passes.194 existing checks valid.
+  Archive actual repaired screenshot, sanitized result/capability/readback; update both case studies.
+  No Worker deploy/billing/manifest grant/key/version change; mappings/guests/in-page/Figma remain.
+  [Verified setup slice](design/settings-setup-2026-12-09/README.md).
+
 ## 2026-12-09: Real Settings creation and restart verified; repair blocked
 
 - Actual product UI creates/selects full12-field owned database; existing-source selection also passes.

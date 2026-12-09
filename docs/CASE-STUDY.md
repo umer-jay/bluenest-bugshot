@@ -8,6 +8,20 @@ Last updated: 2026-12-09. Living case study; v2 is in development.
 protected images, image/TXT/22MB PDF attachments and context are independently verified.44backend
 controls measured1–5ms CPU, including refresh5ms.183 local checks pass. General beta/Figma remain open.
 
+## Database repair passes with the approved staging capability — 2026-12-09
+
+Umer approved Update content for Chirp staging only. After enabling it, actual Settings repair
+returned200 and added all11 missing fields. Independent Notion reads confirm the full12-field
+schema/options. The repaired database selection survives restart; all8 saved reports are unchanged,
+0 new errors, and the existing login worked without another consent. Previous403 evidence is kept
+below. This completes database create/select/repair, with mappings/guests still open.
+
+![Actual Settings after successful repair.](design/settings-setup-2026-12-09/repaired.png)
+
+194 checks remain valid; helper screenshot preservation syntax passes. No Worker/billing/production/
+manifest permission or version change. No Settings Figma reference or parity acceptance.
+[Capability, result and independent schema](design/settings-setup-2026-12-09/README.md).
+
 ## Settings creation works; repair needs a permission change — 2026-12-09
 
 The real Settings UI created and selected a full12-field Bugs database. Connecting an existing

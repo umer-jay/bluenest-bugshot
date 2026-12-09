@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (direct saved editor verified;44 controls1–5ms; general beta/Figma remain)_
+_Last updated: 2026-12-09 by Codex (Settings create/select/repair verified; mappings/guests next)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -8,12 +8,14 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Settings database creation verified; repair blocked:** [local result](design/settings-setup-2026-12-09/README.md)
-  passes194 checks/types/builds. Connected identity, source/parent discovery, full inline creation,
-  additive repair and per-person defaults for new captures; old reports unchanged. Unknown-create
-  and stale-account guards preserve safety. Native Settings uses existing style tokens; Figma has
-  no Settings frame, so no1:1 claim. Actual create/selection/restart pass;8 reports unchanged/0 errors. Independent schema readback and
-  screenshots archived. Repair PATCH403; fixture unchanged. Staging Update content approval pending.
+- **Settings database create/select/repair verified:** [actual results](design/settings-setup-2026-12-09/README.md).
+  194 checks/types/builds valid. Real full inline creation and existing selection pass. Umer approved
+  staging-only Update content; enabled and persisted on staging client430d872b. Actual repair200,
+  all11 missing fields added; independent12-field readback verified. Selection survives restart,
+  retained login/no new consent,8 existing reports unchanged/0 errors. Source/parent discovery,
+  unknown-create and stale-account guards remain. No Worker/paid/production/manifest grant/version
+  change. Screenshots and repo/Notion case study updated. Shared mappings/guests remain next;
+  Settings has no Figma frame, no parity claim. Previous403 preserved as historical evidence.
 
 - **Direct saved editor deployed and verified:** [actual result](staging/direct-editor-2026-12-09/README.md).
   Source0c7f12f/activationc216835 active as025ced5f; only flagDIRECT_SEND_ENABLED=1, other bindings
@@ -173,12 +175,11 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Teammate database setup | Codex | docs/notion-project-context | 2026-12-09 | Own extension Settings entry/components/background contracts, direct API operation whitelist, preferred destination/capture wiring, shared schema setup, tests, design evidence and docs. Only owned staging fixtures; create/selection/restart verified and archived. Waiting for explicit staging-only Update content approval before repair rerun; preserve frozen drafts/current direct delivery. |
 
 ## Next steps
 
 1. Continue from the [verified direct saved editor](staging/direct-editor-2026-12-09/README.md):
-   Settings/schema repair, shared mappings/guests and in-page capture; keep old frozen retries pinned.
+   Shared mappings/guests and in-page capture; keep old frozen retries pinned.
    Direct staging stays enabled; the isolated research export remains disabled.
 2. Resume Settings/schema repair/site mappings/guests and in-page capture after the send architecture
    is resolved. General acceptance/Figma remain open; Copy for agent stays Phase2.

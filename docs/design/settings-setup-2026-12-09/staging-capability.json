@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-09",
+  "approval": "Umer: Approve staging only",
+  "verifiedAfterPageReload": true,
+  "capabilities": [
+    {
+      "enabled": false,
+      "name": "Duplicate a Notion page to a user’s workspace during OAuth"
+    },
+    {
+      "enabled": true,
+      "name": "Read content"
+    },
+    {
+      "enabled": true,
+      "name": "Update content"
+    },
+    {
+      "enabled": true,
+      "name": "Insert content"
+    },
+    {
+      "enabled": false,
+      "name": "Read comments"
+    },
+    {
+      "enabled": false,
+      "name": "Insert comments"
+    }
+  ],
+  "clientId": "430d872b-594c-8180-8c19-0037b199361d"
+}

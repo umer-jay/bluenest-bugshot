@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-09",
+  "method": "Independent Notion connector read after actual extension Settings repair; no connector mutation",
+  "id": "collection://431d8c3b-a715-81b1-97ec-000bd8ed0713",
+  "name": "[TEST] Chirp Settings repair fixture",
+  "schema": {
+    "Assignee": {
+      "type": "person"
+    },
+    "Chirp ID": {
+      "type": "text"
+    },
+    "Console errors": {
+      "type": "number"
+    },
+    "Deadline": {
+      "type": "date"
+    },
+    "Environment": {
+      "type": "text"
+    },
+    "Failed requests": {
+      "type": "number"
+    },
+    "Name": {
+      "type": "title"
+    },
+    "Page URL": {
+      "type": "url"
+    },
+    "Priority": {
+      "type": "select",
+      "options": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ]
+    },
+    "Project": {
+      "type": "select",
+      "options": [
+        "Setup QA"
+      ]
+    },
+    "Reported by": {
+      "type": "person"
+    },
+    "Status": {
+      "type": "select",
+      "options": [
+        "Triage",
+        "To do",
+        "In progress",
+        "In review",
+        "Done"
+      ]
+    }
+  }
+}

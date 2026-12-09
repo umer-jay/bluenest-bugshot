@@ -36,7 +36,7 @@ try{
   await page.getByRole('button',{name:'Create new',exact:true}).click();await page.getByRole('button',{name:'Load pages',exact:true}).click();await quiet();await page.getByLabel('Parent page',{exact:true}).selectOption(parentId);await page.getByLabel('Database name',{exact:true}).fill('[TEST] Chirp Settings created database');await page.getByLabel('Initial project',{exact:true}).fill('Setup QA');await page.getByRole('button',{name:'Create database',exact:true}).click();await quiet();
   const state=await page.evaluate(()=>chrome.runtime.sendMessage({type:'SETTINGS_STATUS'}));if(!state.ok||state.view.creation?.state!=='ready'||state.view.selected?.dataSourceId!==state.view.creation.dataSourceId)throw Error('Product database creation/selection not confirmed');main=state.view;await writeFile(join(output,'created-main.json'),JSON.stringify(main),{mode:0o600});
  }
- result.createdAndSelected=main;await page.screenshot({path:join(output,'created.png'),fullPage:true});
+ result.createdAndSelected=main;try{await readFile(join(output,'created.png'));}catch{await page.screenshot({path:join(output,'created.png'),fullPage:true});}
  await page.getByRole('button',{name:'Connect existing',exact:true}).click();await loadDatabase(fixture.dataSourceId);await page.getByLabel('Database',{exact:true}).selectOption(fixture.dataSourceId);await page.getByRole('button',{name:'Check database',exact:true}).click();await quiet();
  result.beforeRepair=await page.evaluate(dataSourceId=>chrome.runtime.sendMessage({type:'SETTINGS_INSPECT',dataSourceId}),fixture.dataSourceId);
  await page.screenshot({path:join(output,'missing-columns.png'),fullPage:true});

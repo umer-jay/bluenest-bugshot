@@ -4,6 +4,27 @@
 Shared site mappings, guest discovery, Slack setup and general in-page capture remain separate work.
 No Worker, permission, key or release-version change; existing direct staging remains the target.
 
+## Current result: repair verified after approved staging capability
+
+Umer explicitly approved **Update content for Chirp staging only**. Enabled that single capability
+on staging client430d872b-594c-8180-8c19-0037b199361d through the Notion developer settings and
+verified persistence after page reload. Existing Read/Insert content remain enabled; comments stay
+disabled and basic user access unchanged. Production connection untouched. [Capability readback](staging-capability.json).
+
+Actual extension Settings repair returned200 and added all11 missing fields to the existing owned
+fixture. Independent readback confirms all12 fields and expected options: [repaired schema](repair-schema-readback.json).
+The repaired database was selected; preference survived full browser restart. All8 existing reports
+stayed unchanged,0 new browser errors, retained login used without new consent. [Live result](repair-live-evidence.json).
+Creation was verified in the earlier attempt below and reused, not repeated. The helper now preserves
+its original creation screenshot on reruns; syntax validation passes.194 existing checks remain valid.
+No Worker deployment, paid upgrade, production activation, manifest permission/key/version change.
+
+![Actual successful repair and saved destination.](repaired.png)
+
+Database creation/selection/repair slice verified; shared mappings, guests and remaining teammate
+setup are open. Functional Settings design still has no Figma reference or parity acceptance.
+The denied403 attempt below is historical evidence, superseded by this successful repair.
+
 ## Behavior and safety
 
 - Native Settings entry and proof-screen link show the connected person/workspace and support
