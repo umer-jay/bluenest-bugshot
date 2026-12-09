@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-09",
+  "method": "Independent real provider filtered query",
+  "pageId": "431d8c3b-a715-81a4-81a3-d6557a4859aa",
+  "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+  "chirpId": "b0fb265bb607445180ce6da2f09bf563",
+  "count": 1,
+  "assignee": "401d872b-594c-81a8-93a1-00029135b518",
+  "reportedBy": "401d872b-594c-81a8-93a1-00029135b518",
+  "project": "Destination B",
+  "priority": "Medium",
+  "deadline": null,
+  "title": "[TEST] Pastael visible capture acceptance",
+  "liveGuest": false,
+  "screenshotDownloads": [
+    {
+      "role": "annotated",
+      "bytes": 329432,
+      "sha256": "a49c56112cb52cf92f794e67c79e6f86c14f55cd9cc2e46b6e59354e4bb3f5ea",
+      "match": true,
+      "method": "whole",
+      "parts": 1
+    },
+    {
+      "role": "protectedOriginal",
+      "bytes": 406309,
+      "sha256": "2dc2aa32669474d0e333f091b1579df63c70828c407d312bcf9d9d2436f406c7",
+      "match": true,
+      "method": "whole",
+      "parts": 1
+    }
+  ]
+}

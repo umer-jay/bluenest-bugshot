@@ -6,7 +6,19 @@ Last updated: 2026-12-09. Living case study; v2 is in development.
 
 **Current checkpoint:** Pastael’s real three-mode capture/edit/restart/send flow passes after fixing
 its15px scrollbar-gutter bug. Independent card metadata and native file-byte verification are separate;
-the file host currently times out. Literal Figma matching remains unaccepted at19,754 pixels.
+all six files now match exact lengths/hashes. Literal Figma matching remains unaccepted at19,754 pixels.
+
+## Verifying the delivered files — 2026-12-09
+
+All six Pastael screenshot downloads now match their saved byte lengths and SHA256 hashes. The
+smaller files succeed with whole reads; the full-page pair needs smaller bounded parallel ranges
+and retries after intermittent file-host failures. The verifier still rejects incomplete/wrong
+ranges and compares complete files. The reports were already delivered, so no resend was needed.
+
+![Actual downloaded protected screenshot, with masking and no annotation drawings.](staging/download-verification-2026-12-09/downloaded-protected-original.png)
+
+[Complete receipts and limits](staging/download-verification-2026-12-09/README.md). Sticky full-page
+repetitions and Figma matching are being handled as separate fixes; this completes file proof only.
 
 ## Pastael exposes a real viewport bug — 2026-12-09
 

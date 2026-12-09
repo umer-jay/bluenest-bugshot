@@ -4,6 +4,8 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Verify all six Pastael screenshots byte-for-byte; bound/retry independent file-download checks.
+
 - Fix v2 iframe sizing on stable-scrollbar pages; verify Pastael visible/region/full-page capture,
   annotations and native worker recovery/send. File download verification remains network-blocked.
 

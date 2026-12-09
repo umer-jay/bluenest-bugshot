@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-09: Resolve all six Pastael file-download checks
+
+- Fresh native provider queries confirm the existing one-card receipts. Whole reads verify visible/
+  region; bounded16KiB ranges with at most4 concurrent readers verify both3,467,279-byte full-page
+  files. All six complete byte lengths/SHA256 values match, including the separately masked full
+  original and annotated crop. No resend/new card, URL rewrite, bearer forwarding or partial proof.
+- Added3-attempt part retry,20-second request/120-second file bounds and30-second API lookup bounds.
+  Five focused download tests and types pass;236 current checks valid across combined runs.
+- [Actual downloaded image and receipts](staging/download-verification-2026-12-09/README.md).
+  Intermittent file-host connectivity was the verification blocker; no product upload code, grants,
+  Worker deploy, paid or production change. Sticky repetition and Figma work continue separately.
+
 ## 2026-12-09: Pastael three-mode client flow and stable-gutter fix
 
 - Actual public storefront reveals1425px iframe inside1440px capture viewport. Use100vw/100vh;

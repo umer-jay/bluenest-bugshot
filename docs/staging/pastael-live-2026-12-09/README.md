@@ -49,3 +49,9 @@ receipts: [visible](visible-receipt-verified.json), [region](region-receipt-veri
 No complete-file verified.json exists for this run. Node whole-body, strict range and private
 curl diagnostics all failed at the signed-file host; no product resend or duplicate card was needed.
 Both browser/source run and verification browsers closed normally; retained drafts/login stay local.
+
+## Follow-up — file-byte blocker resolved
+
+[All six full downloads now match](../download-verification-2026-12-09/README.md). The timeouts above
+are the historical attempt; bounded smaller parallel ranges and retries resolve the final pair.
+Sticky repetitions and Figma matching remain separate work.

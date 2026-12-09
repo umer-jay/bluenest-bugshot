@@ -8,6 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **All six Pastael downloads now verified:** [complete receipts](staging/download-verification-2026-12-09/README.md).
+  Smaller whole files and both3,467,279-byte full-page files match exact saved lengths/SHA256.
+  Strict16KiB ranges, at most4 concurrent, bounded retries/deadlines; no resend or new card.
+  Five focused verifier checks/types pass,236 current checks valid. Sticky/Figma fixes continue.
+
+
 - **Pastael real-storefront flow and gutter fix:** [actual evidence](staging/pastael-live-2026-12-09/README.md).
   Stable scrollbar gutter shrank iframe1425px against1440px capture.100vw/100vh fixes coordinates;
   exact native gutter crops pass normal and DPR2/125%. All3 client modes, all tools on visible,
@@ -260,6 +266,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
+| Full-page sticky repetition fix | Codex | docs/notion-project-context | 2026-12-09 | apps/extension/src/capture-page.ts, capture-engine.ts if necessary; tests/e2e/capture-modes.spec.ts and dedicated client replay/evidence/docs. Normalize sticky flow and show fixed overlays once, restoring exact owned styles on success/cancel/worker loss. |
 
 ## Next steps
 

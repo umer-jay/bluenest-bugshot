@@ -110,3 +110,5 @@ Other docs at the repo root:
 
 - [Pastael real-storefront acceptance](staging/pastael-live-2026-12-09/README.md): three modes,
   stable-gutter sizing fix, annotations/native recovery, receipt proof and download/sticky limits.
+
+- [Complete Pastael downloads](staging/download-verification-2026-12-09/README.md): all six lengths/hashes verified, bounded strict-range recovery.
