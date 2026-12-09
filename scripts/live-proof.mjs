@@ -68,8 +68,9 @@ try {
   await openAction(); console.log(JSON.stringify({ ready: true, extensionId: id }));
   for await (const line of createInterface({ input: process.stdin })) {
     if (!line.trim()) continue;
+    let action='';
     try {
-      const cmd = JSON.parse(line); let result;
+      const cmd = JSON.parse(line); action=typeof cmd.action==='string'?cmd.action:''; let result;
       if (cmd.action === 'connect') { await popup.getByRole('button', { name: 'connect', exact: true }).click(); result = { started: true }; }
       else if (cmd.action === 'probe') result = await worker.evaluate(async () => { try { const r = await fetch('https://chirp-v2-staging.axel-ece.workers.dev/health', { signal: AbortSignal.timeout(15000) }); return { status: r.status, body: (await r.text()).slice(0,200) }; } catch(e) { return { error: e.message }; } });
       else if (cmd.action === 'auth-url') {
@@ -170,6 +171,6 @@ try {
       else if (cmd.action === 'stop') { await cleanup(); console.log(JSON.stringify({ stopped: true })); process.exit(0); }
       else throw Error('Unknown action');
       console.log(JSON.stringify({ action: cmd.action, result }));
-    } catch { console.log(JSON.stringify({ error: 'Live diagnostic command failed; callback/credentials withheld.' })); }
+    } catch (error) { await writeFile(join(output,'diagnostic-error.json'),JSON.stringify({action,error:String(error?.stack??error).slice(0,8000)}),{mode:0o600}); console.log(JSON.stringify({ error: 'Live diagnostic command failed; callback/credentials withheld.' })); }
   }
 } finally { await cleanup(); }

@@ -10,5 +10,10 @@
   "remoteBindingsAndSettingsPreserved": true,
   "newDatabaseMigration": false,
   "permissionOrVersionChange": false,
-  "liveTwoImageReceipt": "In progress; owned native OAuth required."
+  "liveTwoImageReceipt": {
+    "url": "https://app.notion.com/p/431d8c3ba71581dda964c2e3c89365f1",
+    "evidence": "dual-output-live-evidence.json",
+    "exactDownloadedImages": true,
+    "cpuBudgetGate": "Open:send21ms CPU"
+  }
 }

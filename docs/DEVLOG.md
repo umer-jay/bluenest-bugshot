@@ -3,6 +3,23 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Real two-image receipt and privacy independently verified
+
+- Umer completed fresh owned native OAuth; no seeded session/provider mocks. All drawing tools,
+  text/pixelation/nested crop/undo and close/reopen precede real transport2 send on source d2a9568.
+- [Actual report](https://app.notion.com/p/431d8c3ba71581dda964c2e3c89365f1): one row, fields/reporter/
+  context correct, distinct image/file IDs. Annotated115,613 bytes/1584×1124 and original91,442 bytes/
+  2200×1560 exactly match downloads. Original changes144,004 pixels within privacy mask, zero outside;
+  33,592 masked pixels outside crop remain protected. Original contains no drawing marks.
+- Deployed-version tail CPU10/7/21ms, outcome ok; send exceeds recorded10-ms project budget. No Free
+  reliability acceptance/upgrade. IPv4 diagnostic remains; non-native Python probes returned403,
+  native API flow succeeded.9 auth/provider errors before capture, still9 after send; no new errors.
+- Owned browser/profile/server/tail cleaned. Archived screenshots/result/sanitized evidence; case
+  study and Notion updated.107 checks are the prior source-build evidence, no runtime code changes.
+  Helper adds bounded private error diagnostics (syntax checked). Commit and push this result.
+- Next remaining Figma parity, CPU budget, general schema/fields/files and reviewed in-page/client
+  capture. Wider DPI/performance/CI/recovery/beta gates remain. [Evidence](staging/DUAL-OUTPUT-LIVE.md).
+
 ## 2026-12-09: Approved two-image Worker deployed to staging
 
 - Umer explicitly approved. Read remote settings/deployment; company config variables/D1, compatibility,

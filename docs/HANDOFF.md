@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (separate outputs locally verified; staging deployment approval pending; general product gates remain open)_
+_Last updated: 2026-12-09 by Codex (real two-image receipt verified; CPU/fidelity gates remain open; general product gates remain open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -8,12 +8,15 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Two-image output prepared (2026-12-09):** [implementation/evidence](DUAL-OUTPUT.md) passes107
+- **Real two-image output verified (2026-12-09):** [implementation/evidence](DUAL-OUTPUT.md) passes107
   checks/types/builds. Body uses annotated/cropped PNG; full original attachment omits drawings and
   retains privacy pixelation. Legacy drafts/retries and both-byte/role preservation are verified.
-  Company dry-run passes825.62 KiB/132.33 KiB gzip. **Not deployed; no real two-image receipt yet.**
+  Company dry-run passes825.62 KiB/132.33 KiB gzip. **Deployed as e3255be8; [real two-image receipt](staging/DUAL-OUTPUT-LIVE.md) verified.**
   [Concrete staging review](staging/DUAL-OUTPUT-DEPLOYMENT.md). New clients require the new capability
-  route before forwarding. Earlier live cards below prove the prior single-PNG path only.
+  route before forwarding. Annotated115,613 bytes/1584×1124 and original91,442 bytes/2200×1560
+  match downloaded bytes exactly, with privacy masks in both and no drawings in the original.
+  Live all-tools/pixelation/crop/undo verified; CPU10/7/21ms keeps the budget gate open. Earlier
+  live cards below prove the prior single-PNG path only.
 
 - **Real v2 screenshot receipt verified (2026-12-09):** native OAuth/action/capture→company Worker→Notion,
   independently checked properties/reporter and downloaded image hash; [live result](staging/LIVE-SUCCESS.md).
@@ -84,25 +87,29 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Separate screenshot outputs | Codex | docs/notion-project-context | 2026-12-09 | Umer approved; staging deployed e3255be8 with bindings/settings preserved. Owned native OAuth/two-image receipt/hash/CPU check in progress. Own shared/Worker/proof/editor/scripts/tests/evidence/docs. |
 
 ## Next steps
 
-1. Review/approve [the prepared staging update](staging/DUAL-OUTPUT-DEPLOYMENT.md), then verify both live files for S-3.3. Continue
-   general destination/schema/fields/files, then reviewed real storefront/in-page capture. The [real saved-editor receipt](staging/LIVE-EDITOR-RESULT.md) is verified; general product acceptance remains open. Umer reaffirmed
-   Copy for agent, still Phase2. Keep [remaining pixel differences](design/editor-review-2026-12-09/README.md).
-2. Optimize/measure CPU before guaranteeing Workers Free. Upload/send used12/22 ms first and9/16 ms
+1. Continue from [the verified two-image receipt](staging/DUAL-OUTPUT-LIVE.md): resolve remaining
+   Figma fidelity and general destination/schema/field/file support, then in-page/client capture.
+   General product acceptance remains open. Copy for agent stays Phase2. Keep
+   [remaining pixel differences](design/annotation-review-2026-12-09/README.md).
+2. Optimize/measure CPU before guaranteeing Workers Free. Latest two-image PUT/PUT/POST used10/7/21ms. Upload/send used12/22 ms first and9/16 ms
    warm against the documented10-ms budget. No upgrade authorized or made. Native IPv6 TLS remains
    unresolved; the successful owned test browser had an IPv4-only diagnostic resolver override.
 3. Keep GitHub CI execution, full S-8 uncertain-create recovery, final capture/DPI/performance and beta
    acceptance open. Capture collector integration remains held by its separate Inconclusive result.
 
-Latest annotation run: actual OAuth/Notion, one matching card, revision13,213,300-byte exact PNG/context checks.
+Latest two-image run: actual native OAuth/Notion, revision17 and both exact PNG/context checks.
+9 auth/provider errors, no new capture/editor/send errors. All tools/pixelation/crop now live-verified
+on the owned fixture. Browser/profile/server/tail cleaned. Details are linked above.
+
+Earlier single-image annotation run (historical): one card, revision13,213,300-byte PNG/context checks.
 6 provider/auth errors before capture, no new editor/send errors. Live diagnostic stopped after text;
 pixelation/crop remain separately synthetic-native verified. Owned browser/profile/server cleaned.
 See linked result for conditions; earlier Phase0 metrics below remain historical.
 
-Deployed company version0d04837d-c140-42da-aeca-f3c8673321c1 includes4c0baa1 redirect compatibility
+Earlier company version0d04837d-c140-42da-aeca-f3c8673321c1 (now rollback reference) includes4c0baa1 redirect compatibility
 fix.83 tests/types/builds pass,2 native checks2.7s. All actual live provider responses were real;
 Umer completed native consent and no session was seeded. Local sent-state repeat kept one card;
 this does not claim live ambiguous-failure recovery. Provider login had6 console/network errors;

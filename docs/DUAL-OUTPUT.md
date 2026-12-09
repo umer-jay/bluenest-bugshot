@@ -1,6 +1,7 @@
 # Separate screenshot outputs — 2026-12-09
 
-Implemented and verified locally; **staging deployment and a real two-image receipt are pending**.
+Implemented, deployed as e3255be8 and [verified with a real two-image receipt](staging/DUAL-OUTPUT-LIVE.md).
+Both downloaded image hashes match exactly; privacy checks pass. CPU reliability remains open.
 [Evidence](dual-output-evidence.json) · [Deployment review](staging/DUAL-OUTPUT-DEPLOYMENT.md)
 
 The Notion body uses the annotated/cropped PNG. Its separate `screenshot.png` attachment uses the
@@ -59,7 +60,8 @@ Exact source-size Figma review still differs by21,339/1,474,560 pixels; its refe
 match the [previous recorded comparison](design/annotation-review-2026-12-09/report.json). No masks,
 resizing or tolerance; no1:1 pass. The dynamic attachment notice has no supplied Figma source frame.
 
-S-3.3 implementation is ready for staging verification, not accepted as a live pass. General fields/
+The two-image contract is verified live on the owned fixture under the linked conditions. General fields/
 files/destinations, in-page/client capture, DPI/zoom/performance, GitHub CI and full recovery/beta gates
-remain open. Native IPv6 and Workers Free CPU remain unresolved; the extra upload has not been
-measured live. No deploy, permission, version, identity, auth-secret, paid-plan or R2 change was made.
+remain open. Native IPv6 and Workers Free CPU remain unresolved; the measured PUT/PUT/POST CPU is10/7/21ms, with send above the project budget.
+The approved staging deployment changed the Worker code; no permission, version, identity,
+auth-secret, paid-plan or R2 change was made.

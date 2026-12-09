@@ -4,10 +4,10 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** separate annotated and protected-original outputs are implemented locally.
-107 checks pass, including original-byte/privacy checks and paired upload retry after reload. The
-staging deployment and real two-file receipt await approval. Earlier real annotated receipts remain
-verified; Figma parity and broader product/infrastructure gates stay open.
+**Current checkpoint:** staging now sends separate annotated and protected-original images to
+Notion. The real two-file downloads match exactly, and live pixelation/crop/all tools are verified
+on the owned fixture.107 local checks remain the source gate. Send CPU exceeds the recorded budget;
+Figma fidelity and broader product/infrastructure acceptance remain open.
 
 ## Turning a screenshot into a useful bug report
 
@@ -466,3 +466,23 @@ versione3255be8-84e4-485f-a98e-f4f417944786 with the previous version retained f
 confirms existing bindings and settings remain intact. The actual native two-image report is next,
 following fresh Notion consent. No new screenshot applies to this infrastructure checkpoint; the
 prepared UI/export images above remain the relevant visual evidence.
+
+## Verifying both files in real Notion — 2026-12-09
+
+After deployment, Umer completed native consent in a disposable browser. The real editor exercised
+all drawing tools, text, pixelation, nested crop and undo/redo, restored the saved draft and created
+one actual staging report. Independent query/page/download checks confirmed the fields and reporter,
+distinct image/file IDs and exact saved bytes: annotated115,613 bytes/1584×1124, original91,442 bytes/
+2200×1560. The original contains no drawings and preserves pixelation, including outside the crop.
+
+![Real native editor restored before sending both images.](case-study/assets/2026-12-09-dual-live-editor.png)
+
+![Protected full original downloaded from Notion; drawing marks are absent.](case-study/assets/2026-12-09-dual-live-original.png)
+
+[Verified report](https://app.notion.com/p/431d8c3ba71581dda964c2e3c89365f1) · [Exact evidence and limits](staging/DUAL-OUTPUT-LIVE.md)
+
+The runtime stream recorded10/7ms CPU for the image uploads and21ms for send. This succeeds but
+keeps the recorded Free-plan CPU gate open; no upgrade was made. The existing IPv4 diagnostic was
+still needed.9 auth/provider errors occurred, with none added during capture/editor/send. Non-native
+Python HTTP probes returned403; the actual native flow succeeded. Browser/profile/server/tail cleanup
+completed. Figma fidelity, wider client/DPI/performance/CI/recovery and beta acceptance remain open.

@@ -1,8 +1,8 @@
 # Screenshot relay without R2 — 2026-12-09
 
 Current follow-up: [separate annotated/original outputs](DUAL-OUTPUT.md) now pass107 local checks,
-with two immutable relays and privacy masks in both images. Staging deployment/live receipt remains
-pending approval. The original single-PNG research/activation history below is preserved.
+with two immutable relays and privacy masks in both images. [Approved staging deployment and real two-image receipt](staging/DUAL-OUTPUT-LIVE.md) now pass;
+CPU10/7/21ms keeps the project reliability gate open. The original single-PNG research/activation history below is preserved.
 
 
 The narrow Phase0 screenshot proof now sends bytes from Chrome → Worker → Notion’s native file

@@ -99,23 +99,26 @@ after this correction. An additional test-source typing error was corrected befo
 
 [Annotation tools/crop/history](ANNOTATIONS.md) now work in saved mode and persist the flattened PNG
 with the same revision/lock checks. [Real annotated receipt evidence](staging/annotation-live-evidence.json)
-verifies shapes/text and exact downloaded bytes. Original/history stay local; separate original
-attachment S-3.3 is not implemented. Earlier automated evidence above predates this follow-up.
+verifies shapes/text and exact downloaded bytes. At that checkpoint original/history stayed local and a separate original
+attachment was not implemented; the later two-image follow-up below now covers it. Earlier automated evidence above predates this follow-up.
 
 ## Separate output follow-up
 
 [Two-image output](DUAL-OUTPUT.md) now prepares the annotated image and protected full original
 with immutable references, legacy draft upgrade and capability gating.107 local checks pass. Staging
-deployment/live verification is pending; the earlier single-PNG records above remain historical.
+[real two-image verification](staging/DUAL-OUTPUT-LIVE.md) now passes under recorded conditions;
+CPU/fidelity/general acceptance remain open. Earlier single-PNG records above remain historical.
 
 ## Remaining work
 
-No Worker deployment, backend route widening, new permission, version or extension identity change.
+The initial integration slice had no Worker deployment or route widening. The approved two-image
+follow-up now deploys the new capability/transport while retaining legacy support. No new permission,
+version or extension identity change.
 A real saved-editor receipt is verified under the linked conditions; no free-plan CPU/IPv6 acceptance. Existing capture collector/CI/beta gates remain.
 The [known Figma pixel differences](design/editor-review-2026-12-09/README.md) stay explicit; dynamic
 fixture content and new send/closed states are not a new whole-screen parity pass.
 
-Next deploy/verify the prepared separate outputs after approval, then the reviewed general destination/schema/field/file transport,
+Next implement the reviewed general destination/schema/field/file transport and remaining fidelity,
 then real storefront/in-page capture with its permission review. The narrow live editor receipt
 is verified; broader beta acceptance remains pending. Full S-2/S-3/S-6/S-8 remains open.
 

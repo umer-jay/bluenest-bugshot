@@ -67,10 +67,9 @@ The source-size review remains separate from dynamic annotation/crop states. Cro
 UI have no matching supplied source frame. The live pencil icon removes its baked selection rectangle
 when inactive; selected tools and chosen color now reflect actual state. Default review assets remain.
 
-**S-3.3 live acceptance remains open:** [the two-image follow-up](DUAL-OUTPUT.md) is implemented
-and locally verified, awaiting deployment approval. The currently deployed proof endpoint accepts one PNG. It uses the flattened annotated
-PNG for both the image and screenshot file block. The unannotated original is retained locally and
-is not yet a separate Notion attachment. Do not claim the complete dual-output contract or send an
-unredacted original as a workaround. General storefront capture, DPI/zoom matrix, browser/performance,
-all capture modes, client pilot, CI and full recovery/beta acceptance remain open. Existing native
-IPv6 and Workers Free CPU gates remain. No Worker code/deployment, permission, version or identity change.
+**Two-image follow-up:** [the separate-output path](DUAL-OUTPUT.md) is now deployed and
+[verified live on the owned fixture](staging/DUAL-OUTPUT-LIVE.md). Body uses annotated/cropped PNG;
+original attachment omits drawing marks and retains privacy pixelation. Both downloaded bytes match.
+Live pixelation/nested crop/all tools are now verified in that run; the earlier stopped diagnostic
+above remains historical. General client/DPI/performance, Figma, CI/recovery/beta, native IPv6 and
+Workers Free CPU gates remain. Latest PUT/PUT/POST CPU10/7/21ms; no paid upgrade or new permission.

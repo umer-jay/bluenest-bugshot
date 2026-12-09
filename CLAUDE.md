@@ -72,7 +72,8 @@ title/description/priority and the fixed staging project; other fields/files are
 [annotation engine](docs/ANNOTATIONS.md) adds image-coordinate tools, crop/history and revisioned PNG saves.
 Raw source/history stay local. [Two-image outputs](docs/DUAL-OUTPUT.md) are prepared and locally
 verified: annotated body plus full original attachment with privacy masks retained. New version2
-clients require /v1/proof/outputs; staging deployment/live S-3.3 acceptance is pending. General fields/
+clients require /v1/proof/outputs; the [real owned two-file receipt](docs/staging/DUAL-OUTPUT-LIVE.md)
+is verified under an IPv4 diagnostic. Send CPU21ms keeps the project budget gate open. General fields/
 files and in-page entry remain. A [real saved-editor receipt](docs/staging/LIVE-EDITOR-RESULT.md)
 is verified with independent image/field checks under the isolated IPv4 diagnostic condition.
 [UI evidence and limits](docs/design/editor-review-2026-12-09/README.md); native test `tests/e2e/editor.spec.ts`.

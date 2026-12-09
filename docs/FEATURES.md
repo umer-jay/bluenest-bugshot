@@ -94,3 +94,10 @@ body, full unannotated original attachment with privacy pixelation retained.107 
 byte/role preservation, legacy draft upgrade and failure/reload/retry are verified with synthetic
 provider/session responses. The new capability route, Worker deployment and real dual-file receipt
 remain pending approval; this does not mark S-3.3 or Phase1 accepted live.
+
+## V2 live two-image checkpoint — 2026-12-09
+
+[Real owned-fixture receipt](staging/DUAL-OUTPUT-LIVE.md) now verifies both downloaded files exactly,
+with pixelation preserved in the full original and all drawing/crop tools exercised live. Approved
+staging versione3255be8 is active. Source gate107 checks; live PUT/PUT/POST CPU10/7/21ms keeps the
+project budget gate open. General client/DPI/performance, Figma, CI/recovery and beta remain pending.

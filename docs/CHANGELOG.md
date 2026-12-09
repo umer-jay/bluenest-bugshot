@@ -6,7 +6,8 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 - V2 prepared two-image output: annotated body plus original screenshot attachment with privacy
   pixelation in both, legacy draft upgrade and immutable paired retries.107 checks pass; staging
-  deployment/live receipt pending approval. (2026-12-09)
+  deployment and exact two-file owned-fixture receipt now verified. Send CPU21ms leaves the project
+  budget gate open. (2026-12-09)
 
 - V2 owned-fixture editor: working color/drawing/move/text/pixelation/crop tools, persisted undo/redo
   and exact flattened PNG saves. Real annotated receipt verified; separate original attachment and
