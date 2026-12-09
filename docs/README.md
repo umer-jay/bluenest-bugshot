@@ -95,6 +95,8 @@ Other docs at the repo root:
 
 - [In-page visible screenshot/composer](staging/inpage-live-2026-12-09/README.md): real destination/remember/edit/reopen/send, exact downloads and strict Figma diff.
 
+- [Region/full-page screenshot modes](staging/capture-modes-2026-12-09/README.md): exact native crops/stitching, cancellation, limits, worker interruption and actual receipt hashes.
+
 ## Rules for keeping these current
 
 1. **One fact, one home.** Link to another doc instead of copying from it.

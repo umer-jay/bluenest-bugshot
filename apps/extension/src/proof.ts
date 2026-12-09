@@ -31,7 +31,7 @@ async function activeTab() {
     throw Error('Open the owned test page first.');
   return tab;
 }
-export async function captureProof(page?:{tabId:number;verify:()=>Promise<void>}): Promise<void> {
+export async function captureProof(page?:{tabId:number;verify:()=>Promise<void>;media?:()=>Promise<{dataUrl:string;viewport:{width:number;height:number;pixelRatio:number}}>;commit?:(draft:import('./proof-store').ProofDraft)=>Promise<void>}): Promise<void> {
   await restrictStorage();
   const connection = await getConnection();
   if (!connection) throw Error('Connect to Notion first.');
@@ -57,9 +57,8 @@ export async function captureProof(page?:{tabId:number;verify:()=>Promise<void>}
   const destination=preferred??fallbackDestination;
   if(directSendVersion===1&&!browser.runtime.getManifest().host_permissions?.includes('https://api.notion.com/*'))throw Error('Could not enable direct Notion access. Reload the updated extension; your saved reports are kept.');
   if(page)await page.verify();
-  const data = await browser.tabs.captureVisibleTab(tab.windowId, {
-    format: 'png',
-  });
+  const prepared=page?.media?await page.media():null;
+  const data=prepared?.dataUrl??await browser.tabs.captureVisibleTab(tab.windowId,{format:'png'});
   const after = await activeTab();
   if (after.id !== tab.id || after.url !== tab.url)
     throw Error('The tab changed during capture. Capture again.');
@@ -82,10 +81,10 @@ export async function captureProof(page?:{tabId:number;verify:()=>Promise<void>}
   if (!tab.width || bytes.length < 24)
     throw Error('Could not measure the screenshot viewport.');
   const image = new DataView(bytes.buffer);
-  const pixelRatio = image.getUint32(16) / tab.width;
+  const pixelRatio = prepared?.viewport.pixelRatio??image.getUint32(16) / tab.width;
   // Chrome tabs.Tab.height can differ from the visible capture surface (observed in native
   // Chromium). Derive its logical height from PNG pixels using the measured horizontal scale.
-  const capturedHeight = Math.round(image.getUint32(20) / pixelRatio);
+  const capturedHeight = prepared?.viewport.height??Math.round(image.getUint32(20) / pixelRatio);
   const ua = navigator.userAgent;
   const capture = captureSchema.parse({
     capturedAt: new Date().toISOString(),
@@ -98,7 +97,7 @@ export async function captureProof(page?:{tabId:number;verify:()=>Promise<void>}
         : /Linux/.test(ua)
           ? 'Linux'
           : 'Unknown OS',
-    width: tab.width,
+    width: prepared?.viewport.width??tab.width,
     height: capturedHeight,
     pixelRatio,
     locale: navigator.language,
@@ -121,7 +120,7 @@ export async function captureProof(page?:{tabId:number;verify:()=>Promise<void>}
       bytes: screenshot.size,
     },
   });
-  await writeProof({
+  const draft:import('./proof-store').ProofDraft={
     tabId: tab.id!,
     ...(page?{requiresDestination:!mapped,editor:{revision:0,fields:{title:'',description:'',priority:'Medium' as const}}}:{}),
     delivery: directSendVersion===1 ? 'direct' : 'relay',
@@ -130,7 +129,8 @@ export async function captureProof(page?:{tabId:number;verify:()=>Promise<void>}
     originalOutput:screenshot,
     identity: connection.session,
     state: 'draft',
-  });
+  };
+  if(page?.commit)await page.commit(draft);else await writeProof(draft);
 }
 export async function sendProof(): Promise<void> {
   const tab = await activeTab();

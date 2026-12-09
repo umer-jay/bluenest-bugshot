@@ -1,12 +1,23 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (in-page visible screenshot/composer live verified; fidelity and remaining capture modes open)_
+_Last updated: 2026-12-09 by Codex (region/full-page capture verified; fidelity and broader acceptance open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
 belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
+
+- **Region/full-page capture verified:** [result, screenshots and receipts](staging/capture-modes-2026-12-09/README.md).
+  Mode picker precedes new screenshots; unfinished drafts reopen. Native exact region pixels pass
+  DPR1/100% and DPR2/125%; full-page stitching matches independent full-document pixels. Cancel,
+  oversize refusal, scroll/style restoration and native worker stop/watchdog pass.229 checks valid
+  (39root/77extension/103Worker/10native), types/builds pass. Real retained-login sends both modes;
+  independent queries find1 correct card each, both PNG roles byte-exact.18 old reports unchanged,
+  0errors. No mapping/deploy/new grant/paid/production/version/key change; activeWorker2b4873cb.
+  Browsers/server stopped, drafts/login retained. Picker has no Figma frame; fresh static editor
+  diff remains21,194. No parity pass, collector stays off. Next Figma parity, collector/context/
+  privacy gates, three client themes, Slack and broader timing/network/CI/recovery/beta acceptance.
 
 - **In-page visible screenshot/composer verified:** [actual result](staging/inpage-live-2026-12-09/README.md).
   Runtime8ef82f6,218 current checks valid. Umer approved staging scripting/notifications; no broad

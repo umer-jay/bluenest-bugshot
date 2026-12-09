@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Add v2 staging region/full-page capture with exact pixel checks, cancellation/restoration and
+  worker-stop watchdog. Verify both actual Notion receipts/downloads;229 checks pass. Figma open.
+
 - Verify real in-page visible capture/destination/remember/edit/reopen/send and cloned-frame denial.
  218 checks valid; independently verify one card and both exact PNG downloads. Figma remains open.
 

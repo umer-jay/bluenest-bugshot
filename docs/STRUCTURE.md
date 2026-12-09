@@ -146,3 +146,8 @@ v1 remains in `bluenest-bugshot/` until v2 replaces it.
 
 - `scripts/profile-send.mjs`: synthetic local workerd V8 send profiling using the pinned Wrangler runtime, with no live provider calls.
 - `scripts/live-annotation-guard.ts`: diagnostic-only per-report safety gate after interrupted annotation verification; used by both live-helper send commands.
+
+- `apps/extension/src/capture-{geometry,page,engine}.ts`: bounded pixel geometry, isolated source-page
+  transaction/watchdog and trusted worker crop/stitch. `editor/CapturePicker.tsx` selects the mode.
+- `tests/e2e/capture-modes.spec.ts`: native pixel/cancellation/limit/worker-stop regression.
+  `scripts/capture-modes-live.mjs`: owned two-mode retained-login staging delivery check.

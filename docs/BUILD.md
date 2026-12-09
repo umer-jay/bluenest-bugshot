@@ -1,6 +1,6 @@
 # Build checklist
 
-_Last updated: 2026-12-09. In-page visible screenshot/composer verified;218 checks valid. Remaining capture modes/Figma/beta open._
+_Last updated: 2026-12-09. Region/full-page screenshot modes verified;229 checks valid. Figma/context/beta remain open._
 
 This is the short route through the work. [SPEC.md](SPEC.md) v1.1 keeps the signed-off product scope with D28’s approved transport amendment;
 its acceptance checks, schema, limits and exclusions still apply. This checklist changes no requirement.
@@ -13,17 +13,16 @@ Axel’s dashboard confirms Workers Free; Umer requires staying on it. The
 verified: selected fields/destination, both screenshots, image/TXT/22MB PDF and exact context downloads,
 real refresh, and restart/repeat with no provider requests.44 controls measured1–5ms CPU, fitting10ms
 in this sample. Old frozen drafts retain relay; no general Free/cold-OAuth/quota guarantee. Continue
-remaining capture modes and strict Figma parity, while keeping broader
+strict Figma parity and remaining context acceptance, while keeping broader
 networking/recovery/CI/beta acceptance open. No paid upgrade or feature/safety waiver.
 
 ## Work in this order
 
-Current checkpoint: [actual in-page visible screenshot/composer](staging/inpage-live-2026-12-09/README.md),
-including unmapped destination/remember, saved edits/reopen and direct delivery.218 checks valid;
-independent one-card fields and both downloaded PNGs match. Guest cases are automated by Umer's
-choice; live uses one connected person and owned fixtures. No3-theme/fresh-teammate acceptance.
-Worker2b4873cb stays active on Free. Next strict Figma review and remaining region/full-page modes,
-then collector/context/privacy acceptance, Slack and broader beta/recovery/networking/timing gates.
+Current checkpoint: [region/full-page capture](staging/capture-modes-2026-12-09/README.md), including
+exact native pixels, cancellation/restoration/worker-stop and actual two-mode Notion receipts with
+all screenshot bytes verified.229 checks valid; Worker2b4873cb stays active on Free. Next strict
+Figma parity, collector/context/privacy acceptance, three real themes, Slack and broader beta/
+recovery/networking/timing/CI gates. Guest cases remain automated by Umer's choice.
 Older phase/CPU results below remain historical checkpoints, not waivers of the spec.
 
 - [x] **1. Verify the existing OAuth send.** Verified on 2026-12-08 after reloading the local build:

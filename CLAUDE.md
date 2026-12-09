@@ -65,7 +65,12 @@ general IPv6 compatibility and the Free10-ms CPU budget remain open. No R2/paid 
 Current v2 local build: [in-page scope](docs/design/in-page-scope-2026-12-09/README.md). Umer approved
 staging scripting/notifications; launch.html uses the native action grant to mount an extension
 iframe on HTTP(S) pages. Destination confirmation gates unmapped sends. No research context collector
-is enabled; visible screenshot slice only. Developer proof.html remains for isolated legacy checks.
+is enabled. [Region/full-page capture](docs/staging/capture-modes-2026-12-09/README.md) now uses a
+pre-capture picker, trusted worker cropping/stitching, bounded size and source-page restoration.
+Hide both host and iframe with visibility, retaining layout; hiding only the host is insufficient
+because the frame resets inheritance. Cancel bypasses the long flow lock but serializes against
+final draft persistence. The isolated source watchdog restores after worker loss; flow state stays
+in storage.session, not worker globals. Developer proof.html remains for isolated legacy checks.
 The following proof/deployment details are historical checkpoints; HANDOFF has the current status.
 
 The toolbar now opens the isolated Phase0 proof screen; the old readiness page remains at popup.html.

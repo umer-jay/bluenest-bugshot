@@ -1,4 +1,4 @@
-import { openInPage,handleInPage,authorizedFrame,inpageMessageSchema } from '../src/inpage';
+import { openInPage,handleInPage,authorizedFrame,inpageMessageSchema,cancelInPageCapture } from '../src/inpage';
 import { handleSettingsMessage, settingsSender } from '../src/settings-background';
 import { settingsMessageSchema } from '../src/settings-contract';
 import { FOUNDATION_PING } from '@chirp/shared';
@@ -31,8 +31,11 @@ export default defineBackground(() => {
     if(message.type==='INPAGE_OPEN'&&sender.url===browser.runtime.getURL('/launch.html')&&!sender.tab){
       void navigator.locks.request('chirp-proof-flow',async()=>{try{await openInPage();reply({ok:true});}catch{reply({ok:false,message:'Could not open Chirp. Check Notion connection in Settings; your saved reports are kept.'});}});return true;
     }
+    if(message.type==='INPAGE_CANCEL_CAPTURE'){
+      void cancelInPageCapture(message,sender).then(reply).catch(()=>reply({ok:false,message:'The capture session changed. Your saved reports are kept.'}));return true;
+    }
     if(inpageMessageSchema.safeParse(message).success){
-      void navigator.locks.request('chirp-proof-flow',async()=>{try{reply(await handleInPage(message,sender));}catch{reply({ok:false,message:'Could not complete this step. The page or destination may have changed. Your report is saved; reopen Chirp or retry without remembering the mapping.'});}});return true;
+      void navigator.locks.request('chirp-proof-flow',async()=>{try{reply(await handleInPage(message,sender));}catch(error){const captureError=message.type==='INPAGE_CAPTURE'&&error instanceof Error&&/^(This capture|This page|This screenshot|The page size|The page moved|The page zoom|The capture scale|Capture stopped|The active tab|The source page|Could not measure|Could not prepare|The full-page)/.test(error.message);reply({ok:false,message:captureError?(error as Error).message:'Could not complete this step. The page or destination may have changed. Your report is saved; reopen Chirp or retry without remembering the mapping.'});}});return true;
     }
     if(sender.url?.startsWith(browser.runtime.getURL('/inpage.html')+'?nonce=')){
       const editor=parseEditorMessage(message);if(!editor)return false;

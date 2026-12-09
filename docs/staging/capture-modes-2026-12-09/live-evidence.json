@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-09",
+  "realProvider": true,
+  "ownedStagingOnly": true,
+  "errors": [],
+  "loginReused": true,
+  "originalReportsCompared": 18,
+  "tabId": 914615720,
+  "modes": [
+    {
+      "complete": true,
+      "mode": "region",
+      "loginReused": true,
+      "chirpId": "396d6b5099ea4c61a8a1e1859183aca2",
+      "destination": {
+        "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+        "project": "Destination B"
+      },
+      "captureImage": {
+        "bytes": 59591,
+        "sha256": "68c778d69965aa62182e2f5afe68fe030894587c28d31326b09bdda8b117a9ca"
+      },
+      "sentUrl": "https://app.notion.com/p/TEST-Chirp-region-screenshot-431d8c3ba715819d80edc310f1c22e19",
+      "sentPerson": "401d872b-594c-81a8-93a1-00029135b518",
+      "sanitizedUrl": "http://127.0.0.1:4193/inpage-fixture.html"
+    },
+    {
+      "complete": true,
+      "mode": "fullPage",
+      "loginReused": true,
+      "chirpId": "999470abdc1a4dda9fdd4fa923b88bcb",
+      "destination": {
+        "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+        "project": "Destination B"
+      },
+      "captureImage": {
+        "bytes": 530477,
+        "sha256": "b8515e91844fc51306b2e8113f1d41f7a4d1b14aeb0b8897594606cd25465ace"
+      },
+      "sentUrl": "https://app.notion.com/p/TEST-Chirp-fullPage-screenshot-431d8c3ba71581f8b8e8fd43a13be569",
+      "sentPerson": "401d872b-594c-81a8-93a1-00029135b518",
+      "sanitizedUrl": "http://127.0.0.1:4193/inpage-fixture.html"
+    }
+  ],
+  "oldReportsUnchanged": true,
+  "complete": true
+}

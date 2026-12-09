@@ -1,5 +1,19 @@
 # Dev log
 
+## 2026-12-09: Region and full-page screenshots verified
+
+- Added pre-capture mode picker, fractional region coordinates and worker-local crop/stitch. Bounds,
+  source/URL/active-tab checks, cancellation/finalize lock, scroll/style restoration and5sec source
+  watchdog preserve draft safety. No new grant or backend deployment. Fixed iframe visibility,
+  CSSOM empty-attribute restoration and rapid-drag preview; native interactions stay usable.
+- 229 checks/types/builds pass. Native exact crops at two scales and exact full-page pixels pass;
+  cancel/limits/worker-stop checks preserve page/no partial draft. Actual retained-login sends both
+  modes; independent1-card queries and all4 PNG downloads match.18 old reports unchanged/0errors.
+- Official Figma context has no picker frame; fresh static diff21,194 remains failed. No masks,
+  resizing or tolerance. Repo/Notion case study and screenshots updated. Client themes, collector/
+  privacy/context, Slack and broader beta/recovery/performance/network/CI remain open.
+  [Evidence and retained failures](staging/capture-modes-2026-12-09/README.md).
+
 ## 2026-12-09: Actual in-page destination/edit/send receipt verified
 
 - Real retained-login toolbar opens source-page composer. Unmapped confirmation/remember, duplicate

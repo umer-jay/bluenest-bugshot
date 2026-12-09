@@ -4,9 +4,29 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** The saved editor now sends directly to Notion in staging. Real fields,
-protected images, image/TXT/22MB PDF attachments and context are independently verified.44backend
-controls measured1–5ms CPU, including refresh5ms.183 local checks pass. General beta/Figma remain open.
+**Current checkpoint:** In-page visible, region and bounded full-page screenshots now reach Notion
+in staging. Native pixels, cancellation and interruption recovery pass.229 checks valid. Strict
+Figma parity and broader beta/context/real-theme acceptance remain open.
+
+## Three screenshot modes, with safe cancellation — 2026-12-09
+
+The in-page picker now offers visible area, region and full page. Region reports retain only the
+selected pixels. Full page scrolls and stitches uncovered rows, then restores the page. Escape,
+size/layout limits and a worker-interruption watchdog prevent incomplete captures becoming drafts.
+No additional permission, backend deployment or paid upgrade was needed.
+
+![Actual full-page capture reopened in the in-page composer; field metadata still loading.](staging/capture-modes-2026-12-09/fullPage-editor.png)
+
+Native crops match exact Chrome pixels at normal and high-density125% zoom; full-page pixels match
+an independent full-document screenshot. Cancellation, oversize refusal and actual worker stop pass.
+The connected run reused login, sent both modes and kept18 prior reports unchanged with0 errors.
+Independent queries find exactly1 correct card each; all4 downloaded PNG roles match saved bytes.
+
+Testing caught iframe pixels in screenshots, a frame interaction problem, lazy CSSOM restoration
+and test-driver races. Those were corrected without weakening pixel comparisons.229 checks/types/
+builds pass. Fresh official Figma context has no picker frame; unchanged static editor still differs
+by21,194 pixels. No1:1 claim. Collector/privacy/context acceptance, client themes, Slack and broader
+beta/recovery/network/timing remain. [Evidence and receipts](staging/capture-modes-2026-12-09/README.md).
 
 ## Reporting now stays on the webpage — 2026-12-09
 

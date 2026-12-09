@@ -51,3 +51,15 @@ it('does not expose another connected person’s saved target or page URL in fra
  const bytes=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6f3sAAAAASUVORK5CYII='),c=>c.charCodeAt(0));await writeProof({tabId,requiresDestination:true,identity,state:'draft',screenshot:new Blob([bytes],{type:'image/png'}),request:{...report,priority:'Medium',transportVersion:1,screenshot:{assetId:report.screenshot.assetId,contentType:'image/png',bytes:bytes.length}}});
  await fakeBrowser.storage.local.set({'chirp:connection':{credential:'a'.repeat(43),session:{...identity,notionUserId:crypto.randomUUID()}}});const result=await handleInPage({type:'INPAGE_BOOT',nonce},sender());expect(result).toMatchObject({ok:true,target:null,capturedUrl:'',requiresDestination:false,capturedElsewhere:false});expect(JSON.stringify(result)).not.toContain(report.chirpId);
 });
+
+it('cancellation requires the bound iframe or exact source document and matching capture nonce',async()=>{
+ const {cancelInPageCapture}=await import('./inpage');vi.stubGlobal('navigator',{locks:{request:async(_name:string,fn:()=>unknown)=>fn()}});
+ try{await authorizedFrame(sender(),true);await fakeBrowser.storage.session.set({['chirp:inpage:'+tabId]:{...state,frameDocumentId:'frame-document',phase:'capturing',captureJob:'job'}});vi.spyOn(fakeBrowser.tabs,'sendMessage').mockResolvedValue(undefined);
+ const source={id:fakeBrowser.runtime.id,frameId:0,documentId:state.sourceDocumentId,tab:{id:tabId}};
+ await expect(cancelInPageCapture({type:'INPAGE_CANCEL_CAPTURE',nonce},{...source,documentId:'other'})).rejects.toThrow('capture session changed');await expect(cancelInPageCapture({type:'INPAGE_CANCEL_CAPTURE',nonce:'c'.repeat(43)},sender())).rejects.toThrow('capture session changed');expect((await fakeBrowser.storage.session.get('chirp:inpage:'+tabId))['chirp:inpage:'+tabId]).toBeDefined();
+ expect(await cancelInPageCapture({type:'INPAGE_CANCEL_CAPTURE',nonce},source)).toEqual({ok:true});expect((await fakeBrowser.storage.session.get('chirp:inpage:'+tabId))['chirp:inpage:'+tabId]).toBeUndefined();expect(fakeBrowser.tabs.sendMessage).toHaveBeenCalledWith(tabId,{type:'CHIRP_HOST_CLOSE',nonce},{documentId:state.sourceDocumentId});
+ }finally{vi.unstubAllGlobals();}
+});
+it('bootstrap cleans a persisted interrupted capture job before returning the saved view',async()=>{
+ await authorizedFrame(sender(),true);await fakeBrowser.storage.session.set({['chirp:inpage:'+tabId]:{...state,frameDocumentId:'frame-document',phase:'capturing',captureJob:'interrupted-job'}});await handleInPage({type:'INPAGE_BOOT',nonce},sender());const current=(await fakeBrowser.storage.session.get('chirp:inpage:'+tabId))['chirp:inpage:'+tabId] as any;expect(current.captureJob).toBeUndefined();expect(fakeBrowser.scripting.executeScript).toHaveBeenCalledWith(expect.objectContaining({target:{tabId,documentIds:[state.sourceDocumentId]},args:['interrupted-job','finish',0]}));
+});

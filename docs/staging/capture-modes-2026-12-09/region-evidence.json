@@ -1,0 +1,17 @@
+{
+  "complete": true,
+  "mode": "region",
+  "loginReused": true,
+  "chirpId": "396d6b5099ea4c61a8a1e1859183aca2",
+  "destination": {
+    "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+    "project": "Destination B"
+  },
+  "captureImage": {
+    "bytes": 59591,
+    "sha256": "68c778d69965aa62182e2f5afe68fe030894587c28d31326b09bdda8b117a9ca"
+  },
+  "sentUrl": "https://app.notion.com/p/TEST-Chirp-region-screenshot-431d8c3ba715819d80edc310f1c22e19",
+  "sentPerson": "401d872b-594c-81a8-93a1-00029135b518",
+  "sanitizedUrl": "http://127.0.0.1:4193/inpage-fixture.html"
+}
