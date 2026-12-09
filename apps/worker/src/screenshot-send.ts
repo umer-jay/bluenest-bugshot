@@ -1,3 +1,5 @@
+import { resolveAttachments } from './attachment-assets';
+import type { AttachmentReference } from '@chirp/shared/attachments';
 import { z } from 'zod';
 import { captureSchema, proofConfigSchema, sha256 } from '@chirp/shared/auth';
 import {
@@ -377,6 +379,7 @@ function pageBody(
   statusType: string,
   original = screenshot,
   editable: string[] = ['priority','deadline','assignee'],
+  extras:{reference:AttachmentReference;uploadId:string}[]=[],
 ) {
   const c = captureSchema.parse(report.capture);
   const values = [
@@ -396,6 +399,7 @@ function pageBody(
       type: 'image',
       image: { type: 'file_upload', file_upload: { id: screenshot } },
     },
+    ...extras.map(({reference,uploadId})=>reference.contentType.startsWith('image/')?{object:'block',type:'image',image:{type:'file_upload',file_upload:{id:uploadId},caption:text(reference.name)}}:{object:'block',type:'file',file:{type:'file_upload',file_upload:{id:uploadId},name:reference.name}}),
     paragraph(report.description),
     {
       object: 'block',
@@ -513,6 +517,7 @@ function contextFile(report: SendRequest, session: Session) {
       ...(report.assigneeId ? {assigneeId:report.assigneeId} : {}),
     },
     page: { ...report.page, referrer: '' },
+    ...(report.attachments?.length?{attachments:report.attachments}:{}),
     environment: {
       browser: c.browser,
       os: c.os,
@@ -672,6 +677,7 @@ export async function sendScreenshot(
         throw new AuthFailure(422,'INVALID_REQUEST','Upload the saved screenshots again.');
       uploads.push(asset.notion_upload_id);
     }
+    const extras=await resolveAttachments(env,session,report.chirpId,report.attachments??[]);
     if (report.assigneeId) await assertWorkspaceAssignee(notion,report.assigneeId);
     const screenshot = uploads[0]!;
     const original = uploads[1] ?? screenshot;
@@ -693,7 +699,7 @@ export async function sendScreenshot(
     const created = await notion(
       '/pages',
       'POST',
-      pageBody(report, session, screenshot, context.id, statusType, original, editable),
+      pageBody(report, session, screenshot, context.id, statusType, original, editable, extras),
     );
     const result = await saveReceipt(receipt(created, report, session));
     return result;

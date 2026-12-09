@@ -80,7 +80,7 @@ async function notionRequest(
 ): Promise<unknown> {
   const peopleList = method === 'GET' && /^\/users\?page_size=100(?:&start_cursor=[A-Za-z0-9%_.!~*'()-]+)?$/.test(path) && path.length<=1100;
   if (
-    !(path==='/search'&&method==='POST') && !peopleList && !/^\/(?:data_sources|file_uploads|pages|users)(?:\/[a-fA-F0-9-]{36})?(?:\/(?:query|send))?$/.test(
+    !(path==='/search'&&method==='POST') && !peopleList && !/^\/(?:data_sources|file_uploads|pages|users)(?:\/[a-fA-F0-9-]{36})?(?:\/(?:query|send|complete))?$/.test(
       path,
     )
   )

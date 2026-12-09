@@ -4,9 +4,23 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** Database/project selection is deployed and verified with a real report in a
-second owned staging database.145 source checks pass. Staging deployments are now pre-approved for
-authorized work; production still needs approval. Latest send CPU29ms and strict Figma parity remain open.
+**Current checkpoint:** Extra attachments now work locally, including durable drop/paste/removal and
+multipart retry.161 checks pass; staging rollout/live multi-file proof are in flight. Real selected
+source reports already work. CPU budget and strict Figma parity remain open.
+
+## Keeping extra files through a failed send — 2026-12-09
+
+The existing attachment tiles now hold real saved files. Adding, pasting, dropping and removing files
+updates the report with revision checks; reopening/restarting restores them. The Worker verifies
+ownership and exact bytes and adds them after the main screenshot. Larger files use10MiB parts, with
+saved progress and recovery after interrupted parts/completion. Backend storage holds metadata only.
+
+![Actual native editor with saved image, pasted text and dropped PDF; synthetic session/provider.](design/attachments-review-2026-12-09/saved-attachments.png)
+
+All161 checks/types/builds pass, including native restart/immutable retry and workerd >20MiB parts.
+Dry-run passes; additive staging metadata-table migration and real image/text/large-PDF proof are next.
+Notion/workspace file limits and local disk quota still apply. Strict Figma diff21,194 pixels remains
+an explicit failure; the filled screenshot is functional evidence. [Scope and rollout](design/attachments-review-2026-12-09/README.md).
 
 ## A report sent to the chosen database and project — 2026-12-09
 

@@ -1,0 +1,18 @@
+import { attachmentDescriptorSchema,attachmentReferenceSchema,attachmentManifest,ATTACHMENT_PART_BYTES,ATTACHMENT_SINGLE_BYTES,type AttachmentDescriptor,type AttachmentReference } from '@chirp/shared/attachments';
+import { sha256 } from '@chirp/shared/auth';
+export interface LocalAttachment {id:string;tabId:number;descriptor:AttachmentDescriptor;blob:Blob}
+export function openProofDatabase():Promise<IDBDatabase>{return new Promise((ok,bad)=>{const r=indexedDB.open('chirp-proof',2);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('drafts'))r.result.createObjectStore('drafts',{keyPath:'tabId'});if(!r.result.objectStoreNames.contains('attachments'))r.result.createObjectStore('attachments',{keyPath:'id'});};r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(Error('Could not open saved attachments. Your report was kept.'));});}
+const fallback:Record<string,string>={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',pdf:'application/pdf',txt:'text/plain',json:'application/json',zip:'application/zip',csv:'text/csv'};
+export async function stageAttachment(tabId:number,chirpId:string,id:string,file:File){
+ const contentType=file.type||fallback[file.name.split('.').at(-1)?.toLowerCase()??'']||'application/octet-stream';
+ attachmentReferenceSchema.parse({assetId:id,name:file.name,contentType,bytes:file.size,digest:'a'.repeat(43)});
+ const blob=file.slice(0,file.size,contentType);const size=file.size<=ATTACHMENT_SINGLE_BYTES?Math.max(1,file.size):ATTACHMENT_PART_BYTES;
+ const parts:string[]=[];for(let offset=0;offset<Math.max(1,file.size);offset+=size)parts.push(await sha256(new Uint8Array(await blob.slice(offset,offset+size).arrayBuffer())));
+ const value={assetId:id,chirpId,name:file.name,contentType,bytes:file.size,parts};const descriptor=attachmentDescriptorSchema.parse({...value,digest:await sha256(attachmentManifest(value))});
+ const db=await openProofDatabase();try{await new Promise<void>((ok,bad)=>{const t=db.transaction('attachments','readwrite');t.objectStore('attachments').add({id,tabId,descriptor,blob} satisfies LocalAttachment);t.oncomplete=()=>ok();t.onerror=()=>bad(Error('Could not save the attachment on this device. Keep the editor open; your existing report is saved.'));t.onabort=()=>bad(Error('Could not save the attachment on this device. Keep the editor open.'));});}finally{db.close();}
+ return descriptor;
+}
+export async function readAttachment(id:string):Promise<LocalAttachment>{const db=await openProofDatabase();try{return await new Promise((ok,bad)=>{const r=db.transaction('attachments').objectStore('attachments').get(id);r.onsuccess=()=>{try{const v=r.result as LocalAttachment;if(!v||v.id!==id||!(v.blob instanceof Blob)||v.descriptor.assetId!==id||v.blob.size!==v.descriptor.bytes||v.blob.type!==v.descriptor.contentType)throw Error();attachmentDescriptorSchema.parse(v.descriptor);ok(v);}catch{bad(Error('Could not read a saved attachment. Your report was kept.'));}};r.onerror=()=>bad(Error('Could not read a saved attachment.'));});}finally{db.close();}}
+export async function attachmentFiles(refs:AttachmentReference[]){return Promise.all(refs.map(async ref=>{const local=await readAttachment(ref.assetId);if(local.descriptor.digest!==ref.digest)throw Error('The saved attachment changed.');return {id:ref.assetId,name:ref.name,type:ref.contentType,file:new File([local.blob],ref.name,{type:ref.contentType})};}));}
+
+export async function deleteAttachment(id:string){const db=await openProofDatabase();try{await new Promise<void>((ok,bad)=>{const tx=db.transaction('attachments','readwrite');tx.objectStore('attachments').delete(id);tx.oncomplete=()=>ok();tx.onerror=()=>bad(Error('Could not finish removing the local attachment.'));});}finally{db.close();}}

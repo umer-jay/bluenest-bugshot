@@ -1,3 +1,5 @@
+import { readAttachment,deleteAttachment } from './local-attachments';
+import { attachmentListSchema,attachmentReferenceSchema } from '@chirp/shared/attachments';
 import { destinationInfoSchema,destinationPageSchema,destinationFieldsSchema } from '@chirp/shared/destinations';
 import { browser } from 'wxt/browser';
 import { samePerson } from '@chirp/shared/auth';
@@ -37,6 +39,7 @@ function view(draft: ProofDraft): SavedEditorView {
     fields: draft.editor?.fields ?? { title: draft.request.title, description: draft.request.description, priority: draft.request.priority, ...(draft.request.deadline?{deadline:draft.request.deadline}:{}), ...(draft.request.assigneeId?{assigneeId:draft.request.assigneeId}:{}) },
     destination: draft.request.destination,
     ...(draft.request.destinationVersion===1?{destinationVersion:1 as const}:{}),
+    attachments:draft.attachments??draft.request.attachments??[],
     reporter: { id: draft.identity.notionUserId, name: draft.identity.personName },
     locked: Boolean(draft.requestFrozen || draft.state !== 'draft'),
     state: draft.state === 'sending' ? 'failed' : draft.state,
@@ -72,6 +75,20 @@ export async function handleEditorMessage(message: EditorMessage): Promise<Edito
       return {ok:true,view:{...view(draft),options}};
     }
     if (message.type !== 'EDITOR_LOAD' && message.revision !== (draft.editor?.revision ?? 0)) throw new EditorFailure('Another editor saved a newer version. Your local edits are kept open; reload the saved draft before continuing.');
+    if(message.type==='EDITOR_ATTACH'||message.type==='EDITOR_REMOVE_ATTACHMENT'){
+      if(draft.requestFrozen||draft.state!=='draft')throw new EditorFailure('This report is locked for retry. Its files cannot change.');
+      const previous=draft.attachments??draft.request.attachments??[];let attachments=previous;
+      if(message.type==='EDITOR_ATTACH'){
+        const local=await readAttachment(message.assetId);
+        if(local.tabId!==message.tabId||local.descriptor.chirpId!==message.chirpId)throw new EditorFailure('This attachment belongs to another report.');
+        const {parts,chirpId,...reference}=local.descriptor;
+        if(previous.some(x=>x.assetId===reference.assetId))throw new EditorFailure('This attachment is already saved.');
+        attachments=attachmentListSchema.parse([...previous,attachmentReferenceSchema.parse(reference)]);
+      }else attachments=previous.filter(x=>x.assetId!==message.assetId);
+      const revision=(draft.editor?.revision??0)+1;if(!validRevision(revision))throw new EditorFailure('This report cannot accept another revision.');
+      const fields=draft.editor?.fields??{title:draft.request.title,description:draft.request.description,priority:draft.request.priority,...(draft.request.deadline?{deadline:draft.request.deadline}:{}),...(draft.request.assigneeId?{assigneeId:draft.request.assigneeId}:{})};
+      draft={...draft,attachments,editor:{revision,fields}};await writeProof(draft);if(message.type==='EDITOR_REMOVE_ATTACHMENT'&&previous.some(x=>x.assetId===message.assetId))await deleteAttachment(message.assetId);return {ok:true,view:view(draft)};
+    }
     if(message.type==='EDITOR_DESTINATION'){
       if(draft.requestFrozen||draft.state!=='draft')throw new EditorFailure('This report is locked for retry. Its destination cannot change.');
       const connection=await getConnection();if(!connection)throw new EditorFailure('Reconnect to choose a database.');

@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-09",
+  "status": "local-verified-staging-deployment-next",
+  "checks": {
+    "root": 21,
+    "extension": 47,
+    "worker": 90,
+    "nativeChromium": 3,
+    "total": 161,
+    "typechecks": "pass",
+    "builds": "pass",
+    "helperSyntax": "pass"
+  },
+  "workerDryRun": {
+    "sizeKiB": 851.16,
+    "gzipKiB": 137.87
+  },
+  "capabilities": {
+    "maxFiles": 20,
+    "maxFileBytes": 5368709120,
+    "singlePartMaxBytes": 20971520,
+    "multipartChunkBytes": 10485760
+  },
+  "persistence": "IndexedDB v2; existing drafts retained, attachment blobs in own store; owner/revision checked by background",
+  "migration": "0004_attachment_assets.sql; additive metadata/progress/lease table; no backend file storage",
+  "multipartProof": "21MiB+13-byte fixture through real workerd with mocked Notion;10/10/1MiB parts, exact hashes, lost-complete reconciliation and unknown-part generation reset",
+  "nativeProof": "real Chromium/input/drop/paste/remove/reopen/reload/stale locks/failed-send byte-identical retry; provider/session synthetic",
+  "strictPixelComparison": {
+    "pass": false,
+    "width": 1440,
+    "height": 1024,
+    "totalPixels": 1474560,
+    "changedPixels": 21194,
+    "changedPercent": 1.437310112847222,
+    "absoluteChannelError": 3245210,
+    "meanAbsoluteChannelError": 0.5501997205946181,
+    "maxChannelError": 255,
+    "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+    "actualSha256": "bcaeffb296f8fe7f400f2eec53305fa492d1d810cfcb21bf52f8ff9ae69521fc",
+    "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance"
+  },
+  "limits": [
+    "No new live receipt or CPU result at this checkpoint",
+    "Notion type/workspace size limits and local disk quota still apply",
+    "Frozen reports retain immutable file references; unsupported provider uploads stay saved for retry",
+    "5GiB upper bound is a protocol limit, not a tested5GiB performance claim",
+    "No1:1 visual acceptance; existing infrastructure/beta gates remain"
+  ]
+}

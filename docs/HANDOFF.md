@@ -8,6 +8,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Latest local attachment slice:** [implementation and rollout](design/attachments-review-2026-12-09/README.md).
+  All161 checks/types/builds pass; dry-run851.16 KiB/137.87 KiB gzip. Durable local file blobs,
+  revisioned attach/remove, exact manifests and bounded multipart relay prepared. Native saved-file/
+  retry and workerd >20MiB recovery verified with synthetic provider/session. Additive D1 migration
+  0004 required. No new live receipt/CPU yet. Strict Figma diff21,194, no1:1 pass. Code checkpoint
+  ready; pre-approved staging migration/deploy and actual retained-login image/TXT/large PDF proof next.
+
 - **Deployment rule updated:** Umer pre-approves routine `chirp-v2-staging` deployments for authorized
   work after relevant checks/target/settings/rollback preparation and deployed verification. Do not
   ask again per staging update; production/team deployments still require explicit approval.
@@ -134,6 +141,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
+| Durable saved report attachments | Codex | docs/notion-project-context | 2026-12-09 | Own shared attachment contracts, saved editor/store/background attachment lifecycle, Worker file relay/send/ledger migrations, tests/live helper/Figma evidence and docs. Preserve legacy drafts, frozen retries, both screenshot roles and identity. Local161 checks/dry-run pass; committing code checkpoint, then pre-approved staging migration/deploy and actual multi-file receipt/CPU check. No new permissions/version/paid changes. |
 
 ## Next steps
 

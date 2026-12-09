@@ -42,7 +42,7 @@ async function saved() {
       const originalOutput = row.originalOutput ? { bytes:row.originalOutput.size, digest:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await row.originalOutput.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('') } : null;
       const bytes = new Uint8Array(await row.screenshot.arrayBuffer());
       const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-      return { originalOutput, state: row.state, request: row.request, editor: row.editor || null, annotations:row.annotations || null, requestFrozen: !!row.requestFrozen, pageUrl: row.pageUrl || '', bytes: bytes.length, digest: Array.from(hash, v => v.toString(16).padStart(2, '0')).join('') };
+      return {attachments:row.attachments??[], originalOutput, state: row.state, request: row.request, editor: row.editor || null, annotations:row.annotations || null, requestFrozen: !!row.requestFrozen, pageUrl: row.pageUrl || '', bytes: bytes.length, digest: Array.from(hash, v => v.toString(16).padStart(2, '0')).join('') };
     } finally { db.close(); }
   },fixtureTabId);
 }
@@ -190,6 +190,21 @@ try {
         const crop = await exerciseAnnotations(editor, async () => (await saved())?.annotations);
         annotationGuard.complete(draft.request.chirpId);
         result = { annotated:true,crop };
+      }
+      else if(cmd.action==='editor-attach-fixtures'){
+        if(!editor||editor.isClosed())throw Error('Editor missing');
+        const image=await readFile(join(output,'original-output.png'));
+        const stream=Buffer.from('%'+ '0'.repeat(21*1024*1024)+'\n');
+        let pdf=Buffer.from('%PDF-1.4\n');const offsets=[0];
+        const objects=[Buffer.from('<< /Type /Catalog /Pages 2 0 R >>'),Buffer.from('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'),Buffer.from('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] /Contents 4 0 R >>'),Buffer.concat([Buffer.from('<< /Length '+stream.length+' >>\nstream\n'),stream,Buffer.from('endstream')])];
+        for(let i=0;i<objects.length;i++){offsets.push(pdf.length);pdf=Buffer.concat([pdf,Buffer.from((i+1)+' 0 obj\n'),objects[i],Buffer.from('\nendobj\n')]);}
+        const xref=pdf.length;pdf=Buffer.concat([pdf,Buffer.from('xref\n0 5\n0000000000 65535 f \n'+offsets.slice(1).map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 5 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n')]);
+        const fixtures=[{name:'reference.png',mimeType:'image/png',buffer:image},{name:'notes.txt',mimeType:'text/plain',buffer:Buffer.from('Owned Chirp attachment note.\n')},{name:'large-fixture.pdf',mimeType:'application/pdf',buffer:pdf}];
+        for(const file of fixtures)await writeFile(join(output,file.name),file.buffer,{mode:0o600});
+        await editor.getByLabel('Choose attachments',{exact:true}).setInputFiles(fixtures);
+        let confirmed=false;for(let i=0;i<150;i++){if((await saved())?.attachments?.length===fixtures.length){confirmed=true;break;}await new Promise(ok=>setTimeout(ok,100));}
+        if(!confirmed)throw Error('Attachments not confirmed saved');
+        result={saved:true,files:fixtures.map(file=>({name:file.name,bytes:file.buffer.length,sha256:createHash('sha256').update(file.buffer).digest('hex')}))};
       }
       else if(cmd.action==='editor-destination'){
         if(!editor||editor.isClosed()||typeof cmd.dataSourceId!=='string'||!/^[a-fA-F0-9-]{36}$/.test(cmd.dataSourceId)||typeof cmd.project!=='string'||!cmd.project.trim()||cmd.project.length>100)throw Error('Invalid destination command');

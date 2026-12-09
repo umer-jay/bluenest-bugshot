@@ -4,6 +4,10 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Prepare durable extra image/file attachments: local blob storage, revisioned drop/paste/remove,
+  exact manifests, resumable bounded multipart relay and card/context integration.161 local checks
+  pass; additive staging table/deployment and actual multi-file receipt next.
+
 - Deploy database/project selection and verify a real report in a second owned staging source,
   with exact fields/context/two-image downloads and retained login.145 source checks valid; send
   CPU29ms still exceeds recorded10ms. Routine verified staging deployments now pre-approved.

@@ -1,5 +1,28 @@
 # Dev log
 
+## 2026-12-09: Durable attachment implementation verified locally
+
+- Existing input/drop/paste/tiles/removal now save exact file blobs in IndexedDB v2, preserving old
+  drafts; background identity/revision gates own report references. Files survive reopen/reload and
+  frozen retries. File roles cannot collide with screenshot roles; no new extension permission.
+- Worker authenticates immutable manifest/owner/Chirp ID and exact bounded part bytes. Up to20 files,
+  protocol max5GiB each; Notion/workspace/disk limits still apply. Files over20MiB relay in10MiB
+  parts; confirmed progress reused, in-flight ambiguity starts a new generation, lost completion
+  reconciles through retrieval. Only complete/unexpired/owned files can enter card/context.
+- Additive D1 migration0004 tracks metadata/progress/leases; backend stores no attachment bytes.
+  Legacy requests unchanged; unsupported Worker capability fails before uploads, retaining editable
+  drafts. Frozen provider failures keep immutable local files; broader edit-after-failure recovery stays open.
+- All161 checks/types/builds pass (21 root/47 extension/90 Worker/3 native). Actual browser input/
+  drop/paste/remove/reopen/restart and byte-identical retry pass with synthetic provider/session.
+  Workerd multipart21MiB+13 bytes and unknown-part/lost-complete recovery pass. Large array deep
+  equality exhausted the test runner; scalar exact hashes fix verification. Final suite has no errors.
+- Fresh official Figma source unchanged. Strict full-frame diff21,194 pixels, no1:1 pass; no masks/
+  resizing/tolerance. Existing assets reused; filled screenshot archived separately. Company dry-run
+  851.16 KiB/137.87 KiB gzip. Helper syntax checked; new fixture command live branch pending.
+- Update repository/Notion case study and commit/push local step. Task remains in flight for pre-approved
+  staging migration/deploy/readback and real image/TXT/>20MiB PDF receipt/CPU verification. No paid,
+  production, permission, secret or release-version change. [Review](design/attachments-review-2026-12-09/README.md).
+
 ## 2026-12-09: Database/project deployment and real selected-source receipt
 
 - Authenticated efaf6706/settings precheck passes; deploy runtime90154ee asc04f5e94 (deployment731e66f2),

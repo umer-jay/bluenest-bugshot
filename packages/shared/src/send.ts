@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { captureSchema } from './auth';
+import { attachmentListSchema } from './attachments';
 import { deadlineSchema } from './fields';
 
 const id = z.string().regex(/^[a-zA-Z0-9_-]{16,32}$/);
@@ -22,13 +23,14 @@ const screenshotFields = {
   page: z.strictObject({ url: httpUrl, title: z.string() }),
   capture: captureSchema.optional(),
   screenshot: pngReferenceSchema,
+  attachments:attachmentListSchema.optional(),
 };
 export const sendRequestSchema = z.discriminatedUnion('transportVersion', [
   z.strictObject({ transportVersion: z.literal(1), ...screenshotFields }),
   z.strictObject({ transportVersion: z.literal(2), ...screenshotFields,
     originalScreenshot: pngReferenceSchema.extend({ privacyRedacted: z.boolean() }),
   }).refine(v => v.screenshot.assetId !== v.originalScreenshot.assetId, { message:'The two image roles must use distinct asset IDs.' }),
-]);
+]).superRefine((value,ctx)=>{const media=new Set([value.screenshot.assetId,...(value.transportVersion===2?[value.originalScreenshot.assetId]:[])]);if(value.attachments?.some(file=>media.has(file.assetId)))ctx.addIssue({code:'custom',message:'Attachments must use IDs distinct from screenshot roles.'});});
 export type SendRequest = z.infer<typeof sendRequestSchema>;
 
 export const sendErrorSchema = z.strictObject({

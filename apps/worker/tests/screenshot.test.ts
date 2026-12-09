@@ -771,3 +771,12 @@ it('refuses inaccessible sources and invalid projects before context upload or p
  expect((await send(value)).status).toBe(503);out.setSource(otherSourceId,sourceInfo());expect((await send(value)).status).toBe(422);
  expect(out.creates).toBe(0);expect(out.uploads.has('chirp-context.json')).toBe(false);
 });
+
+it('attaches owned images/files in report order and retains references in downloaded context',async()=>{
+ const out=provider();await upload();const {attachmentManifest}=await import('@chirp/shared/attachments');const extra=[];
+ for(const [i,contentType,name] of [[0,'image/png','reference.png'],[1,'text/plain','notes.txt']] as const){const assetId=i?'88888888-8888-4888-8888-888888888888':'77777777-7777-4777-8777-777777777777';const parts=[await sha256(png)],descriptor={assetId,chirpId:report.chirpId,name,contentType,bytes:png.length,parts,digest:await sha256(attachmentManifest({name,contentType,bytes:png.length,parts}))};const {parts:omit,chirpId,...reference}=descriptor;extra.push(reference);await bindings.AUTH_DB.prepare("INSERT INTO attachment_assets(id,connection_id,chirp_id,descriptor,digest,upload_id,expires_at,complete,uploaded_parts) VALUES(?,?,?,?,?,?,?,1,'[1]')").bind(assetId,connectionId,report.chirpId,JSON.stringify(descriptor),descriptor.digest,i?'abababab-abab-4bab-8bab-abababababab':'cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd',Date.now()+600000).run();}
+ expect((await send({...report,attachments:extra})).status).toBe(200);const body=out.bodies[0]!;expect(body.children[1]).toMatchObject({type:'image',image:{caption:[{text:{content:'reference.png'}}]}});expect(body.children[2]).toMatchObject({type:'file',file:{name:'notes.txt'}});expect(JSON.parse(new TextDecoder().decode(out.uploads.get('chirp-context.json'))).attachments).toEqual(extra);
+});
+it('refuses missing or foreign attachment references before context upload or card creation',async()=>{
+ const out=provider();await upload();const extra={assetId:'77777777-7777-4777-8777-777777777777',name:'missing.txt',contentType:'text/plain',bytes:4,digest:'a'.repeat(43)};expect((await send({...report,attachments:[extra]})).status).toBe(409);expect(out.creates).toBe(0);expect(out.uploads.has('chirp-context.json')).toBe(false);
+});

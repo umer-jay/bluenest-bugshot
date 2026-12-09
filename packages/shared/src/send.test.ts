@@ -18,3 +18,10 @@ it('accepts real date-only deadlines and UUID assignees while leaving legacy env
  for(const deadline of ['2026-02-30','2025-02-29','2026-13-01','2026-12-09T00:00:00Z',''])expect(sendRequestSchema.safeParse({...report,deadline}).success).toBe(false);
  expect(sendRequestSchema.safeParse({...report,assigneeId:'foreign-user'}).success).toBe(false);
 });
+
+it('rejects attachment role collisions, duplicate IDs and unsafe file metadata without changing legacy requests',()=>{
+ const file={assetId:'77777777-7777-4777-8777-777777777777',name:'note.txt',contentType:'text/plain',bytes:4,digest:'a'.repeat(43)};
+ expect(sendRequestSchema.parse({...report,attachments:[file]})).toMatchObject({attachments:[file]});
+ for(const attachments of [[{...file,assetId:report.screenshot.assetId}],[file,file],[{...file,name:'../secret'}],[{...file,contentType:'text/plain\r\nspoof'}]])expect(sendRequestSchema.safeParse({...report,attachments}).success).toBe(false);
+ expect(JSON.stringify(sendRequestSchema.parse(report))).toBe(JSON.stringify(report));
+});

@@ -1,6 +1,6 @@
 # Build checklist
 
-_Last updated: 2026-12-09. Database/project selection real receipt verified;145 checks pass; CPU/fidelity and general v2 acceptance remain open._
+_Last updated: 2026-12-09. Durable attachments locally verified;161 checks pass; CPU/fidelity and general v2 acceptance remain open._
 
 This is the short route through the work. [SPEC.md](SPEC.md) v1.0 is the frozen build contract;
 its acceptance checks, schema, limits and exclusions still apply. This checklist changes no requirement.
@@ -8,10 +8,10 @@ Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF
 
 ## Work in this order
 
-Latest deployed slice: [actual selected-source receipt](staging/destination-live-2026-12-09/README.md).
-145 source checks/types/builds pass; real source/project/reporter/context and two image downloads
-match. Retained login works. Send CPU29ms still fails10ms. Settings/repair/mappings/guests, extra
-attachments, in-page capture and strict Figma remain. Routine verified staging deploys are pre-approved.
+Latest local slice: [durable attachments](design/attachments-review-2026-12-09/README.md) passes161
+checks/types/builds and company dry-run. Next: pre-approved additive migration/deploy/readback and
+actual retained-login image/TXT/large-PDF receipt. Settings/mappings/guests, in-page capture, CPU and
+strict Figma remain open. Existing selected-source receipt is live; source send29ms exceeded10ms.
 
 - [x] **1. Verify the existing OAuth send.** Verified on 2026-12-08 after reloading the local build:
   annotated region capture, OAuth-only send, Notion image/metadata, and service-worker console.

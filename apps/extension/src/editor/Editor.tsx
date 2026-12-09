@@ -45,6 +45,8 @@ export interface EditorProps {
   onSubmit: (draft: EditorDraft) => Promise<void>;
   readOnly?: boolean;
   allowAttachments?: boolean;
+  preserveAssigneeOnDestinationChange?:boolean;
+  attachmentLimits?:{count:number;bytes:number};
   submitDisabled?: boolean;
   submitLabel?: string;
   limits?: { title: number; description: number };
@@ -100,6 +102,7 @@ export function Editor(props: EditorProps) {
   const addFiles = (files: File[]) => {
     if (!files.length || submitting.current || props.readOnly) return;
     if (props.allowAttachments === false) { setNotice('This report supports the captured screenshot only. Extra files were not added.'); return; }
+    if(props.attachmentLimits&&(draft.attachments.length+files.length>props.attachmentLimits.count||files.some(file=>file.size>props.attachmentLimits!.bytes))){setNotice(`Choose up to ${props.attachmentLimits.count} files, each within the file size limit. Your existing files are kept.`);return;}
     patch({ attachments: [...draft.attachments, ...files.map((file) => ({ id: crypto.randomUUID(), file, name: file.name, type: file.type }))] });
   };
   async function submit(event: SubmitEvent) {
@@ -160,7 +163,7 @@ export function Editor(props: EditorProps) {
         {choosingDestination && <div class="destination-picker"><label>Database<select aria-label="Database" value={draft.destinationId} onChange={(event) => {
           const next = props.destinations.find((item) => item.id === event.currentTarget.value);
           if (!next) return;
-          patch({ destinationId: next.id, projectId: next.projects[0]?.id ?? '', ...(props.allowAttachments===false?{}:{assigneeId:''}), postToSlack: Boolean(next.slackChannel) });
+          patch({ destinationId: next.id, projectId: next.projects[0]?.id ?? '', ...(props.preserveAssigneeOnDestinationChange?{}:{assigneeId:''}), postToSlack: Boolean(next.slackChannel) });
           setChoosingDestination(false);
         }}>{props.destinations.map((item) => <option value={item.id} key={item.id} disabled={Boolean(item.issues?.length)}>{item.name}{item.issues?.length?` — ${item.issues.join(' ')}`:''}</option>)}</select></label></div>}
         <div class="writing-area">

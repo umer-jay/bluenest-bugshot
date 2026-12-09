@@ -1,0 +1,14 @@
+import { z } from 'zod';
+export const ATTACHMENT_PART_BYTES=10*1024*1024;
+export const ATTACHMENT_SINGLE_BYTES=20*1024*1024;
+export const ATTACHMENT_MAX_BYTES=5*1024*1024*1024;
+export const ATTACHMENT_MAX_FILES=20;
+export const digestSchema=z.string().regex(/^[A-Za-z0-9_-]{43}$/);
+export const attachmentReferenceSchema=z.strictObject({assetId:z.uuid(),name:z.string().min(1).max(180).regex(/^[^\x00-\x1f\x7f/\\]+$/),contentType:z.string().max(100).regex(/^[a-z0-9!#$&^_.+-]+\/[a-z0-9!#$&^_.+-]+$/),bytes:z.number().int().min(0).max(ATTACHMENT_MAX_BYTES),digest:digestSchema});
+export type AttachmentReference=z.infer<typeof attachmentReferenceSchema>;
+export const attachmentListSchema=z.array(attachmentReferenceSchema).max(ATTACHMENT_MAX_FILES).refine(items=>new Set(items.map(x=>x.assetId)).size===items.length);
+export const attachmentDescriptorSchema=attachmentReferenceSchema.extend({chirpId:z.string().regex(/^[A-Za-z0-9_-]{16,32}$/),parts:z.array(digestSchema).min(1).max(512)}).refine(x=>x.parts.length===(x.bytes<=ATTACHMENT_SINGLE_BYTES?1:Math.ceil(x.bytes/ATTACHMENT_PART_BYTES)));
+export type AttachmentDescriptor=z.infer<typeof attachmentDescriptorSchema>;
+export const attachmentCapabilitySchema=z.strictObject({attachmentVersion:z.literal(1),partBytes:z.literal(ATTACHMENT_PART_BYTES),maxBytes:z.literal(ATTACHMENT_MAX_BYTES),maxFiles:z.literal(ATTACHMENT_MAX_FILES)});
+export const attachmentStateSchema=z.strictObject({assetId:z.uuid(),uploadId:z.uuid(),uploadedParts:z.array(z.number().int().positive()).max(512),complete:z.boolean()});
+export const attachmentManifest=(v:{name:string;contentType:string;bytes:number;parts:string[]})=>JSON.stringify({name:v.name,contentType:v.contentType,bytes:v.bytes,parts:v.parts});

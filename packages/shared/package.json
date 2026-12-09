@@ -8,7 +8,8 @@
     "./send": "./src/send.ts",
     "./auth": "./src/auth.ts",
     "./fields": "./src/fields.ts",
-    "./destinations": "./src/destinations.ts"
+    "./destinations": "./src/destinations.ts",
+    "./attachments": "./src/attachments.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

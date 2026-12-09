@@ -1,3 +1,4 @@
+import { type AttachmentReference } from '@chirp/shared/attachments';
 import { selectedDestinationSchema,type DestinationInfo,type destinationPageSchema } from '@chirp/shared/destinations';
 import { deadlineSchema, assigneeSchema, cursorSchema, type ProofFieldOptions } from '@chirp/shared/fields';
 import { validAnnotations, type AnnotationDocument } from './editor/annotations';
@@ -12,6 +13,7 @@ export interface SavedEditorFields { revision: number; fields: EditableReport }
 export type EditorMessage =
   | { type: 'EDITOR_DESTINATION';tabId:number;chirpId:string;revision:number;destination:{dataSourceId:string;project:string} }
   | { type:'EDITOR_DESTINATIONS';tabId:number;chirpId:string;cursor?:string }
+  | { type:'EDITOR_ATTACH'|'EDITOR_REMOVE_ATTACHMENT';tabId:number;chirpId:string;revision:number;assetId:string }
   | { type: 'EDITOR_LOAD'; tabId: number; chirpId: string }
   | { type: 'EDITOR_OPTIONS'; tabId: number; chirpId: string; cursor?: string }
   | { type: 'EDITOR_SAVE'; tabId: number; chirpId: string; revision: number; fields: EditableReport }
@@ -36,6 +38,7 @@ function validPngMessage(value:unknown):value is string { return typeof value ==
 export function parseEditorMessage(value: unknown): EditorMessage | null {
   if (!record(value) || typeof value.tabId !== 'number' || !Number.isSafeInteger(value.tabId) || value.tabId < 0 ||
     typeof value.chirpId !== 'string' || !/^[A-Za-z0-9_-]{16,32}$/.test(value.chirpId)) return null;
+  if((value.type==='EDITOR_ATTACH'||value.type==='EDITOR_REMOVE_ATTACHMENT')&&exactKeys(value,['type','tabId','chirpId','revision','assetId'])&&validRevision(value.revision)&&typeof value.assetId==='string'&&/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(value.assetId))return value as EditorMessage;
   if(value.type==='EDITOR_DESTINATION'&&exactKeys(value,['type','tabId','chirpId','revision','destination'])&&validRevision(value.revision)&&selectedDestinationSchema.safeParse(value.destination).success)return value as EditorMessage;
   if ((value.type==='EDITOR_DESTINATIONS'||value.type==='EDITOR_OPTIONS') && exactKeys(value,value.cursor===undefined?['type','tabId','chirpId']:['type','tabId','chirpId','cursor']) && (value.cursor===undefined||cursorSchema.safeParse(value.cursor).success)) return value as EditorMessage;
   if (value.type === 'EDITOR_LOAD' && exactKeys(value, ['type', 'tabId', 'chirpId'])) return value as EditorMessage;
@@ -59,6 +62,7 @@ export interface SavedEditorView {
   state: 'draft' | 'failed' | 'sent';
   message: string;
   pageUrl: string;
+  attachments?:AttachmentReference[];
   destinationVersion?:1;
   options?: ProofFieldOptions;
   selectedDestination?:DestinationInfo;

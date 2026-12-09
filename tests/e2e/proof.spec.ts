@@ -1,3 +1,4 @@
+import { ATTACHMENT_PART_BYTES,ATTACHMENT_MAX_BYTES,ATTACHMENT_MAX_FILES,type AttachmentReference } from '../../packages/shared/src/attachments';
 import {
   test,
   expect,
@@ -48,7 +49,7 @@ async function saved(worker: Worker,includeSource=false) {
     )
       return null;
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const r = indexedDB.open('chirp-proof', 1);
+      const r = indexedDB.open('chirp-proof');
       r.onsuccess = () => resolve(r.result);
       r.onerror = () => reject(r.error);
     });
@@ -58,6 +59,7 @@ async function saved(worker: Worker,includeSource=false) {
           request: SendRequest;
           editor?: { revision: number; fields: { title: string; description: string; priority: string } };
           requestFrozen?: boolean;
+          attachments?:AttachmentReference[];
           screenshot: Blob;
           sourceScreenshot?: Blob;
           originalOutput?: Blob;
@@ -87,6 +89,7 @@ async function saved(worker: Worker,includeSource=false) {
         request: row.request,
         state: row.state,
         editor: row.editor,
+        attachments:row.attachments??[],
         requestFrozen: row.requestFrozen,
         pageUrl: row.pageUrl || '',
         firstPixel,
@@ -146,6 +149,7 @@ test('native saved editor retains edited fields and retries the same capture aft
   let failFieldOptions=false;
   let omitAssignee=false;
   let failCatalog=false;
+  const extraUploads=new Map<string,{uploadId:string;descriptor:{parts:string[];name:string};parts:Map<number,Buffer>;complete:boolean}>();
   const currentInfo={destinationVersion:1,id:destination.dataSourceId,name:'Staging Bugs',projects:[destination.project],editable:['priority','deadline','assignee'],issues:[],statusType:'select'};
   const alternativeInfo={...currentInfo,id:'88888888-8888-4888-8888-888888888888',name:'Client Bugs',projects:['Client A','Client B']};
   const brokenInfo={...currentInfo,id:'99999999-9999-4999-8999-999999999999',name:'Broken Bugs',issues:['Name: needs title; found missing.']};
@@ -171,6 +175,17 @@ test('native saved editor retains edited fields and retries the same capture aft
     await context.route(api + '/**', async (route) => {
       const request = route.request();
       const url = new URL(request.url());
+      if(url.pathname==='/v1/attachments/config'){await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({attachmentVersion:1,partBytes:ATTACHMENT_PART_BYTES,maxBytes:ATTACHMENT_MAX_BYTES,maxFiles:ATTACHMENT_MAX_FILES})});return;}
+      if(url.pathname.startsWith('/v1/attachments/')){
+        const id=url.pathname.split('/')[3]!;
+        if(request.method()==='POST'&&!url.pathname.endsWith('/complete')){
+          if(!extraUploads.has(id))extraUploads.set(id,{uploadId:crypto.randomUUID(),descriptor:request.postDataJSON(),parts:new Map(),complete:false});
+        }
+        const file=extraUploads.get(id)!;
+        if(request.method()==='PUT')file.parts.set(Number(url.pathname.split('/').at(-1)),request.postDataBuffer()!);
+        if(url.pathname.endsWith('/complete'))file.complete=true;
+        await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({assetId:id,uploadId:file.uploadId,uploadedParts:[...file.parts.keys()],complete:file.complete})});return;
+      }
       if(url.pathname==='/v1/destinations'){
         if(failCatalog){await route.fulfill({status:503,body:'Synthetic database-list outage'});return;}
         const second=request.headers()['x-chirp-cursor']==='databases-page-2';
@@ -369,7 +384,7 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(editor.locator('.reporter').getByText('Synthetic person', { exact: true })).toBeVisible();
     await expect(editor.getByLabel('Assignee', { exact: true })).toBeVisible();
     await expect(editor.getByLabel('Deadline', { exact: true })).toBeVisible();
-    await expect(editor.getByRole('button', { name: 'Add attachments', exact: true })).toHaveCount(0);
+    await expect(editor.getByRole('button', { name: 'Add attachments', exact: true })).toBeVisible();
     const document=async()=> (await saved(worker))!.annotations!;
     await test.step('lost pointer capture cancels an unfinished mark without persisting it', async () => {
       await editor.bringToFront();
@@ -484,6 +499,21 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(editor.getByRole('button',{name:'Retry loading databases',exact:true})).toHaveCount(0);
     await expect(editor.getByRole('button',{name:'Create card',exact:true})).toBeEnabled();
     await editor.screenshot({path:test.info().outputPath('saved-destination-selected.png'),caret:'hide'});
+    await editor.getByLabel('Choose attachments',{exact:true}).setInputFiles({name:'remove-me.txt',mimeType:'text/plain',buffer:Buffer.from('Remove this owned fixture')});
+    await expect.poll(async()=>(await saved(worker))?.attachments?.length).toBe(1);
+    await editor.getByRole('button',{name:'Remove remove-me.txt',exact:true}).click();
+    await expect.poll(async()=>(await saved(worker))?.attachments?.length).toBe(0);
+    await editor.getByLabel('Choose attachments',{exact:true}).setInputFiles({name:'evidence.png',mimeType:'image/png',buffer:Buffer.from(first.sourcePng!,'base64')});
+    await editor.getByLabel('Description',{exact:true}).evaluate(element=>{const transfer=new DataTransfer();transfer.items.add(new File(['Owned pasted note'], 'pasted-note.txt',{type:'text/plain'}));element.dispatchEvent(new ClipboardEvent('paste',{clipboardData:transfer,bubbles:true,cancelable:true}));});
+    await editor.locator('form').evaluate(element=>{const transfer=new DataTransfer();transfer.items.add(new File(['%PDF-1.4\nOwned dropped fixture'], 'dropped.pdf',{type:'application/pdf'}));element.dispatchEvent(new DragEvent('drop',{dataTransfer:transfer,bubbles:true,cancelable:true}));});
+    await expect.poll(async()=>(await saved(worker))?.attachments?.length).toBe(3);
+    await editor.reload();
+    await expect(editor.getByRole('button',{name:'Remove evidence.png',exact:true})).toBeVisible();
+    await expect(editor.getByRole('button',{name:'Remove pasted-note.txt',exact:true})).toBeVisible();
+    await expect(editor.getByRole('button',{name:'Remove dropped.pdf',exact:true})).toBeVisible();
+    await expect(editor.getByRole('button',{name:'Create card',exact:true})).toBeEnabled();
+    await editor.screenshot({path:test.info().outputPath('saved-attachments.png'),caret:'hide'});
+
 
     await editor.getByRole('button', { name: 'Close editor', exact: true }).click();
     await expect(editor.getByRole('heading', { name: 'Screenshot saved' })).toBeVisible();
@@ -511,6 +541,7 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(editor.getByLabel('Priority', { exact: true })).toBeDisabled();
     expect(outgoingBodies).toHaveLength(1);
     expect(uploadCount).toBe(4);
+    await expect(editor.getByRole('button',{name:'Remove evidence.png',exact:true})).toBeDisabled();
     expect((await saved(worker))?.digest).toBe(expectedImage.digest);
     expect((await saved(worker))?.request).toMatchObject({...fields,destinationVersion:1,destination:{dataSourceId:alternativeInfo.id,project:'Client B'}});
     await expect(editor.getByRole('button',{name:'Change',exact:true})).toBeDisabled();
@@ -560,6 +591,8 @@ test('native saved editor retains edited fields and retries the same capture aft
     expect(outgoingBodies).toHaveLength(2);
     expect(outgoingBodies[0]).toEqual(outgoingBodies[1]);
     expect(outgoingSerialized[0]).toBe(outgoingSerialized[1]);
+    expect(extraUploads.size).toBe(3);for(const uploadedFile of extraUploads.values()){expect(uploadedFile.complete).toBe(true);expect(uploadedFile.parts.size).toBe(1);const bytes=uploadedFile.parts.get(1)!;if(uploadedFile.descriptor.name==='evidence.png')expect(bytes.equals(Buffer.from(first.sourcePng!,'base64'))).toBe(true);if(uploadedFile.descriptor.name==='pasted-note.txt')expect(bytes.toString()).toBe('Owned pasted note');}
+    expect((await saved(worker))?.request.attachments).toHaveLength(3);
     await expect(editor.getByRole('heading', { name: 'Card created' })).toBeVisible();
     await editor.screenshot({ path: test.info().outputPath('saved-editor-sent.png'), caret: 'hide' });
     const received=PNG.sync.read(uploaded!);
@@ -585,7 +618,7 @@ test('native saved editor retains edited fields and retries the same capture aft
     await writeFile(test.info().outputPath('integration-evidence.json'), JSON.stringify({
       scope: 'Actual Chromium capture, IndexedDB, editor, background bridge and reload; synthetic session and staging HTTP responses. No new live Notion card.',
       viewport: editor.viewportSize(), capturedImageBytes: first.bytes, capturedImageDigest: first.digest,
-      chirpId: originalId, fields: finalDraft.editor?.fields, revision: finalDraft.editor?.revision,
+      chirpId: originalId,attachments:finalDraft.request.attachments, fields: finalDraft.editor?.fields, revision: finalDraft.editor?.revision,
       requestFrozen: finalDraft.requestFrozen, state: finalDraft.state,
       uploadRequests: uploadCount, createRequests: outgoingBodies.length,
       identicalRequestBodies: outgoingSerialized[0] === outgoingSerialized[1],

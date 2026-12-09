@@ -2,6 +2,14 @@
 
 _Last updated: 2026-12-08 (v1.6.0 and local v2 foundation)_
 
+## Latest v2 attachments
+
+`packages/shared/src/attachments.ts` defines immutable file references/manifests and bounded parts.
+`apps/extension/src/local-attachments.ts` owns IndexedDB v2 blob storage/upgrade. Editor background
+messages attach/remove by revision; send reuses stored bytes. `apps/worker/src/attachment-assets.ts`
+relays authenticated parts to Notion and validates completed references; migration0004 adds only
+metadata/progress/leases. [Review](design/attachments-review-2026-12-09/README.md).
+
 ## Latest v2 destination slice
 
 `packages/shared/src/destinations.ts` defines catalog/detail/selection contracts.

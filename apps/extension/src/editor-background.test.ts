@@ -227,3 +227,20 @@ it('keeps a selected destination editable when an older Worker lacks the capabil
  const fetcher=vi.mocked(fetch).mockReset().mockResolvedValue(new Response('',{status:404}));expect(await handleEditorMessage(send)).toMatchObject({ok:false});
  const kept=(await readProof(tabId))!;expect(kept.state).toBe('draft');expect(kept.requestFrozen).not.toBe(true);expect(fetcher.mock.calls.some(([,init])=>init?.method==='PUT'||init?.method==='POST')).toBe(false);
 });
+
+it('saves and removes owned attachments with revision checks while preserving the captured image',async()=>{
+ const {stageAttachment,readAttachment}=await import('./local-attachments');const assetId=crypto.randomUUID();await stageAttachment(tabId,chirpId,assetId,new File(['Owned note'],'note.txt',{type:'text/plain'}));
+ const add={type:'EDITOR_ATTACH',tabId,chirpId,revision:0,assetId} as const;
+ expect(parseEditorMessage(add)).toEqual(add);expect(await handleEditorMessage(add)).toMatchObject({ok:true,view:{revision:1,attachments:[{assetId,name:'note.txt'}]}});
+ expect(await handleEditorMessage(add)).toMatchObject({ok:false});expect(await(await readAttachment(assetId)).blob.text()).toBe('Owned note');
+ const before=(await readProof(tabId))!;expect(await handleEditorMessage({type:'EDITOR_REMOVE_ATTACHMENT',tabId,chirpId,revision:1,assetId})).toMatchObject({ok:true,view:{revision:2,attachments:[]}});expect(await(await readProof(tabId))!.screenshot.arrayBuffer()).toEqual(await before.screenshot.arrayBuffer());
+});
+it('refuses attachment records from a different report or a frozen draft',async()=>{
+ const {stageAttachment}=await import('./local-attachments');const assetId=crypto.randomUUID();await stageAttachment(tabId,'d'.repeat(32),assetId,new File(['x'],'other.txt',{type:'text/plain'}));
+ expect(await handleEditorMessage({type:'EDITOR_ATTACH',tabId,chirpId,revision:0,assetId})).toMatchObject({ok:false});expect((await readProof(tabId))?.attachments).toBeUndefined();
+ const draft=(await readProof(tabId))!;await writeProof({...draft,requestFrozen:true});expect(await handleEditorMessage({type:'EDITOR_REMOVE_ATTACHMENT',tabId,chirpId,revision:0,assetId})).toMatchObject({ok:false,message:expect.stringContaining('locked')});
+});
+it('keeps attachments editable and never forwards images when the Worker lacks file support',async()=>{
+ const {stageAttachment}=await import('./local-attachments');const assetId=crypto.randomUUID();await stageAttachment(tabId,chirpId,assetId,new File(['saved'],'kept.txt',{type:'text/plain'}));await handleEditorMessage({type:'EDITOR_ATTACH',tabId,chirpId,revision:0,assetId});
+ const fetcher=vi.mocked(fetch).mockResolvedValue(new Response('',{status:404}));expect(await handleEditorMessage(send)).toMatchObject({ok:false});const kept=(await readProof(tabId))!;expect(kept.state).toBe('draft');expect(kept.requestFrozen).not.toBe(true);expect(kept.attachments).toHaveLength(1);expect(fetcher.mock.calls.some(([,init])=>init?.method==='PUT'||init?.method==='POST')).toBe(false);
+});

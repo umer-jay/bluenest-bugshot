@@ -1,3 +1,5 @@
+import { readAttachment } from './local-attachments';
+import { attachmentCapabilitySchema,attachmentStateSchema,ATTACHMENT_PART_BYTES,ATTACHMENT_SINGLE_BYTES } from '@chirp/shared/attachments';
 import { destinationInfoSchema } from '@chirp/shared/destinations';
 import { browser } from 'wxt/browser';
 import {
@@ -139,6 +141,8 @@ export async function sendSavedProof(tabId: number): Promise<void> {
   delete merged.deadline; delete merged.assigneeId;
   if(saved.editor?.fields.deadline)merged.deadline=saved.editor.fields.deadline;
   if(saved.editor?.fields.assigneeId)merged.assigneeId=saved.editor.fields.assigneeId;
+  delete merged.attachments;
+  if((saved.attachments??saved.request.attachments)?.length)merged.attachments=saved.attachments??saved.request.attachments;
   const request = saved.requestFrozen || saved.state !== 'draft' || !saved.editor
     ? saved.request
     : sendRequestSchema.parse(merged);
@@ -169,6 +173,11 @@ export async function sendSavedProof(tabId: number): Promise<void> {
       (draft.request.deadline&&!fields.data.editable.includes('deadline'))||(draft.request.assigneeId&&!fields.data.editable.includes('assignee')))
       throw Error('Could not enable the saved report fields in staging yet. Both screenshots are saved.');
   }
+  if(draft.request.attachments?.length){
+    let capabilities;try{const response=await api('/v1/attachments/config',{},connection.credential);capabilities=response.ok?attachmentCapabilitySchema.safeParse(await response.json()):null;}catch{/* Preserve local files on old servers/outages. */}
+    if(!capabilities?.success)throw Error('Could not enable attachments yet. Your report and files are saved.');
+    for(const ref of draft.request.attachments){const local=await readAttachment(ref.assetId);if(local.tabId!==tabId||local.descriptor.chirpId!==draft.request.chirpId||local.descriptor.digest!==ref.digest)throw Error('Could not verify a saved attachment.');}
+  }
   // The background Web Lock covers the complete operation; persisted sending survives its restart.
   await writeProof({ ...draft, state: 'sending' });
   try {
@@ -180,6 +189,22 @@ export async function sendSavedProof(tabId: number): Promise<void> {
       if(!uploaded.ok)throw Error(uploaded.status===401?'Reconnect to Notion. Both screenshots are saved.':'Could not upload. Both screenshots are saved. Retry.');
       const asset=assetReplySchema.parse(await uploaded.json());
       if(asset.assetId!==reference.assetId || asset.bytes!==blob.size || asset.digest!==await sha256(new Uint8Array(await blob.arrayBuffer())))throw Error('Could not verify the screenshot upload.');
+    }
+    for(const reference of draft.request.attachments??[]){
+      const local=await readAttachment(reference.assetId),base='/v1/attachments/'+reference.assetId;
+      const started=await api(base,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(local.descriptor)},connection.credential);
+      if(!started.ok)throw Error('Could not prepare an attachment upload. Your files are saved. Retry.');
+      let state=attachmentStateSchema.parse(await started.json());if(state.assetId!==reference.assetId)throw Error('Could not verify the attachment upload.');
+      const headers={'Content-Type':'application/octet-stream','X-Chirp-ID':draft.request.chirpId,'X-Chirp-Upload':state.uploadId};
+      const chunk=reference.bytes<=ATTACHMENT_SINGLE_BYTES?Math.max(1,reference.bytes):ATTACHMENT_PART_BYTES;
+      for(let i=0;i<local.descriptor.parts.length;i++)if(!state.uploadedParts.includes(i+1)){
+        const response=await api(base+'/parts/'+(i+1),{method:'PUT',headers,body:local.blob.slice(i*chunk,Math.min(reference.bytes,(i+1)*chunk))},connection.credential);
+        if(!response.ok)throw Error('Could not upload an attachment. Your files are saved. Retry.');
+        const next=attachmentStateSchema.parse(await response.json());if(next.assetId!==reference.assetId||next.uploadId!==state.uploadId||!next.uploadedParts.includes(i+1))throw Error('Could not verify an attachment part.');state=next;
+      }
+      const completed=await api(base+'/complete',{method:'POST',headers},connection.credential);
+      if(!completed.ok)throw Error('Could not complete an attachment. Your files are saved. Retry.');
+      const result=attachmentStateSchema.parse(await completed.json());if(!result.complete||result.assetId!==reference.assetId||result.uploadId!==state.uploadId)throw Error('Could not confirm an attachment.');
     }
     const sent = await api(
       '/v1/chirps',

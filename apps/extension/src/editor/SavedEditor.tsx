@@ -1,3 +1,5 @@
+import { attachmentFiles,stageAttachment } from '../local-attachments';
+import { ATTACHMENT_MAX_BYTES,ATTACHMENT_MAX_FILES } from '@chirp/shared/attachments';
 import { destinationPageSchema,type DestinationInfo } from '@chirp/shared/destinations';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { browser } from 'wxt/browser';
@@ -26,8 +28,8 @@ async function request(message: EditorMessage): Promise<SavedEditorView> {
   return result.view;
 }
 const formFields = (draft: EditorDraft): EditableReport => ({ title: draft.title, description: draft.description, priority: draft.priority, ...(draft.deadline?{deadline:draft.deadline}:{}), ...(draft.assigneeId?{assigneeId:draft.assigneeId}:{}) });
-function formDraft(view: SavedEditorView): EditorDraft {
-  return { ...view.fields, destinationId: view.destination.dataSourceId, projectId: view.destination.project, deadline: view.fields.deadline??'', assigneeId: view.fields.assigneeId??'', postToSlack: false, attachments: [] };
+async function formDraft(view: SavedEditorView): Promise<EditorDraft> {
+  return { ...view.fields, destinationId: view.destination.dataSourceId, projectId: view.destination.project, deadline: view.fields.deadline??'', assigneeId: view.fields.assigneeId??'', postToSlack: false, attachments: await attachmentFiles(view.attachments??[]) };
 }
 const safeError = (error: unknown) => error instanceof Error ? error.message : 'Could not save this report. Keep the editor open.';
 
@@ -100,7 +102,7 @@ export function SavedEditor({ target }: { target: Target | null }) {
         if ((saved.editor?.revision ?? 0) !== next.revision) throw Error('The saved draft changed while loading. Retry opening it.');
         url = URL.createObjectURL(saved.sourceScreenshot ?? saved.screenshot);
         if (!alive.current) { URL.revokeObjectURL(url); return; }
-        current.current = next; setView(next); setDraft(formDraft(next)); setAnnotations(saved.annotations ?? null); setSourceBlob(saved.sourceScreenshot ?? saved.screenshot); setPrepareOriginal(saved.request.transportVersion===1&&!next.locked); setMedia(url);void loadFields();void loadCatalog();
+        current.current = next; setView(next); setDraft(await formDraft(next)); setAnnotations(saved.annotations ?? null); setSourceBlob(saved.sourceScreenshot ?? saved.screenshot); setPrepareOriginal(saved.request.transportVersion===1&&!next.locked); setMedia(url);void loadFields();void loadCatalog();
       } catch (error) { if (alive.current) setFatal(safeError(error)); }
     })();
     return () => { alive.current = false; optionsEpoch.current++;catalogEpoch.current++; if (url) URL.revokeObjectURL(url); };
@@ -134,7 +136,13 @@ export function SavedEditor({ target }: { target: Target | null }) {
     if(changed){
       optionsEpoch.current++;setFieldOptions(null);setSelectedInfo(null);
       void enqueue(async revision=>({type:'EDITOR_DESTINATION',...target!,revision,destination:{dataSourceId:next.destinationId,project:next.projectId}})).then(()=>loadFields()).catch(()=>{});
-    }else void persist(formFields(next));
+    }else {
+      for(const added of next.attachments.filter(item=>!draft?.attachments.some(previous=>previous.id===item.id))){
+        void enqueue(async revision=>{if(!added.file)throw Error('Could not save this attachment. Keep the editor open.');await stageAttachment(target!.tabId,target!.chirpId,added.id,added.file);return {type:'EDITOR_ATTACH',...target!,revision,assetId:added.id};});
+      }
+      for(const removed of draft?.attachments.filter(item=>!next.attachments.some(after=>after.id===item.id))??[])void enqueue(async revision=>({type:'EDITOR_REMOVE_ATTACHMENT',...target!,revision,assetId:removed.id}));
+      void persist(formFields(next));
+    }
   }
   async function close() {
     try { await queue.current; if (alive.current) setOpen(false); }
@@ -145,7 +153,7 @@ export function SavedEditor({ target }: { target: Target | null }) {
     try {
       const next = await request({ type: 'EDITOR_LOAD', ...target });
       queue.current = Promise.resolve(); current.current = next;
-      setView(next); setDraft(formDraft(next)); setSaveError(''); setLoadAttempt(value=>value+1);
+      setView(next); setDraft(await formDraft(next)); setSaveError(''); setLoadAttempt(value=>value+1);
     } catch (error) { setSaveError(safeError(error)); }
   }
   async function send(nextDraft: EditorDraft) {
@@ -164,7 +172,7 @@ export function SavedEditor({ target }: { target: Target | null }) {
       catch (error) { if (alive.current) setSaveError(safeError(error)); throw error; }
       current.current = next;
       if (!alive.current) return;
-      setView(next); setDraft(formDraft(next));
+      setView(next); setDraft(await formDraft(next));
       if (next.state !== 'sent') throw Error('The saved report needs another send attempt.');
     } finally {
       sending.current = false; if (alive.current) setTransmitting(false);
@@ -186,7 +194,7 @@ export function SavedEditor({ target }: { target: Target | null }) {
   if(active){active.people=fieldOptions?.people??[];active.editable=[...(activeInfo?.editable.includes('priority')??true?['priority' as const]:[]),...(fieldOptions?.editable??[])];}
   return <>
     <AnnotatedEditor key={loadAttempt} source={media} sourceBlob={sourceBlob} prepareOriginal={prepareOriginal} document={annotations} onAnnotation={annotate} onInteraction={setInteracting} draft={draft} destinations={destinations} reporter={view.reporter} onChange={change} onClose={() => void close()} onSubmit={send}
-      readOnly={view.locked || Boolean(saveError) || transmitting} allowAttachments={false} submitDisabled={Boolean(saveError) || saving || transmitting || interacting || unsupportedSaved || Boolean(view.destinationVersion===1&&!fieldOptions) || Boolean(activeInfo&&(activeInfo.issues.length||!activeInfo.projects.includes(draft.projectId))) || (Boolean(draft.deadline||draft.assigneeId)&&!fieldOptions) || Boolean(draft.assigneeId&&fieldOptions&&!fieldOptions.people.some(person=>person.id===draft.assigneeId))} submitLabel={transmitting ? 'Creating card…' : view.state === 'failed' ? 'Retry' : 'Create card'} limits={{ title: 200, description: 2000 }} />
+      readOnly={view.locked || Boolean(saveError) || transmitting} allowAttachments={true} preserveAssigneeOnDestinationChange={true} attachmentLimits={{count:ATTACHMENT_MAX_FILES,bytes:ATTACHMENT_MAX_BYTES}} submitDisabled={Boolean(saveError) || saving || transmitting || interacting || unsupportedSaved || Boolean(view.destinationVersion===1&&!fieldOptions) || Boolean(activeInfo&&(activeInfo.issues.length||!activeInfo.projects.includes(draft.projectId))) || (Boolean(draft.deadline||draft.assigneeId)&&!fieldOptions) || Boolean(draft.assigneeId&&fieldOptions&&!fieldOptions.people.some(person=>person.id===draft.assigneeId))} submitLabel={transmitting ? 'Creating card…' : view.state === 'failed' ? 'Retry' : 'Create card'} limits={{ title: 200, description: 2000 }} />
     <aside class="saved-status" aria-live="polite">
       <p role={saveError ? 'alert' : 'status'}>{saveError || (saving ? 'Saving changes…' : view.locked ? view.message || 'This report is locked for retry. Its screenshot and fields are saved.' : 'All changes saved. Full capture attaches without drawings; pixelated areas stay hidden in both images.')}</p>
       {unsupportedSaved&&<><p role="status">This database no longer supports your saved Deadline or Assignee. Clear those choices or choose another database.</p><button disabled={saving||transmitting||view.locked} onClick={()=>change({...draft,deadline:fieldOptions?.editable.includes('deadline')?draft.deadline:'',assigneeId:fieldOptions?.editable.includes('assignee')?draft.assigneeId:''})}>Clear unsupported fields</button></>}

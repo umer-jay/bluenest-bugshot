@@ -1,3 +1,5 @@
+import { openProofDatabase } from './local-attachments';
+import { attachmentListSchema,type AttachmentReference } from '@chirp/shared/attachments';
 import { validAnnotations, sceneOf, type AnnotationDocument } from './editor/annotations';
 import { sendRequestSchema, type SendRequest } from '@chirp/shared/send';
 import { identitySchema, type Identity } from '@chirp/shared/auth';
@@ -15,18 +17,9 @@ export interface ProofDraft {
   originalOutput?: Blob;
   annotations?: AnnotationDocument;
   requestFrozen?: boolean;
+  attachments?:AttachmentReference[];
 }
-const DATABASE = 'chirp-proof';
-async function open(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DATABASE, 1);
-    request.onupgradeneeded = () =>
-      request.result.createObjectStore('drafts', { keyPath: 'tabId' });
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () =>
-      reject(Error('Could not open the saved screenshot.'));
-  });
-}
+const open=openProofDatabase;
 function validate(value: ProofDraft): ProofDraft {
   if (
     !Number.isSafeInteger(value.tabId) ||
@@ -39,6 +32,8 @@ function validate(value: ProofDraft): ProofDraft {
     throw Error('Saved screenshot is invalid.');
   if ((value.annotations !== undefined || value.sourceScreenshot !== undefined) && (!validAnnotations(value.annotations) || !(value.sourceScreenshot instanceof Blob) || value.sourceScreenshot.type !== 'image/png' || value.sourceScreenshot.size > 5*1024*1024)) throw Error('Saved annotations are invalid; they were not erased.');
   sendRequestSchema.parse(value.request);
+  if(value.attachments!==undefined)attachmentListSchema.parse(value.attachments);
+  if((value.requestFrozen||value.state!=='draft')&&JSON.stringify(value.attachments??[])!==JSON.stringify(value.request.attachments??[]))throw Error('Saved attachment references changed; files were not erased.');
   if(value.request.transportVersion===2 && (!(value.originalOutput instanceof Blob) || value.originalOutput.type!=='image/png' || value.originalOutput.size!==value.request.originalScreenshot.bytes || value.originalOutput.size>5*1024*1024 || (value.annotations && sceneOf(value.annotations).shapes.some(shape=>shape.type==='pixelate')!==value.request.originalScreenshot.privacyRedacted))) throw Error('The protected original screenshot is invalid; it was not erased.');
   identitySchema.parse(value.identity);
   if (value.requestFrozen !== undefined && typeof value.requestFrozen !== 'boolean') throw Error('Saved screenshot is invalid.');
