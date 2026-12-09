@@ -1,0 +1,196 @@
+{
+  "tool": "Move",
+  "from": [
+    0.12,
+    0.12
+  ],
+  "to": [
+    0.16,
+    0.16
+  ],
+  "boundsBefore": {
+    "x": 69.5,
+    "y": 168,
+    "width": 660,
+    "height": 468
+  },
+  "before": 1,
+  "trace": {
+    "boundsAfter": {
+      "x": 69.5,
+      "y": 168,
+      "width": 660,
+      "height": 468,
+      "top": 168,
+      "right": 729.5,
+      "bottom": 636,
+      "left": 69.5
+    },
+    "width": 1100,
+    "height": 780,
+    "dpr": 1,
+    "events": [
+      {
+        "type": "pointermove",
+        "x": 684.6484375,
+        "y": 282.92578125,
+        "buttons": 0,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 148.6999969482422,
+        "y": 224.16000366210938,
+        "buttons": 0,
+        "pointerId": 1
+      },
+      {
+        "type": "pointerdown",
+        "x": 148.6999969482422,
+        "y": 224.16000366210938,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "gotpointercapture",
+        "x": 152,
+        "y": 226.5,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 152,
+        "y": 226.5,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "lostpointercapture",
+        "x": 683.9140625,
+        "y": 284.07421875,
+        "buttons": 0,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 683.9140625,
+        "y": 284.07421875,
+        "buttons": 0,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 155.3000030517578,
+        "y": 228.83999633789062,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 683.9140625,
+        "y": 284.3828125,
+        "buttons": 0,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 158.60000610351562,
+        "y": 231.17999267578125,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 161.89999389648438,
+        "y": 233.52000427246094,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 683.69140625,
+        "y": 284.3828125,
+        "buttons": 0,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 165.1999969482422,
+        "y": 235.86000061035156,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 683.4609375,
+        "y": 284.3828125,
+        "buttons": 0,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 168.5,
+        "y": 238.1999969482422,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 171.8000030517578,
+        "y": 240.5399932861328,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 683.22265625,
+        "y": 284.3828125,
+        "buttons": 0,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 175.10000610351562,
+        "y": 242.8800048828125,
+        "buttons": 1,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 682.96484375,
+        "y": 284.3828125,
+        "buttons": 0,
+        "pointerId": 1
+      },
+      {
+        "type": "pointerup",
+        "x": 175.10000610351562,
+        "y": 242.8800048828125,
+        "buttons": 0,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 683.171875,
+        "y": 284.3828125,
+        "buttons": 0,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 684.09765625,
+        "y": 284.3828125,
+        "buttons": 0,
+        "pointerId": 1
+      },
+      {
+        "type": "pointermove",
+        "x": 687.29296875,
+        "y": 284.3828125,
+        "buttons": 0,
+        "pointerId": 1
+      }
+    ]
+  }
+}

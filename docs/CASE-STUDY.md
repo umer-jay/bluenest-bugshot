@@ -4,10 +4,28 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** the real two-image send/download path works.121 local checks pass.
-A profile-backed database reduction and safer annotation diagnostic are prepared locally; the
-new Worker change is not deployed. Latest live send CPU remains above budget; Figma fidelity,
-general fields/files and in-page/client acceptance remain open.
+**Current checkpoint:** real two-image receipts and retained-login testing work. The latest
+source121 checks pass; deployed D1 reduction still records above-budget send CPU. Routine checks
+now keep their private browser login, with fresh-mode isolation available. Figma/general fields/
+files/in-page/client acceptance remain open.
+
+## Real receipts and a test login that survives restarts — 2026-12-09
+
+The real Chirp connection now survives closing/reopening the dedicated test browser. The Worker
+accepts it and the helper skips OAuth. It also worked after another restart between real sends.
+Fresh-mode control still starts without credentials and deletes only its temporary profile.
+
+![Actual headed editor before the D1 verification send, using the retained real connection.](staging/d1-live-2026-12-09/first-editor.png)
+
+Two reports are independently verified, each with1 row, matching reporter/context and exact bytes
+for annotated/protected-original downloads. A headed Move interruption was blocked before any
+upload/create; that unfinished draft stayed local. The headless repeat passed all tools/crop/privacy
+with no new console/request errors, avoiding desktop pointer interference.
+
+CPU is still above the recorded budget:34ms headed/24ms headless. The runs have different actual
+capture sizes, so they cannot establish a causal performance improvement. No paid upgrade or budget
+waiver. [Actual receipts, images, profile controls and limitations](staging/d1-live-2026-12-09/README.md).
+The private saved profile stays local/out of Git; all active browser/server/tail processes stopped.
 
 ## Deploying the database change and keeping the test login — 2026-12-09
 

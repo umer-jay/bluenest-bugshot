@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-09",
+  "workerSourceCommit": "4e1ac6d",
+  "version": "7fba9d17-9896-467c-9776-b020ba33429d",
+  "noSeededSessionOrProviderMocks": true,
+  "profileMode": "saved",
+  "realConnectionSurvivedCloseRelaunch": true,
+  "connectSkippedOAuthAfterRestart": true,
+  "runs": [
+    {
+      "cardId": "431d8c3ba71581ee9246e6913129e694",
+      "chirpId": "16e644f8153c4703b57245ad660f6743",
+      "reporterMatches": true,
+      "priorityMatches": true,
+      "contextMatches": true,
+      "media": [
+        {
+          "role": "annotated",
+          "fileId": "edfabe47-b5f3-46ba-ad20-94a9704c5549",
+          "bytes": 116004,
+          "dimensions": [
+            1584,
+            1124
+          ],
+          "sha256": "7c3cb9db438ad6a0ed6d90ff22282b4de2d084e18cb5d0270fc0f8af1371b205",
+          "matchesExport": true
+        },
+        {
+          "role": "original",
+          "fileId": "94194fc9-4ff9-48e8-af20-2e70085691bb",
+          "bytes": 91442,
+          "dimensions": [
+            2200,
+            1560
+          ],
+          "sha256": "5bfde875b63d8e8d32076ebfe8810085a0f27adf929818fbabeaf690fcb6b136",
+          "matchesExport": true
+        }
+      ],
+      "annotationsPersisted": true,
+      "privacyRedacted": true,
+      "errorCount": 1,
+      "mode": "headed",
+      "matchingNotionRows": 1,
+      "metrics": [
+        {
+          "version": "7fba9d17-9896-467c-9776-b020ba33429d",
+          "method": "PUT",
+          "path": "/v1/assets/[redacted]",
+          "cpuMs": 17,
+          "wallMs": 3670,
+          "outcome": "ok"
+        },
+        {
+          "version": "7fba9d17-9896-467c-9776-b020ba33429d",
+          "method": "PUT",
+          "path": "/v1/assets/[redacted]",
+          "cpuMs": 12,
+          "wallMs": 2156,
+          "outcome": "ok"
+        },
+        {
+          "version": "7fba9d17-9896-467c-9776-b020ba33429d",
+          "method": "POST",
+          "path": "/v1/chirps",
+          "cpuMs": 34,
+          "wallMs": 4903,
+          "outcome": "ok"
+        }
+      ],
+      "sessionReusedAfterBrowserRestart": true
+    },
+    {
+      "cardId": "431d8c3ba715812b962fd38efafafd92",
+      "chirpId": "d64a7f155e8840c6b27f2ebdaa5a8916",
+      "reporterMatches": true,
+      "priorityMatches": true,
+      "contextMatches": true,
+      "media": [
+        {
+          "role": "annotated",
+          "fileId": "fb77ad97-c502-49f2-b17c-164f47e37f07",
+          "bytes": 47355,
+          "dimensions": [
+            792,
+            562
+          ],
+          "sha256": "7d16bbe516f7b6f0175c1ce8e245dc2fa5b93c609d4736ee63553d671180c832",
+          "matchesExport": true
+        },
+        {
+          "role": "original",
+          "fileId": "e8ec8bfa-8bde-4884-b105-94a9d794156d",
+          "bytes": 29244,
+          "dimensions": [
+            1100,
+            780
+          ],
+          "sha256": "9be2d441223b984f0c54f21730b88f49a0274f3103a51182d6fa13182d2ef347",
+          "matchesExport": true
+        }
+      ],
+      "annotationsPersisted": true,
+      "privacyRedacted": true,
+      "errorCount": 0,
+      "mode": "headless",
+      "matchingNotionRows": 1,
+      "metrics": [
+        {
+          "version": "7fba9d17-9896-467c-9776-b020ba33429d",
+          "method": "PUT",
+          "path": "/v1/assets/[redacted]",
+          "cpuMs": 11,
+          "wallMs": 1942,
+          "outcome": "ok"
+        },
+        {
+          "version": "7fba9d17-9896-467c-9776-b020ba33429d",
+          "method": "PUT",
+          "path": "/v1/assets/[redacted]",
+          "cpuMs": 9,
+          "wallMs": 1790,
+          "outcome": "ok"
+        },
+        {
+          "version": "7fba9d17-9896-467c-9776-b020ba33429d",
+          "method": "POST",
+          "path": "/v1/chirps",
+          "cpuMs": 24,
+          "wallMs": 4793,
+          "outcome": "ok"
+        }
+      ],
+      "sessionReusedAfterBrowserRestart": true
+    }
+  ],
+  "interruptedAttempt": {
+    "chirpId": "2bc216cf94ba4d3dbbffc2dd465ec432",
+    "tool": "Move",
+    "cause": "Native zero-button pointer events interleaved with automated drag; lost pointer capture cancels unfinished gesture.",
+    "notionRows": 0,
+    "uploadAndCreateRequests": 0,
+    "sendGuardBlocked": true,
+    "draftKeptLocal": true
+  },
+  "freshProfileControl": {
+    "markerPresent": false,
+    "storedConnectionPresent": false,
+    "hiddenOAuthPrevented": true,
+    "apiRequests": 0,
+    "temporaryProfileDeleted": true,
+    "savedProfileKept": true
+  },
+  "lastLiveSendCpuMs": [
+    34,
+    24
+  ],
+  "freeBudgetAccepted": false,
+  "causalCpuImprovementEstablished": false,
+  "coldIsolateGuaranteed": false,
+  "comparisonLimit": "First run headed, repeat headless; native capture sizes differ despite configured DPR2. Not a controlled CPU comparison.",
+  "resolverDiagnostic": "staging-only IPv4 104.21.90.161",
+  "cleanup": "All owned browsers/servers/tail stopped. Saved private profile deliberately retained; disposable fresh-control profile deleted.",
+  "sourceChecks": 121
+}

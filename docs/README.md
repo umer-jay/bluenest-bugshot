@@ -24,6 +24,7 @@ Read the relevant [SPEC.md](SPEC.md) checks when implementing a slice.
 | [STRUCTURE.md](STRUCTURE.md) | Repo layout, what each file does, data flow, where to put things | Files are added, moved, or change role |
 | [DIRECT-UPLOAD.md](DIRECT-UPLOAD.md) | Screenshot relay without R2, expiration/retry tradeoffs, current checks and live gates | Upload architecture or verification changes |
 | [staging/LIVE-EDITOR-RESULT.md](staging/LIVE-EDITOR-RESULT.md) | Real saved-editor OAuth/send receipt, independent image/context/field checks and diagnostic limits | Live editor verification changes |
+| [staging/d1-live-2026-12-09/README.md](staging/d1-live-2026-12-09/README.md) | Deployed D1 receipts, retained-login/fresh-profile controls and remaining CPU/gesture limits | Live D1 or browser-profile verification changes |
 | [staging/send-profile-2026-12-09/README.md](staging/send-profile-2026-12-09/README.md) | Local D1 profiling, first-gesture diagnosis, safety checks and prepared staging action | Send profiling/gesture reliability changes |
 | [staging/cpu-live-2026-12-09/README.md](staging/cpu-live-2026-12-09/README.md) | Real CPU optimization receipts, exact downloads, measured CPU failure and gesture limitation | Live CPU/receipt evidence changes |
 | [staging/CPU-OPTIMIZATION.md](staging/CPU-OPTIMIZATION.md) | Request-scoped token reuse, security/operation-count checks and concrete staging deployment review | CPU optimization or runtime evidence changes |

@@ -1,10 +1,10 @@
 # Send profiling and first-gesture diagnosis — 2026-12-09
 
-**Approved and deployed; real CPU/receipt verification pending sign-in.**
+**Approved/deployed; real receipts and saved-profile connection verified. CPU gate remains open.**
 Source4e1ac6d is active as`7fba9d17-9896-467c-9776-b020ba33429d`, deployment
 `23a4fdc4-63df-4e17-9615-3b4f19645073`. Settings readback is unchanged; previous73e90a8f
-is the rollback reference. [Deployment evidence](../d1-deployment-evidence.json). Native health200;
-23ms startup is not request CPU. The local preparation below remains historical.
+is the rollback reference. [Deployment evidence](../d1-deployment-evidence.json). [Live result and profile controls](../d1-live-2026-12-09/README.md): send CPU34/24ms remains above budget.
+Native health200;23ms startup is not request CPU. The local preparation below remains historical.
 
 Fresh two-image sends use19 D1 statements instead of21; single-image sends use19 instead of20.
 The6 provider calls,1 token decryption and all per-call authorization checks remain. This is an

@@ -14,7 +14,7 @@ const disposable = process.env.CHIRP_FRESH_PROFILE === '1';
 // Stable local profile for normal staging checks; explicit fresh mode remains for OAuth isolation.
 const profile = disposable ? await mkdtemp(join(tmpdir(), 'chirp-live-owned-')) : resolve('secrets/chirp-staging/browser-profile');
 await mkdir(profile, { recursive: true, mode: 0o700 }); await chmod(profile, 0o700);
-const output = resolve('secrets/chirp-staging', process.env.CHIRP_LIVE_KIND === 'd1' ? 'live-d1' : process.env.CHIRP_LIVE_KIND === 'cpu' ? 'live-cpu' : process.env.CHIRP_LIVE_KIND === 'dual' ? 'live-dual' : process.env.CHIRP_LIVE_KIND === 'editor' ? 'live-editor' : 'live-proof');
+const output = resolve('secrets/chirp-staging', process.env.CHIRP_LIVE_KIND === 'profile-control' ? 'profile-control' : process.env.CHIRP_LIVE_KIND === 'd1' ? 'live-d1' : process.env.CHIRP_LIVE_KIND === 'cpu' ? 'live-cpu' : process.env.CHIRP_LIVE_KIND === 'dual' ? 'live-dual' : process.env.CHIRP_LIVE_KIND === 'editor' ? 'live-editor' : 'live-proof');
 await mkdir(output, { recursive: true, mode: 0o700 });
 const html = await readFile('tests/fixtures/fixture.html');
 const server = createServer((req, res) => {
@@ -60,7 +60,7 @@ async function openAction() {
 }
 try {
   await new Promise((ok, bad) => { server.once('error', bad); server.listen(4173, '127.0.0.1', ok); });
-  context = await chromium.launchPersistentContext(profile, { channel: 'chromium', headless: process.env.CHIRP_HEADED !== '1', viewport: { width: 1100, height: 780 }, ignoreDefaultArgs: ['--disable-extensions'], args: ['--load-extension=' + resolve('apps/extension/.output/chrome-mv3'), '--enable-unsafe-extension-debugging', '--disable-quic', '--disable-http2', ...(process.env.CHIRP_NETLOG ? ['--log-net-log=' + join(output, 'netlog.json')] : []), ...(process.env.CHIRP_FORCE_IP ? ['--host-resolver-rules=MAP chirp-v2-staging.axel-ece.workers.dev ' + process.env.CHIRP_FORCE_IP] : [])] });
+  context = await chromium.launchPersistentContext(profile, { channel: 'chromium', headless: process.env.CHIRP_HEADED !== '1', viewport: { width: 1100, height: 780 }, deviceScaleFactor: 2, ignoreDefaultArgs: ['--disable-extensions'], args: ['--load-extension=' + resolve('apps/extension/.output/chrome-mv3'), '--enable-unsafe-extension-debugging', '--disable-quic', '--disable-http2', ...(process.env.CHIRP_NETLOG ? ['--log-net-log=' + join(output, 'netlog.json')] : []), ...(process.env.CHIRP_FORCE_IP ? ['--host-resolver-rules=MAP chirp-v2-staging.axel-ece.workers.dev ' + process.env.CHIRP_FORCE_IP] : [])] });
   context.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text().slice(0, 200)); });
   context.on('weberror', error => errors.push(error.error().message.slice(0, 200)));
   context.on('requestfailed', req => errors.push(new URL(req.url()).origin + new URL(req.url()).pathname + ': ' + req.failure()?.errorText));
@@ -78,7 +78,16 @@ try {
   await setup.close();
   worker = context.serviceWorkers().find(worker=>worker.url().startsWith(`chrome-extension://${id}/`)) ?? await context.waitForEvent('serviceworker',{predicate:worker=>worker.url().startsWith(`chrome-extension://${id}/`)});
   fixture = await context.newPage(); await fixture.goto('http://127.0.0.1:4173/fixture.html');
-  await openAction(); console.log(JSON.stringify({ ready: true, extensionId: id, profileMode: disposable ? 'fresh' : 'saved', reusedExtension: installed }));
+  let preservedPendingDrafts=0;
+  while (true) {
+    await openAction(); const prior=await saved();
+    if (!prior||prior.state==='sent') break;
+    if (++preservedPendingDrafts>8) throw Error('Existing unsent fixture drafts were preserved; no free test tab found.');
+    // Browser tab IDs may be reused after restart. Never overwrite or send an older unfinished proof.
+    await popup.close(); await fixture.close(); fixture=await context.newPage();
+    await fixture.goto('http://127.0.0.1:4173/fixture.html');
+  }
+  console.log(JSON.stringify({ ready: true, extensionId: id, profileMode: disposable ? 'fresh' : 'saved', extensionLoadedAtStartup: installed, preservedPendingDrafts }));
   for await (const line of createInterface({ input: process.stdin })) {
     if (!line.trim()) continue;
     let action='';
@@ -87,7 +96,7 @@ try {
       if (cmd.action === 'profile-check') result = await worker.evaluate(async()=>{
         const key='chirp:diagnostic-profile-continuity';const previous=(await chrome.storage.local.get(key))[key];
         if (!previous) await chrome.storage.local.set({[key]:true});
-        return {retainedMarker:previous===true,connected:Boolean((await chrome.storage.local.get('chirp:connection'))['chirp:connection'])};
+        return {retainedMarker:previous===true,storedConnectionPresent:Boolean((await chrome.storage.local.get('chirp:connection'))['chirp:connection'])};
       });
       else if (cmd.action === 'connect') {
         const status = await worker.evaluate(async()=>{
@@ -99,6 +108,7 @@ try {
         if (status===200) result={started:false,reusedConnection:true};
         else {
           if (status!==null&&status!==401) throw Error('Session check failed; preserve the saved connection and retry the network before signing in again.');
+          if (process.env.CHIRP_HEADED!=='1') throw Error('Restart with CHIRP_HEADED=1 for visible sign-in; the saved profile was kept.');
           await popup.getByRole('button', { name: 'connect', exact: true }).click(); result = { started: true };
         }
       }

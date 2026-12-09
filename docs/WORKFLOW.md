@@ -76,3 +76,11 @@ Use `CHIRP_FRESH_PROFILE=1` only when checking first-time OAuth/clean installati
 and deletes its disposable profile. A retained browser session does not count as a new clean OAuth
 proof. Record which mode produced evidence. A local-storage restart marker alone does not establish
 real OAuth persistence; verify that connection with the authenticated proof capability endpoint after signing in.
+
+For routine automated media/CPU checks, headless mode avoids native desktop pointer interference.
+Use `CHIRP_HEADED=1` for visible sign-in/UI review. Without a valid saved connection, the helper
+refuses to start hidden OAuth and tells the operator to reopen visibly. It never erases credentials
+because of a network error. An interrupted annotation check blocks sending that report. If a reused
+tab ID points to an unfinished older proof, the helper preserves it and chooses a new owned fixture
+tab (bounded attempts). Captured pixel sizes can differ between headless/headed modes even with
+configured DPR2; record actual dimensions and do not claim a controlled timing comparison.

@@ -3,6 +3,26 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: Real D1 receipts and repeated-login fix verified
+
+- Actual saved-profile connection survives browser close/relaunch; proof capability200 and connect
+  skips OAuth across restarts, including between sends. No seeded identity. Fresh control has no
+  stored connection/marker or API calls; its temporary profile is deleted, saved private profile kept.
+- Actual headed all-tools/privacy/crop send and headless repeat each create1 card, properties/context
+  match, media IDs distinct and both downloads byte-exact. First116,004/91,442 bytes; repeat47,355/29,244.
+  Independent query finds0 rows for the interrupted Move attempt; guard rejects before PUT/POST.
+- Version7fba9d17 tail CPU17/12/34ms headed,11/9/24ms headless. Budget still fails; no causal CPU
+  improvement established. Headless capture smaller despite configured DPR2; no scaling/parity claim.
+- Native zero-button moves again interleaved with pressed-button automation, losing pointer capture.
+  Draft kept local; routine automated repeat uses headless to avoid desktop interference. Product
+  cancellation unchanged. First baseline1 probe-cancel ERR_ABORTED, repeat0 errors; response draining fixed.
+- Helper requires visible mode for necessary OAuth, targets its own worker/current fixture draft,
+  and preserves old unsent proofs on reused tab IDs. Syntax/native restart/fresh/actual receipt checks
+  pass;121 source checks remain valid. No new runtime-source/permission/version/migration/paid change.
+- Browser/server/tail stopped, private saved profile deliberately retained and ignored. Archived
+  screenshots/downloads/result; case study/Notion updated. Commit/push. Review CPU-budget feasibility
+  before more micro-optimizations; broader gates remain. [Evidence](staging/d1-live-2026-12-09/README.md).
+
 ## 2026-12-09: D1 reduction deployed; stop deleting the staging test login
 
 - Umer approved4e1ac6d. Initial direct Cloudflare read401; command stopped, Wrangler refresh worked,

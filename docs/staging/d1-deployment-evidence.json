@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
   "sourceCommit": "4e1ac6d",
-  "status": "deployed-profile-session-reuse-verified-live-measurement-in-flight",
+  "status": "deployed-two-real-receipts-verified-retained-login-pass-cpu-budget-open",
   "deploymentId": "23a4fdc4-63df-4e17-9615-3b4f19645073",
   "activeVersions": [
     {
@@ -15,7 +15,10 @@
   "startupMs": 23,
   "startupIsRequestCpu": false,
   "healthStatus": 200,
-  "newLiveSendCpuMs": null,
+  "newLiveSendCpuMs": [
+    34,
+    24
+  ],
   "initialReadFailure": "Expired local Cloudflare OAuth returned401; command stopped, CLI refreshed, previous version/settings reverified before successful deployment.",
   "profileRetention": {
     "mode": "saved",
@@ -24,7 +27,10 @@
     "directoryMode": "0700",
     "localStorageRestartCheck": true,
     "realConnectionRestartCheck": "pass: retained actual connection accepted by authenticated /v1/proof/outputs; connect skipped OAuth",
-    "noSyntheticSessionSeed": true
+    "noSyntheticSessionSeed": true,
+    "freshProfileControl": "pass: no stored connection/marker;0 API requests; temporary profile deleted; saved profile kept"
   },
-  "profileCheckLimit": "Direct auth/session GET403 due required Origin; credentials retained, verified via existing proof capability route. Initial body cancellation produced diagnostic ERR_ABORTED; helper now drains metadata response."
+  "profileCheckLimit": "Direct auth/session GET403 due required Origin; credentials retained, verified via existing proof capability route. Initial body cancellation produced diagnostic ERR_ABORTED; helper now drains metadata response.",
+  "freeBudgetAccepted": false,
+  "liveEvidence": "d1-live-2026-12-09/evidence.json"
 }

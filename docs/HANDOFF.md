@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (D1 reduction deployed; persistent test profile prepared; live CPU verification in flight; general product gates remain open)_
+_Last updated: 2026-12-09 by Codex (D1 receipts/profile retention verified; CPU/fidelity and general product gates remain open; general product gates remain open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -8,20 +8,17 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Latest local debugging checkpoint:** [profile, gesture trace and staging review](staging/send-profile-2026-12-09/README.md).
-  Fresh dual-image send uses19 D1 statements instead of21, retaining6 provider calls and all
-  authorization/ownership/retry checks.121 checks/types/builds and dry-run pass. Umer approved;
-  source4e1ac6d now active as7fba9d17, unchanged settings/readback and rollback73e90a8f.
-  Native health200, Umer signed in; retained real connection accepted after browser restart. No new send CPU measurement/budget acceptance yet.
-  At Umer’s request normal live checks now use a private saved Chrome profile, not repeated fresh
-  profiles. Restart retains the marker and real connection; authenticated proof capability200 and connect skips OAuth.
-  Owned helper/fixture/tail remain in flight for actual sends. Fresh mode stays explicit for OAuth tests.
-  Headed repeat reproduced lost pointer capture mid-drag; editor cancellation was correct. Driver
-  now confirms focus, blocks failed annotation verification from sending and records bounded traces.
-  Three focused headed repeats pass, plus a controlled capture-loss regression headed/headless.
-  OS/browser cause of capture loss remains unconfirmed. No editor UI/permissions changed.
+- **Latest deployed verification:** [real D1/profile result](staging/d1-live-2026-12-09/README.md).
+  Source4e1ac6d active as7fba9d17, settings unchanged, rollback73e90a8f retained. Exactly1 card per
+  successful run; independent image hashes/reporter/context match. Send CPU34/24ms still exceeds
+  recorded10-ms budget; no demonstrated live CPU improvement.121 source checks remain valid.
+  User requested no repeated login: private saved browser profile now survives actual close/relaunch,
+  authenticated capability200, and connect skips OAuth. Fresh-mode isolation/temporary cleanup passes.
+  Headed Move interruption recurred; guard blocked all uploads/create and query finds0 rows. Draft
+  kept local; headless repeat passes all tools/privacy/crop with real retained session/provider.
+  All owned browser/server/tail processes stopped. Saved profile intentionally retained, out of Git.
 
-- **CPU optimization deployed and live-measured:** [real result](staging/cpu-live-2026-12-09/README.md).
+- **Previous token-reuse deployment and live measurement:** [real result](staging/cpu-live-2026-12-09/README.md).
   Source3c113d7 active as73e90a8f; settings unchanged, rollbacke3255be8 retained.118 source
   checks/types/builds pass. Exactly1 real card per run; both files/reporter/context independently
   verified. Send CPU34/23ms still exceeds10-ms budget; no demonstrated CPU improvement.
@@ -113,21 +110,21 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| D1 reduction staging deployment and real CPU | Codex | docs/notion-project-context | 2026-12-09 | Umer approved4e1ac6d. Own deployment/readback/tail, persistent native helper/profile requested by Umer, and deployment/live/case-study docs. Preserve settings/rollback; no permissions or paid plan. |
 
 ## Next steps
 
-1. Continue from [the verified two-image receipt](staging/DUAL-OUTPUT-LIVE.md): resolve remaining
+1. Continue from [the latest verified two-image receipts](staging/d1-live-2026-12-09/README.md): resolve remaining
    Figma fidelity and general destination/schema/field/file support, then in-page/client capture.
    General product acceptance remains open. Copy for agent stays Phase2. Keep
-   [remaining pixel differences](design/annotation-review-2026-12-09/README.md).
-2. Complete actual sends/independent downloads and CPU measurements with the verified saved-profile connection on the [deployed D1 reduction](staging/send-profile-2026-12-09/README.md). Latest live34/23ms send still exceeds10-ms budget. Do not guarantee Workers Free. Latest two-image PUT/PUT/POST used10/7/21ms. Upload/send used12/22 ms first and9/16 ms
-   warm against the documented10-ms budget. No upgrade authorized or made. Native IPv6 TLS remains
-   unresolved; the successful owned test browser had an IPv4-only diagnostic resolver override.
+   [remaining pixel differences](design/fidelity-review-2026-12-09/README.md).
+2. Review CPU-budget feasibility after the [D1 live result](staging/d1-live-2026-12-09/README.md),
+   before further micro-optimizations. Latest send34/24ms still exceeds the recorded10-ms budget;
+   modes/image sizes differ, no causal improvement accepted. No paid upgrade authorized or made.
+   Native IPv6 remains unresolved; successful runs use the documented staging-only IPv4 diagnostic.
 3. Keep GitHub CI execution, full S-8 uncertain-create recovery, final capture/DPI/performance and beta
    acceptance open. Capture collector integration remains held by its separate Inconclusive result.
 
-Latest two-image run: actual native OAuth/Notion, revision17 and both exact PNG/context checks.
+Historical pre-optimization two-image run: actual native OAuth/Notion, revision17 and both exact PNG/context checks.
 9 auth/provider errors, no new capture/editor/send errors. All tools/pixelation/crop now live-verified
 on the owned fixture. Browser/profile/server/tail cleaned. Details are linked above.
 
