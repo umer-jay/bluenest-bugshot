@@ -4,9 +4,25 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** Extra attachments now work locally, including durable drop/paste/removal and
-multipart retry.161 checks pass; staging rollout/live multi-file proof are in flight. Real selected
-source reports already work. CPU budget and strict Figma parity remain open.
+**Current checkpoint:** Extra attachments are deployed and verified in a real Notion report, including
+a 22 MB PDF sent in3 parts and exact downloads of all 5 files.161 source checks pass. Large-upload CPU
+and strict Figma matching remain open; this is not beta/production acceptance.
+
+## A real report with an image, note and large PDF — 2026-12-09
+
+The additive upload-ledger migration and Worker deployment are complete. Using the saved login,
+we selected the owned test database, kept report fields and annotations, added 3 saved attachments,
+closed/reopened and sent. Independent checks find 1 card in that source and 0 in the old default.
+Both screenshot outputs, extra PNG, text note and 22,020,523-byte PDF download with exact saved
+hashes/lengths. The downloaded context matches;3 PDF parts are confirmed complete with no active lease.
+
+![Actual saved editor with real image, text and large PDF before the successful send.](staging/attachments-live-2026-12-09/editor.png)
+
+No new console/request errors and no login prompt. One metadata request outlasted the diagnostic's
+8-second wait, producing a false timeout; the destination saved correctly. Its wait is now 60 seconds.
+Large part CPU 158/163/26 ms and send 30 ms exceed the recorded 10-ms budget. Successful upload does not
+prove free-plan reliability, and no paid upgrade was made. [Real receipt, hashes and limits](staging/attachments-live-2026-12-09/README.md).
+No client database was changed. Browser/server/tail stopped; private login and synthetic fixtures retained.
 
 ## Keeping extra files through a failed send — 2026-12-09
 

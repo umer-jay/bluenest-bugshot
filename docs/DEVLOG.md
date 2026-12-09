@@ -1,5 +1,24 @@
 # Dev log
 
+## 2026-12-09: Real attachment and multipart PDF receipt verified
+
+- Target/settings precheck foundc04f5e94. Only additive0004 pending; applied successfully, no pending
+  migrations afterward. Deployed24ba735 as9e5a892b (deployment67948eeb), settings readback unchanged,
+  rollbackc04f5e94 retained. Startup44ms is not CPU. No production/paid/permission/key/version change.
+- Actual retained-login selected-source report has image/TXT/22,020,523-byte PDF plus both screenshot
+  outputs.1 row there/0 old default. Independent properties/reporter/context and all5 downloaded file
+  hashes/sizes match; distinct file IDs, PDF3parts complete, no in-flight part/lease.0 new errors.
+- Native annotation/privacy/crop and close/reopen pass; source161 checks/types/builds valid. Initial
+  helper8-sec destination poll falsely expired during9267ms metadata; source/project were correctly
+  saved before files/send. Raise diagnostic wait60sec and syntax check; no runtime source edit.
+- Tail large parts158/163/26ms, send30ms, small parts11/10ms. Recorded10-ms gate still fails
+  substantially; no free-plan/production/performance/5GiB acceptance. Real failure injection not
+  claimed; native/workerd interruption/immutable retry/completion recovery are separate evidence.
+- Archive actual screenshots and sanitized receipt; keep large synthetic PDF/signed URLs private.
+  Repository/Notion case study updated. Browser/server/tail stopped, private saved profile kept.
+  Commit/push. In-page capture, CPU feasibility, fidelity, Settings/mappings/guests and broader beta
+  recovery remain. [Evidence](staging/attachments-live-2026-12-09/README.md).
+
 ## 2026-12-09: Durable attachment implementation verified locally
 
 - Existing input/drop/paste/tiles/removal now save exact file blobs in IndexedDB v2, preserving old

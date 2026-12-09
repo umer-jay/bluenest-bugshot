@@ -4,6 +4,10 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Deploy durable attachments with additive staging ledger migration; verify real image/TXT/>20MiB
+  PDF multipart receipt and exact screenshot/file/context downloads.161 source checks valid. Large
+  part CPU158/163ms leaves recorded10-ms budget open; extend diagnostic selection wait to60sec.
+
 - Prepare durable extra image/file attachments: local blob storage, revisioned drop/paste/remove,
   exact manifests, resumable bounded multipart relay and card/context integration.161 local checks
   pass; additive staging table/deployment and actual multi-file receipt next.

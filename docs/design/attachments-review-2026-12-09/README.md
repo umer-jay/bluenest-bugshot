@@ -1,7 +1,7 @@
 # Durable attachments — local checkpoint and staging rollout
 
-2026-12-09. Implemented and verified locally. Routine staging rollout is pre-approved and next;
-no new live receipt or CPU result applies to this checkpoint.
+2026-12-09. Prepared review below preserves the local checkpoint. **Subsequently deployed and
+independently verified:** [actual multi-file/multipart receipt and CPU limits](../../staging/attachments-live-2026-12-09/README.md).
 
 The existing Figma attachment tiles, remove control, file input and drop/paste paths now persist
 extra files in the saved editor. Real blobs live in a separate IndexedDB attachment store; report

@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (database/project selection deployed and real receipt verified)_
+_Last updated: 2026-12-09 by Codex (extra attachments deployed; real multipart receipt verified; CPU/fidelity open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -8,12 +8,16 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Latest local attachment slice:** [implementation and rollout](design/attachments-review-2026-12-09/README.md).
-  All161 checks/types/builds pass; dry-run851.16 KiB/137.87 KiB gzip. Durable local file blobs,
-  revisioned attach/remove, exact manifests and bounded multipart relay prepared. Native saved-file/
-  retry and workerd >20MiB recovery verified with synthetic provider/session. Additive D1 migration
-  0004 required. No new live receipt/CPU yet. Strict Figma diff21,194, no1:1 pass. Code checkpoint
-  ready; pre-approved staging migration/deploy and actual retained-login image/TXT/large PDF proof next.
+- **Latest deployed attachments:** [actual multi-file receipt](staging/attachments-live-2026-12-09/README.md).
+  Runtime24ba735 active as9e5a892b; additive0004 applied, no migrations pending, settings unchanged,
+  rollbackc04f5e94 retained. One real selected-source card/0 old-default rows. Both screenshot roles,
+  image/TXT/22,020,523-byte PDF and downloaded context independently match saved data; distinct file
+  IDs and PDF3 confirmed parts/no remaining lease/in-flight part.161 source checks valid;0 new errors.
+  Retained login skips OAuth. Diagnostic8-sec selection guard falsely expired during9267ms metadata;
+  actual selection verified before send; helper wait extended60 sec, syntax checked (no runtime edit).
+  Large part CPU158/163/26ms, send30ms:10-ms budget fails, no free-plan/performance acceptance.
+  Strict Figma21,194 differs; no1:1 pass. Browser/server/tail stopped; private profile/files retained.
+  Settings/repair/mappings/guests, broad failure recovery and in-page capture remain separate work.
 
 - **Deployment rule updated:** Umer pre-approves routine `chirp-v2-staging` deployments for authorized
   work after relevant checks/target/settings/rollback preparation and deployed verification. Do not
@@ -141,15 +145,14 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Durable saved report attachments | Codex | docs/notion-project-context | 2026-12-09 | Own shared attachment contracts, saved editor/store/background attachment lifecycle, Worker file relay/send/ledger migrations, tests/live helper/Figma evidence and docs. Preserve legacy drafts, frozen retries, both screenshot roles and identity. Local161 checks/dry-run pass; committing code checkpoint, then pre-approved staging migration/deploy and actual multi-file receipt/CPU check. No new permissions/version/paid changes. |
 
 ## Next steps
 
-1. Continue from the [verified selected-database/project receipt](staging/destination-live-2026-12-09/README.md):
-   Settings/schema repair/site mappings/guest support, then extra attachments and in-page capture.
+1. Continue from the [verified multipart attachment receipt](staging/attachments-live-2026-12-09/README.md):
+   Settings/schema repair/site mappings/guest support, then in-page capture.
    General product acceptance and Figma fidelity remain open; Copy for agent stays Phase2.
 2. Review CPU-budget feasibility after the [selected-source live result](staging/destination-live-2026-12-09/README.md),
-   before further micro-optimizations. Latest selected-source send29ms still exceeds the recorded10-ms budget;
+   before further micro-optimizations. Latest attachment send30ms and large parts158/163ms still exceeds the recorded10-ms budget;
    modes/image sizes differ, no causal improvement accepted. No paid upgrade authorized or made.
    Native IPv6 remains unresolved; successful runs use the documented staging-only IPv4 diagnostic.
 3. Keep GitHub CI execution, full S-8 uncertain-create recovery, final capture/DPI/performance and beta

@@ -215,7 +215,7 @@ try {
         }
         if(await editor.getByLabel('Project',{exact:true}).inputValue()!==cmd.project)await editor.getByLabel('Project',{exact:true}).selectOption(cmd.project);
         let confirmed=false;
-        for(let i=0;i<80;i++){const next=await saved();if(next?.request.destination.dataSourceId===cmd.dataSourceId&&next.request.destination.project===cmd.project){confirmed=true;break;}await new Promise(ok=>setTimeout(ok,100));}
+        for(let i=0;i<600;i++){const next=await saved();if(next?.request.destination.dataSourceId===cmd.dataSourceId&&next.request.destination.project===cmd.project){confirmed=true;break;}await new Promise(ok=>setTimeout(ok,100));}
         if(!confirmed)throw Error('Destination not confirmed saved');result={saved:true,destination:{dataSourceId:cmd.dataSourceId,project:cmd.project}};
       }
       else if(cmd.action==='editor-options') {

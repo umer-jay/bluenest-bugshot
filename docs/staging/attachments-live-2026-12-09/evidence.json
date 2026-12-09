@@ -1,0 +1,337 @@
+{
+  "date": "2026-12-09",
+  "workerSourceCommit": "24ba735",
+  "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1",
+  "deploymentId": "67948eeb-a498-4513-867d-79bc4b9359c5",
+  "rollbackVersion": "c04f5e94-7d5e-4f34-8825-7bd2002db9a3",
+  "settingsReadbackUnchanged": true,
+  "migration": {
+    "name": "0004_attachment_assets.sql",
+    "remoteOnlyPendingBefore": true,
+    "applied": true,
+    "noPendingAfter": true,
+    "additive": true,
+    "oldRowsPreserved": true,
+    "rollbackLeavesTableIntact": true
+  },
+  "workerStartupMs": 44,
+  "startupIsRequestCpu": false,
+  "checks": 161,
+  "noSeededSessionOrProviderMocks": true,
+  "fixtureContent": "Owned synthetic capture/attachment fixtures; real session/Worker/Notion",
+  "profileMode": "saved",
+  "loginReusedWithoutPrompt": true,
+  "cardId": "431d8c3ba715815385f7d14c2ac0ebfa",
+  "chirpId": "51ebf2dbbfda452cbe09e245ffdd652c",
+  "destination": {
+    "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+    "project": "Destination B"
+  },
+  "matchingRowsInSelectedSource": 1,
+  "matchingRowsInOldDefaultSource": 0,
+  "fieldsAndReporterIndependentlyMatch": true,
+  "contextAndAttachmentReferencesIndependentlyMatch": true,
+  "attachmentReferences": [
+    {
+      "assetId": "812f3284-b03f-4bca-ae1a-e3a5d0b0bd53",
+      "name": "reference.png",
+      "contentType": "image/png",
+      "bytes": 29244,
+      "digest": "dklz25iAcD_3WZ_ucN3jlTIiINW401uEmLE5BWehJSM"
+    },
+    {
+      "assetId": "aa341532-d157-4097-a048-4e25d5a45563",
+      "name": "notes.txt",
+      "contentType": "text/plain",
+      "bytes": 29,
+      "digest": "q7cJipcqlUiJ5_FszPICUhUS0IC2vED6LfPQ30AThAI"
+    },
+    {
+      "assetId": "01105c7e-c465-4c8c-9163-2d65d1bfe474",
+      "name": "large-fixture.pdf",
+      "contentType": "application/pdf",
+      "bytes": 22020523,
+      "digest": "KAS306VuVMh4V5NLLs1DpQHAwzMCUYXFQTkZAPpeVYU"
+    }
+  ],
+  "partCounts": [
+    1,
+    1,
+    3
+  ],
+  "noInFlightPartsOrLeases": true,
+  "downloads": [
+    {
+      "role": "annotated",
+      "fileId": "cc8db362-dc49-48a1-ae8f-e106c4b6636a",
+      "bytes": 47355,
+      "sha256": "7d16bbe516f7b6f0175c1ce8e245dc2fa5b93c609d4736ee63553d671180c832",
+      "matchesSavedExport": true,
+      "dimensions": [
+        792,
+        562
+      ]
+    },
+    {
+      "role": "reference",
+      "fileId": "00f1341b-bad6-41aa-a2de-9d20a53860f3",
+      "bytes": 29244,
+      "sha256": "9be2d441223b984f0c54f21730b88f49a0274f3103a51182d6fa13182d2ef347",
+      "matchesSavedExport": true,
+      "dimensions": [
+        1100,
+        780
+      ]
+    },
+    {
+      "role": "notes",
+      "fileId": "da8c4e96-5bde-44e4-84d0-c9027fc86120",
+      "bytes": 29,
+      "sha256": "a655a0fe620001fdfcb1251730bbaa5af6bd0fed6fcee603f064a3de11edefdf",
+      "matchesSavedExport": true
+    },
+    {
+      "role": "large-pdf",
+      "fileId": "6077ea76-1d11-4cfb-96ae-cd23599bff3d",
+      "bytes": 22020523,
+      "sha256": "855aad71012178db3be314b3ef3727c2bc503aaa7179749f12b9395c73a26832",
+      "matchesSavedExport": true
+    },
+    {
+      "role": "original",
+      "fileId": "eb73eae2-b3c5-4873-b837-2f11f4f29151",
+      "bytes": 29244,
+      "sha256": "9be2d441223b984f0c54f21730b88f49a0274f3103a51182d6fa13182d2ef347",
+      "matchesSavedExport": true,
+      "dimensions": [
+        1100,
+        780
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "method": "GET",
+      "path": "/v1/proof/outputs",
+      "cpuMs": 11,
+      "wallMs": 204,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/proof/outputs",
+      "cpuMs": 2,
+      "wallMs": 250,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/proof/fields",
+      "cpuMs": 14,
+      "wallMs": 1953,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/destinations",
+      "cpuMs": 7,
+      "wallMs": 843,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/destinations/REDACTED",
+      "cpuMs": 5,
+      "wallMs": 1674,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/destinations/REDACTED/fields",
+      "cpuMs": 10,
+      "wallMs": 1805,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "cpuMs": 0,
+      "wallMs": 1,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/destinations/REDACTED",
+      "cpuMs": 5,
+      "wallMs": 981,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/destinations/REDACTED/fields",
+      "cpuMs": 8,
+      "wallMs": 1790,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/destinations/REDACTED",
+      "cpuMs": 5,
+      "wallMs": 1170,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/attachments/config",
+      "cpuMs": 3,
+      "wallMs": 201,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/assets/REDACTED",
+      "cpuMs": 14,
+      "wallMs": 2921,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/assets/REDACTED",
+      "cpuMs": 10,
+      "wallMs": 1900,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/attachments/REDACTED",
+      "cpuMs": 10,
+      "wallMs": 1359,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/attachments/REDACTED/parts/1",
+      "cpuMs": 11,
+      "wallMs": 1493,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/attachments/REDACTED/complete",
+      "cpuMs": 5,
+      "wallMs": 631,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/attachments/REDACTED",
+      "cpuMs": 10,
+      "wallMs": 1374,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/attachments/REDACTED/parts/1",
+      "cpuMs": 10,
+      "wallMs": 1441,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/attachments/REDACTED/complete",
+      "cpuMs": 6,
+      "wallMs": 620,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/attachments/REDACTED",
+      "cpuMs": 11,
+      "wallMs": 1453,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/attachments/REDACTED/parts/1",
+      "cpuMs": 158,
+      "wallMs": 2747,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/attachments/REDACTED/parts/2",
+      "cpuMs": 163,
+      "wallMs": 2916,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/attachments/REDACTED/parts/3",
+      "cpuMs": 26,
+      "wallMs": 1918,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/attachments/REDACTED/complete",
+      "cpuMs": 10,
+      "wallMs": 2168,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chirps",
+      "cpuMs": 30,
+      "wallMs": 6096,
+      "outcome": "ok",
+      "version": "9e5a892b-b874-4a34-91f2-3d1a82eea4c1"
+    }
+  ],
+  "errorCount": 0,
+  "sendCpuMs": 30,
+  "largePartCpuMs": [
+    158,
+    163,
+    26
+  ],
+  "freeBudgetAccepted": false,
+  "diagnosticIssue": {
+    "destinationCommandFalseTimeout": true,
+    "cause": "8-second local polling guard expired while selected-source fields request took9267ms; source/project saved correctly before files/send.",
+    "fix": "Extend helper durable selection wait to60 seconds; syntax checked. No product/runtime source change."
+  },
+  "limits": [
+    "One actual successful multi-file receipt; no live fault-injected multipart retry claim",
+    "Native/workerd tests cover failed sends, interrupted part generation and lost complete response",
+    "Recorded10ms CPU budget fails, especially large parts; no paid upgrade or performance acceptance",
+    "5GiB protocol ceiling not a5GiB benchmark; workspace types/limits and disk quota apply",
+    "Frozen files immutable after first send; broad edit-after-failure recovery remains open",
+    "IPv4 diagnostic/owned capture fixture only; general capture/IPv6/beta acceptance open",
+    "Strict Figma21194 differing pixels; no1:1 acceptance"
+  ],
+  "cleanup": "Owned browser/fixture server/tail stopped. Private saved profile, local fixture files and owned Notion test database kept; signed download URLs and large PDF remain out of Git."
+}
