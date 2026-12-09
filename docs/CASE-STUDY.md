@@ -11,7 +11,9 @@ production build; exact aligned matching remains failed at16,913 pixels, without
 ## Overnight acceptance run started — 2026-12-10
 
 Umer approved unattended work, then extended the finish to noon Pakistan time. Automatic
-continuations run every ten minutes. Further visual investigation is capped at 30 minutes, after
+continuations initially ran every ten minutes; Umer then requested thirty-minute spacing with one
+bounded work slice per activation to reduce quota pressure. Checkpoints permit later resumption
+when the app/provider is available, without a guarantee of avoiding usage limits. Further visual investigation is capped at 30 minutes, after
 which unresolved strict differences are recorded and screenshot-to-Notion checks continue.
 This changes work order only; matching is not waived. Existing actual screenshots below remain
 current evidence. Verified steps are committed/pushed and the morning report records all failures.

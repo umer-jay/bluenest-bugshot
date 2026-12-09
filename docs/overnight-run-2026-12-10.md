@@ -5,14 +5,24 @@ Status: In progress. User explicitly approved starting now, extended the finish 
 - Start: 2026-12-09 21:48:48 UTC / 2026-12-10 02:48:48 Pakistan time.
 - Stop new work: 2026-12-10 07:00:00 UTC / 12:00:00 Pakistan time.
 - Visual cap: 2026-12-09 22:18:48 UTC / 03:18:48 Pakistan time; finish sooner if further hypotheses add no useful evidence.
-- Automatic continuation every ten minutes, bound to this thread, same session.
-- First continuation: 2026-12-09 21:58:59 UTC / 02:58:59 Pakistan time.
+- Automatic continuation every thirty minutes, bound to this thread, same session.
+- Next continuation after quota-pacing change: 2026-12-09 22:20:45 UTC / 03:20:45 Pakistan time.
 - Schedule ID: `scheduled-task:command:mcp:6b2dac27-60a7-4a31-bd41-d74ea57fc3e6:schedule-task:chirp-overnight-2026-12-10`.
 - At deadline disable this schedule using schedule_task with scheduledTaskId and enabled=false; do not start further tasks. Leave the morning report and final Git state here.
 
 ## Authorized scope and limits
 
 Own worktree `/Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context`, branch `docs/notion-project-context`. Claim small slices in HANDOFF, verify each change, commit and push each completed step, update repo and Notion case studies with actual screenshots. Preserve login/drafts and customer data. Workers Free, research collector off. No new permissions, paid upgrades, production deployment, main pushes, history rewrite, secrets or version bump. Routine staging deploys retain existing checks/account/rollback conditions. Skip dependent work if login or external access is blocked and continue independent checks. No repeated permission prompts for already authorized actions.
+
+## Usage pacing and recovery
+
+Umer requested delays to reduce five-hour allowance pressure. Each activation handles one useful
+bounded slice (aim10–15 minutes), checkpoints progress, then ends the turn; no busy polling or
+redundant tests to fill time. Thirty-minute intervals leave idle gaps. This cannot guarantee staying
+under a provider quota, and the agent cannot schedule through unavailable provider/app access.
+Resume from this file, HANDOFF and Git on the next successful activation. Preserve unfinished work
+and the claim if interrupted; do not overwrite it or duplicate a provider send. Mac/app/network
+must remain available. Visual cap remains unchanged; prior extensive experiments are retained.
 
 ## Work queue
 

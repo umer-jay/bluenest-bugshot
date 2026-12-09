@@ -1,5 +1,14 @@
 # Dev log
 
+## 2026-12-10: Pace unattended work and retain restart checkpoints
+
+- Umer requested idle delays to avoid filling the five-hour allowance and asked about recovery.
+  Updated the recurring task from10 to30 minutes with one bounded slice per activation, then
+  checkpoint/end-turn instructions. Next activation03:20:45 PKT; deadline remains noon.
+- No guarantee of quota avoidance or recovery while app/provider is unavailable. Run plan and
+  HANDOFF/Git provide resumable state; partial work and receipts must survive interruptions.
+  No product changes or repeated tests needed for this schedule-only adjustment.
+
 ## 2026-12-10: Start the approved unattended run until noon Pakistan time
 
 - User approved a six-hour run, then extended the finish to noon Pakistan time. Created an enabled
