@@ -3,6 +3,15 @@
 Umer requires1:1 Figma matching with pixel diffs. This replaces the earlier provisional visual-only
 review criterion. No frontend component has been implemented or claimed pixel-matched yet.
 
+## Current implementation review — 2026-12-09
+
+[First actual editor render, behavior checks and full pixel evidence](editor-review-2026-12-09/README.md).
+All89 local checks pass. Strict full-frame comparison still fails with21,341 differing pixels
+(1.447279%). No1:1 claim. Umer explicitly chose the approved spec and asked to record the historical
+Owner/For, priority and Copy-for-agent differences; this does not excuse unrelated rendering errors.
+Source, actual, diff/overlay and exact report are preserved. Real capture/send/durable-draft/drawing
+and in-page entry integration remain open; production toolbar still opens the separate proof.
+
 ## Current access — verified 2026-12-09
 
 Figma MCP is now callable in this runtime. Created a file session and successfully retrieved

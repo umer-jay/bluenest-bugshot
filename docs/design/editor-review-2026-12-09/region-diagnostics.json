@@ -1,0 +1,41 @@
+{
+  "note": "Overlapping diagnostic regions only; the full-frame report remains the acceptance result. No pixels excluded from that report.",
+  "regions": [
+    {
+      "name": "image-layer",
+      "x": 330,
+      "y": 290,
+      "width": 388,
+      "height": 447,
+      "changedPixels": 0,
+      "absoluteChannelError": 0
+    },
+    {
+      "name": "media-panel",
+      "x": 135,
+      "y": 174,
+      "width": 869,
+      "height": 679,
+      "changedPixels": 4777,
+      "absoluteChannelError": 48904
+    },
+    {
+      "name": "composer",
+      "x": 1004,
+      "y": 174,
+      "width": 284,
+      "height": 679,
+      "changedPixels": 16564,
+      "absoluteChannelError": 3230213
+    },
+    {
+      "name": "annotation-toolbar",
+      "x": 380,
+      "y": 785,
+      "width": 376,
+      "height": 44,
+      "changedPixels": 1446,
+      "absoluteChannelError": 35653
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 context confirm1440×1024 source dimensions, Inter Tight fonts and1153×679 editor. The older
 1280×910 previews below were scaled. See [current parity/access record](PIXEL-PARITY.md),
 [fresh native export](figma-editor-mcp-2026-12-09.png) and
-[layer metadata](editor-metadata-2026-12-09.xml). Product implementation is still pending.
+[layer metadata](editor-metadata-2026-12-09.xml). The first isolated shell/composer now exists: [actual UI and pixel report](editor-review-2026-12-09/README.md). Real controller/in-page integration and strict fidelity remain open.
 
 Recovered2026-12-08 from the actual BlueNest Bug Reporter frame-preview endpoints in the user's
 browser session. These are source-rendered previews, not generated reconstructions.

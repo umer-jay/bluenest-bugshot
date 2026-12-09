@@ -316,3 +316,34 @@ using Inter Tight. The older previews were scaled down and are retained as histo
 Next implement the shell/composer from actual assets/styles and compare full-frame pixels. The
 source still shows Owner/For, empty Priority and Copy for agent; frozen product identity/defaults/
 phasing remain explicit conflicts to resolve before acceptance. No frontend completion or1:1 pass.
+
+
+### 2026-12-09 — First real editor shell and report composer
+
+Built reusable Preact UI from the actual Figma layer/styles/assets, inside a shadow root. The new
+isolated editor preview has editable report fields, schema-based database/project changes, read-only
+reporter, default Medium priority, attachment chooser/drop/paste/remove, optional Slack toggle,
+keyboard focus/Escape/submit and same-tab draft retention across close/reopen. A rejected submission
+preserves the report and offers Retry. It intentionally has no live sender; annotation controls
+remain disabled until their controller is connected. The normal toolbar still opens the proof.
+
+![Actual native extension editor render at1440×1024/DPR1,2026-12-09. First UI review slice, not a completed capture-to-send product.](design/editor-review-2026-12-09/actual.png)
+
+The full-frame pixel comparison finds21,341 differing pixels out of1,474,560 (1.447279%): **strict
+parity does not pass**. Umer chose to retain the approved Reported by/Assignee/default priority and
+Phase2 Copy behavior and record the resulting differences. Other raster/spacing differences remain
+open. No masks, tolerance or silent rescaling. A Figma export of only the static media-image layer
+fixes its image sampling; the UI itself is live code, not a screenshot implementation.
+
+![Exact full-frame diff. Magenta marks changed pixels; black marks unchanged pixels. This is a failing comparison, including approved content differences.](design/editor-review-2026-12-09/diff.png)
+
+All89 checks plus types/builds pass, including real native extension UI/worker/reload and prior
+capture/storage/send proof tests. The new UI test verifies actual styles/bounds survive hostile host
+CSS and audits loaded image files. Earlier test failures exposed label naming, a shortcut badge in
+the button name and Chrome closing the old tab during reload; corrected before recording the pass.
+A19-pixel same-page repaint variation is recorded; no threshold was added to the source comparison.
+Font licensing is bundled. No new permission/deployment/version/push change.
+
+[Full UI review, source/actual hashes, reports and limits](design/editor-review-2026-12-09/README.md).
+Next connect real captured media, durable drafts, identity/schema and send state, then annotations
+and real in-page client-theme checks. The current component is a reviewable slice, not full beta.

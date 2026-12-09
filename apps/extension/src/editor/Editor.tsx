@@ -1,0 +1,180 @@
+import type { ComponentChildren } from 'preact';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { icons } from './assets';
+
+export interface Person { id: string; name: string }
+export interface Destination {
+  id: string;
+  name: string;
+  projects: { id: string; name: string }[];
+  people: Person[];
+  editable: ('priority' | 'deadline' | 'assignee')[];
+  slackChannel?: string;
+}
+export interface Attachment {
+  id: string;
+  name: string;
+  type: string;
+  file?: File;
+  previewUrl?: string;
+}
+export interface EditorDraft {
+  destinationId: string;
+  title: string;
+  description: string;
+  projectId: string;
+  priority: 'Low' | 'Medium' | 'High' | 'Critical';
+  deadline: string;
+  assigneeId: string;
+  postToSlack: boolean;
+  attachments: Attachment[];
+}
+export const tools = ['cursor', 'pencil', 'rectangle', 'circle', 'arrow', 'line', 'text', 'pixelate'] as const;
+export type Tool = typeof tools[number];
+const toolNames: Record<Tool, string> = { cursor: 'Move', pencil: 'Pencil', rectangle: 'Rectangle', circle: 'Circle', arrow: 'Arrow', line: 'Line', text: 'Text', pixelate: 'Pixelate' };
+
+export interface EditorProps {
+  draft: EditorDraft;
+  destinations: Destination[];
+  reporter: Person;
+  media: ComponentChildren;
+  onChange: (draft: EditorDraft) => void;
+  onClose: () => void;
+  onSubmit: (draft: EditorDraft) => Promise<void>;
+  annotation?: {
+    active: Tool;
+    onSelect: (tool: Tool) => void;
+    onColor: () => void;
+    onUndo: () => void;
+    onRedo: () => void;
+    canUndo: boolean;
+    canRedo: boolean;
+  };
+}
+
+function AttachmentTile({ attachment, onRemove, disabled }: { attachment: Attachment; onRemove: () => void; disabled: boolean }) {
+  const [url, setUrl] = useState(attachment.previewUrl);
+  useEffect(() => {
+    if (!attachment.file || !attachment.type.startsWith('image/')) return;
+    const objectUrl = URL.createObjectURL(attachment.file);
+    setUrl(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [attachment.file]);
+  return <li class="attachment" title={attachment.name}>
+    {url ? <img class="attachment-image" src={url} alt={attachment.name} /> : <span class="file-tile">{attachment.type === 'application/pdf' ? <img src={icons.pdf} alt="" /> : <span class="file-extension">{attachment.name.includes('.') ? attachment.name.split('.').at(-1)?.slice(0, 4).toUpperCase() : 'FILE'}</span>}<span class="sr-only">{attachment.name}</span></span>}
+    <button type="button" class="remove-attachment" aria-label={`Remove ${attachment.name}`} disabled={disabled} onClick={onRemove}><img src={icons.remove} alt="" /></button>
+  </li>;
+}
+
+export function Editor(props: EditorProps) {
+  const { draft, onChange } = props;
+  const destination = props.destinations.find((item) => item.id === draft.destinationId);
+  const project = destination?.projects.find((item) => item.id === draft.projectId);
+  const form = useRef<HTMLFormElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const submitting = useRef(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState('');
+  const [choosingDestination, setChoosingDestination] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const dragDepth = useRef(0);
+  const patch = (next: Partial<EditorDraft>) => onChange({ ...draft, ...next });
+
+  useEffect(() => {
+    const previous = document.activeElement;
+    dialog.current?.focus();
+    return () => { if (previous instanceof HTMLElement) previous.focus(); };
+  }, []);
+
+  const addFiles = (files: File[]) => {
+    if (!files.length || submitting.current) return;
+    patch({ attachments: [...draft.attachments, ...files.map((file) => ({ id: crypto.randomUUID(), file, name: file.name, type: file.type }))] });
+  };
+  async function submit(event: SubmitEvent) {
+    event.preventDefault();
+    if (submitting.current) return;
+    if (!destination || !project || !draft.title.trim()) {
+      setError('Add a title and choose a project before creating a card.');
+      return;
+    }
+    submitting.current = true;
+    setPending(true);
+    setError('');
+    try {
+      // The parent owns the draft throughout sending; a failed send never clears it.
+      await props.onSubmit({ ...draft, title: draft.title.trim() });
+    } catch {
+      setError('Your report is saved here. Try creating the card again.');
+    } finally {
+      submitting.current = false;
+      setPending(false);
+    }
+  }
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      event.preventDefault(); event.stopPropagation();
+      if (choosingDestination) setChoosingDestination(false); else props.onClose();
+    } else if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+      event.preventDefault(); event.stopPropagation(); form.current?.requestSubmit();
+    } else if (event.key === 'Tab') {
+      const focusable = [...(dialog.current?.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled])') ?? [])].filter((item) => item.tabIndex >= 0 && item.getClientRects().length);
+      const current = (dialog.current?.getRootNode() as ShadowRoot | undefined)?.activeElement;
+      const first = focusable[0]; const last = focusable.at(-1);
+      if (event.shiftKey && (current === first || current === dialog.current)) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && (current === last || current === dialog.current)) { event.preventDefault(); first?.focus(); }
+    }
+  };
+  const isFiles = (event: DragEvent) => Array.from(event.dataTransfer?.types ?? []).includes('Files');
+  return <div class="overlay" onKeyDown={onKeyDown}>
+    <div class="editor-dialog" role="dialog" aria-modal="true" aria-label="Report a bug" tabIndex={-1} ref={dialog}>
+      <section class="media-panel" aria-label="Screenshot editor">
+        <button type="button" class="close-editor" aria-label="Close editor" onClick={props.onClose}><img src={icons.close} alt="" /></button>
+        <div class="media-viewport">{props.media}</div>
+        <div class="annotation-toolbar" role="toolbar" aria-label="Annotation tools">
+          <button class="color-tool" type="button" aria-label="Annotation color" disabled={!props.annotation} onClick={props.annotation?.onColor}><img src={icons.color} alt="" /></button>
+          <div class="tool-group">{tools.map((tool) => <button type="button" key={tool} class={tool === (props.annotation?.active ?? 'pencil') ? 'selected-tool' : ''} aria-label={toolNames[tool]} aria-pressed={tool === (props.annotation?.active ?? 'pencil')} disabled={!props.annotation} onClick={() => props.annotation?.onSelect(tool)}><img src={icons[tool]} alt="" /></button>)}</div>
+          <span class="toolbar-separator"><img src={icons.separator} alt="" /></span>
+          <div class="tool-group"><button type="button" aria-label="Undo" disabled={!props.annotation?.canUndo} onClick={props.annotation?.onUndo}><img src={icons.undo} alt="" /></button><button type="button" aria-label="Redo" disabled={!props.annotation?.canRedo} onClick={props.annotation?.onRedo}><img src={icons.redo} alt="" /></button></div>
+        </div>
+      </section>
+      <form class={`composer${dragging ? ' drag-active' : ''}`} ref={form} onSubmit={submit}
+        onDragEnter={(event) => { if (isFiles(event)) { event.preventDefault(); dragDepth.current++; setDragging(true); } }}
+        onDragLeave={(event) => { if (dragDepth.current > 0) { event.preventDefault(); if (--dragDepth.current <= 0) setDragging(false); } }}
+        onDragOver={(event) => { if (isFiles(event)) event.preventDefault(); }}
+        onDrop={(event) => { if (isFiles(event)) { event.preventDefault(); addFiles(Array.from(event.dataTransfer?.files ?? [])); dragDepth.current = 0; setDragging(false); } }}>
+        <header class="destination-header"><p>Files to <strong>{destination?.name ?? 'Choose database'}</strong> · {project?.name ?? 'Choose project'}</p><button type="button" class="change-destination" disabled={pending} onClick={() => setChoosingDestination(!choosingDestination)} aria-expanded={choosingDestination}>Change</button></header>
+        <img class="header-divider" src={icons.divider} alt="" />
+        {choosingDestination && <div class="destination-picker"><label>Database<select aria-label="Database" value={draft.destinationId} onChange={(event) => {
+          const next = props.destinations.find((item) => item.id === event.currentTarget.value);
+          if (!next) return;
+          patch({ destinationId: next.id, projectId: next.projects[0]?.id ?? '', assigneeId: '', postToSlack: Boolean(next.slackChannel) });
+          setChoosingDestination(false);
+        }}>{props.destinations.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}</select></label></div>}
+        <div class="writing-area">
+          <label class="sr-only" for="chirp-title">Title</label><input id="chirp-title" class="report-title" placeholder="Title" required maxLength={2000} value={draft.title} onInput={(event) => patch({ title: event.currentTarget.value })} disabled={pending} />
+          <label class="sr-only" for="chirp-description">Description</label><textarea id="chirp-description" class="report-description" placeholder="Write a description or paste files" value={draft.description} onInput={(event) => patch({ description: event.currentTarget.value })} onPaste={(event) => { const files = Array.from(event.clipboardData?.files ?? []); if (files.length) { event.preventDefault(); addFiles(files); } }} disabled={pending} />
+        </div>
+        <div class="attachment-area">
+          <ul class="attachments" aria-label="Attachments">{draft.attachments.map((attachment) => <AttachmentTile key={attachment.id} attachment={attachment} disabled={pending} onRemove={() => patch({ attachments: draft.attachments.filter((item) => item.id !== attachment.id) })} />)}</ul>
+          <button type="button" class={draft.attachments.length ? 'add-attachment' : 'empty-attachments'} aria-label="Add attachments" onClick={() => fileInput.current?.click()} disabled={pending}>{draft.attachments.length ? '+' : 'Drop files or add attachments'}</button>
+          <input ref={fileInput} class="sr-only" type="file" multiple aria-label="Choose attachments" tabIndex={-1} onChange={(event) => { addFiles(Array.from(event.currentTarget.files ?? [])); event.currentTarget.value = ''; }} disabled={pending} />
+        </div>
+        <div class="composer-bottom">
+          <img class="properties-divider" src={icons.propertiesDivider} alt="" />
+          <div class="properties">
+            <label class="property"><span>Project<span class="required">*</span></span><select aria-label="Project" required value={draft.projectId} onChange={(event) => patch({ projectId: event.currentTarget.value })} disabled={pending}><option value="" disabled>Choose project</option>{destination?.projects.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select><img src={icons.caret} alt="" /></label>
+            {destination?.editable.includes('priority') && <label class="property"><span>Priority</span><select aria-label="Priority" value={draft.priority} onChange={(event) => patch({ priority: event.currentTarget.value as EditorDraft['priority'] })} disabled={pending}>{['Low', 'Medium', 'High', 'Critical'].map((value) => <option key={value}>{value}</option>)}</select><img src={icons.caret} alt="" /></label>}
+            {destination?.editable.includes('deadline') && <label class="property"><span>Deadline</span><input type="date" class={draft.deadline ? '' : 'empty-date'} aria-label="Deadline" value={draft.deadline} onChange={(event) => patch({ deadline: event.currentTarget.value })} disabled={pending} /><img src={icons.calendar} alt="" /></label>}
+            <div class="property reporter"><span>Reported by</span><span>{props.reporter.name}</span></div>
+            {destination?.editable.includes('assignee') && <label class="property"><span>Assignee</span><select aria-label="Assignee" value={draft.assigneeId} onChange={(event) => patch({ assigneeId: event.currentTarget.value })} disabled={pending}><option value="">Select user</option>{destination.people.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}</select><img src={icons.caret} alt="" /></label>}
+          </div>
+          {destination?.slackChannel && <label class="slack-toggle"><input type="checkbox" checked={draft.postToSlack} onChange={(event) => patch({ postToSlack: event.currentTarget.checked })} disabled={pending} /> Post to #{destination.slackChannel}</label>}
+          {error && <p class="send-error" role="alert">{error}</p>}
+          <button type="submit" class="create-card" disabled={pending} aria-busy={pending} aria-keyshortcuts="Meta+Enter Control+Enter"><span>{pending ? 'Creating card…' : error ? 'Retry' : 'Create card'}</span><kbd aria-hidden="true">⌘↵</kbd></button>
+        </div>
+        {dragging && <div class="drop-indicator">Drop files to attach them</div>}
+      </form>
+    </div>
+  </div>;
+}

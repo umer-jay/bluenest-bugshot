@@ -79,6 +79,19 @@ icon / shortcut / right-click menu
 
 [Setup](ONBOARDING.md#v2-foundation-development), [verified scope](FOUNDATION-RESULTS.md).
 
+## First editor review slice — 2026-12-09
+
+- `apps/extension/src/editor/Editor.tsx`, `editor.css`, `assets.ts` and `assets/` contain the reusable
+  live shell/composer and bundled design assets/fonts. It receives media/schema/reporter/draft/send
+  callbacks; it does not call Notion or manage service-worker flow state.
+- `apps/extension/entrypoints/editor/` mounts an isolated shadow-root preview with demonstration data
+  and an intentionally rejected send. The approved toolbar entry remains `proof.html`.
+- `apps/extension/public/licenses/` distributes Inter Tight's OFL with the build.
+- `tests/e2e/editor.spec.ts` verifies native behavior/reload; `scripts/pixel-diff.ts` compares exact
+  decoded source/actual PNGs. [Review/evidence](design/editor-review-2026-12-09/README.md).
+- The foundation section above describes earlier slices. Actual staging/auth/send are now verified
+  separately; this editor is not yet wired to them or injected into storefronts.
+
 ## Target v2 product layout (D21; product features still Planned)
 
 ```

@@ -3,6 +3,23 @@
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 
+## 2026-12-09: First reusable Figma editor shell and composer
+
+- Built isolated editor.html with live Preact form and shadow styles: local Figma SVGs, Inter Tight,
+  source-size media/composer, schema-based fields, read-only reporter, file chooser/drop/paste/remove,
+  destination/Slack defaults, focus/Escape/shortcut and same-tab close/reopen draft retention.
+  Preview submit intentionally rejects; real adapters/drawing/in-page entry integration remain open.
+- All89 checks/types/builds pass (15 root/20 extension/51 Worker/3 native,4.3s). New native test catches
+  label/name issues and uses replacement tab on runtime reload. No console/page errors. No real-site
+  injection acceptance. Packaged OFL verified in final build; action/permissions/version unchanged.
+- Exact full-frame comparison fails:21,341/1,474,560 pixels differ (1.447279%). Static image-layer export
+  fixes129,901 sample-image differences; all UI remains actual code. Umer chose approved spec over
+  Owner/For/empty priority/Phase2 Copy. Record those and other raster/spacing differences, no1:1 claim.
+- Archived actual PNG, full diff/overlay/report, image audit/hashes and review notes. Case study updated;
+  next real capture/draft/reporter/schema/send controller and annotations, plus remaining fidelity.
+- Final non-PDF file labels and OFL packaging rechecked with extension types/build and native UI test
+  (2.4s). Removed this completed review-slice claim; controller integration is not claimed yet.
+
 ## 2026-12-09: Figma MCP project access verified
 
 - Runtime now exposes official Figma tools. Created session, read2:17532 metadata, detailed context

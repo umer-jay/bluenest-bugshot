@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (direct Notion relay verified locally; company staging/live P0-D open)_
+_Last updated: 2026-12-09 by Codex (first editor review slice verified; real integration and visual fidelity remain open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -10,8 +10,10 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 - **Real v2 screenshot receipt verified (2026-12-09):** native OAuth/action/capture→company Worker→Notion,
   independently checked properties/reporter and downloaded image hash; [live result](staging/LIVE-SUCCESS.md).
-  All83 local checks pass. IPv4 diagnostic required; native IPv6 and free-plan CPU (12/22 ms first,9/16 warm)
-  remain open. No paid upgrade. Next Phase1 Figma shell/composer; retain infra/recovery/CI gates for beta.
+  All89 local checks pass after the first isolated editor shell/composer slice. [UI review and actual
+  pixel result](design/editor-review-2026-12-09/README.md):21,341 differing pixels, no1:1 pass.
+  Real editor capture/draft/send wiring and annotation controller remain next. IPv4 diagnostic,
+  native IPv6/free-plan CPU (12/22 ms first,9/16 warm) and infra/recovery/CI beta gates remain open.
 
 - **Living case study:** [repository story and screenshot archive](CASE-STUDY.md) and
   [Notion edition](https://app.notion.com/p/430d8c3ba7158135bb89cc4bf905d3b0). Umer requests an update
@@ -69,12 +71,12 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| Phase1 editor shell and composer | Codex | docs/notion-project-context | 2026-12-09 | Figma MCP file access now verified: create_session, metadata, design context and screenshot work for2:17532. Source1440×1024, editor1153×679, Inter Tight. Archiving actual metadata/export in docs/design; strict comparator ready. No UI implementation/parity pass yet. Next adapt shell/composer and compare, with explicit SPEC/D20 field conflicts. |
 
 ## Next steps
 
-1. Start the Phase1 Figma shared in-page shell/composer visual slice. The narrow live screenshot
-   prerequisite is demonstrated: [real card, screenshots and byte verification](staging/LIVE-SUCCESS.md).
+1. Wire the reviewed shell/composer to real capture, durable drafts, authenticated schema/reporter
+   and send state; then add annotation/in-page integration. [Current UI, tests and pixel differences](design/editor-review-2026-12-09/README.md). Umer chose approved spec semantics over historical Figma.
+   The narrow proof remains separate: [real card and image bytes](staging/LIVE-SUCCESS.md).
 2. Optimize/measure CPU before guaranteeing Workers Free. Upload/send used12/22 ms first and9/16 ms
    warm against the documented10-ms budget. No upgrade authorized or made. Native IPv6 TLS remains
    unresolved; the successful owned test browser had an IPv4-only diagnostic resolver override.
@@ -96,8 +98,8 @@ codebase decisions; D22 consolidates the process. No Created by test or new spec
 
 ## Watch out for
 
-- **Worker deploys go live for everyone.** The extension calls the deployed URL directly; there is no
-  staging Worker yet. Company D1 and Notion staging objects exist; deployment/new-host approval is pending.
+- **Worker deploys go live for everyone.** Company staging is deployed at the approved host;
+  production is separate. New deployments and new permissions still need explicit approval.
 - **Don't create Notion databases from the sidebar** ("+ New page → Table"). They can come back with
   no data source. Use Settings → Create one, or an inline table inside a page.
 - **Keep `manifest.json`'s `"key"`.** It pins the extension ID, and the OAuth redirect URI depends
