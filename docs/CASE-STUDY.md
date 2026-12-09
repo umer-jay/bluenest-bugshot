@@ -8,6 +8,13 @@ Last updated: 2026-12-09. Living case study; v2 is in development.
 prepared Worker deployment. Deadline/Assignee already have a real verified staging receipt. Latest
 live send19ms remains above budget; strict Figma parity and broader product acceptance stay open.
 
+## Removing repeated staging approval prompts — 2026-12-09
+
+Umer asked to change the deployment rule. Routine staging updates for authorized work are now
+pre-approved after checks and target/settings/rollback verification. Production/team deployments
+still need approval. The database/project update is approved and will now be deployed and checked
+with the saved login. This is a workflow change; no new product screenshot applies.
+
 ## Choosing where a report goes — 2026-12-09
 
 The existing Change control now discovers accessible Notion databases and projects. The editor

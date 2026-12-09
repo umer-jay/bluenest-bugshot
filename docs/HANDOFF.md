@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (database/project selection locally verified; staging approval pending)_
+_Last updated: 2026-12-09 by Codex (database/project selection locally verified; staging deployment approved)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -8,13 +8,18 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Deployment rule updated:** Umer pre-approves routine `chirp-v2-staging` deployments for authorized
+  work after relevant checks/target/settings/rollback preparation and deployed verification. Do not
+  ask again per staging update; production/team deployments still require explicit approval.
+  Pending90154ee database/project update is approved; deploy and verify it next.
+
 - **Latest local slice:** [database/project selection](design/destination-review-2026-12-09/README.md).
   All145 checks/types/builds pass; dry-run838.54 KiB/135.30 KiB gzip. Existing Change picker now uses
   paginated authenticated source/schema/project discovery. Atomic revisioned selection, optional-field
   recovery and cross-database Chirp-ID reservation guard preserve drafts/retries/identity/media.
   New destination requests negotiate before uploads; legacy requests remain compatible. **Not deployed.**
   Native screenshot/provider evidence is synthetic; no new live receipt/CPU. Fresh official Figma
-  strict diff21,196, no1:1 pass. Next: explicit Worker approval, then retained-profile real selection/
+  strict diff21,196, no1:1 pass. Deployment approved; next deploy and verify retained-profile real selection/
   two-file receipt and CPU measurement. Settings/repair/mappings/guests remain separate work.
 
 - **Latest deployed slice:** [real Deadline/Assignee receipt](staging/fields-live-2026-12-09/README.md).
@@ -132,7 +137,7 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Approve the [prepared database/project staging update](design/destination-review-2026-12-09/README.md),
+1. Deploy the approved [database/project staging update](design/destination-review-2026-12-09/README.md),
    then independently verify a real selected destination/project, both images and CPU using the retained
    login. Continue Settings/schema repair/site mappings/guests/files and fidelity, then in-page capture.
    General product acceptance remains open; Copy for agent stays Phase2.

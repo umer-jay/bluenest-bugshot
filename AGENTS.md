@@ -26,7 +26,7 @@ Split work along these lines so parallel agents rarely touch the same file:
 | Capture | `background.js`, `content.js`, `content.css` | `background.js` is shared by capture and OAuth wiring. Claim it explicitly. |
 | Editor | `editor.html`, `editor.js`, `editor.css` | One agent at a time. `editor.js` is one large file. |
 | Notion | `notion.js` | The only file that calls the Notion API |
-| Auth and Settings | `oauth.js`, `options.*`, `worker/` | Worker deploys are live for everyone. **Never deploy without the user's go-ahead.** |
+| Auth and Settings | `oauth.js`, `options.*`, `worker/` | Routine staging Worker deployments for authorized project work are pre-approved after relevant checks pass. Production/team Worker deployments still require explicit approval. |
 | Manifest | `manifest.json` | Hot spot. Keep changes tiny, and never change `"key"` or add a permission without approval. |
 | Docs | `docs/*`, `CLAUDE.md`, `README.md` | Many agents append here. See below for how to avoid conflicts. |
 
@@ -37,9 +37,12 @@ Split work along these lines so parallel agents rarely touch the same file:
   row and hand it off rather than editing.
 - **Never** do any of these without the user's explicit approval:
   - force-push, rewrite shared history, or push to `main`;
-  - deploy the Worker;
+  - deploy a production/team Worker;
   - add permissions;
   - commit secrets.
+- **Staging deployments:** Umer pre-approves routine deployments needed for authorized project work to
+  `chirp-v2-staging`. Run relevant checks, verify the target account/current settings, retain a rollback
+  version and check the deployed result. Do not ask again for each staging deployment.
 - **Follow every rule in `CLAUDE.md`.** The traps it lists are real.
 - **Verify before claiming done.** Reload the extension and check the service worker console. Run the
   relevant `plan.md` section 8 checks (or tests, once v2 has them). Report failures honestly.

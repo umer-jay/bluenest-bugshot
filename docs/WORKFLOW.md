@@ -59,8 +59,10 @@ update CHANGELOG under Unreleased until the release is cut, update affected feat
 docs, and give the team reload/install instructions. Changes go through staging and beta once Phase 0
 establishes them. Store distribution follows SPEC S-11.4. Preserve the manifest key and OAuth identity.
 
-Secrets stay in approved local/Worker secret storage. New permissions and Worker deployment require
-explicit approval. See AGENTS.md for the complete guardrails.
+Secrets stay in approved local/Worker secret storage. New permissions and production/team Worker
+deployments require explicit approval. Routine `chirp-v2-staging` deployments needed for authorized
+work are pre-approved after relevant checks, target/settings verification and rollback preparation;
+verify the deployed result and do not ask each time. See AGENTS.md for the complete guardrails.
 
 ## Routine live staging browser
 

@@ -9,7 +9,7 @@ Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF
 ## Work in this order
 
 Latest local slice: [database/project selection](design/destination-review-2026-12-09/README.md).
-145 checks/types/builds and dry-run pass. Next: explicit staging approval and real selected-source
+145 checks/types/builds and dry-run pass. Next: approved staging deployment and real selected-source
 receipt/CPU verification. Settings creation/repair/mappings, guests/files/in-page and strict Figma
 remain open. Existing Deadline/Assignee receipt is live; latest actual send19ms still fails10ms.
 

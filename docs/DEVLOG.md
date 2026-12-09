@@ -1,5 +1,16 @@
 # Dev log
 
+## 2026-12-09: Stop repeating staging deployment approval requests
+
+- Umer requested changing the Worker deployment rule and approved it. Routine deployments to
+  chirp-v2-staging for authorized work are now pre-approved after relevant checks, target/settings
+  verification, rollback preparation and deployed verification. Production/team deployments still
+  require explicit approval; existing permission/main/history/secret rules remain.
+- Updated AGENTS, workflow and standing preferences; no runtime change or screenshot applies.
+  Reviewed wording/diff; update repository/Notion case study and commit/push this workflow step.
+- Pending90154ee database/project deployment is approved; next deploy/readback and retained-profile
+  actual selected-destination receipt/CPU check. No production or paid-plan change.
+
 ## 2026-12-09: Database/project selection prepared
 
 - Existing saved-editor Change/Project controls now use authenticated paginated Notion source/schema
