@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-09",
+  "status": "local-only-awaiting-staging-approval",
+  "checks": {
+    "root": 20,
+    "extension": 38,
+    "worker": 74,
+    "nativeChromium": 3,
+    "total": 135,
+    "typechecks": "pass",
+    "builds": "pass"
+  },
+  "workerDryRun": {
+    "sizeKiB": 830.72,
+    "gzipKiB": 133.74
+  },
+  "providerEvidence": "synthetic native tests; no new live receipt",
+  "scope": "configured staging schema; workspace members only; guests excluded by directory API",
+  "paginationLimit": {
+    "pages": 20,
+    "perPage": 100
+  },
+  "strictPixelComparison": {
+    "pass": false,
+    "width": 1440,
+    "height": 1024,
+    "totalPixels": 1474560,
+    "changedPixels": 21196,
+    "changedPercent": 1.437445746527778,
+    "absoluteChannelError": 3245240,
+    "meanAbsoluteChannelError": 0.5502048068576388,
+    "maxChannelError": 255,
+    "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+    "actualSha256": "f4834f3712cddda3e1358020b507a2b2ef08ff3700556d33b59bddad2f427731",
+    "comparison": "Decoded 8-bit RGBA; exact samples; no masks, resizing or tolerance"
+  },
+  "lastRecordedActiveVersion": "7fba9d17-9896-467c-9776-b020ba33429d",
+  "cpuGate": "open: prior live send34/24ms exceeds recorded10ms"
+}

@@ -1,5 +1,20 @@
 # Dev log
 
+## 2026-12-09: Saved Deadline and Assignee prepared
+
+- Added authenticated paginated member/schema options, durable optional date/person edits and Notion
+  properties/context. Reporter remains session-owned; field-free legacy payloads and immutable
+  retries stay compatible. Old Workers reject filled reports before image forwarding, keeping drafts.
+- Options outage/removed-member recovery, clear/reopen/reload, date/UUID validation, cursor encoding/
+  loop rejection, bot/wrong-workspace denial and existing-page reconciliation are covered. Members
+  only: Notion directory excludes guests. General destinations/files/in-page remain open.
+- All135 checks/types/builds pass; company dry-run830.72 KiB/133.74 KiB gzip. Fresh official Figma
+  source unchanged; strict full-frame diff21,196 pixels, no1:1 acceptance. Native screenshots use
+  synthetic provider/session, not a live receipt. No new live CPU measurement.
+- Update repository/Notion case study and commit/push. Next: explicit staging Worker deployment
+  approval under AGENTS.md, then retained-profile real fields/two-file receipt and CPU measurement.
+  No deploy, migration, secret, permission, version or paid change. [Review](design/fields-review-2026-12-09/README.md).
+
 Newest first. Add an entry at the end of each work session covering what was done, what was learned,
 and what's next. Keep each entry short; put the detail in the other docs.
 

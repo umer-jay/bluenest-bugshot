@@ -119,6 +119,7 @@ function provider() {
   let files = 0;
   let mode: 'normal' | 'save503' | 'empty503' | 'file503' | 'send503' | 'badExpiry' = 'normal';
   let pages: unknown[] = [];
+  let directory=new Map<string,unknown>([['',{results:[{id:personId,type:'person',name:'Test person',person:{email:'synthetic-email-marker'}}],has_more:false,next_cursor:null}]]);
   const bodies: PageBody[] = [];
   const uploads = new Map<string, Uint8Array>();
   const uploadsById = new Map<string, Uint8Array>();
@@ -131,7 +132,8 @@ function provider() {
       expect(new Headers(init?.headers).get('Authorization')).toBe(
         'Bearer synthetic-access',
       );
-      const path = new URL(String(url)).pathname;
+      const parsedUrl=new URL(String(url));const path = parsedUrl.pathname;
+      if(path==='/v1/users')return Response.json(directory.get(parsedUrl.searchParams.get('start_cursor')??'')??{results:[],has_more:false,next_cursor:null});
       if (path === `/v1/data_sources/${base.destination.dataSourceId}`)
         return Response.json({ id: base.destination.dataSourceId, properties });
       if (path === `/v1/users/${personId}`)
@@ -176,6 +178,7 @@ function provider() {
     get files() {
       return files;
     },
+    setPeople(value:Map<string,unknown>){directory=value;},
     setMode(value: typeof mode) {
       mode = value;
     },
@@ -657,4 +660,61 @@ it('checks revocation after the queue wait even when the token is cached', async
   release();
   await rejected;
   expect(outgoing.spy).toHaveBeenCalledTimes(1);
+});
+
+it('returns authenticated field choices without emails/bots and follows an explicit cursor',async()=>{
+ const outgoing=provider();const other='77777777-7777-4777-8777-777777777777';
+ outgoing.setPeople(new Map([
+  ['',{results:[{id:personId,type:'person',name:'Member',person:{email:'private-email-marker'}},{id:other,type:'bot',name:'Bot'}],has_more:true,next_cursor:'next?page=two&untrusted=1'}],
+  ['next?page=two&untrusted=1',{results:[{id:other,type:'person',name:'Second member'}],has_more:false,next_cursor:null}],
+ ]));
+ const first=await worker.fetch(request('/v1/proof/fields','GET',undefined,credential),env);
+ expect(first.status).toBe(200);const body=await first.json();expect(body).toMatchObject({fieldVersion:1,editable:['deadline','assignee'],people:[{id:personId,name:'Member'}],nextCursor:'next?page=two&untrusted=1'});expect(JSON.stringify(body)).not.toContain('private-email-marker');
+ const second=await worker.fetch(request('/v1/proof/fields','GET',undefined,credential,{'X-Chirp-Cursor':'next?page=two&untrusted=1'}),env);
+ expect(await second.json()).toMatchObject({people:[{id:other,name:'Second member'}],nextCursor:null});
+ outgoing.spy.mockClear();
+ expect((await worker.fetch(request('/v1/proof/fields','GET',undefined,credential,{'X-Chirp-Cursor':'x'.repeat(257)}),env)).status).toBe(400);expect(outgoing.spy).not.toHaveBeenCalled();
+});
+it('writes deadline and workspace assignee into the page/context without changing the reporter',async()=>{
+ const outgoing=provider();const assignee='77777777-7777-4777-8777-777777777777';
+ outgoing.setPeople(new Map([
+  ['',{results:[{id:personId,type:'person',name:'Reporter'}],has_more:true,next_cursor:'page-2'}],
+  ['page-2',{results:[{id:assignee,type:'person',name:'Assignee'}],has_more:false,next_cursor:null}],
+ ]));
+ await upload();await upload(png,originalAssetId);
+ const value={...paired,deadline:'2026-12-31',assigneeId:assignee};
+ expect((await send(value)).status).toBe(200);
+ expect(outgoing.bodies[0]!.properties).toMatchObject({Deadline:{date:{start:'2026-12-31'}},Assignee:{people:[{id:assignee}]},'Reported by':{people:[{id:personId}]}});
+ expect(JSON.parse(new TextDecoder().decode(outgoing.uploads.get('chirp-context.json'))).report).toMatchObject({deadline:value.deadline,assigneeId:assignee});
+ expect((await send({...value,deadline:'2027-01-01'})).status).toBe(409);expect(outgoing.creates).toBe(1);
+});
+it.each(['bot','missing'])('rejects a %s assignee before context/page creation',async(kind)=>{
+ const outgoing=provider();const assignee='77777777-7777-4777-8777-777777777777';
+ outgoing.setPeople(new Map([['',{results:kind==='bot'?[{id:assignee,type:'bot',name:'Bot'}]:[],has_more:false,next_cursor:null}]]));
+ await upload();expect((await send({...report,assigneeId:assignee})).status).toBe(422);
+ expect(outgoing.creates).toBe(0);expect(outgoing.uploads.has('chirp-context.json')).toBe(false);
+});
+it('reconciles a saved create even if its assignee later leaves the member list',async()=>{
+ const outgoing=provider();await upload();outgoing.setMode('save503');
+ const value={...report,deadline:'2026-12-31',assigneeId:personId};
+ expect((await send(value)).status).toBe(503);
+ outgoing.setPeople(new Map([['',{results:[],has_more:false,next_cursor:null}]]));outgoing.setMode('normal');
+ expect((await send(value)).status).toBe(200);expect(outgoing.creates).toBe(1);
+});
+it('rejects an invalid deadline before contacting Notion',async()=>{
+ const outgoing=provider();expect((await send({...report,deadline:'2026-02-30'})).status).toBe(422);expect(outgoing.spy).not.toHaveBeenCalled();
+});
+
+it('does not expose workspace field options without the approved workspace/session',async()=>{
+ const outgoing=provider();
+ expect((await worker.fetch(request('/v1/proof/fields','GET'),env)).status).toBe(401);
+ await bindings.AUTH_DB.prepare("UPDATE connections SET workspace_id='88888888-8888-4888-8888-888888888888'").run();
+ expect((await worker.fetch(request('/v1/proof/fields','GET',undefined,credential),env)).status).toBe(403);
+ expect(outgoing.spy).not.toHaveBeenCalled();
+});
+it('fails closed on a looping people cursor without creating context or a page',async()=>{
+ const outgoing=provider();outgoing.setPeople(new Map([
+  ['',{results:[],has_more:true,next_cursor:'loop'}],['loop',{results:[],has_more:true,next_cursor:'loop'}],
+ ]));await upload();
+ expect((await send({...report,assigneeId:personId})).status).toBe(503);expect(outgoing.creates).toBe(0);expect(outgoing.uploads.has('chirp-context.json')).toBe(false);
 });

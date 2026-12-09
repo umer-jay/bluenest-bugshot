@@ -6,6 +6,7 @@ import {
   samePerson,
   sha256,
 } from '@chirp/shared/auth';
+import { proofFieldOptionsSchema } from '@chirp/shared/fields';
 import { sendRequestSchema, sendResultSchema } from '@chirp/shared/send';
 import { api, getConnection, restrictStorage } from './auth';
 import { PROOF_FIXTURE, PROOF_API } from './proof-config';
@@ -133,11 +134,15 @@ export async function sendSavedProof(tabId: number): Promise<void> {
   const saved = await readProof(tabId);
   if (!saved) throw Error('Capture a screenshot first.');
   if(saved.request.transportVersion===1 && saved.annotations && !saved.requestFrozen && saved.state==='draft')throw Error('Reopen the saved editor to prepare both screenshot outputs before sending.');
+  const merged={...saved.request,...saved.editor?.fields};
+  delete merged.deadline; delete merged.assigneeId;
+  if(saved.editor?.fields.deadline)merged.deadline=saved.editor.fields.deadline;
+  if(saved.editor?.fields.assigneeId)merged.assigneeId=saved.editor.fields.assigneeId;
   const request = saved.requestFrozen || saved.state !== 'draft' || !saved.editor
     ? saved.request
-    : sendRequestSchema.parse({ ...saved.request, ...saved.editor.fields });
+    : sendRequestSchema.parse(merged);
   const draft = { ...saved, request, requestFrozen: true,
-    ...(saved.editor ? { editor: { revision: saved.editor.revision, fields: { title: request.title, description: request.description, priority: request.priority } } } : {}),
+    ...(saved.editor ? { editor: { revision: saved.editor.revision, fields: { title: request.title, description: request.description, priority: request.priority, ...(request.deadline?{deadline:request.deadline}:{}), ...(request.assigneeId?{assigneeId:request.assigneeId}:{}) } } } : {}),
   };
   if (draft.state === 'sent') return;
   const connection = await getConnection();
@@ -150,6 +155,13 @@ export async function sendSavedProof(tabId: number): Promise<void> {
     let capabilities:ReturnType<typeof proofOutputConfigSchema.safeParse>|null=null;
     try { const response=await api('/v1/proof/outputs',{},connection.credential); capabilities=response.ok ? proofOutputConfigSchema.safeParse(await response.json()) : null; } catch { /* Keep provider/transport details out of the UI. */ }
     if(!capabilities?.success || capabilities.data.dataSourceId!==draft.request.destination.dataSourceId || capabilities.data.project!==draft.request.destination.project)throw Error('Could not enable two-image output in staging yet. Both screenshots are saved.');
+  }
+  if(draft.request.deadline||draft.request.assigneeId) {
+    let fields;
+    try {const response=await api('/v1/proof/fields',{},connection.credential);fields=response.ok?proofFieldOptionsSchema.safeParse(await response.json()):null;}catch{/* Preserve the saved request on unavailable servers. */}
+    if(!fields?.success||fields.data.dataSourceId!==draft.request.destination.dataSourceId||fields.data.project!==draft.request.destination.project||
+      (draft.request.deadline&&!fields.data.editable.includes('deadline'))||(draft.request.assigneeId&&!fields.data.editable.includes('assignee')))
+      throw Error('Could not enable the saved report fields in staging yet. Both screenshots are saved.');
   }
   // The background Web Lock covers the complete operation; persisted sending survives its restart.
   await writeProof({ ...draft, state: 'sending' });

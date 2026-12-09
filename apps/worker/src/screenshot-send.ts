@@ -5,6 +5,7 @@ import {
   type SendRequest,
   type SendResult,
 } from '@chirp/shared/send';
+import { assertWorkspaceAssignee } from './composer-fields';
 import { AuthFailure } from './auth';
 import { createNotionClient, NotionFailure, type NotionClient } from './notion';
 import type { Env, Session } from './session';
@@ -468,6 +469,8 @@ function pageBody(
       Name: { title: text(report.title) },
       Project: { select: { name: report.destination.project } },
       Priority: { select: { name: report.priority } },
+      ...(report.deadline ? { Deadline: { date: { start:report.deadline } } } : {}),
+      ...(report.assigneeId ? { Assignee: { people: [{id:report.assigneeId}] } } : {}),
       Status: { [statusType]: { name: 'Triage' } },
       'Reported by': { people: [{ id: session.notionUserId }] },
       'Page URL': { url: report.page.url },
@@ -498,6 +501,8 @@ function contextFile(report: SendRequest, session: Session) {
       description: report.description,
       project: report.destination.project,
       priority: report.priority,
+      ...(report.deadline ? {deadline:report.deadline} : {}),
+      ...(report.assigneeId ? {assigneeId:report.assigneeId} : {}),
     },
     page: { ...report.page, referrer: '' },
     environment: {
@@ -656,6 +661,7 @@ export async function sendScreenshot(
         throw new AuthFailure(422,'INVALID_REQUEST','Upload the saved screenshots again.');
       uploads.push(asset.notion_upload_id);
     }
+    if (report.assigneeId) await assertWorkspaceAssignee(notion,report.assigneeId);
     const screenshot = uploads[0]!;
     const original = uploads[1] ?? screenshot;
     const context = await uploadFile(

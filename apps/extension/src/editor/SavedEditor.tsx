@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { browser } from 'wxt/browser';
+import { proofFieldOptionsSchema, type ProofFieldOptions } from '@chirp/shared/fields';
 import { sendResultSchema } from '@chirp/shared/send';
 import { readProof } from '../proof-store';
 import { validEditableReport, validRevision, type EditableReport, type EditorMessage, type EditorReply, type SavedEditorView } from '../editor-contract';
@@ -23,13 +24,34 @@ async function request(message: EditorMessage): Promise<SavedEditorView> {
   if (result.view.tabId !== message.tabId || result.view.chirpId !== message.chirpId || !validRevision(result.view.revision) || !validEditableReport(result.view.fields)) throw Error('The saved report changed. Reopen it from the capture page.');
   return result.view;
 }
-const formFields = (draft: EditorDraft): EditableReport => ({ title: draft.title, description: draft.description, priority: draft.priority });
+const formFields = (draft: EditorDraft): EditableReport => ({ title: draft.title, description: draft.description, priority: draft.priority, ...(draft.deadline?{deadline:draft.deadline}:{}), ...(draft.assigneeId?{assigneeId:draft.assigneeId}:{}) });
 function formDraft(view: SavedEditorView): EditorDraft {
-  return { ...view.fields, destinationId: view.destination.dataSourceId, projectId: view.destination.project, deadline: '', assigneeId: '', postToSlack: false, attachments: [] };
+  return { ...view.fields, destinationId: view.destination.dataSourceId, projectId: view.destination.project, deadline: view.fields.deadline??'', assigneeId: view.fields.assigneeId??'', postToSlack: false, attachments: [] };
 }
 const safeError = (error: unknown) => error instanceof Error ? error.message : 'Could not save this report. Keep the editor open.';
 
 export function SavedEditor({ target }: { target: Target | null }) {
+  const [fieldOptions,setFieldOptions]=useState<{editable:ProofFieldOptions['editable'];people:ProofFieldOptions['people']}|null>(null);
+  const [fieldError,setFieldError]=useState('');
+  const [loadingFields,setLoadingFields]=useState(false);
+  const optionsEpoch=useRef(0);
+  async function loadFields(){
+    if(!target)return;const epoch=++optionsEpoch.current;setFieldOptions(null);setFieldError('');setLoadingFields(true);
+    try {
+      let cursor:string|undefined;const seen=new Set<string>();const people=new Map<string,ProofFieldOptions['people'][number]>();let first:ProofFieldOptions|undefined;
+      for(let page=0;page<20;page++){
+        const reply=await request({type:'EDITOR_OPTIONS',...target,...(cursor?{cursor}:{})});
+        const options=proofFieldOptionsSchema.parse(reply.options);
+        if(options.dataSourceId!==reply.destination.dataSourceId||options.project!==reply.destination.project)throw Error('Report destination changed. Retry loading fields.');
+        if(first&&JSON.stringify(options.editable)!==JSON.stringify(first.editable))throw Error('Report fields changed. Retry loading fields.');
+        first??=options;options.people.forEach(person=>people.set(person.id,person));
+        if(!options.nextCursor){if(alive.current&&epoch===optionsEpoch.current)setFieldOptions({editable:first.editable,people:[...people.values()]});return;}
+        if(seen.has(options.nextCursor))throw Error('Could not load workspace people.');seen.add(options.nextCursor);cursor=options.nextCursor;
+      }
+      throw Error('Could not finish loading workspace people.');
+    }catch{if(alive.current&&epoch===optionsEpoch.current)setFieldError('Could not load report fields. Your saved choices are kept. Retry.');}
+    finally{if(alive.current&&epoch===optionsEpoch.current)setLoadingFields(false);}
+  }
   const [view, setView] = useState<SavedEditorView | null>(null);
   const [draft, setDraft] = useState<EditorDraft | null>(null);
   const [media, setMedia] = useState('');
@@ -61,10 +83,10 @@ export function SavedEditor({ target }: { target: Target | null }) {
         if ((saved.editor?.revision ?? 0) !== next.revision) throw Error('The saved draft changed while loading. Retry opening it.');
         url = URL.createObjectURL(saved.sourceScreenshot ?? saved.screenshot);
         if (!alive.current) { URL.revokeObjectURL(url); return; }
-        current.current = next; setView(next); setDraft(formDraft(next)); setAnnotations(saved.annotations ?? null); setSourceBlob(saved.sourceScreenshot ?? saved.screenshot); setPrepareOriginal(saved.request.transportVersion===1&&!next.locked); setMedia(url);
+        current.current = next; setView(next); setDraft(formDraft(next)); setAnnotations(saved.annotations ?? null); setSourceBlob(saved.sourceScreenshot ?? saved.screenshot); setPrepareOriginal(saved.request.transportVersion===1&&!next.locked); setMedia(url);void loadFields();
       } catch (error) { if (alive.current) setFatal(safeError(error)); }
     })();
-    return () => { alive.current = false; if (url) URL.revokeObjectURL(url); };
+    return () => { alive.current = false; optionsEpoch.current++; if (url) URL.revokeObjectURL(url); };
   }, [target?.tabId, target?.chirpId, loadAttempt]);
 
   function enqueue(message: (revision:number)=>Promise<EditorMessage>) {
@@ -133,12 +155,16 @@ export function SavedEditor({ target }: { target: Target | null }) {
   const receipt = sendResultSchema.safeParse({ ok: true, chirpId: view.chirpId, pageUrl: view.pageUrl });
   if (view.state === 'sent') return <section class="saved-screen"><h1>Card created</h1><p>Your saved report has been sent.</p>{receipt.success && receipt.data.ok && <a href={receipt.data.pageUrl} target="_blank" rel="noreferrer">Open in Notion</a>}</section>;
   if (!open) return <section class="saved-screen"><h1>Screenshot saved</h1><p>{transmitting ? 'Sending your saved report…' : 'Your report is kept on this device.'}</p><button onClick={() => setOpen(true)}>Reopen editor</button></section>;
-  const destination: Destination = { id: view.destination.dataSourceId, name: 'Staging Bugs', projects: [{ id: view.destination.project, name: view.destination.project }], people: [], editable: ['priority'] };
+  const destination: Destination = { id: view.destination.dataSourceId, name: 'Staging Bugs', projects: [{ id: view.destination.project, name: view.destination.project }], people: fieldOptions?.people??[], editable: ['priority',...(fieldOptions?.editable??[])] };
   return <>
     <AnnotatedEditor key={loadAttempt} source={media} sourceBlob={sourceBlob} prepareOriginal={prepareOriginal} document={annotations} onAnnotation={annotate} onInteraction={setInteracting} draft={draft} destinations={[destination]} reporter={view.reporter} onChange={change} onClose={() => void close()} onSubmit={send}
-      readOnly={view.locked || Boolean(saveError) || transmitting} allowAttachments={false} submitDisabled={Boolean(saveError) || transmitting || interacting} submitLabel={transmitting ? 'Creating card…' : view.state === 'failed' ? 'Retry' : 'Create card'} limits={{ title: 200, description: 2000 }} />
+      readOnly={view.locked || Boolean(saveError) || transmitting} allowAttachments={false} submitDisabled={Boolean(saveError) || transmitting || interacting || (Boolean(draft.deadline||draft.assigneeId)&&!fieldOptions) || Boolean(draft.assigneeId&&fieldOptions&&!fieldOptions.people.some(person=>person.id===draft.assigneeId))} submitLabel={transmitting ? 'Creating card…' : view.state === 'failed' ? 'Retry' : 'Create card'} limits={{ title: 200, description: 2000 }} />
     <aside class="saved-status" aria-live="polite">
       <p role={saveError ? 'alert' : 'status'}>{saveError || (saving ? 'Saving changes…' : view.locked ? view.message || 'This report is locked for retry. Its screenshot and fields are saved.' : 'All changes saved. Full capture attaches without drawings; pixelated areas stay hidden in both images.')}</p>
+      {loadingFields&&<p role="status">Loading report fields…</p>}
+      {fieldError&&<p role="status">{fieldError}</p>}
+      {fieldError&&<button onClick={()=>void loadFields()}>Retry loading fields</button>}
+      {draft.assigneeId&&fieldOptions&&!fieldOptions.people.some(person=>person.id===draft.assigneeId)&&<p role="status">Choose another assignee or clear the saved choice.</p>}
       {saveError && <button disabled={saving || transmitting} onClick={() => void reloadSaved()}>Discard local edits and reload saved draft</button>}
     </aside>
   </>;

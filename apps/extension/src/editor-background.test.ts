@@ -152,3 +152,53 @@ it('atomically saves an annotated PNG/history with original bytes and rejects st
   expect(await handleEditorMessage({...annotate,revision:1})).toMatchObject({ok:false,message:expect.stringContaining('locked')});
   expect((await readProof(tabId))?.annotations).toEqual(annotations);
 });
+
+it('keeps date/assignee edits across reopen and supports clearing without losing the images',async()=>{
+ const extended={...fields,deadline:'2026-12-31',assigneeId:identity.notionUserId};
+ expect(await handleEditorMessage({...save,fields:extended})).toMatchObject({ok:true,view:{fields:extended,revision:1}});
+ expect(await handleEditorMessage(load)).toMatchObject({ok:true,view:{fields:extended}});
+ const image=(await readProof(tabId))!.screenshot;
+ expect(await handleEditorMessage({...save,revision:1,fields})).toMatchObject({ok:true,view:{revision:2}});
+ const restored=(await readProof(tabId))!;expect(restored.editor!.fields).toEqual(fields);expect(await restored.screenshot.arrayBuffer()).toEqual(await image.arrayBuffer());
+ for(const value of [{...save,fields:{...fields,deadline:'2026-02-30'}},{...save,fields:{...fields,assigneeId:'not-a-user'}},{type:'EDITOR_OPTIONS',tabId,chirpId,cursor:'x'.repeat(257)}])expect(parseEditorMessage(value)).toBeNull();
+});
+it('fails field-capability negotiation before forwarding images to an older Worker',async()=>{
+ await handleEditorMessage({...save,fields:{...fields,deadline:'2026-12-31'}});
+ const fetcher=vi.spyOn(globalThis,'fetch').mockResolvedValue(new Response('not available',{status:404}));
+ expect(await handleEditorMessage({...send,revision:1})).toMatchObject({ok:false});
+ const draft=(await readProof(tabId))!;expect(draft.state).toBe('draft');expect(draft.requestFrozen).not.toBe(true);expect(draft.editor!.fields.deadline).toBe('2026-12-31');
+ expect(fetcher.mock.calls.every(([,init])=>!init?.method||init.method==='GET')).toBe(true);
+});
+it('freezes optional choices into byte-identical retries and refuses later mutation',async()=>{
+ const extended={...fields,deadline:'2026-12-31',assigneeId:identity.notionUserId};await handleEditorMessage({...save,fields:extended});
+ const bodies:string[]=[];let first=true;const report=(await readProof(tabId))!.request;
+ const fetcher=vi.spyOn(globalThis,'fetch').mockImplementation(async(url,init)=>{
+  if(String(url).endsWith('/v1/proof/fields'))return Response.json({dataSourceId:report.destination.dataSourceId,project:report.destination.project,fieldVersion:1,editable:['deadline','assignee'],people:[{id:identity.notionUserId,name:'Person'}],nextCursor:null});
+  if(init?.method==='PUT')return Response.json({ok:true,assetId:report.screenshot.assetId,bytes:png.length,digest:await sha256(png)});
+  bodies.push(init!.body as string);if(first){first=false;return Response.json({ok:false,error:{code:'UNAVAILABLE',message:'The card result is uncertain. Retry.',retryable:true}},{status:503});}
+  return Response.json({ok:true,chirpId,pageUrl:'https://app.notion.com/proof'});
+ });
+ expect(await handleEditorMessage({...send,revision:1})).toMatchObject({ok:true,view:{locked:true,fields:extended}});
+ expect(await handleEditorMessage({...save,revision:1,fields:{...extended,deadline:'2027-01-01'}})).toMatchObject({ok:false});
+ expect(await handleEditorMessage({...send,revision:1})).toMatchObject({ok:true,view:{state:'sent'}});expect(bodies).toHaveLength(2);expect(bodies[0]).toBe(bodies[1]);expect(JSON.parse(bodies[0]!)).toMatchObject(extended);
+});
+
+it('clears values inherited from an older saved request before freezing the new send',async()=>{
+ const initial=(await readProof(tabId))!;
+ await writeProof({...initial,request:{...initial.request,deadline:'2026-12-31',assigneeId:identity.notionUserId}});
+ await handleEditorMessage({...save,fields});
+ const bodies:string[]=[];
+ const fetcher=vi.spyOn(globalThis,'fetch').mockImplementation(async(url,init)=>{
+  if(init?.method==='PUT')return Response.json({ok:true,assetId,bytes:png.length,digest:await sha256(png)});
+  bodies.push(init!.body as string);return Response.json({ok:true,chirpId,pageUrl:'https://app.notion.com/proof'});
+ });
+ expect(await handleEditorMessage(send)).toMatchObject({ok:true,view:{state:'sent'}});
+ const body=JSON.parse(bodies[0]!);expect(body).not.toHaveProperty('deadline');expect(body).not.toHaveProperty('assigneeId');
+ expect(fetcher.mock.calls.some(([url])=>String(url).includes('/proof/fields'))).toBe(false);
+});
+it('an unavailable field-options request preserves the selected choices and saved media',async()=>{
+ const extended={...fields,deadline:'2026-12-31',assigneeId:identity.notionUserId};await handleEditorMessage({...save,fields:extended});
+ vi.spyOn(globalThis,'fetch').mockResolvedValue(new Response(null,{status:503}));
+ expect(await handleEditorMessage({type:'EDITOR_OPTIONS',tabId,chirpId})).toMatchObject({ok:false});
+ const restored=(await readProof(tabId))!;expect(restored.editor!.fields).toEqual(extended);expect(await restored.screenshot.arrayBuffer()).toEqual(png.buffer);expect(restored.requestFrozen).not.toBe(true);
+});

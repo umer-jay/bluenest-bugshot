@@ -2,6 +2,13 @@
 
 _Last updated: 2026-12-08 (v1.6.0 and local v2 foundation)_
 
+## Latest v2 field slice
+
+`packages/shared/src/fields.ts` validates date/person choices, cursors and field options.
+`apps/worker/src/composer-fields.ts` exposes safe paginated member/schema options and validates the
+selected workspace person. Existing saved-editor contract/background/controller persist these values;
+`screenshot-send.ts` writes properties/context. [Scope and evidence](design/fields-review-2026-12-09/README.md).
+
 ## Existing v1 layout
 
 ```

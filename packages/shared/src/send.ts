@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { captureSchema } from './auth';
+import { deadlineSchema } from './fields';
 
 const id = z.string().regex(/^[a-zA-Z0-9_-]{16,32}$/);
 const nonempty = z.string().trim().min(1);
@@ -15,6 +16,8 @@ const screenshotFields = {
   title: nonempty,
   description: z.string(),
   priority: z.enum(['Low', 'Medium', 'High', 'Critical']),
+  deadline: deadlineSchema.optional(),
+  assigneeId: z.uuid().optional(),
   page: z.strictObject({ url: httpUrl, title: z.string() }),
   capture: captureSchema.optional(),
   screenshot: pngReferenceSchema,

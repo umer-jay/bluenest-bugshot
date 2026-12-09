@@ -143,6 +143,8 @@ test('native saved editor retains edited fields and retries the same capture aft
   let uploaded: Buffer | undefined;
   let outgoingReport: unknown;
   let originalId = '';
+  let failFieldOptions=false;
+  let omitAssignee=false;
   try {
     await new Promise<void>((resolve, reject) => {
       server.once('error', reject);
@@ -165,6 +167,11 @@ test('native saved editor retains edited fields and retries the same capture aft
     await context.route(api + '/**', async (route) => {
       const request = route.request();
       const url = new URL(request.url());
+      if (url.pathname === '/v1/proof/fields') {
+        if(failFieldOptions){await route.fulfill({status:503,body:'Synthetic field-options outage'});return;}
+        const second=request.headers()['x-chirp-cursor']==='page-2';
+        await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...destination,fieldVersion:1,editable:['deadline','assignee'],people:second?(omitAssignee?[]:[{id:'77777777-7777-4777-8777-777777777777',name:'Synthetic assignee'}]):[{id:identity.notionUserId,name:identity.personName}],nextCursor:second?null:'page-2'})});return;
+      }
       if (url.pathname === '/v1/proof/outputs') {
         await route.fulfill({
           status: 200,
@@ -341,9 +348,9 @@ test('native saved editor retains edited fields and retries the same capture aft
     originalOutputId=migrated.request.originalScreenshot.assetId;
     expect(migrated.originalDigest).toBe(first.digest);
 
-    await expect(editor.getByText('Synthetic person', { exact: true })).toBeVisible();
-    await expect(editor.getByLabel('Assignee', { exact: true })).toHaveCount(0);
-    await expect(editor.getByLabel('Deadline', { exact: true })).toHaveCount(0);
+    await expect(editor.locator('.reporter').getByText('Synthetic person', { exact: true })).toBeVisible();
+    await expect(editor.getByLabel('Assignee', { exact: true })).toBeVisible();
+    await expect(editor.getByLabel('Deadline', { exact: true })).toBeVisible();
     await expect(editor.getByRole('button', { name: 'Add attachments', exact: true })).toHaveCount(0);
     const document=async()=> (await saved(worker))!.annotations!;
     await test.step('lost pointer capture cancels an unfinished mark without persisting it', async () => {
@@ -387,14 +394,37 @@ test('native saved editor retains edited fields and retries the same capture aft
     expect((await document()).index).toBe(10);
     await editor.getByRole('button',{name:'Undo',exact:true}).click();await expect.poll(async()=>(await document()).index).toBe(9);
     await editor.getByRole('button',{name:'Redo',exact:true}).click();await expect.poll(async()=>(await document()).index).toBe(10);
-    const fields = { title: '[TEST] Packing cube image overlaps title', description: 'Edited in the actual saved screenshot editor.', priority: 'High' };
+    const fields = { title: '[TEST] Packing cube image overlaps title', description: 'Edited in the actual saved screenshot editor.', priority: 'High', deadline:'2026-12-31',assigneeId:'77777777-7777-4777-8777-777777777777' };
     await editor.getByLabel('Title', { exact: true }).fill(fields.title);
     await editor.getByLabel('Description', { exact: true }).fill(fields.description);
     await editor.getByLabel('Priority', { exact: true }).selectOption(fields.priority);
+    await editor.getByLabel('Deadline',{exact:true}).fill(fields.deadline);
+    await editor.getByLabel('Assignee',{exact:true}).selectOption(fields.assigneeId);
+    await expect.poll(async()=>(await saved(worker))?.editor?.fields).toEqual(fields);
+    await editor.getByLabel('Deadline',{exact:true}).fill('');
+    await editor.getByLabel('Assignee',{exact:true}).selectOption('');
+    await expect.poll(async()=>(await saved(worker))?.editor?.fields).toEqual({title:fields.title,description:fields.description,priority:fields.priority});
+    await editor.getByLabel('Deadline',{exact:true}).fill(fields.deadline);
+    await editor.getByLabel('Assignee',{exact:true}).selectOption(fields.assigneeId);
     await expect.poll(async () => (await saved(worker))?.editor?.fields).toEqual(fields);
     const otherEditor = await context.newPage();
+    failFieldOptions=true;
     await otherEditor.goto(editor.url());
+    await expect(otherEditor.getByRole('button',{name:'Retry loading fields',exact:true})).toBeVisible();
+    await expect(otherEditor.getByRole('button',{name:'Create card',exact:true})).toBeDisabled();
+    expect((await saved(worker))?.editor?.fields).toEqual(fields);
+    failFieldOptions=false;await otherEditor.getByRole('button',{name:'Retry loading fields',exact:true}).click();
+    await expect(otherEditor.getByLabel('Assignee',{exact:true})).toHaveValue(fields.assigneeId);
+    await expect(otherEditor.getByRole('button',{name:'Create card',exact:true})).toBeEnabled();
+    omitAssignee=true;await otherEditor.reload();
+    await expect(otherEditor.getByLabel('Assignee',{exact:true})).toHaveValue(fields.assigneeId);
+    await expect(otherEditor.getByRole('button',{name:'Create card',exact:true})).toBeDisabled();
+    expect((await saved(worker))?.editor?.fields).toEqual(fields);
+    omitAssignee=false;await otherEditor.reload();
+    await expect(otherEditor.getByRole('button',{name:'Create card',exact:true})).toBeEnabled();
     await expect(otherEditor.getByLabel('Title', { exact: true })).toHaveValue(fields.title);
+    await expect(otherEditor.getByLabel('Deadline',{exact:true})).toHaveValue(fields.deadline);
+    await expect(otherEditor.getByLabel('Assignee',{exact:true})).toHaveValue(fields.assigneeId);
     fields.description += ' Saved with a second editor open.';
     await editor.getByLabel('Description', { exact: true }).fill(fields.description);
     await expect.poll(async () => (await saved(worker))?.editor?.fields).toEqual(fields);

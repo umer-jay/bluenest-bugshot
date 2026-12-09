@@ -4,10 +4,25 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** real two-image receipts and retained-login testing work. The latest
-source121 checks pass; deployed D1 reduction still records above-budget send CPU. Routine checks
-now keep their private browser login, with fresh-mode isolation available. Figma/general fields/
-files/in-page/client acceptance remain open.
+**Current checkpoint:** Deadline and Assignee work in the saved editor locally;135 checks pass.
+The Worker slice awaits explicit staging deployment approval. Existing real two-image receipts and
+retained-login testing work; send CPU remains above budget. Strict Figma parity and broader product
+acceptance remain open.
+
+## Saving a deadline and assigning a report — 2026-12-09
+
+The actual saved editor now retains the date/person choices through reopening, annotation saves and
+retry, and the Worker prepares the corresponding Notion properties and context. Reported by still
+comes from the signed-in session. Failed option loading preserves work; unavailable people must be
+changed or cleared. Workspace member options are paginated and checked before card creation.
+
+![Actual native editor with saved Deadline and Assignee. The session/provider are synthetic test fixtures.](design/fields-review-2026-12-09/saved-fields.png)
+
+All135 local checks, type checks/builds and company deployment dry-run pass. The fresh official
+Figma comparison remains21,196 different pixels: no1:1 pass. No deployment, actual Notion field
+receipt or new CPU result yet. Notion's directory excludes guests, so this slice supports members;
+general destinations, guest assignment, attachments and in-page capture remain. Next: approve the
+staging Worker update, then verify one real report using the retained login. [Review and evidence](design/fields-review-2026-12-09/README.md).
 
 ## Real receipts and a test login that survives restarts — 2026-12-09
 

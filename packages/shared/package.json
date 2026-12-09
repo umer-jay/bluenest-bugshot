@@ -6,7 +6,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./send": "./src/send.ts",
-    "./auth": "./src/auth.ts"
+    "./auth": "./src/auth.ts",
+    "./fields": "./src/fields.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

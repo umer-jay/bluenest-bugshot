@@ -11,3 +11,10 @@ it('requires distinct bounded image references and explicit privacy metadata for
  for(const invalid of [{...pair,originalScreenshot:undefined},{...pair,transportVersion:3},{...pair,originalScreenshot:{...pair.originalScreenshot,assetId:report.screenshot.assetId}},{...pair,originalScreenshot:{...pair.originalScreenshot,privacyRedacted:undefined}},{...pair,originalScreenshot:{...pair.originalScreenshot,bytes:0}}])expect(sendRequestSchema.safeParse(invalid).success).toBe(false);
  expect(sendRequestSchema.safeParse({...report,originalScreenshot:pair.originalScreenshot}).success).toBe(false);
 });
+
+it('accepts real date-only deadlines and UUID assignees while leaving legacy envelopes unchanged',()=>{
+ expect(sendRequestSchema.parse(report)).toEqual(report);
+ expect(sendRequestSchema.parse({...report,deadline:'2028-02-29',assigneeId:'44444444-4444-4444-8444-444444444444'})).toMatchObject({deadline:'2028-02-29'});
+ for(const deadline of ['2026-02-30','2025-02-29','2026-13-01','2026-12-09T00:00:00Z',''])expect(sendRequestSchema.safeParse({...report,deadline}).success).toBe(false);
+ expect(sendRequestSchema.safeParse({...report,assigneeId:'foreign-user'}).success).toBe(false);
+});

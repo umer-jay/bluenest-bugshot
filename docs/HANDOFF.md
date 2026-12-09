@@ -1,12 +1,20 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (D1 receipts/profile retention verified; CPU/fidelity and general product gates remain open; general product gates remain open)_
+_Last updated: 2026-12-09 by Codex (Deadline/Assignee locally verified; staging approval pending)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
 belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
+
+- **Latest local slice:** [saved Deadline/Assignee review](design/fields-review-2026-12-09/README.md).
+  All135 checks/types/builds pass; company dry-run830.72 KiB/133.74 KiB gzip. Durable optional fields,
+  authenticated member options and Worker properties/context prepared, **not deployed**. Members only,
+  guests not discoverable. Options failures preserve work; filled sends require new capability before
+  images leave. Legacy field-free requests and immutable retries preserved. Official Figma diff
+  unchanged21,196 pixels; no1:1 pass. Explicit staging approval next, then actual retained-profile
+  Notion field/two-image receipt and CPU measurement. No new live receipt/CPU claim.
 
 - **Latest deployed verification:** [real D1/profile result](staging/d1-live-2026-12-09/README.md).
   Source4e1ac6d active as7fba9d17, settings unchanged, rollback73e90a8f retained. Exactly1 card per
@@ -113,8 +121,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Continue from [the latest verified two-image receipts](staging/d1-live-2026-12-09/README.md): resolve remaining
-   Figma fidelity and general destination/schema/field/file support, then in-page/client capture.
+1. Approve the [prepared Deadline/Assignee staging deployment](design/fields-review-2026-12-09/README.md),
+   then verify real member/date properties, both image bytes and CPU using the retained profile.
+   Continue general destination/schema/guest/file support and Figma fidelity, then in-page/client capture.
    General product acceptance remains open. Copy for agent stays Phase2. Keep
    [remaining pixel differences](design/fidelity-review-2026-12-09/README.md).
 2. Review CPU-budget feasibility after the [D1 live result](staging/d1-live-2026-12-09/README.md),

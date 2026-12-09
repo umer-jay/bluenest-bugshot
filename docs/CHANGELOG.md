@@ -4,6 +4,10 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Prepare saved-editor Deadline/Assignee, authenticated paginated member options, durable choices,
+  Worker membership validation and Notion properties/context.135 local checks pass; live staging
+  verification pending. Preserve legacy payloads, reporter identity and immutable retries.
+
 - Keep a dedicated private browser profile for routine live staging checks, verify retained sessions before reconnecting, and scope draft exports to the current fixture tab. Fresh OAuth mode remains explicit.
 
 - Reduce fresh-send D1 round trips while preserving ledger/asset validation; add local workerd profiling. New live CPU verification pending.

@@ -12,6 +12,9 @@ import {
   uploadAsset,
   sendScreenshot,
 } from './screenshot-send';
+import { composerFields } from './composer-fields';
+import { createNotionClient } from './notion';
+import { cursorSchema } from '@chirp/shared/fields';
 const MAX_JSON_BYTES = 64 * 1024;
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -41,7 +44,8 @@ export default {
         { headers },
       );
     const assetMatch = path.match(/^\/v1\/assets\/([a-fA-F0-9-]{36})$/);
-    const configRoute = path === '/v1/proof/config' || path === '/v1/proof/outputs';
+    const fieldsRoute = path === '/v1/proof/fields';
+    const configRoute = fieldsRoute || path === '/v1/proof/config' || path === '/v1/proof/outputs';
     if (path !== '/v1/chirps' && !assetMatch && !configRoute)
       return fail('INVALID_REQUEST', 'Route not found.', 404);
     if (
@@ -58,7 +62,7 @@ export default {
       );
       headers.set(
         'Access-Control-Allow-Headers',
-        'Authorization, Content-Type, X-Chirp-ID',
+        'Authorization, Content-Type, X-Chirp-ID, X-Chirp-Cursor',
       );
       return new Response(null, { status: 204, headers });
     }
@@ -72,6 +76,13 @@ export default {
           'Reconnect to Notion. Your draft is saved.',
           401,
         );
+      if (fieldsRoute) {
+        const raw=request.headers.get('X-Chirp-Cursor');
+        const parsedCursor=raw===null?null:cursorSchema.safeParse(raw);
+        if(parsedCursor&&!parsedCursor.success)return fail('INVALID_REQUEST','Invalid people-list cursor.',400);
+        const cursor=parsedCursor?.success?parsedCursor.data:undefined;
+        return Response.json(await composerFields(createNotionClient(env,session),proofDestination(env,session),cursor),{headers});
+      }
       if (configRoute)
         return Response.json(path === '/v1/proof/outputs' ? { ...proofDestination(env, session), outputVersion:2 } : proofDestination(env, session), { headers });
       if (assetMatch) {

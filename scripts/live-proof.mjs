@@ -160,10 +160,16 @@ try {
       }
       else if (cmd.action === 'editor-edit') {
         if (!editor || editor.isClosed() || typeof cmd.title !== 'string' || !cmd.title.trim() || cmd.title.length > 200 || typeof cmd.description !== 'string' || cmd.description.length > 2000 || !['Low','Medium','High','Critical'].includes(cmd.priority)) throw Error('Invalid editor command');
+        if(cmd.deadline!==undefined&&(typeof cmd.deadline!=='string'||!/^($|\d{4}-\d{2}-\d{2})$/.test(cmd.deadline)))throw Error('Invalid deadline command');
+        if(cmd.assigneeId!==undefined&&(typeof cmd.assigneeId!=='string'||!/^($|[a-fA-F0-9-]{36})$/.test(cmd.assigneeId)))throw Error('Invalid assignee command');
+        const previous=await saved();const prior=previous?.editor?.fields??previous?.request;
         await editor.getByLabel('Title', { exact: true }).fill(cmd.title);
         await editor.getByLabel('Description', { exact: true }).fill(cmd.description);
         await editor.getByLabel('Priority', { exact: true }).selectOption(cmd.priority);
-        const expected = { title: cmd.title, description: cmd.description, priority: cmd.priority };
+        if(cmd.deadline!==undefined)await editor.getByLabel('Deadline',{exact:true}).fill(cmd.deadline);
+        if(cmd.assigneeId!==undefined)await editor.getByLabel('Assignee',{exact:true}).selectOption(cmd.assigneeId);
+        const deadline=cmd.deadline??prior?.deadline,assigneeId=cmd.assigneeId??prior?.assigneeId;
+        const expected = { title: cmd.title, description: cmd.description, priority: cmd.priority,...(deadline?{deadline}:{}),...(assigneeId?{assigneeId}:{}) };
         let confirmed = false;
         for (let i=0;i<40;i++) { const value = await saved(); if (JSON.stringify(value?.editor?.fields) === JSON.stringify(expected)) { confirmed = true; break; } await new Promise(ok => setTimeout(ok, 100)); }
         if (!confirmed) throw Error('Fields not confirmed saved');
@@ -177,6 +183,11 @@ try {
         const crop = await exerciseAnnotations(editor, async () => (await saved())?.annotations);
         annotationGuard.complete(draft.request.chirpId);
         result = { annotated:true,crop };
+      }
+      else if(cmd.action==='editor-options') {
+        if(!editor||editor.isClosed())throw Error('Editor missing');
+        await editor.getByLabel('Assignee',{exact:true}).waitFor({state:'visible'});
+        result={people:await editor.getByLabel('Assignee',{exact:true}).locator('option').evaluateAll(options=>options.filter(option=>!option.disabled).map(option=>({id:option.value,name:option.textContent})).filter(option=>option.id))};
       }
       else if (cmd.action === 'editor-inspect') {
         if (!editor || editor.isClosed()) throw Error('Editor missing');

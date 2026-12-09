@@ -67,8 +67,10 @@ Neither is the final Figma in-page editor. v1 remains the team build below.
 The query-free `editor.html` review renders `src/editor/Editor.tsx` in a shadow root, with local
 Figma assets/fonts and demonstration props; it deliberately rejects submission. **Open saved editor**
 from proof.html instead pins tabId/Chirp ID and connects the actual saved PNG/identity, durable edits
-and existing staging send path. [Integration and limits](docs/EDITOR-INTEGRATION.md). It supports only
-title/description/priority and the fixed staging project; other fields/files are hidden. The
+and existing staging send path. [Integration and limits](docs/EDITOR-INTEGRATION.md). It supports
+title/description/priority and the fixed staging project. [Deadline/Assignee](docs/design/fields-review-2026-12-09/README.md)
+are locally prepared behind authenticated field capability/options; staging deployment/real receipt
+are pending. Member picker excludes guests. Other files/general destinations remain unavailable. The
 [annotation engine](docs/ANNOTATIONS.md) adds image-coordinate tools, crop/history and revisioned PNG saves.
 Raw source/history stay local. [Two-image outputs](docs/DUAL-OUTPUT.md) are prepared and locally
 verified: annotated body plus full original attachment with privacy masks retained. New version2

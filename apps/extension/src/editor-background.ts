@@ -1,6 +1,7 @@
 import { browser } from 'wxt/browser';
 import { samePerson } from '@chirp/shared/auth';
-import { getConnection } from './auth';
+import { proofFieldOptionsSchema } from '@chirp/shared/fields';
+import { api, getConnection } from './auth';
 import { readProof, writeProof, type ProofDraft } from './proof-store';
 import { sendSavedProof } from './proof';
 import { sceneOf } from './editor/annotations';
@@ -32,7 +33,7 @@ function view(draft: ProofDraft): SavedEditorView {
   return {
     tabId: draft.tabId, chirpId: draft.request.chirpId,
     revision: draft.editor?.revision ?? 0,
-    fields: draft.editor?.fields ?? { title: draft.request.title, description: draft.request.description, priority: draft.request.priority },
+    fields: draft.editor?.fields ?? { title: draft.request.title, description: draft.request.description, priority: draft.request.priority, ...(draft.request.deadline?{deadline:draft.request.deadline}:{}), ...(draft.request.assigneeId?{assigneeId:draft.request.assigneeId}:{}) },
     destination: draft.request.destination,
     reporter: { id: draft.identity.notionUserId, name: draft.identity.personName },
     locked: Boolean(draft.requestFrozen || draft.state !== 'draft'),
@@ -46,6 +47,14 @@ function view(draft: ProofDraft): SavedEditorView {
 export async function handleEditorMessage(message: EditorMessage): Promise<EditorReply> {
   try {
     let draft = await ownedDraft(message);
+    if (message.type==='EDITOR_OPTIONS') {
+      const connection=await getConnection(); if(!connection)throw new EditorFailure('Reconnect to load report fields. Your saved choices are kept.');
+      const response=await api('/v1/proof/fields',{headers:message.cursor?{'X-Chirp-Cursor':message.cursor}:{}},connection.credential);
+      if(!response.ok)throw new EditorFailure('Could not load report fields. Your saved choices are kept. Retry.');
+      const options=proofFieldOptionsSchema.parse(await response.json());
+      if(options.dataSourceId!==draft.request.destination.dataSourceId||options.project!==draft.request.destination.project)throw new EditorFailure('The report destination changed. Your saved choices are kept.');
+      return {ok:true,view:{...view(draft),options}};
+    }
     if (message.type !== 'EDITOR_LOAD' && message.revision !== (draft.editor?.revision ?? 0)) throw new EditorFailure('Another editor saved a newer version. Your local edits are kept open; reload the saved draft before continuing.');
     if (message.type === 'EDITOR_ANNOTATE') {
       if (draft.requestFrozen || draft.state !== 'draft') throw new EditorFailure('This report is locked after its first send attempt. Retry the saved version.');
@@ -63,7 +72,7 @@ export async function handleEditorMessage(message: EditorMessage): Promise<Edito
       const originalReference=draft.request.transportVersion===2 ? draft.request.originalScreenshot : {assetId:crypto.randomUUID(),contentType:'image/png' as const,bytes:originalBytes.length,privacyRedacted:message.privacyRedacted};
       const revision=message.revision+1;
       if (!Number.isSafeInteger(revision)) throw new EditorFailure('This draft cannot accept another revision.');
-      draft={...draft, sourceScreenshot:source, annotations:message.annotations, screenshot:new Blob([bytes],{type:'image/png'}), originalOutput:new Blob([originalBytes],{type:'image/png'}), request:{...draft.request,transportVersion:2,originalScreenshot:{...originalReference,bytes:originalBytes.length,privacyRedacted:message.privacyRedacted},screenshot:{...draft.request.screenshot,bytes:bytes.length}},editor:{revision,fields:draft.editor?.fields ?? {title:draft.request.title,description:draft.request.description,priority:draft.request.priority}}};
+      draft={...draft, sourceScreenshot:source, annotations:message.annotations, screenshot:new Blob([bytes],{type:'image/png'}), originalOutput:new Blob([originalBytes],{type:'image/png'}), request:{...draft.request,transportVersion:2,originalScreenshot:{...originalReference,bytes:originalBytes.length,privacyRedacted:message.privacyRedacted},screenshot:{...draft.request.screenshot,bytes:bytes.length}},editor:{revision,fields:draft.editor?.fields ?? {title:draft.request.title,description:draft.request.description,priority:draft.request.priority,...(draft.request.deadline?{deadline:draft.request.deadline}:{}),...(draft.request.assigneeId?{assigneeId:draft.request.assigneeId}:{})}}};
       await writeProof(draft);
     } else if (message.type === 'EDITOR_SAVE') {
       if (draft.requestFrozen || draft.state !== 'draft') throw new EditorFailure('This report is locked after its first send attempt. Retry the saved version.');
