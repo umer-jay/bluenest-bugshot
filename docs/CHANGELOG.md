@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Keep reopening an already-sent editor local; avoid unnecessary database/member discovery.
+  Actual retained-profile reload/repeat returns the same receipt with no provider requests.
+
 - Prepare direct saved-editor delivery and metadata discovery with request-memory personal access,
   backend refresh/queue/global create claims, pinned legacy retries and local v3 upload progress.
   D28 records the Free-plan transport amendment; live activation/measurements pending.

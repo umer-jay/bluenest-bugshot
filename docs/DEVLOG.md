@@ -1,5 +1,16 @@
 # Dev log
 
+## 2026-12-09: Keep completed editor reloads local
+
+- Actual integrated direct send succeeded. Reload/repeat returned the same receipt, but reopening
+  the already-sent editor also launched source/user/search reads. No second page create occurred.
+- Skip field/catalog loading for a sent view, which only needs its stored receipt. This removes
+  unrelated network activity from reopening a completed report. No layout/style change.
+- Extension types/build and all3 native regressions pass. The actual retained-profile reload/repeat
+  now returns the same card with0 provider requests and0 errors. Independent source query confirms
+  1 selected-source/0 old-default cards; exact large-download verification/final CPU archive continue.
+
+
 ## 2026-12-09: Integrate direct editor delivery with shared contracts and global create claims
 
 - Umer approved the next migration steps. D28/SPEC1.1 record direct background Notion access with

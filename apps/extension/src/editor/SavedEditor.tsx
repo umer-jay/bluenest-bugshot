@@ -102,7 +102,7 @@ export function SavedEditor({ target }: { target: Target | null }) {
         if ((saved.editor?.revision ?? 0) !== next.revision) throw Error('The saved draft changed while loading. Retry opening it.');
         url = URL.createObjectURL(saved.sourceScreenshot ?? saved.screenshot);
         if (!alive.current) { URL.revokeObjectURL(url); return; }
-        current.current = next; setView(next); setDraft(await formDraft(next)); setAnnotations(saved.annotations ?? null); setSourceBlob(saved.sourceScreenshot ?? saved.screenshot); setPrepareOriginal(saved.request.transportVersion===1&&!next.locked); setMedia(url);void loadFields();void loadCatalog();
+        current.current = next; setView(next); setDraft(await formDraft(next)); setAnnotations(saved.annotations ?? null); setSourceBlob(saved.sourceScreenshot ?? saved.screenshot); setPrepareOriginal(saved.request.transportVersion===1&&!next.locked); setMedia(url);if(next.state!=='sent'){void loadFields();void loadCatalog();}
       } catch (error) { if (alive.current) setFatal(safeError(error)); }
     })();
     return () => { alive.current = false; optionsEpoch.current++;catalogEpoch.current++; if (url) URL.revokeObjectURL(url); };
