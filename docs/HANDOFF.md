@@ -1,12 +1,22 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (region/full-page capture verified; fidelity and broader acceptance open)_
+_Last updated: 2026-12-09 by Codex (visual refinement verified; strict parity still failed and remains the priority)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
 belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
+
+- **Figma matching is the current priority, not complete:** [visual refinement and failed gate](design/fidelity-priority-2026-12-09/README.md).
+  Native source icons at DPR1/dense-screen vectors, designed empty date format, placeholder opacity
+  and bounded progressive thumbnails.229 checks pass; final readiness follow-up types/build/native2
+  pass. Actual review frame still differs19,935 pixels (prior21,194), channel error3,144,829.
+  No masks/tolerance/reference changes. Approved spec conflicts remain; other renderer/thumbnail/
+  caret/control differences also remain, not all intentional. No1:1 acceptance. Repo/Notion case
+  study updated with actual review screenshot. No new live send, Worker/deploy/grant/paid/production/
+  version/key change. All owned browsers stopped. Do not advance other features before resolving
+  this matching/reference gate. Existing capture receipts below remain valid historical results.
 
 - **Region/full-page capture verified:** [result, screenshots and receipts](staging/capture-modes-2026-12-09/README.md).
   Mode picker precedes new screenshots; unfinished drafts reopen. Native exact region pixels pass
@@ -223,6 +233,7 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
+| Strict Figma editor matching — partial | Codex | docs/notion-project-context | 2026-12-09 | Visual fixes verified; raw parity still fails19,935 pixels. Editor/assets/thumbnail helper, probes/evidence/docs. Next source/reference and remaining renderer differences; keep this priority, no other features. No new permissions/deploy. |
 
 ## Next steps
 

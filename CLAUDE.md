@@ -71,6 +71,11 @@ Hide both host and iframe with visibility, retaining layout; hiding only the hos
 because the frame resets inheritance. Cancel bypasses the long flow lock but serializes against
 final draft persistence. The isolated source watchdog restores after worker loss; flow state stays
 in storage.session, not worker globals. Developer proof.html remains for isolated legacy checks.
+Editor matching evidence: [current strict gate](docs/design/fidelity-priority-2026-12-09/README.md).
+Do not flatten UI/text or alter the source to force a pass. Native icon samples use SVG fallback
+at high density. Thumbnail sampling changes display only, never the original attachment File;
+keep bounded intermediate canvases, object-URL cleanup and stale-effect guards. Empty date text
+is a visual wrapper around the real accessible date input. The raw gate remains failed.
 The following proof/deployment details are historical checkpoints; HANDOFF has the current status.
 
 The toolbar now opens the isolated Phase0 proof screen; the old readiness page remains at popup.html.

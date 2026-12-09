@@ -1,3 +1,15 @@
+import closeNative from './assets/figma-native/close.png';
+import colorNative from './assets/figma-native/color.png';
+import cursorNative from './assets/figma-native/cursor.png';
+import pencilNative from './assets/figma-native/pencil.png';
+import rectangleNative from './assets/figma-native/rectangle.png';
+import circleNative from './assets/figma-native/circle.png';
+import arrowNative from './assets/figma-native/arrow.png';
+import lineNative from './assets/figma-native/line.png';
+import textNative from './assets/figma-native/text.png';
+import pixelateNative from './assets/figma-native/pixelate.png';
+import undoNative from './assets/figma-native/undo.png';
+import redoNative from './assets/figma-native/redo.png';
 import close from './assets/142c3.svg?no-inline';
 import color from './assets/0a7eb.svg?no-inline';
 import cursor from './assets/63e06.svg?no-inline';
@@ -22,6 +34,23 @@ import regular from './assets/inter-tight-400.ttf';
 import medium from './assets/inter-tight-500.ttf';
 
 export const icons = { pencilIdle, close, color, cursor, pencil, rectangle, circle, arrow, line, text, pixelate, separator, undo, redo, divider, propertiesDivider, caret, calendar, remove, pdf };
+
+// Use Figma's native icon samples at DPR1; retain vectors for higher-density screens.
+// Controls and text remain native DOM elements; no button or screen is flattened.
+export const nativeIconSources:Record<string,{srcSet:string;width:number;height:number}>=Object.fromEntries(([
+  [close,closeNative,24],
+  [color,colorNative,20],
+  [cursor,cursorNative,28],
+  [pencil,pencilNative,28],
+  [rectangle,rectangleNative,28],
+  [circle,circleNative,28],
+  [arrow,arrowNative,28],
+  [line,lineNative,28],
+  [text,textNative,28],
+  [pixelate,pixelateNative,28],
+  [undo,undoNative,28],
+  [redo,redoNative,28]
+] as [string,string,number][]).map(([vector,raster,size])=>[vector,{srcSet:`${raster} 1x, ${vector} 2x`,width:size,height:size}]));
 
 // FontFace rules inside a shadow root are not consistently registered by browsers.
 // Register the bundled faces with the owning document; never fetch fonts at runtime.

@@ -1,6 +1,6 @@
 # Build checklist
 
-_Last updated: 2026-12-09. Region/full-page screenshot modes verified;229 checks valid. Figma/context/beta remain open._
+_Last updated: 2026-12-09. Figma matching is first; raw diff19,935 still fails.229 checks valid; other features wait._
 
 This is the short route through the work. [SPEC.md](SPEC.md) v1.1 keeps the signed-off product scope with D28’s approved transport amendment;
 its acceptance checks, schema, limits and exclusions still apply. This checklist changes no requirement.
@@ -18,11 +18,10 @@ networking/recovery/CI/beta acceptance open. No paid upgrade or feature/safety w
 
 ## Work in this order
 
-Current checkpoint: [region/full-page capture](staging/capture-modes-2026-12-09/README.md), including
-exact native pixels, cancellation/restoration/worker-stop and actual two-mode Notion receipts with
-all screenshot bytes verified.229 checks valid; Worker2b4873cb stays active on Free. Next strict
-Figma parity, collector/context/privacy acceptance, three real themes, Slack and broader beta/
-recovery/networking/timing/CI gates. Guest cases remain automated by Umer's choice.
+Current priority: [strict Figma matching](design/fidelity-priority-2026-12-09/README.md). Visual fixes
+and native behavior pass; exact raw comparison remains failed at19,935 pixels. Keep approved spec
+changes; resolve remaining reference/rendering differences before other feature work.229 checks
+valid; Worker2b4873cb stays unchanged on Free. Region/full-page receipts remain verified below.
 Older phase/CPU results below remain historical checkpoints, not waivers of the spec.
 
 - [x] **1. Verify the existing OAuth send.** Verified on 2026-12-08 after reloading the local build:

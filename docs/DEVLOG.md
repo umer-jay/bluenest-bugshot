@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-09: Prioritized Figma visuals; literal gate remains failed
+
+- Read official context/native reference and exact layer paints/effects. Corrected empty date text,
+  placeholder opacity, native icon rendering with dense-screen SVG fallback and bounded progressive
+  thumbnail display. Uploaded original files remain untouched; preview cleanup/fallback guarded.
+- 229 checks/types/builds pass; final readiness follow-up reruns types/build and2 native regressions.
+  Date edit/clear/reopen, DPR2 sizing, draft/attachment/focus/retry checks pass;0 browser errors.
+- Raw diff falls21,194→19,935 pixels; channel error3,245,210→3,144,829. No masks, tolerance, source
+  edits or claim of1:1. Approved spec content conflicts prevent literal zero against the old frame;
+  text/effect/thumbnail/caret/control rendering differences also remain and are not waived. Case
+  study updated in repo/Notion with actual review screenshot. No new send/deploy/grant/paid change.
+  [Evidence, rejected probes and continuation](design/fidelity-priority-2026-12-09/README.md).
+
 ## 2026-12-09: Region and full-page screenshots verified
 
 - Added pre-capture mode picker, fractional region coordinates and worker-local crop/stitch. Bounds,

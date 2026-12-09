@@ -32,9 +32,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .writing-area { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 24px 16px 0; flex: 1; min-height: 0; }
 .report-title, .report-description { background: transparent; border: 0; border-radius: 0; padding: 0; width: 100%; resize: none; }
 .report-title { height: 20px; font-size: 20px; line-height: 20px; flex-shrink: 0; }
-.report-title::placeholder { color: #0003; opacity: 1; }
+.report-title::placeholder { color: #000; opacity: .2; }
 .report-description { font-size: 14px; line-height: 20px; flex: 1; min-height: 80px; }
-.report-description::placeholder { color: #0000004d; opacity: 1; }
+.report-description::placeholder { color: #000; opacity: .3; }
 .attachment-area { position: relative; width: 100%; min-height: 64px; padding: 0 14px 16px; display: flex; align-items: flex-start; gap: 12px; }
 .attachments { display: flex; gap: 13px; padding: 0; list-style: none; max-width: 216px; overflow-x: auto; overflow-y: clip; margin: -10px -10px -4px; padding: 10px 10px 4px; }
 .attachment { position: relative; width: 48px; height: 48px; flex: 0 0 48px; border-radius: 8px; }
@@ -57,7 +57,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .property select:has(option[value=""]:checked) { color: #14151a4d; }
 .property img { display: block; pointer-events: none; }
 .property input[type=date] { color: #14151a; position: relative; width: calc(100% + 36px); padding-right: 36px; }
-.property input.empty-date { color: #14151a4d; }
+.date-field { display: block; position: relative; min-width: 0; height: 20px; }
+.property input.empty-date { color: transparent; }
+.date-placeholder { position: absolute; inset: 0; color: #14151a4d; pointer-events: none; line-height: 20px; }
+/* Use the browser's editable segments while focused, including partial keyboard entry. */
+.property input.empty-date:focus { color: #14151a; }
+.date-field:focus-within .date-placeholder { display: none; }
 .property input[type=date]::-webkit-calendar-picker-indicator { position: absolute; right: 0; margin: 0; opacity: 0; cursor: pointer; }
 .reporter { grid-template-columns: 59px minmax(0, 1fr); }
 .create-card { display: flex; align-items: center; justify-content: space-between; position: relative; width: 100%; height: 36px; padding: 7px 11px; border: 1px solid #4f4f4f; border-radius: 12px; background: linear-gradient(#14151a, #000); color: #fff; box-shadow: 0 1px 2px #14151a0d, inset 0 3px 1px #ffffff1a; }

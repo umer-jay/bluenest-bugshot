@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { icons } from './assets';
+import { icons,nativeIconSources } from './assets';
+import {imageThumbnail} from './thumbnail';
 
 export interface Person { id: string; name: string }
 export interface Destination {
@@ -62,16 +63,26 @@ export interface EditorProps {
   };
 }
 
+function DesignIcon({src}:{src:string}){return <img src={src} {...nativeIconSources[src]} alt=""/>;}
+
 function AttachmentTile({ attachment, onRemove, disabled }: { attachment: Attachment; onRemove: () => void; disabled: boolean }) {
   const [url, setUrl] = useState(attachment.previewUrl);
+  const [previewReady,setPreviewReady]=useState(false);
   useEffect(() => {
-    if (!attachment.file || !attachment.type.startsWith('image/')) return;
-    const objectUrl = URL.createObjectURL(attachment.file);
-    setUrl(objectUrl);
-    return () => URL.revokeObjectURL(objectUrl);
-  }, [attachment.file]);
+    const imageFile=attachment.file?.type.startsWith('image/');
+    const original=imageFile?URL.createObjectURL(attachment.file!):attachment.previewUrl;
+    setUrl(original);setPreviewReady(false);
+    if(!original){setPreviewReady(true);return;}
+    let active=true,thumbnail:string|undefined;
+    const image=new Image();image.src=original;
+    void image.decode().then(()=>imageThumbnail(image)).then(blob=>{
+      if(!active)return;
+      thumbnail=URL.createObjectURL(blob);setUrl(thumbnail);setPreviewReady(true);
+    }).catch(()=>{if(active)setPreviewReady(true);/* Keep the original preview if this image cannot be sampled. */});
+    return()=>{active=false;image.src='';if(imageFile)URL.revokeObjectURL(original);if(thumbnail)URL.revokeObjectURL(thumbnail);};
+  }, [attachment.file,attachment.previewUrl]);
   return <li class="attachment" title={attachment.name}>
-    {url ? <img class="attachment-image" src={url} alt={attachment.name} /> : <span class="file-tile">{attachment.type === 'application/pdf' ? <img src={icons.pdf} alt="" /> : <span class="file-extension">{attachment.name.includes('.') ? attachment.name.split('.').at(-1)?.slice(0, 4).toUpperCase() : 'FILE'}</span>}<span class="sr-only">{attachment.name}</span></span>}
+    {url ? <img class="attachment-image" data-preview-ready={String(previewReady)} src={url} alt={attachment.name} /> : <span class="file-tile">{attachment.type === 'application/pdf' ? <img src={icons.pdf} alt="" /> : <span class="file-extension">{attachment.name.includes('.') ? attachment.name.split('.').at(-1)?.slice(0, 4).toUpperCase() : 'FILE'}</span>}<span class="sr-only">{attachment.name}</span></span>}
     <button type="button" class="remove-attachment" aria-label={`Remove ${attachment.name}`} disabled={disabled} onClick={onRemove}><img src={icons.remove} alt="" /></button>
   </li>;
 }
@@ -144,13 +155,13 @@ export function Editor(props: EditorProps) {
   return <div class="overlay" onKeyDown={onKeyDown}>
     <div class="editor-dialog" role="dialog" aria-modal="true" aria-label="Report a bug" tabIndex={-1} ref={dialog}>
       <section class="media-panel" aria-label="Screenshot editor">
-        <button type="button" class="close-editor" aria-label="Close editor" onClick={props.onClose}><img src={icons.close} alt="" /></button>
+        <button type="button" class="close-editor" aria-label="Close editor" onClick={props.onClose}><DesignIcon src={icons.close}/></button>
         <div class="media-viewport">{props.media}</div>{props.mediaActions}
         <div class={`annotation-toolbar${props.annotation ? ' live-tools' : ''}`} role="toolbar" aria-label="Annotation tools">
-          <button class="color-tool" type="button" aria-label="Annotation color" disabled={!props.annotation || fieldsDisabled} onClick={props.annotation?.onColor}>{props.annotation && props.annotation.color!=='#d319e6' ? <span class="color-swatch" style={{background:props.annotation.color}} /> : <img src={icons.color} alt="" />}</button>
-          <div class="tool-group">{tools.map((tool) => <button type="button" key={tool} class={tool === (props.annotation?.active ?? 'pencil') ? 'selected-tool' : ''} aria-label={toolNames[tool]} aria-pressed={tool === (props.annotation?.active ?? 'pencil')} disabled={!props.annotation || fieldsDisabled} onClick={() => props.annotation?.onSelect(tool)}><img src={tool==='pencil' && props.annotation && props.annotation.active!=='pencil' ? icons.pencilIdle : icons[tool]} alt="" /></button>)}</div>
+          <button class="color-tool" type="button" aria-label="Annotation color" disabled={!props.annotation || fieldsDisabled} onClick={props.annotation?.onColor}>{props.annotation && props.annotation.color!=='#d319e6' ? <span class="color-swatch" style={{background:props.annotation.color}} /> : <DesignIcon src={icons.color}/>}</button>
+          <div class="tool-group">{tools.map((tool) => <button type="button" key={tool} class={tool === (props.annotation?.active ?? 'pencil') ? 'selected-tool' : ''} aria-label={toolNames[tool]} aria-pressed={tool === (props.annotation?.active ?? 'pencil')} disabled={!props.annotation || fieldsDisabled} onClick={() => props.annotation?.onSelect(tool)}><DesignIcon src={tool==='pencil' && props.annotation && props.annotation.active!=='pencil' ? icons.pencilIdle : icons[tool]}/></button>)}</div>
           <span class="toolbar-separator"><img src={icons.separator} alt="" /></span>
-          <div class="tool-group"><button type="button" aria-label="Undo" disabled={!props.annotation?.canUndo || fieldsDisabled} onClick={props.annotation?.onUndo}><img src={icons.undo} alt="" /></button><button type="button" aria-label="Redo" disabled={!props.annotation?.canRedo || fieldsDisabled} onClick={props.annotation?.onRedo}><img src={icons.redo} alt="" /></button></div>
+          <div class="tool-group"><button type="button" aria-label="Undo" disabled={!props.annotation?.canUndo || fieldsDisabled} onClick={props.annotation?.onUndo}><DesignIcon src={icons.undo}/></button><button type="button" aria-label="Redo" disabled={!props.annotation?.canRedo || fieldsDisabled} onClick={props.annotation?.onRedo}><DesignIcon src={icons.redo}/></button></div>
         </div>
       </section>
       <form class={`composer${dragging ? ' drag-active' : ''}`} ref={form} onSubmit={submit}
@@ -180,7 +191,7 @@ export function Editor(props: EditorProps) {
           <div class="properties">
             <label class="property"><span>Project<span class="required">*</span></span><select aria-label="Project" required value={draft.projectId} onChange={(event) => patch({ projectId: event.currentTarget.value })} disabled={fieldsDisabled || ((destination?.projects.length ?? 0) < 2&&Boolean(project))}><option value="" disabled>Choose project</option>{draft.projectId&&!project&&<option value={draft.projectId} disabled>Unavailable project</option>}{destination?.projects.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select><img src={icons.caret} alt="" /></label>
             {destination?.editable.includes('priority') && <label class="property"><span>Priority</span><select aria-label="Priority" value={draft.priority} onChange={(event) => patch({ priority: event.currentTarget.value as EditorDraft['priority'] })} disabled={fieldsDisabled}>{['Low', 'Medium', 'High', 'Critical'].map((value) => <option key={value}>{value}</option>)}</select><img src={icons.caret} alt="" /></label>}
-            {destination?.editable.includes('deadline') && <label class="property"><span>Deadline</span><input type="date" class={draft.deadline ? '' : 'empty-date'} aria-label="Deadline" value={draft.deadline} onChange={(event) => patch({ deadline: event.currentTarget.value })} disabled={fieldsDisabled} /><img src={icons.calendar} alt="" /></label>}
+            {destination?.editable.includes('deadline') && <label class="property"><span>Deadline</span><span class="date-field"><input type="date" class={draft.deadline ? '' : 'empty-date'} aria-label="Deadline" value={draft.deadline} onChange={(event) => patch({ deadline: event.currentTarget.value })} disabled={fieldsDisabled} />{!draft.deadline&&<span class="date-placeholder" aria-hidden="true">dd/mm/yyyy</span>}</span><img src={icons.calendar} alt="" /></label>}
             <div class="property reporter"><span>Reported by</span><span>{props.reporter.name}</span></div>
             {destination?.editable.includes('assignee') && <label class="property"><span>Assignee</span><select aria-label="Assignee" value={draft.assigneeId} onChange={(event) => patch({ assigneeId: event.currentTarget.value })} disabled={fieldsDisabled}><option value="">Select user</option>{draft.assigneeId&&!destination.people.some(person=>person.id===draft.assigneeId)&&<option value={draft.assigneeId} disabled>Unavailable person</option>}{destination.people.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}</select><img src={icons.caret} alt="" /></label>}
           </div>

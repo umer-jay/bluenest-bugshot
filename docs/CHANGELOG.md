@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Refine v2 editor date format, source-native icons/dense vectors and bounded thumbnails.229 checks
+  pass; strict Figma comparison still fails at19,935 pixels and remains the priority.
+
 - Add v2 staging region/full-page capture with exact pixel checks, cancellation/restoration and
   worker-stop watchdog. Verify both actual Notion receipts/downloads;229 checks pass. Figma open.
 

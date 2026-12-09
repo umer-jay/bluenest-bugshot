@@ -4,9 +4,25 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** In-page visible, region and bounded full-page screenshots now reach Notion
-in staging. Native pixels, cancellation and interruption recovery pass.229 checks valid. Strict
-Figma parity and broader beta/context/real-theme acceptance remain open.
+**Current checkpoint:** Figma matching is first. Date, icon and thumbnail visuals are improved and
+229 checks pass, but the strict raw comparison still fails at19,935 pixels. Broader feature work
+waits; approved spec differences are preserved.
+
+## Prioritizing the visual match — 2026-12-09
+
+Umer asked to finish matching before other features. Exact official layer settings informed the
+empty date format, opacity composition, source-native icons with dense-screen vectors and clearer
+bounded thumbnails. Thumbnail display never changes the original uploaded File.
+
+![Actual rebuilt review editor, using design media and sample identity; not a live receipt.](design/fidelity-priority-2026-12-09/final/actual.png)
+
+229 checks/types/builds pass. Date edits/clear/reopen, high-density icon sizing and existing native
+focus/attachment/retry behavior pass. The raw comparison improves from21,194 to19,935 pixels, with
+no masks, tolerance or source alteration. This remains a failed literal gate. The old frame's
+Owner/For, empty Priority and Copy action conflict with retained approved choices; other font,
+shadow, thumbnail, caret and native-control differences also remain. They are not all intentional
+or waived. No1:1 completion claimed, no new Notion send/deployment/paid change. The next work stays
+on this reference/rendering gate. [Detailed evidence](design/fidelity-priority-2026-12-09/README.md).
 
 ## Three screenshot modes, with safe cancellation — 2026-12-09
 

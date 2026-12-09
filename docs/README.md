@@ -97,6 +97,8 @@ Other docs at the repo root:
 
 - [Region/full-page screenshot modes](staging/capture-modes-2026-12-09/README.md): exact native crops/stitching, cancellation, limits, worker interruption and actual receipt hashes.
 
+- [Figma matching priority](design/fidelity-priority-2026-12-09/README.md): current visual corrections, source icon audit, exact failed gate and remaining reference/rendering differences.
+
 ## Rules for keeping these current
 
 1. **One fact, one home.** Link to another doc instead of copying from it.

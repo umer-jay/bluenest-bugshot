@@ -30,6 +30,7 @@ test('editor preserves its draft, isolates styles, and uses the real bundled des
       await expect(page.getByRole('dialog', { name: 'Report a bug' })).toBeVisible();
       await expect(page.getByRole('dialog')).toBeFocused();
       await page.evaluate(() => document.fonts.ready);
+      await page.locator('.attachment-image[data-preview-ready="true"]').waitFor();
       await page.locator('img').evaluateAll(async (images) => Promise.all(images.map((image) => (image as HTMLImageElement).decode())));
     };
     await open();
@@ -49,7 +50,7 @@ test('editor preserves its draft, isolates styles, and uses the real bundled des
       }));
       expect(assets.length).toBeGreaterThan(15);
       for (const asset of assets) {
-        expect(asset.src).toMatch(/^(chrome-extension:\/\/[^/]+)?\/assets\//);
+        if(asset.alt==='Reference attachment.png')expect(asset.src).toMatch(/^(blob:chrome-extension:|chrome-extension:\/\/[^/]+\/assets\/|\/assets\/)/);else expect(asset.src).toMatch(/^(chrome-extension:\/\/[^/]+)?\/assets\//);
         expect(asset.naturalWidth).toBeGreaterThan(0);
         expect(asset.bounds.width).toBeGreaterThan(0);
         expect(asset.bounds.height).toBeGreaterThan(0);
@@ -74,6 +75,12 @@ test('editor preserves its draft, isolates styles, and uses the real bundled des
       await expect(page.getByRole('button', { name: 'Close editor' })).toBeFocused();
       await page.getByLabel('Title', { exact: true }).fill('Packing cube image overlaps the title');
       await page.getByLabel('Description', { exact: true }).fill('Visible after opening the product page.');
+      await expect(page.locator('.date-placeholder')).toHaveText('dd/mm/yyyy');
+      await page.getByLabel('Deadline', { exact: true }).focus();
+      await expect(page.locator('.date-placeholder')).toBeHidden();
+      await expect(page.getByLabel('Deadline', { exact: true })).toHaveCSS('color','rgb(20, 21, 26)');
+      await page.getByLabel('Deadline', { exact: true }).fill('2026-12-11');
+      await expect(page.locator('.date-placeholder')).toHaveCount(0);
       await page.getByLabel('Priority', { exact: true }).selectOption('High');
       await page.getByLabel('Assignee', { exact: true }).selectOption('qa');
       await page.keyboard.press('Escape');
@@ -82,6 +89,13 @@ test('editor preserves its draft, isolates styles, and uses the real bundled des
       await expect(page.getByLabel('Title', { exact: true })).toHaveValue('Packing cube image overlaps the title');
       await expect(page.getByLabel('Description', { exact: true })).toHaveValue('Visible after opening the product page.');
       await expect(page.getByLabel('Priority', { exact: true })).toHaveValue('High');
+      await expect(page.getByLabel('Deadline', { exact: true })).toHaveValue('2026-12-11');
+      await page.getByLabel('Deadline', { exact: true }).fill('');
+      await page.getByLabel('Deadline', { exact: true }).focus();
+      await expect(page.locator('.date-placeholder')).toBeHidden();
+      await page.getByLabel('Title', { exact: true }).focus();
+      await expect(page.locator('.date-placeholder')).toBeVisible();
+      await expect(page.locator('.date-placeholder')).toHaveText('dd/mm/yyyy');
       await expect(page.getByLabel('Assignee', { exact: true })).toHaveValue('qa');
     });
 
@@ -127,6 +141,16 @@ test('editor preserves its draft, isolates styles, and uses the real bundled des
       await expect(page.getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
       await expect(page.getByLabel('Title', { exact: true })).toHaveValue('Packing cube image overlaps the title');
       await expect(page.getByLabel('Post to #qa')).not.toBeChecked();
+    });
+
+    await test.step('high-density icons retain vector sources and their full control size',async()=>{
+      const cdp=await context!.newCDPSession(page);
+      await cdp.send('Emulation.setDeviceMetricsOverride',{width:1440,height:1024,deviceScaleFactor:2,mobile:false});
+      await open();
+      const cursor=page.getByRole('button',{name:'Move',exact:true}).locator('img');
+      await expect(cursor).toBeVisible();
+      expect(await cursor.evaluate((image:HTMLImageElement)=>({vector:image.currentSrc.endsWith('.svg'),width:image.getBoundingClientRect().width,height:image.getBoundingClientRect().height}))).toEqual({vector:true,width:28,height:28});
+      await cdp.send('Emulation.clearDeviceMetricsOverride');
     });
 
     await test.step('extension reload reopens the preview and worker without errors', async () => {

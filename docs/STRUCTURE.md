@@ -151,3 +151,5 @@ v1 remains in `bluenest-bugshot/` until v2 replaces it.
   transaction/watchdog and trusted worker crop/stitch. `editor/CapturePicker.tsx` selects the mode.
 - `tests/e2e/capture-modes.spec.ts`: native pixel/cancellation/limit/worker-stop regression.
   `scripts/capture-modes-live.mjs`: owned two-mode retained-login staging delivery check.
+
+- `apps/extension/src/editor/thumbnail.ts`: bounded display-only square image downsampling; uploaded Files remain unchanged. `assets/figma-native/` supplies source PNG icons at DPR1 with SVG fallback for dense screens.

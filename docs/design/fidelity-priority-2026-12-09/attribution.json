@@ -1,0 +1,56 @@
+{
+  "note": "Supplementary spatial attribution only; regions affected by approved changes can also contain renderer differences. Every changed pixel is assigned exactly once; no pixels are excluded from the strict full-frame gate.",
+  "total": 19935,
+  "groups": {
+    "media-controls": {
+      "changedPixels": 3691,
+      "absoluteChannelError": 16306,
+      "maxError1Pixels": 2694
+    },
+    "approved-header": {
+      "changedPixels": 1153,
+      "absoluteChannelError": 124433,
+      "maxError1Pixels": 37
+    },
+    "other-composer": {
+      "changedPixels": 4160,
+      "absoluteChannelError": 123874,
+      "maxError1Pixels": 928
+    },
+    "static-source-caret": {
+      "changedPixels": 18,
+      "absoluteChannelError": 13377,
+      "maxError1Pixels": 0
+    },
+    "attachment-tiles": {
+      "changedPixels": 1764,
+      "absoluteChannelError": 50038,
+      "maxError1Pixels": 655
+    },
+    "additional-file-control": {
+      "changedPixels": 46,
+      "absoluteChannelError": 11604,
+      "maxError1Pixels": 0
+    },
+    "approved-priority": {
+      "changedPixels": 331,
+      "absoluteChannelError": 96344,
+      "maxError1Pixels": 3
+    },
+    "approved-reporter": {
+      "changedPixels": 607,
+      "absoluteChannelError": 87951,
+      "maxError1Pixels": 13
+    },
+    "approved-assignee-label": {
+      "changedPixels": 333,
+      "absoluteChannelError": 58686,
+      "maxError1Pixels": 6
+    },
+    "approved-actions": {
+      "changedPixels": 7832,
+      "absoluteChannelError": 2562216,
+      "maxError1Pixels": 2581
+    }
+  }
+}

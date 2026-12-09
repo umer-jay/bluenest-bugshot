@@ -1,0 +1,92 @@
+{
+  "fileKey": "wDPf3PQbym860jK1TwrA6s",
+  "sessionId": "0731c9a1-5229-4a4b-89fc-4a811eb501a0",
+  "referenceNode": "2:17532",
+  "referenceSha256": "2901c8e8beb9177a60f598b9c066bc2b7bb3b2feb1070192de64ffffc77afa8a",
+  "icons": [
+    {
+      "name": "close",
+      "nodeId": "2:17540",
+      "width": 24,
+      "height": 24,
+      "sha256": "d57b3af9d1c7d73e2d47bb1e6e69ad703fdc21ecfffd0e9a3dd1164ea6c2f45b"
+    },
+    {
+      "name": "color",
+      "nodeId": "2:17546",
+      "width": 20,
+      "height": 20,
+      "sha256": "a851d6111236ddca1ec1f81b70145dec17e4132e3cba3d1bfadceabb3662189e"
+    },
+    {
+      "name": "cursor",
+      "nodeId": "2:17548",
+      "width": 28,
+      "height": 28,
+      "sha256": "144ddd77560554956cae89c1f6afc0556736b4aed6ce4b8f0da873dfad58e8ea"
+    },
+    {
+      "name": "pencil",
+      "nodeId": "2:17550",
+      "width": 28,
+      "height": 28,
+      "sha256": "58cdea7f03f551160e8ac4f4167cbc58d9e1bcdf01e573554877e44d12955dd8"
+    },
+    {
+      "name": "rectangle",
+      "nodeId": "2:17552",
+      "width": 28,
+      "height": 28,
+      "sha256": "be57069efa949a808610614a9565fa383ef9fdb1b9a5cd507796d47f65a6dd51"
+    },
+    {
+      "name": "circle",
+      "nodeId": "2:17554",
+      "width": 28,
+      "height": 28,
+      "sha256": "e5f89e0c78995ba1c21152c6a1571e2c699ecb9b118a7153df16582967803052"
+    },
+    {
+      "name": "arrow",
+      "nodeId": "2:17556",
+      "width": 28,
+      "height": 28,
+      "sha256": "20bacd9d3859f567ef10732ef278b0ae8e8e9535d49f16eb3b537e562be9b616"
+    },
+    {
+      "name": "line",
+      "nodeId": "2:17558",
+      "width": 28,
+      "height": 28,
+      "sha256": "9a1b1aad7e5d68d2f8b8a94bd08a04da12edf7dd9ec84f801dc81bd25d49f76a"
+    },
+    {
+      "name": "text",
+      "nodeId": "2:17560",
+      "width": 28,
+      "height": 28,
+      "sha256": "dfc476f7488b6d8d761e9e471c06a9ecebe548b056e28dcd7917a2b707bcdc91"
+    },
+    {
+      "name": "pixelate",
+      "nodeId": "2:17562",
+      "width": 28,
+      "height": 28,
+      "sha256": "61529096605d3c025f5b604086f90bae9fa788e0be4e6be9349a4ee86b688a5e"
+    },
+    {
+      "name": "undo",
+      "nodeId": "2:17566",
+      "width": 28,
+      "height": 28,
+      "sha256": "4e67d58998d9c1e8bc2e5cbb52c6949928cf5103aba629611590c7b5c0448daa"
+    },
+    {
+      "name": "redo",
+      "nodeId": "2:17568",
+      "width": 28,
+      "height": 28,
+      "sha256": "09641dde62862af3c0de1df02089e1ca7ac3da7fdb622774f31940c363dd95d1"
+    }
+  ]
+}
