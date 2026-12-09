@@ -8,6 +8,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Free is mandatory:** user dashboard confirms Workers Free,10ms CPU/request. Umer chose to
+  stay Free. [Revised architecture plan](staging/cpu-plan-2026-12-09/README.md) takes priority:
+  evaluate bounded relay/send work versus direct Chrome-to-Notion with minimal OAuth backend.
+  Direct sending remains a proposal: credential storage, host permission, SPEC/retry changes need
+  review before implementation. No upgrade, runtime edit or new CPU acceptance; existing baseline
+ 158/163ms parts and30ms send remains failing. Real dashboard screenshot archived.
+
 - **Latest deployed attachments:** [actual multi-file receipt](staging/attachments-live-2026-12-09/README.md).
   Runtime24ba735 active as9e5a892b; additive0004 applied, no migrations pending, settings unchanged,
   rollbackc04f5e94 retained. One real selected-source card/0 old-default rows. Both screenshot roles,
@@ -148,15 +155,12 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Continue from the [verified multipart attachment receipt](staging/attachments-live-2026-12-09/README.md):
-   Settings/schema repair/site mappings/guest support, then in-page capture.
-   General product acceptance and Figma fidelity remain open; Copy for agent stays Phase2.
-2. Review CPU-budget feasibility after the [selected-source live result](staging/destination-live-2026-12-09/README.md),
-   before further micro-optimizations. Latest attachment send30ms and large parts158/163ms still exceeds the recorded10-ms budget;
-   modes/image sizes differ, no causal improvement accepted. No paid upgrade authorized or made.
-   Native IPv6 remains unresolved; successful runs use the documented staging-only IPv4 diagnostic.
-3. Keep GitHub CI execution, full S-8 uncertain-create recovery, final capture/DPI/performance and beta
-   acceptance open. Capture collector integration remains held by its separate Inconclusive result.
+1. Complete the [Free architecture comparison and smallest feasibility proof](staging/cpu-plan-2026-12-09/README.md).
+   Umer’s direct-Notion suggestion is under evaluation; no token/permission/spec changes yet.
+2. Resume Settings/schema repair/site mappings/guests and in-page capture after the send architecture
+   is resolved. General acceptance/Figma remain open; Copy for agent stays Phase2.
+3. Keep CI, S-8 recovery, final capture/DPI/performance and beta checks open. Native IPv6 remains
+   unresolved; prior successful runs used the documented staging-only IPv4 diagnostic.
 
 Historical pre-optimization two-image run: actual native OAuth/Notion, revision17 and both exact PNG/context checks.
 9 auth/provider errors, no new capture/editor/send errors. All tools/pixelation/crop now live-verified

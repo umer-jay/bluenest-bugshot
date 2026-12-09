@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-09: Confirm Free and revise the architecture work order
+
+- User dashboard marks Workers Free as Current plan; archive supplied screenshot and resolve the
+  earlier standard/API ambiguity. Umer explicitly requires staying Free; no paid upgrade.
+- Put architecture feasibility before more backend features. Compare bounded relay/send processing
+  with Umer’s direct Chrome-to-Notion suggestion; document provider credentials, OAuth secret,
+  permissions, SPEC and retry implications. Direct sending remains proposed, not approved/implemented.
+- Baseline158/163ms parts and30ms send remain unchanged; no guarantee of a10ms fix or weakened safety.
+  Update build order/preferences/handoff and repository/Notion case study. No runtime tests apply
+  to docs-only planning; check diff/JSON/image/local links. No deploy, permission or token export.
+
+
 ## 2026-12-09: Real attachment and multipart PDF receipt verified
 
 - Target/settings precheck foundc04f5e94. Only additive0004 pending; applied successfully, no pending

@@ -48,6 +48,7 @@ Read the relevant [SPEC.md](SPEC.md) checks when implementing a slice.
 | [design/README.md](design/README.md) | Recovered actual Figma frame previews, sources and crawl limitations | Design access or reference changes |
 | [FOUNDATION-RESULTS.md](FOUNDATION-RESULTS.md) | P0-A local workspace/build/manifest/Chromium reload evidence and remaining Phase0 gates | Foundation implementation or verification changes |
 | [PHASE-0-PLAN.md](PHASE-0-PLAN.md) | Foundation slices, dependencies and evidence for the one-week Phase0 budget | Foundation planning or implementation gates change |
+| [staging/cpu-plan-2026-12-09/README.md](staging/cpu-plan-2026-12-09/README.md) | Confirmed Free plan, dashboard evidence and architecture comparison with direct Notion sending | Free feasibility or architecture decision changes |
 | [BUILD.md](BUILD.md) | Short ordered implementation checklist linking to the frozen spec | Work order/status changes, without changing requirements |
 | [CAPTURE-MEASUREMENT-PLAN.md](CAPTURE-MEASUREMENT-PLAN.md) | Current measurement redesign plan, proposed criteria, fixed execution budget and decision rules | Measurement implementation or acceptance planning changes |
 | [SPEC.md](SPEC.md) | **The Chirp v2 build contract:** every requirement with acceptance checks, schema, page layout, build order. Frozen after Axel signs off. | Only through its change log, with Axel's OK |

@@ -22,6 +22,7 @@ when someone states one.
 | Frontend must match Figma 1:1; verify with pixel diffs and report remaining mismatches explicitly. | Umer, 2026-12-09 |
 | When the historical Figma conflicts with the approved spec, keep Reported by/Assignee, Medium priority and Phase2 Copy for agent; record those pixel differences. | Umer, 2026-12-09 |
 | Reuse a dedicated local staging browser profile so routine tests keep the login; reserve fresh profiles for explicit OAuth isolation checks. Keep it separate from the everyday browser and out of Git. | Umer asked to prevent repeated sign-in, 2026-12-09 |
+| Keep Chirp on Workers Free. Revise architecture around the Free limits; do not upgrade or silently weaken safety/feature requirements. | Umer, 2026-12-09 |
 | Short, direct communication | Observed |
 | Keep one current workflow and a short build checklist; link to the signed-off spec for detail. | Umer, 2026-12-08 |
 | Plan the capture measurement redesign before proceeding to video/upload work. | Umer, 2026-12-08 |

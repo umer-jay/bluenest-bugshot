@@ -6,6 +6,14 @@ This is the short route through the work. [SPEC.md](SPEC.md) v1.0 is the frozen 
 its acceptance checks, schema, limits and exclusions still apply. This checklist changes no requirement.
 Use [WORKFLOW.md](WORKFLOW.md) for the development loop and [HANDOFF.md](HANDOFF.md) for live status.
 
+## Immediate priority: stay on Free
+
+Axel’s dashboard confirms Workers Free; Umer requires staying on it. Before more backend feature
+work, follow the [Free architecture comparison](staging/cpu-plan-2026-12-09/README.md): evaluate
+bounded relay/send work versus Chrome-to-Notion sending with a minimal OAuth service. Direct calls
+change credential storage, host policy and SPEC S-8, so remain a proposal until reviewed/approved.
+The158/163ms parts and30ms send are not accepted. No upgrade or feature/safety waiver.
+
 ## Work in this order
 
 Latest deployed slice: [actual attachment receipt](staging/attachments-live-2026-12-09/README.md).

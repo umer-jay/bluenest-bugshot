@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-09",
+  "result": "workers-free-confirmed-by-user-dashboard",
+  "readOnly": true,
+  "account": "5ece423fd08e9afa3c6641223740cd57",
+  "worker": "chirp-v2-staging",
+  "checks": [
+    {
+      "endpoint": "GET /accounts/{account}/workers/account-settings",
+      "status": 200,
+      "default_usage_model": "standard"
+    },
+    {
+      "endpoint": "GET /accounts/{account}/workers/scripts/chirp-v2-staging/settings",
+      "status": 200,
+      "usage_model": "standard",
+      "limits": "not explicitly returned"
+    },
+    {
+      "endpoint": "GET /accounts/{account}/workers/workers/{id}",
+      "status": 200,
+      "limits": "not explicitly returned"
+    },
+    {
+      "endpoint": "GET /accounts/{account}/subscriptions",
+      "status": 403,
+      "from": "immediately preceding verification turn"
+    }
+  ],
+  "dashboard": "Shared preview profile is signed out; read-only page showed Cloudflare sign-in. Own check tab closed.",
+  "subscriptionConfirmed": true,
+  "planChanged": false,
+  "cpuSettingChanged": false,
+  "liveMeasurementsRemainValid": true,
+  "conclusion": "User dashboard marks Free as Current plan, with 100,000 requests/day and 10 ms CPU/request. Measured 158/163 ms parts and 30 ms send miss this target; no observed exceededCpu outcome is claimed.",
+  "needed": "Evaluate Free-compatible architecture; no upgrade authorized.",
+  "noNewProductScreenshot": "Read-only infrastructure audit; no product/UI change.",
+  "plan": "Workers Free",
+  "userDashboardScreenshot": "workers-free.png"
+}

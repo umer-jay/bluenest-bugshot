@@ -8,6 +8,20 @@ Last updated: 2026-12-09. Living case study; v2 is in development.
 a 22 MB PDF sent in3 parts and exact downloads of all 5 files.161 source checks pass. Large-upload CPU
 and strict Figma matching remain open; this is not beta/production acceptance.
 
+## Keeping Chirp free — 2026-12-09
+
+The user’s dashboard screenshot resolves the plan check: Axel’s account is on Workers Free,
+with10ms CPU/request. Umer chose to stay on Free. The158/163ms uploads and30ms send remain above
+that budget. We paused further backend feature work to compare bounded relay/send processing with
+Umer’s suggestion of sending directly from Chrome to Notion. Direct sending removes the Worker
+upload budget but moves personal provider credentials/retry coordination into the extension; OAuth
+client secrets still require a server or a different setup flow. No architecture switch is implemented.
+
+![User-supplied dashboard confirms Workers Free; no billing change.](staging/cpu-plan-2026-12-09/workers-free.png)
+
+[Revised plan, security/spec tradeoffs and acceptance](staging/cpu-plan-2026-12-09/README.md).
+No new product UI or CPU measurement. No upgrade, deployment, new permission or feature waiver.
+
 ## A real report with an image, note and large PDF — 2026-12-09
 
 The additive upload-ledger migration and Worker deployment are complete. Using the saved login,
