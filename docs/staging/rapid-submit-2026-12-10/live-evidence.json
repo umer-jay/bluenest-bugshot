@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-09T23:51:42.548Z",
+  "networkMode": "ordinary",
+  "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+  "ownedStagingOnly": true,
+  "realProvider": true,
+  "modes": [
+    {
+      "mode": "region",
+      "tabId": 914621409,
+      "before": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "frameBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1024
+      },
+      "afterCapture": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "restored": true,
+      "chirpId": "c57c58ae64864b49b3ce326a24c02fab",
+      "rawCapture": {
+        "bytes": 314138,
+        "width": 864,
+        "height": 615,
+        "sha256": "fa525ca74720cd41f03d3a0bf03631e0cd1478dee3b0c111da3db68b363bab93"
+      },
+      "draftBeforeRestart": {
+        "fields": {
+          "title": "[TEST] Pastael region capture acceptance",
+          "description": "Real public Pastael storefront, v2 staging only. Capture mode region. No Shopify writes, personal inputs, checkout or collector.",
+          "priority": "Medium",
+          "assigneeId": "401d872b-594c-81a8-93a1-00029135b518"
+        },
+        "captureImage": {
+          "bytes": 314138,
+          "width": 864,
+          "height": 615,
+          "sha256": "fa525ca74720cd41f03d3a0bf03631e0cd1478dee3b0c111da3db68b363bab93"
+        },
+        "originalImage": {
+          "bytes": 314138,
+          "width": 864,
+          "height": 615,
+          "sha256": "fa525ca74720cd41f03d3a0bf03631e0cd1478dee3b0c111da3db68b363bab93"
+        }
+      },
+      "workerStopObserved": true,
+      "workerInstanceChanged": true,
+      "workerRestartPreservesDraft": true,
+      "editorBounds": {
+        "x": 135,
+        "y": 174,
+        "width": 1153,
+        "height": 679
+      },
+      "submission": {
+        "trustedButtonClicks": 1,
+        "trustedCommandEnters": 2,
+        "submitEvents": 3,
+        "pageCreatePosts": 1,
+        "reservations": 1,
+        "claims": 1,
+        "receipts": 1
+      },
+      "sentUrl": "https://app.notion.com/p/TEST-Pastael-region-capture-acceptance-431d8c3ba71581fdad2ffcae70421fe2",
+      "galleryButtonClickable": true,
+      "complete": true
+    }
+  ],
+  "extensionErrors": [],
+  "siteErrors": [
+    "Access to XMLHttpRequest at '[URL] from origin '[URL] has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "startupReloadVerified": true,
+  "loginReused": true,
+  "originalReportsCompared": 31,
+  "oldReportsUnchanged": true,
+  "complete": true
+}

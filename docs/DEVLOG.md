@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-10: Verify rapid native button/keyboard inputs retain one direct card
+
+- Trusted double-click attempt yields1button click (second suppressed), then2Command–Enter keydowns.
+ 3form events produce1Notion create and1reserve/claim/receipt each; independent query finds1card
+  and both314,138-byte downloads match.31older summaries unchanged,0extension/2site errors.
+- [Actual sending/sent screenshots and counters](staging/rapid-submit-2026-12-10/README.md).
+  Native/helper verifier and Node syntax/whitespace pass. Only diagnostic code changes, so238
+  existing product checks remain valid without redundant rerun. No deploy/grant/paid/production/
+  version/collector change. Browser closed/login kept; case study updated.
+- Next native restricted-page/notification check, without OAuth or provider writes; record any
+  headless/system-UI limitations. Exact Figma/general beta/network acceptance stays open.
+
 ## 2026-12-10: Verify actual worker termination during a direct screenshot upload
 
 - Pause first real Notion file-send HTTP200; exact owned state/progress confirms sending/frozen/

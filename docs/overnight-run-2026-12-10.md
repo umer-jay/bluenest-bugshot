@@ -53,6 +53,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Upload interruption passes: real worker stopped after HTTP200with inflight progress; same-ID Retry uses a new upload generation, exactly1card and both3,339,768-byte files match.30old summaries unchanged,0errors. [Evidence](staging/upload-recovery-2026-12-10/README.md). Next native rapid button/keyboard double-submit; no product change.
 
+- Rapid input passes: trusted double-click attempt+2Command–Enter produces3form events but1create/control flow,1provider card and both314,138-byte downloads match.31old summaries unchanged. [Evidence](staging/rapid-submit-2026-12-10/README.md). Next native restricted-page feedback without OAuth/provider writes.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

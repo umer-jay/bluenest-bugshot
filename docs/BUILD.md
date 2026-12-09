@@ -30,7 +30,8 @@ Current [Phase1 evidence matrix](staging/phase1-acceptance-2026-12-10/README.md)
 and remaining gates. [Native lost-receipt Retry](staging/receipt-retry-2026-12-10/README.md) found and fixed an identity-projection
 bug; same-card recovery/file proof passes. [Relay counterpart rollout](staging/relay-projection-2026-12-10/README.md)
 is verified; a live legacy fault case remains unverified. [Direct upload worker-stop recovery](staging/upload-recovery-2026-12-10/README.md) now passes with one
-card/exact files. Next rapid button/keyboard duplicate-submit check. Do not
+card/exact files. [Rapid native submit](staging/rapid-submit-2026-12-10/README.md) also produces exactly1card for3form
+events. Next restricted-page feedback. Do not
 repeat successful sends blindly.
 Older phase/CPU results below remain historical checkpoints, not waivers of the spec.
 

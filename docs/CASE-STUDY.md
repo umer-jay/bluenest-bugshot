@@ -8,6 +8,18 @@ Last updated: 2026-12-10. Living case study; v2 is in development.
 reference now exists and the original is unchanged. Native button-paint fixes reproduce in the
 production build; exact aligned matching remains failed at16,913 pixels, without masks or tolerance.
 
+## Repeated clicks and keyboard sends still make one card — 2026-12-10
+
+A native double-click attempt followed by2Command–Enter presses reaches3form submissions while
+the first send is running. Safe counters observe only1Notion create and1reservation/claim/receipt.
+An independent query confirms1card, and both314,138-byte downloads match. All31earlier report
+summaries stay unchanged. No product change was needed.
+
+![Actual sending state after repeated native input.](staging/rapid-submit-2026-12-10/submitting.png)
+
+[Actual sent screen, counters, complete files and limits](staging/rapid-submit-2026-12-10/README.md).
+This covers repeated input for one report; wider races/beta, networking and strict Figma remain open.
+
 ## Recovering an upload after the worker disappears — 2026-12-10
 
 The native test stops the worker after a real file-send HTTP200while local progress still says

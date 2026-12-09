@@ -8,7 +8,11 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Latest native recovery passes:** [upload interruption](staging/upload-recovery-2026-12-10/README.md).
+- **Latest repeated-input check passes:** [rapid native submission](staging/rapid-submit-2026-12-10/README.md).
+  Double-click attempt plus2Command–Enter produces3form events but1create/reserve/claim/receipt
+  flow. Independent count1/both314,138-byte files match.31older summaries unchanged,0extension/
+  2site errors; browser closed, login kept. Next native restricted-page feedback, no OAuth/card.
+- **Native recovery passes:** [upload interruption](staging/upload-recovery-2026-12-10/README.md).
   Real worker stopped after first file HTTP200while durable progress is inflight. New worker reopens
   the same report; Retry creates a new upload generation and exactly1card. Both3,339,768-byte files
   independently match SHA256.30older summaries unchanged,0extension/0site errors; browser closed.
@@ -58,7 +62,8 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Native rapid button/keyboard double-submit: one report, exactly1provider card and complete files.
+1. Native restricted-page launch/notification check with approved permissions; no OAuth or card.
+   Record headless/system-UI limits instead of claiming a visible notification without evidence.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.
