@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-09",
+  "workerSourceCommit": "90154ee",
+  "deploymentFromBranchCommit": "2130181 (docs/rule only after runtime source)",
+  "version": "c04f5e94-7d5e-4f34-8825-7bd2002db9a3",
+  "deploymentId": "731e66f2-6478-4e19-84fb-6bae06ed413c",
+  "rollbackVersion": "efaf6706-fec8-4c0e-abf4-f9e59c9bb4c0",
+  "settingsReadbackUnchanged": true,
+  "workerStartupMs": 25,
+  "startupIsRequestCpu": false,
+  "checks": 145,
+  "noSeededSessionOrProviderMocks": true,
+  "fixtureContent": "Owned synthetic captured page; session, Worker and Notion are real",
+  "fixtureDatabaseId": "431d8c3b-a715-816c-b238-d10975a5b0c4",
+  "fixtureDataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+  "fixtureParentPage": "430d8c3b-a715-818f-8aaa-c45e0e74145d",
+  "clientDatabasesTouched": false,
+  "retainedLoginReused": true,
+  "oauthPromptNeeded": false,
+  "cardId": "431d8c3ba7158167ae7afeb0b181df92",
+  "chirpId": "dcd0992e37e74abda48d81b9ee96701a",
+  "selectedDestination": {
+    "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+    "project": "Destination B"
+  },
+  "matchingRowsInSelectedSource": 1,
+  "matchingRowsInOldDefaultSource": 0,
+  "fields": {
+    "title": "[TEST] Chirp selected database and project",
+    "description": "Owned staging fixture. Verify changing database and project, saved fields, report identity and both screenshot outputs.",
+    "priority": "High",
+    "deadline": "2026-12-31",
+    "assigneeId": "401d872b-594c-81a8-93a1-00029135b518"
+  },
+  "reporterMatchesSession": true,
+  "independentPropertiesAndContextMatch": true,
+  "fieldsAndDestinationPreservedThroughReopenAnnotations": true,
+  "annotationsRevision": 21,
+  "media": [
+    {
+      "role": "annotated",
+      "fileId": "b4019ff6-df52-4b70-a193-db3dddc106e5",
+      "bytes": 47355,
+      "dimensions": [
+        792,
+        562
+      ],
+      "sha256": "7d16bbe516f7b6f0175c1ce8e245dc2fa5b93c609d4736ee63553d671180c832",
+      "matchesExport": true
+    },
+    {
+      "role": "original",
+      "fileId": "d5690ca6-e143-47fe-a984-4e779730c087",
+      "bytes": 29244,
+      "dimensions": [
+        1100,
+        780
+      ],
+      "sha256": "9be2d441223b984f0c54f21730b88f49a0274f3103a51182d6fa13182d2ef347",
+      "matchesExport": true
+    }
+  ],
+  "metrics": [
+    {
+      "method": "GET",
+      "path": "/v1/proof/outputs",
+      "cpuMs": 7,
+      "wallMs": 292,
+      "outcome": "ok",
+      "version": "c04f5e94-7d5e-4f34-8825-7bd2002db9a3"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/proof/outputs",
+      "cpuMs": 2,
+      "wallMs": 191,
+      "outcome": "ok",
+      "version": "c04f5e94-7d5e-4f34-8825-7bd2002db9a3"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/proof/fields",
+      "cpuMs": 14,
+      "wallMs": 1970,
+      "outcome": "ok",
+      "version": "c04f5e94-7d5e-4f34-8825-7bd2002db9a3"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/destinations",
+      "cpuMs": 8,
+      "wallMs": 786,
+      "outcome": "ok",
+      "version": "c04f5e94-7d5e-4f34-8825-7bd2002db9a3"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/destinations/REDACTED",
+      "cpuMs": 5,
+      "wallMs": 1701,
+      "outcome": "ok",
+      "version": "c04f5e94-7d5e-4f34-8825-7bd2002db9a3"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/destinations/REDACTED/fields",
+      "cpuMs": 8,
+      "wallMs": 1849,
+      "outcome": "ok",
+      "version": "c04f5e94-7d5e-4f34-8825-7bd2002db9a3"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/destinations/REDACTED",
+      "cpuMs": 6,
+      "wallMs": 983,
+      "outcome": "ok",
+      "version": "c04f5e94-7d5e-4f34-8825-7bd2002db9a3"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/destinations/REDACTED/fields",
+      "cpuMs": 7,
+      "wallMs": 1786,
+      "outcome": "ok",
+      "version": "c04f5e94-7d5e-4f34-8825-7bd2002db9a3"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/destinations/REDACTED",
+      "cpuMs": 3,
+      "wallMs": 1130,
+      "outcome": "ok",
+      "version": "c04f5e94-7d5e-4f34-8825-7bd2002db9a3"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/assets/REDACTED",
+      "cpuMs": 12,
+      "wallMs": 1858,
+      "outcome": "ok",
+      "version": "c04f5e94-7d5e-4f34-8825-7bd2002db9a3"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/assets/REDACTED",
+      "cpuMs": 10,
+      "wallMs": 1875,
+      "outcome": "ok",
+      "version": "c04f5e94-7d5e-4f34-8825-7bd2002db9a3"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chirps",
+      "cpuMs": 29,
+      "wallMs": 5613,
+      "outcome": "ok",
+      "version": "c04f5e94-7d5e-4f34-8825-7bd2002db9a3"
+    }
+  ],
+  "sendCpuMs": 29,
+  "freeBudgetAccepted": false,
+  "errorCount": 0,
+  "limits": [
+    "Single actual selected-source receipt, not generalized client acceptance",
+    "Configured workspace/owned fixture capture gate remains",
+    "Native IPv6 unresolved; staging-only IPv4 diagnostic used",
+    "CPU budget remains failed; no causal performance claim or large-ledger cost acceptance",
+    "Strict Figma still21196 differing pixels; no new UI code/parity pass",
+    "Settings creation/repair, shared mappings, guests, attachments and in-page capture remain open"
+  ],
+  "cleanup": "Owned browser, fixture server and Wrangler tail stopped. Private saved profile and owned Notion fixture retained for repeat checks."
+}

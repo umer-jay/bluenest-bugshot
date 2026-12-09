@@ -1,6 +1,7 @@
 # Database and project selection — prepared staging review
 
-2026-12-09. Implemented and verified locally; **not deployed**. This extends the saved composer
+2026-12-09. Prepared review below preserves the local checkpoint. **Subsequently approved, deployed
+and independently verified:** [actual selected-source receipt and CPU limits](../../staging/destination-live-2026-12-09/README.md). This extends the saved composer
 within the configured staging workspace and owned screenshot fixture, using the existing OAuth
 connection. It does not enable arbitrary client capture or finish Settings/site mapping/S-6.1.
 

@@ -68,11 +68,11 @@ The query-free `editor.html` review renders `src/editor/Editor.tsx` in a shadow 
 Figma assets/fonts and demonstration props; it deliberately rejects submission. **Open saved editor**
 from proof.html instead pins tabId/Chirp ID and connects the actual saved PNG/identity, durable edits
 and existing staging send path. [Integration and limits](docs/EDITOR-INTEGRATION.md). It supports
-title/description/priority and the fixed staging project. [Deadline/Assignee](docs/design/fields-review-2026-12-09/README.md)
+title/description/priority with a staging database/project default and verified selection below. [Deadline/Assignee](docs/design/fields-review-2026-12-09/README.md)
 are deployed behind authenticated field capability/options; the [real member/date receipt](docs/staging/fields-live-2026-12-09/README.md)
-is independently verified. Member picker excludes guests. [Database/project selection](docs/design/destination-review-2026-12-09/README.md) is locally prepared
-behind new authenticated routes/capability; staging deployment and real selected-source receipt are
-pending. It retains the configured workspace and owned-fixture capture gate. Settings creation/repair,
+is independently verified. Member picker excludes guests. [Database/project selection](docs/design/destination-review-2026-12-09/README.md) is deployed
+behind authenticated routes/capability; the [real selected-source receipt](docs/staging/destination-live-2026-12-09/README.md)
+is independently verified. It retains the configured workspace and owned-fixture capture gate. Settings creation/repair,
 shared mappings and extra files remain unavailable. The
 [annotation engine](docs/ANNOTATIONS.md) adds image-coordinate tools, crop/history and revisioned PNG saves.
 Raw source/history stay local. [Two-image outputs](docs/DUAL-OUTPUT.md) are prepared and locally

@@ -4,6 +4,10 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Deploy database/project selection and verify a real report in a second owned staging source,
+  with exact fields/context/two-image downloads and retained login.145 source checks valid; send
+  CPU29ms still exceeds recorded10ms. Routine verified staging deployments now pre-approved.
+
 - Prepare saved database/project selection with paginated source/schema discovery, exact schema
   issues, explicit unsupported-field recovery and destination-locked retries. Add atomic prevention
   of cross-database Chirp-ID replay.145 local checks pass; staging verification pending.

@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (database/project selection locally verified; staging deployment approved)_
+_Last updated: 2026-12-09 by Codex (database/project selection deployed and real receipt verified)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -11,16 +11,16 @@ belongs in [DEVLOG.md](DEVLOG.md).
 - **Deployment rule updated:** Umer pre-approves routine `chirp-v2-staging` deployments for authorized
   work after relevant checks/target/settings/rollback preparation and deployed verification. Do not
   ask again per staging update; production/team deployments still require explicit approval.
-  Pending90154ee database/project update is approved; deploy and verify it next.
+  90154ee database/project update is now deployed and live-verified below.
 
-- **Latest local slice:** [database/project selection](design/destination-review-2026-12-09/README.md).
-  All145 checks/types/builds pass; dry-run838.54 KiB/135.30 KiB gzip. Existing Change picker now uses
-  paginated authenticated source/schema/project discovery. Atomic revisioned selection, optional-field
-  recovery and cross-database Chirp-ID reservation guard preserve drafts/retries/identity/media.
-  New destination requests negotiate before uploads; legacy requests remain compatible. **Not deployed.**
-  Native screenshot/provider evidence is synthetic; no new live receipt/CPU. Fresh official Figma
-  strict diff21,196, no1:1 pass. Deployment approved; next deploy and verify retained-profile real selection/
-  two-file receipt and CPU measurement. Settings/repair/mappings/guests remain separate work.
+- **Latest deployed selection:** [actual selected-source receipt](staging/destination-live-2026-12-09/README.md).
+  Runtime90154ee active asc04f5e94; settings unchanged; rollbackefaf6706 retained. Exactly1 card in
+  the new owned staging fixture and0 in the old default. Source/project/date/person/reporter/context
+  and both downloaded image bytes independently match. All-tools/privacy/crop/reopen pass;0 errors.
+  Real retained login skips OAuth; new helper selection branch exercised.145 source checks remain
+  valid. Catalog CPU8ms, selected fields8/7ms, uploads12/10ms, send29ms: budget still fails. No1:1
+  pixel acceptance. Browser/server/tail stopped; private profile and owned Notion fixture retained.
+  Settings/schema repair/mappings/guests/files/in-page remain separate work.
 
 - **Latest deployed slice:** [real Deadline/Assignee receipt](staging/fields-live-2026-12-09/README.md).
   Umer approvedd5b5ca1; activeefaf6706, settings unchanged, rollback7fba9d17 retained. Exactly1
@@ -137,12 +137,11 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Deploy the approved [database/project staging update](design/destination-review-2026-12-09/README.md),
-   then independently verify a real selected destination/project, both images and CPU using the retained
-   login. Continue Settings/schema repair/site mappings/guests/files and fidelity, then in-page capture.
-   General product acceptance remains open; Copy for agent stays Phase2.
-2. Review CPU-budget feasibility after the [D1 live result](staging/d1-live-2026-12-09/README.md),
-   before further micro-optimizations. Latest field-filled send19ms still exceeds the recorded10-ms budget;
+1. Continue from the [verified selected-database/project receipt](staging/destination-live-2026-12-09/README.md):
+   Settings/schema repair/site mappings/guest support, then extra attachments and in-page capture.
+   General product acceptance and Figma fidelity remain open; Copy for agent stays Phase2.
+2. Review CPU-budget feasibility after the [selected-source live result](staging/destination-live-2026-12-09/README.md),
+   before further micro-optimizations. Latest selected-source send29ms still exceeds the recorded10-ms budget;
    modes/image sizes differ, no causal improvement accepted. No paid upgrade authorized or made.
    Native IPv6 remains unresolved; successful runs use the documented staging-only IPv4 diagnostic.
 3. Keep GitHub CI execution, full S-8 uncertain-create recovery, final capture/DPI/performance and beta

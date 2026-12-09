@@ -1,5 +1,22 @@
 # Dev log
 
+## 2026-12-09: Database/project deployment and real selected-source receipt
+
+- Authenticated efaf6706/settings precheck passes; deploy runtime90154ee asc04f5e94 (deployment731e66f2),
+  readback unchanged, rollbackefaf6706 retained. Startup25ms is not CPU. No production/paid/migration change.
+- Created a second owned staging Bugs fixture with two Project options using the Notion connector.
+  Existing real grant discovers it without new consent. Actual editor selects its Destination B,
+  retains High/date/self-assignee through reopen and annotations, and sends one card there, none in
+  the old default. Independent source/properties/context/reporter and both downloaded PNG bytes match.
+- Native all-tools/privacy/crop pass; revision21,0 new errors. Login retained; connect skips OAuth.
+  Helper destination command exercised.145 source checks/types/builds remain valid; no runtime edit here.
+- Tail CPU catalog8ms, selected fields8/7ms, uploads12/10ms, send29ms;10-ms budget still fails.
+  No causal performance/scaling claim. Existing IPv4/owned-fixture limitations and broader gates remain.
+- Archive actual screenshots/receipt and update repository/Notion case study. Browser/server/tail
+  stopped; private saved profile and owned fixture retained. Commit/push. Rule2130181 now permits
+  routine verified staging updates without another approval prompt; production still needs approval.
+  [Evidence](staging/destination-live-2026-12-09/README.md).
+
 ## 2026-12-09: Stop repeating staging deployment approval requests
 
 - Umer requested changing the Worker deployment rule and approved it. Routine deployments to

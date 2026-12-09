@@ -4,9 +4,24 @@
 
 Last updated: 2026-12-09. Living case study; v2 is in development.
 
-**Current checkpoint:** Database/project selection is ready locally, with145 checks passing and a
-prepared Worker deployment. Deadline/Assignee already have a real verified staging receipt. Latest
-live send19ms remains above budget; strict Figma parity and broader product acceptance stay open.
+**Current checkpoint:** Database/project selection is deployed and verified with a real report in a
+second owned staging database.145 source checks pass. Staging deployments are now pre-approved for
+authorized work; production still needs approval. Latest send CPU29ms and strict Figma parity remain open.
+
+## A report sent to the chosen database and project — 2026-12-09
+
+The deployed picker found a newly created staging-only Bugs fixture through the existing real
+connection. No sign-in or new consent was needed. We changed database and chose Destination B,
+kept the deadline/self-assignee through reopening and annotation saves, then sent one report.
+Independent checks find1 card in the selected source and0 in the old default, with matching fields,
+reporter/context and exact bytes for both screenshot downloads. No client databases were changed.
+
+![Actual editor before sending to the selected staging database and Destination B.](staging/destination-live-2026-12-09/editor.png)
+
+The actual all-tools/privacy/crop test has0 new errors. Send CPU29ms still exceeds the10-ms budget;
+this one run does not establish a performance change. Browser/server/tail are stopped and the private
+login/profile plus owned fixture are kept for repeat checks. [Actual receipt and evidence](staging/destination-live-2026-12-09/README.md).
+Settings/database repair, shared mappings, guests, extra files, in-page capture and strict Figma remain.
 
 ## Removing repeated staging approval prompts — 2026-12-09
 
