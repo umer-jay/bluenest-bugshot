@@ -1,11 +1,13 @@
-// REVIEW ONLY: do not deploy before explicit approval. Secret values are supplied separately.
+// Company staging only. Routine authorized deployments follow AGENTS.md; no production target.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "chirp-v2-staging",
   "account_id": "5ece423fd08e9afa3c6641223740cd57",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-03",
-  "compatibility_flags": ["fetch_redirect_error"],
+  "compatibility_flags": [
+    "fetch_redirect_error"
+  ],
   "workers_dev": true,
   "preview_urls": false,
   "routes": [],
@@ -20,7 +22,8 @@
     "PROOF_DATA_SOURCE_ID": "430d8c3b-a715-8107-8800-000b3681e3c8",
     "PROOF_WORKSPACE_ID": "d6caf3b2-2c7d-453e-a7b3-091050cda9ac",
     "PROOF_PROJECT": "Chirp proof",
-    "SCREENSHOT_SEND_ENABLED": "phase0-proof"
+    "SCREENSHOT_SEND_ENABLED": "phase0-proof",
+    "DIRECT_SEND_ENABLED": "1"
   },
   "d1_databases": [
     {
