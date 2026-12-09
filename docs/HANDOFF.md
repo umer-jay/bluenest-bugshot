@@ -8,6 +8,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Overnight functional slice:** [normal-network diagnostic](staging/network-check-2026-12-10/README.md)
+  authenticates capability and inspects owned schema without overrides, but health intermittently
+  fails TypeError. IPv4 comparison passes. Networking remains open; no new cards or login prompts.
+  Driver-only Origin/message assumptions corrected, product guards intact. Own browsers closed,
+  retained profile kept. Next get safe network error/protocol metadata, then one normal-network
+  screenshot-to-Notion receipt if viable. Visual gate still16,913; authorized time-box ended.
+
 - **Aligned frame and native paint follow-up verified:** [latest source comparisons](design/aligned-button-2026-12-10/README.md),
   [editable Figma frame44:14](design/aligned-reference-2026-12-10/README.md). User approved semantic
   clone;107 editable layers/all correct Inter Tight fonts. Personal account font upload resolved

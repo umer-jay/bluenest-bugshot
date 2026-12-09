@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-09T22:22:46.855Z",
+  "nativeExtension": true,
+  "retainedProfile": true,
+  "newCards": 0,
+  "mappingOrSchemaWrites": 0,
+  "results": [
+    {
+      "mode": "ordinary-network",
+      "startedAt": "2026-12-09T22:22:38.141Z",
+      "dnsOverride": false,
+      "protocolsDisabled": false,
+      "checks": [
+        {
+          "path": "/health",
+          "errorClass": "TypeError",
+          "error": "network-or-response-error",
+          "elapsedMs": 4269
+        },
+        {
+          "path": "/v1/auth/session",
+          "status": 403,
+          "expectedStatus": 403,
+          "valid": true,
+          "elapsedMs": 45
+        },
+        {
+          "path": "/v1/proof/outputs",
+          "status": 200,
+          "expectedStatus": 200,
+          "valid": true,
+          "elapsedMs": 200
+        }
+      ],
+      "consoleErrors": 0,
+      "retainedConnection": true,
+      "ownedSourceInspection": {
+        "ok": true,
+        "compatible": true,
+        "correctSource": true,
+        "elapsedMs": 1932
+      },
+      "pass": false,
+      "finishedAt": "2026-12-09T22:22:45.125Z"
+    },
+    {
+      "mode": "ipv4-fallback",
+      "startedAt": "2026-12-09T22:22:45.125Z",
+      "dnsOverride": true,
+      "protocolsDisabled": true,
+      "checks": [
+        {
+          "path": "/health",
+          "status": 200,
+          "expectedStatus": 200,
+          "valid": true,
+          "elapsedMs": 47
+        },
+        {
+          "path": "/v1/auth/session",
+          "status": 403,
+          "expectedStatus": 403,
+          "valid": true,
+          "elapsedMs": 12
+        },
+        {
+          "path": "/v1/proof/outputs",
+          "status": 200,
+          "expectedStatus": 200,
+          "valid": true,
+          "elapsedMs": 182
+        }
+      ],
+      "consoleErrors": 0,
+      "retainedConnection": true,
+      "ownedSourceInspection": {
+        "ok": true,
+        "compatible": true,
+        "correctSource": true,
+        "elapsedMs": 1015
+      },
+      "pass": true,
+      "finishedAt": "2026-12-09T22:22:46.855Z"
+    }
+  ],
+  "limit": "Connectivity and owned schema reads only. Auth-session native GET must be origin-denied. No ordinary-network upload/receipt, IPv6-family proof, new OAuth or broad reliability claim."
+}

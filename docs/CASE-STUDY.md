@@ -8,6 +8,16 @@ Last updated: 2026-12-10. Living case study; v2 is in development.
 reference now exists and the original is unchanged. Native button-paint fixes reproduce in the
 production build; exact aligned matching remains failed at16,913 pixels, without masks or tolerance.
 
+## Testing without the network workaround — 2026-12-10
+
+The unattended run continues with functional checks while strict pixel differences stay open.
+A native extension using ordinary DNS/protocols can read the authenticated screenshot capability
+and inspect the owned staging database with the saved login. Public health requests still fail
+intermittently; the IPv4 fallback succeeds. Networking remains open, and no new card was created.
+Driver-only origin/message assumptions were corrected without weakening product guards.
+[Safe timings, raw results and limits](staging/network-check-2026-12-10/README.md). No visual change
+was made; the actual editor screenshots below remain current.
+
 ## Overnight acceptance run started — 2026-12-10
 
 Umer approved unattended work, then extended the finish to noon Pakistan time. Automatic

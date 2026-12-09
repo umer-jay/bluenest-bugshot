@@ -1,5 +1,19 @@
 # Dev log
 
+## 2026-12-10: Check ordinary native staging connectivity without forcing IPv4
+
+- Visual time-box ended; kept aligned16,913/original18,702 failures and used approved functional
+  fallback. Added a bounded native read-only diagnostic. Authenticated capability200 and actual
+  owned schema compatibility pass without overrides, but public health intermittently fails with
+  TypeError. Forced IPv4/HTTP1 comparison passes. Ordinary networking remains open.
+- Corrected helper-only assumptions: native GET session is origin-denied403 by design; strict
+  SETTINGS_INSPECT rejects an extra expected field. Product origin/message guards unchanged.
+  No card/upload/mapping/schema edit, grant, login, deploy, paid or production change.
+- [Final/earlier driver results and limits](staging/network-check-2026-12-10/README.md). Both browsers
+  closed, retained login reused,0captured extension errors. Runtime diagnostic exits1 honestly;
+  no product code changed/full regression rerun needed. Case study updated; next inspect safe
+  transport metadata before one ordinary-network send.
+
 ## 2026-12-10: Pace unattended work and retain restart checkpoints
 
 - Umer requested idle delays to avoid filling the five-hour allowance and asked about recovery.

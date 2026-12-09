@@ -37,6 +37,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - 02:48 PKT: Started; recurring continuation created and enabled. Existing branch clean and fully pushed at eedb3c8. Download/sticky fixes already verified; strict parity still fails.
 
+- 03:23 PKT: Native ordinary-network capability and owned schema read pass with retained login; health intermittently fails TypeError. IPv4 comparison passes. No new cards. [Evidence](staging/network-check-2026-12-10/README.md). Next safe transport diagnosis, then one ordinary-network receipt. Strict Figma16,913 remains open.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.
