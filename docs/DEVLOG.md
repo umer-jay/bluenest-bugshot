@@ -1,5 +1,21 @@
 # Dev log
 
+## 2026-12-09: Actual in-page destination/edit/send receipt verified
+
+- Real retained-login toolbar opens source-page composer. Unmapped confirmation/remember, duplicate
+  focus, Escape, reopen, cloned-frame denial, send/close and next mapped capture pass.13 prior saved
+  reports unchanged/0errors. Independent provider query finds1 correct card431d8c3b; both downloaded
+  PNG roles match saved30,850 bytes/SHA256. Sanitized source URL verified. Mapping removed; owned
+  drafts/login retained and all browsers/server stopped. No Worker deploy/billing/production change.
+-218 checks valid (39root/72extension/103Worker/4Chromium), types/builds pass. Follow-up bootstrap
+  account isolation and same-document origin checks are unit-verified; nominal live runtime8ef82f6.
+  Restrict public resources to frame/static assets; no background/Settings/proof HTML exposure.
+- Fresh official Figma context; exact live1440×1024 diff944,754 includes different page/image/data
+  and helper controls, no masks/scaling/tolerance or parity claim. Prior static demo remains21,194.
+  Repo/Notion case study and screenshots updated. Initial transport-title and helper tab/receipt-slot
+  failures retained. Visible slice complete; other capture modes, collector/context/privacy, themes,
+  timing, Slack and broader beta/recovery remain. [Evidence](staging/inpage-live-2026-12-09/README.md).
+
 ## 2026-12-09: In-page screenshot/composer prepared with approved staging grants
 
 - Umer explicitly approved scripting/notifications for v2 staging. User-triggered toolbar/keyboard

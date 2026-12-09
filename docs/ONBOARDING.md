@@ -82,6 +82,24 @@ proof screen. [Current proof evidence and approval scope](SCREENSHOT-PROOF.md).
 `npx --yes pnpm@10.23.0 --filter @chirp/worker staging:dry-run` to bundle the closed template without
 deploying. [Staging/auth preparation](STAGING-PREP.md). [Workspace results](FOUNDATION-RESULTS.md), [backend scope](BACKEND-FOUNDATION.md).
 
+## Current v2 staging in-page flow
+
+Load the built extension in an isolated profile and connect your own account in Settings. Choose
+or create/repair an accessible database. Toolbar or Cmd/Ctrl+Shift+U now opens the visible screenshot
+composer on HTTP(S) pages. On an unmapped website, select a database/project and optionally remember
+it for the team. Fill Title, edit/redact, choose fields and create the card. Escape/close preserves
+saved edits; invoking the toolbar again reopens the draft. A repeated click focuses an open editor.
+
+The staging build has Umer-approved scripting/notifications with activeTab; there is no persistent
+content script or broad host grant. Restricted pages show a notification. The private staging login
+is retained for normal live checks. Developer proof.html remains for explicit legacy diagnostics;
+its helper temporarily selects that action and restores launch.html afterward.
+
+[Actual receipt and limits](staging/inpage-live-2026-12-09/README.md): verified on owned synthetic
+pages. Region/full-page, context collector, real client themes, timing and Figma acceptance remain
+open; no production rollout is implied. Do not interpret older foundation-only descriptions above
+as the current toolbar behavior.
+
 ## 4. Make a first change
 
 - **Pick a task:** a small item from [HANDOFF.md](HANDOFF.md) "Next steps", or ask Umer.

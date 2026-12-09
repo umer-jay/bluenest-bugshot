@@ -1,12 +1,26 @@
 # Handoff
 
-_Last updated: 2026-12-09 by Codex (guest support automated; setup-to-send live verified; in-page next)_
+_Last updated: 2026-12-09 by Codex (in-page visible screenshot/composer live verified; fidelity and remaining capture modes open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
 belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
+
+- **In-page visible screenshot/composer verified:** [actual result](staging/inpage-live-2026-12-09/README.md).
+  Runtime8ef82f6,218 current checks valid. Umer approved staging scripting/notifications; no broad
+  host grants or persistent script. Native toolbar mounts a bound extension iframe in a closed host
+  root. Unmapped database/project confirmation and optional shared root mapping pass; duplicate
+  action focuses existing frame, Escape flushes edits/removes host, reopen preserves fields.
+  Cloned frame denied; mapped next capture skips prompt.13 prior reports unchanged/0 errors.
+  Independent query finds1 correct card431d8c3ba715814b8fe3cec000e70e3b; both downloaded PNGs match
+  saved30,850-byte capture/hash. Source URL sanitized. Follow-up account-bootstrap/source guards
+  pass focused tests/types/build/native regression. Worker2b4873cb unchanged, no deploy/billing/key/
+  version/production change. Test mapping removed; owned drafts/private login kept, browsers/server
+  stopped. Exact live full-frame diff944,754 pixels; content differs, no parity pass. Static demo
+  remains separately failed21,194. Visible-only slice: region/full-page, collector/privacy-context,
+  3real themes, timing/network/CI/recovery/beta and Slack remain. Research collector stays off.
 
 - **Guest support and setup-to-send verified:** [actual result/limits](staging/guest-assignees-2026-12-09/README.md).
   Source331a1fa,209 checks valid. Explicit selected-source existing-assignee discovery with paginated
@@ -198,12 +212,11 @@ See [AGENTS.md](../AGENTS.md).
 
 | Task | Owner | Branch | Started | Notes |
 |---|---|---|---|---|
-| In-page screenshot/composer and unmapped destination | Codex | docs/notion-project-context | 2026-12-09 | In-page host/frame routing, capture/durable pending destination, existing editor reuse, mapping prompt, tests/evidence/docs. Prepare permission review before native injection; no capture-collector integration or production deployment. |
 
 ## Next steps
 
 1. Continue from the [verified direct saved editor](staging/direct-editor-2026-12-09/README.md):
-   General in-page capture/composer and unmapped-site save prompt; keep old frozen retries pinned.
+   Remaining capture modes and strict Figma parity; keep old frozen retries pinned.
    Direct staging stays enabled; the isolated research export remains disabled.
 2. Resume Settings/schema repair/site mappings/guests and in-page capture after the send architecture
    is resolved. General acceptance/Figma remain open; Copy for agent stays Phase2.

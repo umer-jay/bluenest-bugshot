@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Verify real in-page visible capture/destination/remember/edit/reopen/send and cloned-frame denial.
+ 218 checks valid; independently verify one card and both exact PNG downloads. Figma remains open.
+
 - Prepare user-triggered in-page screenshot/composer and unmapped destination confirmation with
   optional shared mapping. Umer-approved staging scripting/notifications;217 local checks pass.
 

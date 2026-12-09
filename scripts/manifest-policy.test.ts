@@ -12,7 +12,7 @@ describe('built extension identity and grant policy', () => {
     expect(built.key).toBe(original.key);
     expect(built.version).toBe(original.version);
   });
-  it('requests only the approved isolated proof permissions and staging host', () => {
+  it('requests only the approved isolated staging permissions and exposes only the in-page frame/static assets', () => {
     expect(built.permissions ?? []).toEqual([
       'activeTab',
       'storage',
@@ -25,6 +25,7 @@ describe('built extension identity and grant policy', () => {
       'https://api.notion.com/*',
     ]);
     expect(built.action.default_popup).toBe('launch.html');
+    expect(built.web_accessible_resources).toEqual([{resources:['inpage.html','chunks/*','assets/*'],matches:['http://*/*','https://*/*']}]);
     expect(built.optional_permissions ?? []).toEqual([]);
     expect(built.optional_host_permissions ?? []).toEqual([]);
     expect(built.content_scripts ?? []).toEqual([]);

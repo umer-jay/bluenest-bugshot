@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-09",
+  "realProvider": true,
+  "ownedStagingOnly": true,
+  "errors": [],
+  "loginReused": true,
+  "originalReportsCompared": 13,
+  "tabId": 914614818,
+  "unmappedPrompt": true,
+  "rememberedMapping": {
+    "domain": "127.0.0.1",
+    "pathPrefix": "/",
+    "destination": {
+      "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+      "project": "Destination B"
+    },
+    "revision": 5
+  },
+  "duplicateActionKeepsFrame": true,
+  "escapeClosed": true,
+  "captureImage": {
+    "bytes": 30850,
+    "sha256": "7a9c2462f3accbc24b228427c27509bf127449e61fb5b683cede6afc437d30e1"
+  },
+  "chirpId": "a82716fb997045ac8744a356e046396c",
+  "destination": {
+    "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+    "project": "Destination B"
+  },
+  "requiresDestination": false,
+  "reopenPreservesFields": true,
+  "clonedFrameDenied": true,
+  "sentUrl": "https://app.notion.com/p/TEST-Chirp-in-page-screenshot-and-remembered-destination-431d8c3ba715814b8fe3cec000e70e3b",
+  "sentPerson": "401d872b-594c-81a8-93a1-00029135b518",
+  "sanitizedUrl": "http://127.0.0.1:4173/inpage-fixture.html",
+  "sentCloseRemovesHost": true,
+  "mappedSiteSkipsPrompt": true,
+  "oldReportsUnchanged": true,
+  "pageUnaffected": true,
+  "complete": true,
+  "testMappingRemoved": true,
+  "runtimeSource": "8ef82f6",
+  "workerVersionUnchanged": "2b4873cb-5bdf-4ebb-92db-e6785562ed66",
+  "currentLocalChecks": 218,
+  "stagingPermissionApproval": "Umer explicitly approved scripting and notifications for v2 staging",
+  "contextCollectorEnabled": false
+}

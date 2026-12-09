@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-09",
+  "method": "Independent real provider filtered query",
+  "pageId": "431d8c3b-a715-814b-8fe3-cec000e70e3b",
+  "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+  "chirpId": "a82716fb997045ac8744a356e046396c",
+  "count": 1,
+  "assignee": "401d872b-594c-81a8-93a1-00029135b518",
+  "reportedBy": "401d872b-594c-81a8-93a1-00029135b518",
+  "project": "Destination B",
+  "priority": "Medium",
+  "liveGuest": false,
+  "screenshotDownloads": [
+    {
+      "role": "annotated",
+      "bytes": 30850,
+      "sha256": "7a9c2462f3accbc24b228427c27509bf127449e61fb5b683cede6afc437d30e1",
+      "match": true
+    },
+    {
+      "role": "protectedOriginal",
+      "bytes": 30850,
+      "sha256": "7a9c2462f3accbc24b228427c27509bf127449e61fb5b683cede6afc437d30e1",
+      "match": true
+    }
+  ]
+}

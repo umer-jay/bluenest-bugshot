@@ -38,10 +38,16 @@ it('confirms an unmapped destination only after validation and preserves pending
  vi.mocked(metadataNotion).mockResolvedValue(async()=>({id:source,title:[{plain_text:'Owned Bugs'}],properties:Object.fromEntries(Object.entries(bugsProperties('QA')).map(([name,p])=>[name,{id:name,type:Object.keys(p)[0],...p}]))}));
  await authorizedFrame(sender(),true);const message={type:'INPAGE_CHOOSE',nonce,chirpId:report.chirpId,destination:{dataSourceId:source,project:'QA'},remember:true};vi.mocked(sharedMappings).mockResolvedValue({workspaceId:identity.workspaceId,mappings:[{domain:new URL(report.page.url).hostname,pathPrefix:'/',revision:1,destination:{dataSourceId:crypto.randomUUID(),project:'Someone else'}}]});
  await expect(handleInPage(message,sender())).rejects.toThrow('teammate mapped');expect((await readProof(tabId))?.requiresDestination).toBe(true);
+ vi.mocked(fakeBrowser.scripting.executeScript).mockResolvedValue([{documentId:state.sourceDocumentId,result:{url:'https://example.test/changed-route'}}] as any);
  expect(await handleInPage({...message,remember:false},sender())).toEqual({ok:true});const saved=await readProof(tabId);expect(saved?.requiresDestination).toBe(false);expect(saved?.request.destination).toEqual(message.destination);expect(saved?.requestFrozen).toBeUndefined();
 });
 
 it('keeps the pinned report accessible after same-document same-origin navigation while strict capture guards reject the changed URL',async()=>{
  await authorizedFrame(sender(),true);vi.mocked(fakeBrowser.scripting.executeScript).mockResolvedValue([{documentId:state.sourceDocumentId,result:{url:'https://example.test/another-path'}}] as any);expect(await authorizedFrame(sender())).not.toBeNull();
  const {verifySource}=await import('./inpage');await expect(verifySource(state)).rejects.toThrow('source page changed');
+});
+
+it('does not expose another connected person’s saved target or page URL in frame bootstrap',async()=>{
+ const bytes=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6f3sAAAAASUVORK5CYII='),c=>c.charCodeAt(0));await writeProof({tabId,requiresDestination:true,identity,state:'draft',screenshot:new Blob([bytes],{type:'image/png'}),request:{...report,priority:'Medium',transportVersion:1,screenshot:{assetId:report.screenshot.assetId,contentType:'image/png',bytes:bytes.length}}});
+ await fakeBrowser.storage.local.set({'chirp:connection':{credential:'a'.repeat(43),session:{...identity,notionUserId:crypto.randomUUID()}}});const result=await handleInPage({type:'INPAGE_BOOT',nonce},sender());expect(result).toMatchObject({ok:true,target:null,capturedUrl:'',requiresDestination:false,capturedElsewhere:false});expect(JSON.stringify(result)).not.toContain(report.chirpId);
 });

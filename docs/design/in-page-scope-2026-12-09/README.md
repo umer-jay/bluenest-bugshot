@@ -7,7 +7,7 @@ Collector acceptance remains Inconclusive; do not silently enable the research c
 
 ## Concrete permission proposal
 
-Current v2 permissions are activeTab/storage/identity. Add only:
+Before this slice, v2 permissions were activeTab/storage/identity. Approved additions:
 
 - scripting: inject the on-demand host after a toolbar/keyboard action, using activeTab. No broad
   host grants, persistent content scripts or automatic injection while browsing.
@@ -58,3 +58,9 @@ send. A later helper incorrectly looked up a tab URL before activeTab access and
 after its per-tab slot had been reused; these are diagnostic fixes, not permission relaxations.
 The connected native flow is being repeated for final receipt/readback and screenshots. No Worker
 deployment, production activation or capture-collector integration. Strict Figma still open.
+
+## Live verification completed
+
+[Actual receipt/screenshots/strict diff](../../staging/inpage-live-2026-12-09/README.md) now verifies
+the connected visible flow.218 current checks valid; remaining modes/collector/themes/timing/Figma
+are not accepted. The prior local checkpoint and failed helper attempts above remain historical.

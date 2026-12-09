@@ -8,6 +8,26 @@ Last updated: 2026-12-09. Living case study; v2 is in development.
 protected images, image/TXT/22MB PDF attachments and context are independently verified.44backend
 controls measured1–5ms CPU, including refresh5ms.183 local checks pass. General beta/Figma remain open.
 
+## Reporting now stays on the webpage — 2026-12-09
+
+The toolbar opens an isolated extension frame over the source page. It captures the visible area,
+asks for a database/project on an unmapped site and offers to remember that choice for the team.
+Repeated opens focus the same editor; Escape saves edits and removes it. Reopening keeps the draft.
+Umer approved scripting/notifications for staging; no always-on site script or broad host grant.
+
+![Actual in-page editor after reopening saved edits.](staging/inpage-live-2026-12-09/editor.png)
+
+The retained-login live flow passes destination/remember, duplicate action, Escape/reopen, cloned-
+frame rejection, send/close and a subsequent mapped capture without the prompt.13 prior reports
+stay unchanged,0 errors. Independent verification finds exactly1 correct card and both downloaded
+PNG roles byte-exact to the saved capture. The test mapping is removed; drafts/login retained.
+
+218 checks valid. No Worker/billing/production/key/version change. Exact live full-frame Figma diff
+has944,754 differing pixels, including different page/image/report data and helper UI; no1:1 pass.
+The earlier static demo comparison separately remains21,194. This is the visible screenshot slice;
+region/full page, collector/context/privacy, real themes, timing and broader beta/Slack remain.
+[Receipt, screenshots, strict diff and limits](staging/inpage-live-2026-12-09/README.md).
+
 ## Existing guests can enter the assignee picker — 2026-12-09
 
 Notion omits guests from its user list. Chirp now explicitly loads people already assigned in the
