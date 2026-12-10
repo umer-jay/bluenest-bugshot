@@ -1,5 +1,13 @@
 # Dev log
 
+## 2026-12-10: Shorten overnight recurrence at Umer's request
+
+- Existing recurrence/prompt updated from30 to15 minutes; next03:31:39UTC/08:31:39PKT.
+  Noon stop/finalization schedule and all project constraints unchanged. One bounded useful slice
+  per activation, no overlapping work. Smaller gaps reduce quota buffer, no quota guarantee.
+- Run/preferences/HANDOFF/repo and Notion case study updated. Scheduling-only step: no product
+  tests/provider card/screenshot/deploy/permission/paid/production/version changes.
+
 ## 2026-12-10: Verify native transient field Retry; fix the driver's cleanup locator
 
 - [Actual diagnostic503/Retry](staging/field-retry-2026-12-10/README.md) keeps image hashes,

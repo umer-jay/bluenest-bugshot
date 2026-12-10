@@ -1,5 +1,12 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Shorter unattended work gaps
+
+At Umer's request, recurrence is now15 minutes rather than30. Work stays limited to one bounded
+slice per activation with no overlap, and still stops at noon Pakistan time. This reduces the quota
+buffer without promising unlimited usage. Scheduling only: no product or visual change; preceding
+actual screenshots remain the evidence. [Run configuration](overnight-run-2026-12-10.md).
+
 ## 2026-12-10 — Retry fields without losing the screenshot or signing in again
 
 A diagnostic schema503 in the actual editor left the screenshot and editable title safe, with Create

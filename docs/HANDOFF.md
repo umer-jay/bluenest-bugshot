@@ -105,7 +105,7 @@ belongs in [DEVLOG.md](DEVLOG.md).
   Use ordinary networking first; fixed IPv4/protocol flags are diagnostic only. Preserve drafts/login,
   customer data and extension identity. Runtime flow state stays in storage.session/IDB, not globals.
 - **Overnight run:** [deadline/approvals/checkpoints](overnight-run-2026-12-10.md), noon Pakistan time.
-  One bounded slice per30-minute activation, then checkpoint/end turn. Commit/push verified steps;
+  One bounded slice per15-minute activation (Umer shortened gaps from30 minutes), then checkpoint/end turn. Commit/push verified steps;
   update repo/Notion case study with actual screenshots. No main/history rewrite/new permission/
   paid/production/version change. Routine checked staging deploys already approved. caffeinate active.
 

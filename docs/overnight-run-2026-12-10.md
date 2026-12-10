@@ -5,8 +5,8 @@ Status: In progress. User explicitly approved starting now, extended the finish 
 - Start: 2026-12-09 21:48:48 UTC / 2026-12-10 02:48:48 Pakistan time.
 - Stop new work: 2026-12-10 07:00:00 UTC / 12:00:00 Pakistan time.
 - Visual cap: 2026-12-09 22:18:48 UTC / 03:18:48 Pakistan time; finish sooner if further hypotheses add no useful evidence.
-- Automatic continuation every thirty minutes, bound to this thread, same session.
-- Next continuation after quota-pacing change: 2026-12-09 22:20:45 UTC / 03:20:45 Pakistan time.
+- Automatic continuation every fifteen minutes, bound to this thread, same session.
+- Next continuation after shorter-gap update: 2026-12-10 03:31:39 UTC / 08:31:39 Pakistan time.
 - Schedule ID: `scheduled-task:command:mcp:6b2dac27-60a7-4a31-bd41-d74ea57fc3e6:schedule-task:chirp-overnight-2026-12-10`.
 - At deadline disable this schedule using schedule_task with scheduledTaskId and enabled=false; do not start further tasks. Leave the morning report and final Git state here.
 
@@ -18,7 +18,7 @@ Own worktree `/Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context`
 
 Umer requested delays to reduce five-hour allowance pressure. Each activation handles one useful
 bounded slice (aim10–15 minutes), checkpoints progress, then ends the turn; no busy polling or
-redundant tests to fill time. Thirty-minute intervals leave idle gaps. This cannot guarantee staying
+redundant tests to fill time. Umer shortened recurrence from30 to15 minutes; shorter idle gaps reduce the quota buffer. This cannot guarantee staying
 under a provider quota, and the agent cannot schedule through unavailable provider/app access.
 Resume from this file, HANDOFF and Git on the next successful activation. Preserve unfinished work
 and the claim if interrupted; do not overwrite it or duplicate a provider send. Mac/app/network
@@ -74,6 +74,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 - Acceptance reconciled: shorter current BUILD, updated requirement/evidence/beta gates and exact1s/15s targets; obsolete planned-CI/relay-rollout wording corrected, SPEC budgets/history retained. Hosted5e765b4 full246 green. [Matrix](staging/phase1-acceptance-2026-12-10/README.md). Docs-only; next native field-metadata transient failure/retry if not already evidenced.
 
 - Field Retry: injected503 leaves screenshot/edits safe and Create disabled; native Retry restores same fields/image hashes/identity. Driver cleanup fails wrong Close Chirp label; corrected to Close editor, exact same-draft resumption verifies close/reopen/no newcapture/card/37others unchanged during resumption. [Explicit evidence/limits](staging/field-retry-2026-12-10/README.md). Browser closed/login/draft kept. Next credential-free field Retry regression audit.
+
+- Umer requested shorter gaps. Recurring interval changed from30 to15 minutes; next08:31:39PKT, noon stop unchanged. One bounded slice/no overlap and all scope constraints retained. Schedule prompt updated to avoid stale30-minute instructions.
 
 ## Morning report
 
