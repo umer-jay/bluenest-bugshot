@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Complete three actual client popup-isolation samples
+
+- [Pastael/Poubel/Lexxola cohort](staging/three-client-popup-2026-12-10/README.md) adds public Lexxola
+  (agency Shopify case provenance) and new Pastael computed-style/full-record preservation checks.
+  All picker samples366–378ms, styles/scroll/attributes unchanged, closedShadow/bundledfont isolated.
+  Lexxola nativeEscape, othersCancel removehost/session.43older Blob/record digests unchanged each,
+  0Chirp capture/staging/Notioncalls and no identified extension-origin errors; browsers closed.
+- Product details worksafterclose onPoubel/Pastael; no equivalent safeLexxolacontrolobserved/not
+  claimed. Poubel1unattributedsiteerror remains withoutphase; newothercases0errors. New safe phase/
+  name diagnostics and90sowned cleanup guard only; no app/billing/grant/Worker/ZIP/version changes.
+- S-2.1 three-client popup/style subcheck now evidenced, not entirePhase1/S-11.2/no-slowdown or
+  generalperformance. No new capture/card. Strict16,913/liveSlack/teammate/OS-toast/release remain.
+
 ## 2026-12-10: Verify Poubel as a second actual client popup sample
 
 - Connected QA/public agency case establish Poubel; [actual ordinary native product popup](staging/poubel-popup-2026-12-10/README.md)

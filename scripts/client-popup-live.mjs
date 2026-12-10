@@ -4,14 +4,19 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { createHash } from 'node:crypto';
 process.env.PW_CHROMIUM_ATTACH_TO_OTHER = '1';
-const clients = { poubel: { url: 'https://poubel.com/products/evil-eye-charm-silver', heading: 'Evil Eye Charm' } };
+const clients = {
+  poubel: { url: 'https://poubel.com/products/evil-eye-charm-silver', heading: 'Evil Eye Charm' },
+  lexxola: { url: 'https://lexxola.com/products/carmen-black-black', heading: 'Carmen | Black & Black', close: 'escape' },
+  pastael: { url: 'https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363', heading: 'Packing Cubes' },
+};
 const client = process.argv[2] ?? 'poubel';
 if (!Object.hasOwn(clients, client)) throw Error('Use an explicitly reviewed public client');
 const config = clients[client], id = 'gmknjfdedebmobcefndohefichghmdfj';
 const output = resolve(process.env.CHIRP_CLIENT_POPUP_DIR ?? 'secrets/chirp-staging/' + client + '-popup-2026-12-10');
 await mkdir(output, { recursive: true, mode: 0o700 });
 const result = { startedAt: new Date().toISOString(), client, url: config.url, ordinaryNetwork: true, retainedProfile: true, captures: 0, providerRequests: 0, extensionErrors: 0, siteErrors: 0, complete: false };
-let context, worker, page;
+let context, worker, page, phase = 'startup';
+const deadline = setTimeout(() => { result.timedOut = true; void context?.close().catch(() => undefined); }, 90000).unref();
 async function runningWorker(previous) {
   await expect.poll(async () => {
     for (const w of context.serviceWorkers()) {
@@ -44,7 +49,7 @@ try {
   context = await chromium.launchPersistentContext(resolve('secrets/chirp-staging/browser-profile'), { channel: 'chromium', headless: true, viewport: { width: 1440, height: 1024 }, deviceScaleFactor: 1, ignoreDefaultArgs: ['--disable-extensions'], args: ['--load-extension=' + resolve('apps/extension/.output/chrome-mv3'), '--enable-unsafe-extension-debugging'] });
   context.on('request', r => { if (['api.notion.com', 'chirp-v2-staging.axel-ece.workers.dev'].includes(new URL(r.url()).hostname)) result.providerRequests++; });
   context.on('console', m => { if (m.type() === 'error' && m.location().url.startsWith('chrome-extension://' + id + '/')) result.extensionErrors++; });
-  context.on('weberror', e => { if (e.page()?.url().startsWith('chrome-extension://' + id + '/') || e.error().stack?.includes('chrome-extension://' + id + '/')) result.extensionErrors++; else result.siteErrors++; });
+  context.on('weberror', e => { if (e.page()?.url().startsWith('chrome-extension://' + id + '/') || e.error().stack?.includes('chrome-extension://' + id + '/')) result.extensionErrors++; else { result.siteErrors++; result.siteErrorSamples ??= []; if (result.siteErrorSamples.length < 10) result.siteErrorSamples.push({ phase, name: /^[A-Za-z0-9_]{1,80}$/.test(e.error().name) ? e.error().name : 'Error', attribution: 'site-or-unclassified' }); } });
   const boot = await context.newPage(); await boot.goto('chrome-extension://' + id + '/settings.html'); await runningWorker();
   const old = await worker.evaluate(() => globalThis.__chirpClientPopup);
   await worker.evaluate(() => chrome.runtime.reload()).catch(e => { if (!/closed|destroyed/i.test(String(e))) throw e; }); await boot.close().catch(() => undefined);
@@ -55,7 +60,7 @@ try {
   await worker.evaluate(() => { const capture = chrome.tabs.captureVisibleTab.bind(chrome.tabs); globalThis.__chirpClientCaptures = 0; chrome.tabs.captureVisibleTab = (...args) => { globalThis.__chirpClientCaptures++; return capture(...args); }; });
   let tabId;
   for (let n = 0; n < 40; n++) {
-    page = await context.newPage(); const response = await page.goto(config.url, { waitUntil: 'domcontentloaded', timeout: 60000 }); result.httpStatus = response?.status(); await page.bringToFront();
+    phase = 'source-load'; page = await context.newPage(); const response = await page.goto(config.url, { waitUntil: 'domcontentloaded', timeout: 60000 }); result.httpStatus = response?.status(); await page.bringToFront();
     tabId = await worker.evaluate(async () => (await chrome.tabs.query({ active: true, currentWindow: true }))[0]?.id);
     if (Number.isInteger(tabId) && !original.some(d => d.tabId === tabId)) break;
     await page.close(); if (n === 39) throw Error('No unused source tab available');
@@ -66,18 +71,21 @@ try {
   result.page = await page.evaluate(() => { const s = globalThis.Shopify; return { shopifyPresent: Boolean(s?.shop), shop: typeof s?.shop === 'string' ? s.shop : null, themeId: s?.theme?.id ?? null, themeRole: s?.theme?.role ?? null, domElements: document.querySelectorAll('*').length, scripts: document.scripts.length, stylesheets: document.styleSheets.length, resourceEntries: performance.getEntriesByType('resource').length, totalHeight: document.documentElement.scrollHeight }; });
   result.page.themeFingerprint = createHash('sha256').update(JSON.stringify([result.page.shop, result.page.themeId])).digest('hex'); delete result.page.shop; delete result.page.themeId;
   if (!result.page.shopifyPresent) throw Error('Shopify storefront metadata absent');
-  const before = await styles();
+  phase = 'source-ready'; const before = await styles();
   const debug = await context.browser().newBrowserCDPSession(); const { targetInfos } = await debug.send('Target.getTargets', { filter: [{ type: 'tab' }, { exclude: true }] }); const target = targetInfos.find(t => t.type === 'tab' && t.url === page.url()); if (!target) throw Error('Native source target absent');
-  const start = performance.now(); await debug.send('Extensions.triggerAction', { id, targetId: target.targetId });
+  phase = 'popup-opening'; const start = performance.now(); await debug.send('Extensions.triggerAction', { id, targetId: target.targetId });
   await expect.poll(() => page.frames().some(f => f.url().startsWith('chrome-extension://' + id + '/inpage.html?'))).toBe(true); result.frameAttachedMs = performance.now() - start;
-  const frame = page.frames().find(f => f.url().startsWith('chrome-extension://' + id + '/inpage.html?')); await frame.getByRole('heading', { name: 'Capture a screenshot', exact: true }).waitFor(); result.pickerReadyMs = performance.now() - start;
+  const frame = page.frames().find(f => f.url().startsWith('chrome-extension://' + id + '/inpage.html?')); await frame.getByRole('heading', { name: 'Capture a screenshot', exact: true }).waitFor(); result.pickerReadyMs = performance.now() - start; phase = 'popup-open';
   await expect.poll(() => context.pages().some(p => p.url() === 'chrome-extension://' + id + '/launch.html')).toBe(false); await page.bringToFront();
   const during = await styles(); result.sourceStylesDuringUnchanged = JSON.stringify(before) === JSON.stringify(during);
   result.closedShadow = await page.evaluate(() => document.querySelector('[data-chirp-host]')?.shadowRoot === null);
   result.directChirpIframeCount = await page.locator('iframe[src^="chrome-extension://' + id + '/"]').count();
   await frame.evaluate(() => document.fonts.ready); result.popupFont = await frame.getByRole('button', { name: 'Full page', exact: true }).evaluate(b => getComputedStyle(b).fontFamily);
   await page.screenshot({ path: join(output, 'popup.png') });
-  await frame.getByRole('button', { name: 'Cancel capture', exact: true }).click(); await page.locator('[data-chirp-host]').waitFor({ state: 'detached' }); result.hostRemoved = true;
+  result.closeInput = config.close === 'escape' ? 'native Escape' : 'native Cancel button';
+  if (config.close === 'escape') await page.keyboard.press('Escape');
+  else await frame.getByRole('button', { name: 'Cancel capture', exact: true }).click();
+  await page.locator('[data-chirp-host]').waitFor({ state: 'detached' }); result.hostRemoved = true; phase = 'after-close';
   result.sourceStylesAfterUnchanged = JSON.stringify(before) === JSON.stringify(await styles());
   const summary = page.locator('summary').filter({ hasText: /Product Details|Description|Delivery/i }).first();
   if (await summary.count() && await summary.isVisible()) {
@@ -91,5 +99,5 @@ try {
   result.sessionRemoved = await worker.evaluate(async tabId => !Object.hasOwn(await chrome.storage.session.get('chirp:inpage:' + tabId), 'chirp:inpage:' + tabId), tabId);
   result.complete = result.frameAttachedMs < 1000 && result.pickerReadyMs < 1000 && result.sourceStylesDuringUnchanged && result.sourceStylesAfterUnchanged && result.closedShadow && result.directChirpIframeCount === 0 && /Inter.?Tight/.test(result.popupFont) && result.draftsUnchanged && result.sessionRemoved && result.captures === 0 && result.providerRequests === 0 && result.extensionErrors === 0;
 } catch (e) { result.failureClass = e instanceof Error ? e.name : 'unknown'; result.failure = 'Read-only client popup assertion failed; inspect ignored local log.'; console.error(e); process.exitCode = 1; }
-finally { if (page && !result.complete) await page.screenshot({ path: join(output, 'failure.png') }).catch(() => undefined); await context?.close(); result.browserClosed = Boolean(context); result.finishedAt = new Date().toISOString(); await writeFile(join(output, 'evidence.json'), JSON.stringify(result, null, 2) + '\n', { mode: 0o600 }); console.log(JSON.stringify(result)); }
+finally { clearTimeout(deadline); if (page && !result.complete) await page.screenshot({ path: join(output, 'failure.png') }).catch(() => undefined); await context?.close(); result.browserClosed = Boolean(context); result.finishedAt = new Date().toISOString(); await writeFile(join(output, 'evidence.json'), JSON.stringify(result, null, 2) + '\n', { mode: 0o600 }); console.log(JSON.stringify(result)); }
 if (!result.complete) process.exitCode = 1;

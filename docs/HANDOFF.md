@@ -12,6 +12,11 @@ belongs in [DEVLOG.md](DEVLOG.md).
   Bluenest Bugshot checkout remains untouched. Commit/push each verified step; no main/history/version
   or new grants/paid/production/subagents. Continuous work supersedes noon/paced slices; one-minute
   idle safety continuation remains enabled. Owned caffeinate PID5543/session43623 active.
+- **Three actual client popup/style samples now evidenced:** [Pastael/Poubel/Lexxola cohort](staging/three-client-popup-2026-12-10/README.md).
+  Ordinary picker366–378ms, source computed styles/scroll/attributes unchanged, closedShadow/bundled
+  font, nativeCancel or LexxolaEscape removehost/session.43older full-record/Blob digests unchanged
+  each,0Chirp capture/provider/identifiedextensionerrors, browsers closed. Poubel1unattributederror
+  remains; no safeLexxoladetailscontrol observed. S-2.1 subcheck only, not S-11.2/allPhase1/3receipts.
 - **Second actual client popup sample, Poubel:** [public sources/native style/close/control receipt](staging/poubel-popup-2026-12-10/README.md).
   Ordinary363ms frame/373ms picker, source computed styles/scroll/attributes unchanged, closedShadow/
   bundledfont, nativeCancel/session removed and Product Details still toggles.0capture/provider,
@@ -23,9 +28,9 @@ belongs in [DEVLOG.md](DEVLOG.md).
   1trusted click after uncovering. State/pixel/style/restore/no-draft assertions unchanged. Types/
   all24 local native pass1.1min; precise original event/compositor cause and Close history unproven.
   No runtime/ZIP change, no explicit retries/sleeps/force. New hosted result pending after push.
-- **Next client candidate:** public agency https://www.bluenestfashion.com/lexxola explicitly links
-  Lexxola.com/Shopify work, not tested yet. Poubel now tested as above; Picante redirects to password,
-  so do not count/bypass it. Third actual client popup sample remains open.
+- **Client provenance/access:** Poubel connectedQA/public agency case and Lexxola agency Shopify
+  case verified. Picante password-gated/notcounted/notbypassed. Third-popup lookup no longer needs
+  user input; do not repeatedly run these healthy samples or claim all-theme/no-slowdown acceptance.
 - **Current review candidate refreshed:** [0419537 ZIP/checksum/extracted native check](staging/current-review-2026-12-10/README.md).
   48files/733,537bytes/SHA256346350d5…fd2b26; hosted48508825045 full327/types/build/template green.
   Exact extracted ID/workerreload/native toolbar→disconnected→Settings/removal pass,0provider/errors,
@@ -74,7 +79,7 @@ belongs in [DEVLOG.md](DEVLOG.md).
   Current internal review ZIP is pinned0419537 above; older archives remain history, no release.
 - **Open acceptance:** strict Figma16,913 raw pixels (original2:17532/aligned44:14 preserved), full
   speed<15s/distribution/Free cold-quota breadth, live Slack setup, another tester's README setup,
-  three real themes (Pastael flow/Poubel popup only), visible restricted-page OS toast, legacy-relay fault breadth,
+  broader client error/slowdown acceptance (three-popup samples above), visible restricted-page OS toast, legacy-relay fault breadth,
   beta/store/release. Automated guests accepted for now. Phase2 diagnostics/Copy/Slack delivery and
   Phase3 video/mic/trim/agent product remain separate; no finalized-product claim.
 - **Retain auth/data:** secrets/chirp-staging/browser-profile, extension gmknjfdedebmobcefndohefichghmdfj,

@@ -1,0 +1,77 @@
+{
+  "scope": "Three actual client Shopify popup samples only; not broad Phase1 acceptance",
+  "records": [
+    {
+      "client": "poubel",
+      "url": "https://poubel.com/products/evil-eye-charm-silver",
+      "frameAttachedMs": 362.8734590000022,
+      "pickerReadyMs": 373.1742919999997,
+      "sourceStylesDuringUnchanged": true,
+      "sourceStylesAfterUnchanged": true,
+      "closedShadow": true,
+      "popupFont": "\"Chirp Inter Tight\", sans-serif",
+      "previousDraftCount": 43,
+      "draftsUnchanged": true,
+      "captures": 0,
+      "providerRequests": 0,
+      "extensionErrors": 0,
+      "siteErrors": 1,
+      "siteControl": {
+        "kind": "details-summary",
+        "toggled": true
+      },
+      "browserClosed": true
+    },
+    {
+      "client": "lexxola",
+      "url": "https://lexxola.com/products/carmen-black-black",
+      "frameAttachedMs": 362.8207089999996,
+      "pickerReadyMs": 377.6299999999974,
+      "sourceStylesDuringUnchanged": true,
+      "sourceStylesAfterUnchanged": true,
+      "closedShadow": true,
+      "popupFont": "\"Chirp Inter Tight\", sans-serif",
+      "previousDraftCount": 43,
+      "draftsUnchanged": true,
+      "captures": 0,
+      "providerRequests": 0,
+      "extensionErrors": 0,
+      "siteErrors": 0,
+      "siteControl": {
+        "kind": "not-observed",
+        "toggled": false
+      },
+      "browserClosed": true
+    },
+    {
+      "client": "pastael",
+      "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+      "frameAttachedMs": 353.82483299999967,
+      "pickerReadyMs": 366.447083,
+      "sourceStylesDuringUnchanged": true,
+      "sourceStylesAfterUnchanged": true,
+      "closedShadow": true,
+      "popupFont": "\"Chirp Inter Tight\", sans-serif",
+      "previousDraftCount": 43,
+      "draftsUnchanged": true,
+      "captures": 0,
+      "providerRequests": 0,
+      "extensionErrors": 0,
+      "siteErrors": 0,
+      "siteControl": {
+        "kind": "details-summary",
+        "toggled": true
+      },
+      "browserClosed": true
+    }
+  ],
+  "allPopupSamplesUnder1s": true,
+  "unchangedDraftsPerRun": 43,
+  "uniqueShopThemeFingerprints": 3,
+  "limits": [
+    "Single sample per client, not median/p95",
+    "Poubel has one site/unattributed error without phase",
+    "No Lexxola safe details control observed",
+    "No new image/card/capture/slowdown or Figma acceptance"
+  ]
+}

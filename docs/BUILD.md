@@ -49,10 +49,10 @@ Existing assertions stay strict; no masks, tolerance, retries or rerun-to-green 
    [Settings dropdown/default controls](staging/slack-settings-ui-2026-12-10/README.md) and [per-report toggle](staging/slack-composer-2026-12-10/README.md) now pass mock-backed native checks; approved live activation remains.
    Disabled staging rollout/readback is verified; no Slack scopes/token/activation are installed.
    [Latest deployment](staging/slack-rollout-2026-12-10/README.md). Slack delivery belongs to Phase2.
-4. **Broader beta:** another tester sets up from README; verify three actual client themes and
-   visible restricted-page OS notification. Pastael has actual flow receipts; [Poubel popup/style/close](staging/poubel-popup-2026-12-10/README.md)
-   adds a second client sample, with one unexplained site error and no capture/card/slowdown claim.
-   Third client popup remains open.
+4. **Broader beta:** another tester sets up from README; visible restricted-page OS notification.
+   [Pastael/Poubel/Lexxola three-client popup/style samples](staging/three-client-popup-2026-12-10/README.md)
+   now exist. Only Pastael has actual capture/card receipts; the other two are popup-only. Poubel has
+   one unexplained page error and no general slowdown claim; no safeLexxola details control observed.
    Automated guest checks are accepted for now. Legacy relay fault coverage remains limited.
 5. **Release:** finish all affected privacy/permission/quality checks and private beta/store delivery.
    Umer owns version/release approval. No production/main push or new permission is authorized by

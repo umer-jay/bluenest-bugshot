@@ -1,0 +1,43 @@
+{
+  "startedAt": "2026-12-10T09:09:29.008Z",
+  "client": "lexxola",
+  "url": "https://lexxola.com/products/carmen-black-black",
+  "ordinaryNetwork": true,
+  "retainedProfile": true,
+  "captures": 0,
+  "providerRequests": 0,
+  "extensionErrors": 0,
+  "siteErrors": 0,
+  "complete": true,
+  "previousDraftCount": 43,
+  "loginReused": true,
+  "workerReloaded": true,
+  "httpStatus": 200,
+  "page": {
+    "shopifyPresent": true,
+    "themeRole": "main",
+    "domElements": 1278,
+    "scripts": 101,
+    "stylesheets": 47,
+    "resourceEntries": 133,
+    "totalHeight": 6090,
+    "themeFingerprint": "1efe1a9828d16418e1862b9895010211007f831945a8309d6369cd57e990c1b0"
+  },
+  "frameAttachedMs": 362.8207089999996,
+  "pickerReadyMs": 377.6299999999974,
+  "sourceStylesDuringUnchanged": true,
+  "closedShadow": true,
+  "directChirpIframeCount": 0,
+  "popupFont": "\"Chirp Inter Tight\", sans-serif",
+  "closeInput": "native Escape",
+  "hostRemoved": true,
+  "sourceStylesAfterUnchanged": true,
+  "siteControl": {
+    "kind": "not-observed",
+    "toggled": false
+  },
+  "draftsUnchanged": true,
+  "sessionRemoved": true,
+  "browserClosed": true,
+  "finishedAt": "2026-12-10T09:09:49.172Z"
+}

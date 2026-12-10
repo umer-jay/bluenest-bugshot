@@ -1,5 +1,20 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Check popup isolation on three actual client themes
+
+Pastael, Poubel and Lexxola now have ordinary native popup samples using the same style/scroll/
+attribute/draft-preservation checks. All three open below1second, keep styles isolated and close
+without a Chirp capture/Notion request.43saved draft records/Blob bytes remain unchanged in each
+run. Lexxola also checks native Escape; the other two use Cancel.
+[Sources, raw records, screenshots and limits](staging/three-client-popup-2026-12-10/README.md).
+
+![Actual Lexxola native popup, closed with Escape.](staging/three-client-popup-2026-12-10/lexxola/popup.png)
+
+This covers the specific three-client popup/style evidence gap. Poubel’s1unattributed page error and
+broader slowdown checks remain unresolved; no equivalent safe Lexxola details control was observed.
+No new screenshot/card receipt or whole Phase1/visual/performance acceptance claim. Figma16,913,
+live Slack/independent onboarding/OS notification/release remain open.
+
 ## 2026-12-10 — Verify a second real client theme without another user lookup
 
 Connected QA records and BlueNest’s public portfolio identify Poubel. Actual native popup is ready

@@ -1,0 +1,43 @@
+{
+  "startedAt": "2026-12-10T09:10:12.308Z",
+  "client": "pastael",
+  "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+  "ordinaryNetwork": true,
+  "retainedProfile": true,
+  "captures": 0,
+  "providerRequests": 0,
+  "extensionErrors": 0,
+  "siteErrors": 0,
+  "complete": true,
+  "previousDraftCount": 43,
+  "loginReused": true,
+  "workerReloaded": true,
+  "httpStatus": 200,
+  "page": {
+    "shopifyPresent": true,
+    "themeRole": "main",
+    "domElements": 3793,
+    "scripts": 125,
+    "stylesheets": 57,
+    "resourceEntries": 232,
+    "totalHeight": 3972,
+    "themeFingerprint": "269c862dcd013a7f4b01207ee327a0735cc21a798bd07ca8acb41925b8f8604b"
+  },
+  "frameAttachedMs": 353.82483299999967,
+  "pickerReadyMs": 366.447083,
+  "sourceStylesDuringUnchanged": true,
+  "closedShadow": true,
+  "directChirpIframeCount": 0,
+  "popupFont": "\"Chirp Inter Tight\", sans-serif",
+  "closeInput": "native Cancel button",
+  "hostRemoved": true,
+  "sourceStylesAfterUnchanged": true,
+  "siteControl": {
+    "kind": "details-summary",
+    "toggled": true
+  },
+  "draftsUnchanged": true,
+  "sessionRemoved": true,
+  "browserClosed": true,
+  "finishedAt": "2026-12-10T09:10:20.825Z"
+}
