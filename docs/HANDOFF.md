@@ -8,12 +8,19 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Actual multipart worker-loss recovery passes:** [native interruption/Retry](staging/multipart-recovery-2026-12-10/README.md).
+  PDF part1 HTTP200 held with owned durable inflight1; actual worker stop/new context keeps the same
+  report/files. Retry uses a new upload generation, completes all3parts, exactly one card. Both
+  screenshots and full22,020,523-byte PDF independently download whole with exact hashes.
+  All36 prior reports unchanged, zero errors; browser closed/login kept. Hosted79dff46 full246 green.
+  Old uncertain upload may remain unattached until expiry; no false acknowledgement/ledger reset.
+
 - **Ordinary multipart receipt verified:** [native in-page22MB attachment](staging/ordinary-multipart-2026-12-10/README.md).
   Retained login, real worker restart before sending preserves exact attachment descriptor. Three
   upload parts complete; one card/both310,452-byte screenshots and22,020,523-byte PDF independently
   downloaded whole with exact hashes.35older reports unchanged, zero extension/site errors.
   Hosted7a305d2 full246 checks/dry-run green. Browser closed/login kept; helpers only, no deploy.
-  Interruption during multipart upload remains a separate live scenario, not claimed by this check.
+  Interruption during multipart is now verified separately in the recovery evidence above.
 
 - **Metadata invalidation boundaries verified:** [three new regressions](staging/metadata-invalidation-2026-12-10/README.md).
   A project/Assignee removed after editor options load blocks reserve/upload and preserves saved
@@ -103,9 +110,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Assess a targeted native interruption during a large direct multipart upload (existing live stop
-   covered screenshot upload; existing unit coverage handles multipart uncertainty). Keep one owned
-   report ID and exact files, observe durable part progress/new-generation recovery and one card.
+1. Reconcile the Phase1 acceptance matrix with the new actual ordinary-network, fault/recovery,
+   multipart and hosted evidence. Keep exact Figma/speed failures and untested theme/OS/legacy
+   scenarios explicit; prepare a concise current beta/release checklist without inflating scope.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

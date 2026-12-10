@@ -1,6 +1,8 @@
 // Native test driver only. Holds one successful upload response so the caller can stop the
 // real worker while its durable progress still says inflight. No request/body/header exports.
-export async function pauseFirstUpload(context, extensionId) {
+export async function pauseFirstUpload(context, extensionId, successfulSend = 1) {
+  if(!Number.isSafeInteger(successfulSend)||successfulSend<1||successfulSend>10)throw Error('Invalid upload pause ordinal');
+  let successfulResponses=0;
   const debug = await context.browser().newBrowserCDPSession();
   const { targetInfos } = await debug.send('Target.getTargets');
   const target = targetInfos.find(t => t.type === 'service_worker' && t.url.startsWith('chrome-extension://' + extensionId + '/'));
@@ -26,8 +28,8 @@ export async function pauseFirstUpload(context, extensionId) {
     } else if (m.method === 'Fetch.requestPaused') {
       const p = m.params;
       const match = p.request.url.match(/^https:\/\/api\.notion\.com\/v1\/file_uploads\/([a-f0-9-]{36})\/send$/i);
-      if (!state.paused && match && p.request.method === 'POST' && p.responseStatusCode === 200) {
-        state.paused = 1; state.serverStatus = 200; state.uploadId = match[1];
+      if (!state.paused && match && p.request.method === 'POST' && p.responseStatusCode === 200 && ++successfulResponses === successfulSend) {
+        state.paused = 1; state.serverStatus = 200; state.uploadId = match[1]; state.successfulSendOrdinal = successfulResponses;
       } else void command('Fetch.continueResponse', { requestId: p.requestId }).catch(() => { state.error = 'Could not continue unrelated upload response'; });
     }
   };

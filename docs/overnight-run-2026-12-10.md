@@ -69,6 +69,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Ordinary native multipart: synthetic22,020,523-byte PDF survives worker restart before send; all3parts complete, exactly1card/bothscreenshots/entirePDF download whole and match hashes.35older reports unchanged,0errors. [Evidence](staging/ordinary-multipart-2026-12-10/README.md). Hosted7a305d2 full246 green. Next assess actual interruption during multipart, keeping one report ID.
 
+- Multipart recovery: actual worker stopped with PDFpart1 inflight after HTTP200; same-ID Retry uses new upload generation/all3parts. Exactly1card, bothwholePNGs/full22MBPDF match hashes;36older reports unchanged,0errors. [Evidence](staging/multipart-recovery-2026-12-10/README.md). Hosted79dff46 full246 green. Next acceptance matrix/beta-checklist reconciliation.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

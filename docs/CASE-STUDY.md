@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Recover from a worker stopping during multipart upload
+
+A real worker stop after the PDF's first part returned HTTP200 left durable progress uncertain.
+The reopened editor preserved the same report, fields and files. Retry restarted that upload with a
+new ID, completed all three parts, and produced exactly one independently verified Notion card.
+Both entire screenshots and the entire22MB PDF matched saved hashes;36earlier reports unchanged.
+
+![Actual interrupted report reopened while fields load, before Retry.](staging/multipart-recovery-2026-12-10/retry.png)
+
+[Native worker-stop/new-generation proof, sent screen and exact downloads](staging/multipart-recovery-2026-12-10/README.md).
+Zero extension/site errors. Uncertain old upload may remain unattached until expiry; no lost part
+was falsely acknowledged. No product/deployment change or speed/CPU acceptance claim.
+
 ## 2026-12-10 — A large attachment through the actual in-page flow
 
 The ordinary-network native editor sent a synthetic22MB PDF after a real worker restart preserved

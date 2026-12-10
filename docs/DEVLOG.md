@@ -1,5 +1,19 @@
 # Dev log
 
+## 2026-12-10: Recover the same report after native worker loss during multipart
+
+- Diagnostic helper pauses third successful file-send response: exact PDF progress remains
+  inflight1/incomplete after HTTP200. Actual worker stop/new execution context reopens same report
+  ID/fields/image hashes/attachment descriptor; native Retry restarts an unknown upload generation.
+- [Actual Retry/sent screenshots and proof](staging/multipart-recovery-2026-12-10/README.md): new
+  upload ID completes parts1/2/3/inflightnull. Independent count1, both310,452-byte PNGs and the
+  entire22,020,523-byte PDF download whole with exact hashes.36older reports unchanged,0errors.
+  Browser closed/login/drafts kept. Prior uncertain upload may expire unattached; never falsely acked.
+- Node syntax/diff and actual native/provider checks pass. Hosted79dff46 full246/dry-run green;
+  no redundant local suite for helper-only code. Repo/Notion case study updated with actual Retry
+  screenshot. No product/deploy/grant/paid/production/version/collector change or speed/CPU claim.
+- Next reconcile acceptance matrix and concise beta checklist against all current evidence.
+
 ## 2026-12-10: Verify an ordinary-network native22MB multipart attachment
 
 - Earlier direct large-file proof used diagnostic networking/developer editor. New bounded helper

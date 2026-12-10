@@ -120,3 +120,6 @@ pass, hosted036f78c full243 green. Runtime unchanged. Next audit ordinary large 
 
 [Ordinary native multipart](staging/ordinary-multipart-2026-12-10/README.md):22MB PDF/three parts,
 restart-before-send, one card/all whole files exact; hosted7a305d2 full246 green. No speed/CPU pass.
+
+[Multipart worker-loss recovery](staging/multipart-recovery-2026-12-10/README.md): actual stop during
+PDF part1, same-ID Retry/new upload/all3parts, one card/all whole files exact. Hosted79dff46 full246 green.

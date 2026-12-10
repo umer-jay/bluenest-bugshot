@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-10T02:37:39.988Z",
+  "method": "Independent real provider filtered query",
+  "pageId": "432d8c3b-a715-8157-9908-ce7408887f16",
+  "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+  "chirpId": "15567cb51efd45d78fde520559a472a1",
+  "count": 1,
+  "assignee": "401d872b-594c-81a8-93a1-00029135b518",
+  "reportedBy": "401d872b-594c-81a8-93a1-00029135b518",
+  "project": "Destination B",
+  "priority": "Medium",
+  "deadline": null,
+  "title": "[TEST] Pastael region capture acceptance",
+  "liveGuest": false,
+  "networkMode": "ordinary",
+  "screenshotDownloads": [
+    {
+      "role": "annotated",
+      "bytes": 310452,
+      "sha256": "a38a911c4604b553d182763221e4e5cc01bbd4514b2e310e14768ff647b190a1",
+      "match": true,
+      "method": "whole",
+      "parts": 1
+    },
+    {
+      "role": "attachment",
+      "name": "ordinary-large-fixture.pdf",
+      "bytes": 22020523,
+      "sha256": "855aad71012178db3be314b3ef3727c2bc503aaa7179749f12b9395c73a26832",
+      "match": true,
+      "method": "whole",
+      "parts": 1
+    },
+    {
+      "role": "protectedOriginal",
+      "bytes": 310452,
+      "sha256": "a38a911c4604b553d182763221e4e5cc01bbd4514b2e310e14768ff647b190a1",
+      "match": true,
+      "method": "whole",
+      "parts": 1
+    }
+  ]
+}
