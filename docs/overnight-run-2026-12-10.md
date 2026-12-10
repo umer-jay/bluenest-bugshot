@@ -55,6 +55,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Rapid input passes: trusted double-click attempt+2Command–Enter produces3form events but1create/control flow,1provider card and both314,138-byte downloads match.31old summaries unchanged. [Evidence](staging/rapid-submit-2026-12-10/README.md). Next native restricted-page feedback without OAuth/provider writes.
 
+- Restricted native dispatch/guards pass on Chrome settings/other extension/real Store:3notifications accepted/listed,0capture/injection/auth/provider/report.239combined checks/types. [Evidence/OS limits](staging/restricted-pages-2026-12-10/README.md). Visible OS toast remains manual. Next controlled healthy-flow wall time; run still ends noon Pakistan as reaffirmed.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

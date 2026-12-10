@@ -31,7 +31,8 @@ and remaining gates. [Native lost-receipt Retry](staging/receipt-retry-2026-12-1
 bug; same-card recovery/file proof passes. [Relay counterpart rollout](staging/relay-projection-2026-12-10/README.md)
 is verified; a live legacy fault case remains unverified. [Direct upload worker-stop recovery](staging/upload-recovery-2026-12-10/README.md) now passes with one
 card/exact files. [Rapid native submit](staging/rapid-submit-2026-12-10/README.md) also produces exactly1card for3form
-events. Next restricted-page feedback. Do not
+events. [Restricted-page native API/guard checks](staging/restricted-pages-2026-12-10/README.md) pass; visible
+OS toast remains a manual beta check. Next controlled healthy-flow wall time. Do not
 repeat successful sends blindly.
 Older phase/CPU results below remain historical checkpoints, not waivers of the spec.
 

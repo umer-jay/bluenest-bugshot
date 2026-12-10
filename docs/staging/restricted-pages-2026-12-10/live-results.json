@@ -1,0 +1,77 @@
+{
+  "nativeApi": true,
+  "osToast": "Not visually observed in headless mode",
+  "cases": [
+    {
+      "name": "Chrome settings",
+      "url": "chrome://settings/",
+      "syntheticBody": false,
+      "actualUrl": "chrome://settings/",
+      "loadedStatus": 200,
+      "sourceUnchanged": true,
+      "chirpFrameCount": 0
+    },
+    {
+      "name": "Other extension",
+      "url": "chrome-extension://jfdgjdhlhmidngeiandhheomjkpggalb/page.html",
+      "syntheticBody": false,
+      "actualUrl": "chrome-extension://jfdgjdhlhmidngeiandhheomjkpggalb/page.html",
+      "loadedStatus": 200,
+      "sourceUnchanged": true,
+      "chirpFrameCount": 0
+    },
+    {
+      "name": "Live Web Store",
+      "url": "https://chromewebstore.google.com/",
+      "syntheticBody": false,
+      "actualUrl": "https://chromewebstore.google.com/",
+      "loadedStatus": 200,
+      "sourceUnchanged": true,
+      "chirpFrameCount": 0
+    }
+  ],
+  "probe": {
+    "notifications": [
+      {
+        "title": "Chirp",
+        "message": "Chirp can’t capture this page.",
+        "type": "basic",
+        "localIcon": true,
+        "accepted": true,
+        "listed": true
+      },
+      {
+        "title": "Chirp",
+        "message": "Chirp can’t capture this page.",
+        "type": "basic",
+        "localIcon": true,
+        "accepted": true,
+        "listed": true
+      },
+      {
+        "title": "Chirp",
+        "message": "Chirp can’t capture this page.",
+        "type": "basic",
+        "localIcon": true,
+        "accepted": true,
+        "listed": true
+      }
+    ],
+    "injections": 0,
+    "captures": 0,
+    "auth": 0,
+    "providerFetches": 0,
+    "permission": "granted",
+    "reports": 0,
+    "connected": false,
+    "inpageSessions": 0
+  },
+  "errors": [],
+  "browserErrors": [
+    {
+      "name": "",
+      "message": "Error",
+      "source": "chrome://settings/"
+    }
+  ]
+}

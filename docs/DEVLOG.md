@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Verify native restricted-page notification/zero-capture guards
+
+- Fresh disposable native profile tests Chrome settings/other extension plus optional real Web Store
+  HTTP200.3correct notifications accepted/listed;0injection/capture/OAuth/provider/report/session.
+  Staging profile untouched; own notifications cleared, browser/profile/permission-free companion
+  removed. [Source screenshot and exact reports](staging/restricted-pages-2026-12-10/README.md).
+- Controlled Store response interception closes Chrome even with no extensions; anchor tab does
+  not fix it. Real un-intercepted Store passes. Type/error-origin diagnostic issues corrected;
+ 1Chrome settings error recorded separately,0Chirp errors. No product code fix or waived error.
+- Default local regression and live3-case pass; type-check passes. Existing238plus1new native =239
+  combined checks. No full-suite rerun claimed. OS toast visual delivery remains unverified in
+  headless mode. Case study updated; next controlled healthy flow latency, not another fault run.
+
 ## 2026-12-10: Verify rapid native button/keyboard inputs retain one direct card
 
 - Trusted double-click attempt yields1button click (second suppressed), then2Command–Enter keydowns.

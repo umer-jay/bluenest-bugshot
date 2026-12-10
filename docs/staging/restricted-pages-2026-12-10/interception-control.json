@@ -1,0 +1,12 @@
+{
+  "control": "No extensions or Chirp loaded",
+  "routes": 1,
+  "closed": [
+    "page",
+    "browser"
+  ],
+  "success": false,
+  "error": "Error",
+  "pageClosed": true,
+  "browserConnected": false
+}

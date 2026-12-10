@@ -8,7 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Latest repeated-input check passes:** [rapid native submission](staging/rapid-submit-2026-12-10/README.md).
+- **Latest restricted-page check passes at native API level:** [reports/limits](staging/restricted-pages-2026-12-10/README.md).
+  Chrome settings/other extension/live Web Store dispatch correct accepted/listed notifications;
+  0injection/capture/auth/provider/report/session. Fresh disposable profile; staging login untouched.
+  Headless run does NOT prove visible OS toast.239combined checks/types valid; new native test
+  avoids external network in default CI. Next controlled healthy screenshot-to-card wall time.
+- **Repeated-input check passes:** [rapid native submission](staging/rapid-submit-2026-12-10/README.md).
   Double-click attempt plus2Command–Enter produces3form events but1create/reserve/claim/receipt
   flow. Independent count1/both314,138-byte files match.31older summaries unchanged,0extension/
   2site errors; browser closed, login kept. Next native restricted-page feedback, no OAuth/card.
@@ -28,7 +33,8 @@ belongs in [DEVLOG.md](DEVLOG.md).
   [Ordinary-network actual Pastael send](staging/ordinary-send-2026-12-10/README.md) and exact downloads
   pass; [sticky/fixed repeats](staging/sticky-full-page-2026-12-09/README.md) are fixed. Earlier network
   failures remain intermittent; successful IPv6/h2/h3 samples do not prove general reliability.
-- **Checks:** full238pass (44root/77extension/103Worker/14native), types/builds. Hosted foundation CI
+- **Checks:** full238pass plus1new focused native regression (44root/77extension/103Worker/15native),
+ 239combined; types pass. Hosted foundation CI
   and staging dry-run are verified at recorded heads. Live provider checks run separately. Current
   diagnostic-only follow-ups do not justify repeating the whole suite without new product changes.
 - **Strict Figma still fails:** [aligned16,913/original18,702](design/aligned-button-2026-12-10/README.md).
@@ -62,8 +68,8 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Native restricted-page launch/notification check with approved permissions; no OAuth or card.
-   Record headless/system-UI limits instead of claiming a visible notification without evidence.
+1. Controlled healthy screenshot-to-card wall time without forced worker stops/pauses. Label
+   automated input latency separately from human completion/broader beta performance.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

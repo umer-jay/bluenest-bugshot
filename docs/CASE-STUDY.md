@@ -8,6 +8,20 @@ Last updated: 2026-12-10. Living case study; v2 is in development.
 reference now exists and the original is unchanged. Native button-paint fixes reproduce in the
 production build; exact aligned matching remains failed at16,913 pixels, without masks or tolerance.
 
+## Restricted pages stop before capture or sign-in — 2026-12-10
+
+Native Chrome accepts/lists the correct notification on its settings page, another extension and
+the real Web Store. There are no injection, capture, OAuth, provider calls or reports. A disposable
+no-auth profile keeps the retained staging login untouched. Visible OS toast delivery is still a
+manual beta check; headless API acceptance cannot prove it.
+
+![Actual companion extension page remains unchanged. This is not a notification screenshot.](staging/restricted-pages-2026-12-10/restricted-extension.png)
+
+[Actual reports, independent browser-control failure and limits](staging/restricted-pages-2026-12-10/README.md).
+A controlled Store response initially closes Chrome even without Chirp; the real Store works, so
+no product fix or invented root cause was needed.1new native regression brings combined checks
+to239; current product rendering/Figma gate is unchanged.
+
 ## Repeated clicks and keyboard sends still make one card — 2026-12-10
 
 A native double-click attempt followed by2Command–Enter presses reaches3form submissions while
