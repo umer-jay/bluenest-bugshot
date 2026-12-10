@@ -1,0 +1,1 @@
+PASS: identical pixels create no artifact; one changed pixel yields exact coordinates/RGBA and four lossless artifacts; dimension-only mismatch retained. Temporary probe outputs removed.

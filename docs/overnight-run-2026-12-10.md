@@ -101,6 +101,12 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
   Hosted fix result pending; earlier region intermittency/Figma/speed remain open. No real profile,
   card, grants or deploy change. Next hosted validation and raw region failure artifacts.
 
+- Hosted 7604313 full check/staging dry-run passes. Added failure-only region raw viewport/expected/
+  actual PNGs, dimensions and first exact RGBA difference; existing exact assertions/CI retention unchanged.
+  Types/four native cases pass 10.1 s; controlled one-pixel/dimension probe verifies lossless artifacts,
+  no output on equality. [Evidence](staging/region-artifacts-2026-12-10/README.md). Prior region cause
+  remains open; next hosted result/raw failure diagnosis. No real profile/provider or runtime change.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

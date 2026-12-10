@@ -1,5 +1,19 @@
 # Dev log
 
+## 2026-12-10: Preserve exact region inputs on failure; hosted reload fix passes
+
+- Hosted 7604313 full check/staging dry-run pass. [Result and region diagnostics](staging/region-artifacts-2026-12-10/README.md).
+  Test-only capture helper saves viewport/expected/actual PNGs, dimensions and first exact RGBA
+  difference on mismatch; existing exact assertions stay unchanged. Existing CI failure upload
+  includes these files. No false resolution of prior intermittent region failure.
+- Workspace types/four affected native cases pass (10.1 s). Controlled generated-PNG probe verifies
+  no files on equality, one-pixel coordinates/RGBA, lossless artifact contents and dimension mismatch.
+  No new full 248 run needed for diagnostics; prior runtime head has local/hosted full checks.
+- Case study repo/Notion updated with actual passing synthetic fixture and explicit limits. Contexts
+  and temporary probe files removed; retained profile/drafts untouched. No product/deploy/grants/
+  reference/paid/version/collector change. Next hosted result/raw crop evidence if failure recurs.
+
+
 ## 2026-12-10: Avoid reusing released screenshot source on saved reload
 
 - [Hosted labeled sequence and deterministic before-fail](staging/stale-reload-2026-12-10/README.md)

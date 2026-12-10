@@ -8,10 +8,16 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Hosted reload fix passes; region evidence ready:** [CI result/raw failure capture](staging/region-artifacts-2026-12-10/README.md).
+  7604313 full check/staging dry-run green. Native region tests now preserve raw viewport/expected/
+  actual PNGs and first exact RGBA mismatch on failure; assertions unchanged. Types/four native
+  cases pass (10.1 s); controlled probe verifies diagnostic contents. Prior region intermittency
+  remains unresolved. No capture implementation change. Next hosted result/raw PNG diagnosis.
+
 - **Saved reload source reuse fixed locally:** [hosted sequence/before-fail/full check](staging/stale-reload-2026-12-10/README.md).
   New child previously received old media before cleanup revoked it; clear media until fresh source
   loads. Deterministic regression fails before/passes after, full types/build/248 checks pass (17 native
-  53.3 s), no proof errors/browser closed. Hosted fix confirmation pending. Earlier region pixel
+  53.3 s), no proof errors/browser closed. Hosted 7604313 full check/dry-run passes. Earlier region pixel
   reliability issue stays open despite current pass. Next hosted result, raw region evidence on failure.
 
 - **Hosted artifact proves failing image blob:** [downloaded failure and labeled diagnostics](staging/blob-diagnostics-2026-12-10/README.md).
@@ -188,9 +194,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Read new hosted result/artifact to correlate failing image blob creation/release callsite. If no
-   failure artifact, keep cause open rather than rerun-to-green. The local DPR1/zoom1 region pixel
-   mismatch also needs raw independent reference/crop/first-difference artifacts, no mask/tolerance.
+1. Inspect hosted diagnostic update. Saved-reload fix 7604313 full check passes; keep strict
+   proof console assertions. The intermittent region pixel failure now saves raw independent
+   reference/expected/actual crops and first RGBA difference on recurrence; diagnose without masks.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

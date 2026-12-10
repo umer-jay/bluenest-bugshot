@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Keep the evidence needed to diagnose a pixel failure
+
+The saved-reload fix passes the hosted full check. The separate intermittent region comparison
+still lacks its original raw images, so the native test now preserves its viewport, expected crop,
+actual crop and first exact RGBA difference on failure. Exact assertions remain unchanged.
+
+![Actual passing synthetic region fixture after capture and close.](staging/region-artifacts-2026-12-10/native-fixture.png)
+
+[Four native passes, controlled diagnostic verification and hosted result](staging/region-artifacts-2026-12-10/README.md).
+The generated one-pixel probe verifies artifact contents; it does not reproduce the historical issue.
+No real account/card or capture implementation changed. Region reliability, Figma and speed remain open.
+
+
 ## 2026-12-10 — Fix stale screenshot source reuse during saved reload
 
 Hosted diagnostics show a decoder receiving the old screenshot URL, followed by revocation and an
