@@ -8,6 +8,15 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Preview URL lifetime hazard fixed:** [native before-fail/source/validation](staging/preview-lifetime-2026-12-10/README.md).
+  Failed-send refresh replaces File objects; old cleanup revokes URL still referenced by image.
+  Detach old owned src before revoke/clear decoder attribute, existing sampling/File/stale guards intact.
+  Native post-failure monitor proves releases no longer referenced; upload/privacy/one-card proof passes.
+  Not verified as historical hosted missing-file cause. Hosted2c2c0e4 full248/dry-run green, no artifact.
+- **Latest local full check fails one region pixel case:** types/build/all231unit and16/17native pass,
+  firstDPR1/zoom1 region equality fails. [Exact log/diagnostics](staging/preview-lifetime-2026-12-10/README.md).
+  No full248 pass, suppression or rerun-to-green. Next save/analyze raw reference vs crop to find cause.
+
 - **Hosted native diagnostics added, cause still open:** [exact newer failure and safe records](staging/hosted-diagnostics-2026-12-10/README.md).
   b612dcc passes cancel/navigation/popup but fails proof errors[] on ERR_FILE_NOT_FOUND with no location.
   No past artifacts existed. Capture/proof now record resource locations/stages/cleanup and screenshots;
@@ -166,9 +175,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Read the new hosted result and any failure-only artifact. Identify exact ERR_FILE_NOT_FOUND
-   resource/phase or cleanup wait before changing runtime/tests. Historical cancel/navigation failures
-   remain intermittent, not fixed by a later pass. No blanket retries, ignored errors or timeouts.
+1. Investigate the latest DPR1/zoom1 region pixel mismatch. Preserve raw independent reference and
+   cropped PNGs/first differing pixel plus source/paint readiness evidence. Do not mask/tolerate
+   pixels, rerun away the failure, or claim preview cleanup fixes a different capture path.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

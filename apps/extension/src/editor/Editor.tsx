@@ -66,6 +66,7 @@ export interface EditorProps {
 function DesignIcon({src}:{src:string}){return <img src={src} {...nativeIconSources[src]} alt=""/>;}
 
 function AttachmentTile({ attachment, onRemove, disabled }: { attachment: Attachment; onRemove: () => void; disabled: boolean }) {
+  const preview=useRef<HTMLImageElement>(null);
   const [url, setUrl] = useState(attachment.previewUrl);
   const [previewReady,setPreviewReady]=useState(false);
   useEffect(() => {
@@ -79,10 +80,18 @@ function AttachmentTile({ attachment, onRemove, disabled }: { attachment: Attach
       if(!active)return;
       thumbnail=URL.createObjectURL(blob);setUrl(thumbnail);setPreviewReady(true);
     }).catch(()=>{if(active)setPreviewReady(true);/* Keep the original preview if this image cannot be sampled. */});
-    return()=>{active=false;image.src='';if(imageFile)URL.revokeObjectURL(original);if(thumbnail)URL.revokeObjectURL(thumbnail);};
+    return()=>{
+      active=false;image.removeAttribute('src');
+      // A failed send can replace File objects while the same tile stays mounted. Detach the
+      // displayed old source before releasing it; the next effect supplies the replacement.
+      const owned=[...(imageFile?[original]:[]),...(thumbnail?[thumbnail]:[])];
+      const displayed=preview.current?.getAttribute('src');
+      if(displayed&&owned.includes(displayed))preview.current?.removeAttribute('src');
+      for(const source of owned)if(source)URL.revokeObjectURL(source);
+    };
   }, [attachment.file,attachment.previewUrl]);
   return <li class="attachment" title={attachment.name}>
-    {url ? <img class="attachment-image" data-preview-ready={String(previewReady)} src={url} alt={attachment.name} /> : <span class="file-tile">{attachment.type === 'application/pdf' ? <DesignIcon src={icons.pdf}/> : <span class="file-extension">{attachment.name.includes('.') ? attachment.name.split('.').at(-1)?.slice(0, 4).toUpperCase() : 'FILE'}</span>}<span class="sr-only">{attachment.name}</span></span>}
+    {url ? <img ref={preview} class="attachment-image" data-preview-ready={String(previewReady)} src={url} alt={attachment.name} /> : <span class="file-tile">{attachment.type === 'application/pdf' ? <DesignIcon src={icons.pdf}/> : <span class="file-extension">{attachment.name.includes('.') ? attachment.name.split('.').at(-1)?.slice(0, 4).toUpperCase() : 'FILE'}</span>}<span class="sr-only">{attachment.name}</span></span>}
     <button type="button" class="remove-attachment" aria-label={`Remove ${attachment.name}`} disabled={disabled} onClick={onRemove}><DesignIcon src={icons.remove}/></button>
   </li>;
 }

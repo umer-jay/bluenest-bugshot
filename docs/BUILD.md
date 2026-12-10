@@ -8,6 +8,11 @@ _Last updated: 2026-12-10. Full248 checks pass locally; two previous hosted nati
 
 ## Current screenshot milestone
 
+Current preview cleanup passes its native invariant, but the latest full check fails one DPR1 region
+pixel equality case (types/build/231units +16native pass). [Exact current evidence](staging/preview-lifetime-2026-12-10/README.md).
+Hosted2c2c0e4 previously passed248; this is not a new full-pass or historical-cause claim.
+
+
 Latest [hostedb612dcc failure evidence/diagnostics](staging/hosted-diagnostics-2026-12-10/README.md)
 passes prior cancellation/navigation cases but fails saved-editor errors on ERR_FILE_NOT_FOUND.
 Earlier failures remain intermittent. New resource/screenshot/cleanup collection awaits hosted

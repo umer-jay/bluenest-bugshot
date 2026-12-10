@@ -1,0 +1,38 @@
+{
+  "test": "region preserves exact viewport pixels at DPR1 and zoom1",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 2,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 441,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 441,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 641,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 641,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 1720,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 1813,
+      "stage": "browser-closed"
+    },
+    {
+      "elapsedMs": 1814,
+      "stage": "server-closed"
+    }
+  ]
+}

@@ -91,6 +91,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Hostedb612dcc passes earlier cancel/nav/popup but fails proof ERR_FILE_NOT_FOUND, location absent/no old artifacts. Added safe native resource/stage/cleanup/screenshot diagnostics and1day failure-only CI upload, assertions unchanged. Initial13native then final2affected/types pass; no root fix/full248new-run claim. [Evidence](staging/hosted-diagnostics-2026-12-10/README.md). Next new hosted result/artifact investigation.
 
+- Hosted2c2 full248 green, no failure artifact. Reproduced separate preview URL lifetime hazard on failed-send File refresh; detach displayed src before release, native invariant/upload/privacy proof passes. Final fullcheck fails firstDPR1 region equality (types/build/231unit+16native pass), no full248claim/rerun hiding. [Evidence](staging/preview-lifetime-2026-12-10/README.md). Next raw reference/crop pixel diagnosis.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

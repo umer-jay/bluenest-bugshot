@@ -540,8 +540,6 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(editor.getByRole('button',{name:'Create card',exact:true})).toBeEnabled();
     await expect(editor.locator('.attachment-image[alt="evidence.png"]')).toHaveAttribute('data-preview-ready','true');
     await editor.screenshot({path:test.info().outputPath('saved-attachments.png'),caret:'hide'});
-
-
     await editor.getByRole('button', { name: 'Close editor', exact: true }).click();
     await expect(editor.getByRole('heading', { name: 'Screenshot saved' })).toBeVisible();
     await editor.getByRole('button', { name: 'Reopen editor', exact: true }).click();
@@ -551,9 +549,21 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(editor.locator('.attachment-image[alt="evidence.png"]')).toHaveAttribute('data-preview-ready','true');
     await editor.locator('img').evaluateAll(async (images) => Promise.all(images.map((image) => (image as HTMLImageElement).decode())));
     await editor.screenshot({ path: test.info().outputPath('saved-editor-before-send.png'), caret: 'hide' });
+    await editor.locator('form').evaluate(form=>{
+      const root=form.getRootNode() as Document|ShadowRoot,original=URL.revokeObjectURL;
+      (globalThis as any).__previewReleases=[];
+      (globalThis as any).__restorePreviewRelease=()=>{URL.revokeObjectURL=original;};
+      URL.revokeObjectURL=value=>{(globalThis as any).__previewReleases.push({referenced:Array.from(root.querySelectorAll('img.attachment-image')).some(image=>image.getAttribute('src')===value)});original(value);};
+    });
+    const filesBeforeRefresh=(await saved(worker))!.attachments;
     await editor.locator('form').evaluate((form) => { (form as HTMLFormElement).requestSubmit(); (form as HTMLFormElement).requestSubmit(); });
     await expect.poll(async()=>(await saved(worker))?.state).toBe('failed');
     expect(outgoingBodies).toHaveLength(0);expect(uploadCount).toBe(2);
+    await expect.poll(()=>editor.evaluate(()=>(globalThis as any).__previewReleases.length)).toBeGreaterThan(0);
+    await expect(editor.locator('.attachment-image[alt="evidence.png"]')).toHaveAttribute('data-preview-ready','true');
+    expect(await editor.evaluate(()=>(globalThis as any).__previewReleases.every((entry:{referenced:boolean})=>!entry.referenced))).toBe(true);
+    expect((await saved(worker))!.attachments).toEqual(filesBeforeRefresh);
+    await editor.evaluate(()=>(globalThis as any).__restorePreviewRelease());
     expect((await saved(worker))!.originalDigest).toBe(expectedImage.originalDigest);
     await editor.getByRole('button',{name:'Retry',exact:true}).click();
     await expect.poll(() => outgoingBodies.length).toBe(1);

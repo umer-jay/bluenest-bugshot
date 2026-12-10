@@ -1,5 +1,20 @@
 # Dev log
 
+## 2026-12-10: Fix displayed attachment src before releasing owned preview URLs
+
+- Hosted2c2c0e4 full248/dry-run green; no failure-only artifacts, historical issues not marked fixed.
+  [Native source-backed lifetime regression](staging/preview-lifetime-2026-12-10/README.md): failed
+  send reloads File objects and old cleanup releases a URL still referenced by an image. Project
+  probe kept File stable, so that initial test assumption is separate, not described as a product bug.
+- Detach old owned displayed src before revoke/clear decoder attr, retain File/sampling/stale guards.
+  Native invariant fails before/passes afterward, existing exact upload/privacy/one-card assertions
+  pass. No claim this was the historical hosted ERR_FILE_NOT_FOUND cause (no resource evidence).
+- Final check: types/build/231units pass,16of17native pass; firstDPR1/zoom1 region pixel equality
+  fails. Exact log/diagnostics retained, no full248pass/rerun masking. Initial typing errors corrected
+  before final run. Case study actual fixture image, lifecycle proven by assertion not instantaneous shot.
+  No real profile/card/deploy/grants/paid/production/version/collector/reference change. Next raw
+  region reference/crop/first-pixel investigation; speed and strict parity remain open.
+
 ## 2026-12-10: Preserve native hosted-failure evidence without weakening assertions
 
 - Newerb612dcc passes previous cancel/navigation and popup guards but proof fails errors[] with

@@ -1,5 +1,17 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Stop a displayed preview pointing at a released URL
+
+A native failed-send transition reproduces cleanup releasing an attachment URL while the image
+still references it. Detaching that old src before release fixes the invariant without changing
+sampling, File/upload bytes or privacy. It is not proven to explain the old hosted missing-file error.
+
+![Actual fixture used for failed-send attachment replacement.](staging/preview-lifetime-2026-12-10/native-fixture.png)
+
+[Before failure, rationale and final failed full-check log](staging/preview-lifetime-2026-12-10/README.md).
+Types/build/231units and16of17native pass, including preview/upload proof; a region pixel case fails.
+No full248pass or hidden rerun. Next diagnose raw source/crop pixels; no live profile/provider action.
+
 ## 2026-12-10 — Make hosted failures diagnosable
 
 The newer hosted run passes previous cancel/navigation checks but fails proof on ERR_FILE_NOT_FOUND.
