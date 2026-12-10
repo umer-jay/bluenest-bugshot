@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-10",
+  "workspaceTypes": "passed",
+  "workspaceBuild": "passed",
+  "checks": {
+    "root": 47,
+    "extension": 109,
+    "worker": 139,
+    "native": 22
+  },
+  "total": 317,
+  "newUnitCases": 6,
+  "actualProviderCalls": 0,
+  "captureSnapshotWired": false,
+  "composerToggleWired": false,
+  "outboundRequestSchemaChanged": false,
+  "deployed": false,
+  "permissionsAdded": false
+}

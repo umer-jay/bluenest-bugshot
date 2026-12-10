@@ -1,3 +1,4 @@
+import { slackReportPreferenceSchema,type SlackReportPreference } from '@chirp/shared/slack';
 import { openProofDatabase } from './local-attachments';
 import { attachmentListSchema,type AttachmentReference } from '@chirp/shared/attachments';
 import { validAnnotations, sceneOf, type AnnotationDocument } from './editor/annotations';
@@ -6,6 +7,7 @@ import { identitySchema, type Identity } from '@chirp/shared/auth';
 import { fieldsEqual, validEditableReport, validRevision, type SavedEditorFields } from './editor-contract';
 export interface ProofDraft {
   tabId: number;
+  slackPreference?:SlackReportPreference;
   requiresDestination?:boolean;
   delivery?: 'direct' | 'relay';
   request: SendRequest;
@@ -36,6 +38,7 @@ function validate(value: ProofDraft): ProofDraft {
   if(value.delivery!==undefined&&!['direct','relay'].includes(value.delivery))throw Error('Saved delivery mode is invalid.');
   if(value.requiresDestination!==undefined&&typeof value.requiresDestination!=='boolean')throw Error('Saved destination confirmation is invalid.');
   sendRequestSchema.parse(value.request);
+  if(value.slackPreference!==undefined){slackReportPreferenceSchema.parse(value.slackPreference);if(value.slackPreference.destination.dataSourceId!==value.request.destination.dataSourceId||value.slackPreference.destination.project!==value.request.destination.project)throw Error('Saved Slack preference belongs to a different destination; the report was kept.');}
   if(value.attachments!==undefined)attachmentListSchema.parse(value.attachments);
   if((value.requestFrozen||value.state!=='draft')&&JSON.stringify(value.attachments??[])!==JSON.stringify(value.request.attachments??[]))throw Error('Saved attachment references changed; files were not erased.');
   if(value.request.transportVersion===2 && (!(value.originalOutput instanceof Blob) || value.originalOutput.type!=='image/png' || value.originalOutput.size!==value.request.originalScreenshot.bytes || value.originalOutput.size>5*1024*1024 || (value.annotations && sceneOf(value.annotations).shapes.some(shape=>shape.type==='pixelate')!==value.request.originalScreenshot.privacyRedacted))) throw Error('The protected original screenshot is invalid; it was not erased.');

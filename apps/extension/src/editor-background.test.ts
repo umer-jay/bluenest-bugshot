@@ -249,3 +249,35 @@ it('accepts bounded database-people requests only for a pinned report and reject
  const message={type:'EDITOR_DATABASE_PEOPLE',tabId,chirpId,cursor:'abc_DEF-123'};expect(parseEditorMessage(message)).toEqual(message);expect(parseEditorMessage({...message,cursor:'x'.repeat(2049)})).toBeNull();expect(parseEditorMessage({...message,sourceId:crypto.randomUUID()})).toBeNull();
  await fakeBrowser.storage.local.remove('chirp:connection');expect((await handleEditorMessage({type:'EDITOR_DATABASE_PEOPLE',tabId,chirpId})).ok).toBe(false);expect(fetch).not.toHaveBeenCalled();
 });
+
+const slackPreference={teamId:'T123',channel:{id:'C123',name:'qa'},enabled:true,destination:{dataSourceId:'11111111-1111-4111-8111-111111111111',project:'Test'}};
+const toggleSlack={type:'EDITOR_SLACK',tabId,chirpId,revision:0,enabled:false} as const;
+async function withSlack(){const draft=(await readProof(tabId))!;await writeProof({...draft,slackPreference});return draft;}
+it('persists per-report Slack off through reload without changing the outbound request or image',async()=>{
+ const before=await withSlack();expect(await handleEditorMessage(load)).toMatchObject({ok:true,view:{slackPreference}});
+ expect(parseEditorMessage(toggleSlack)).toEqual(toggleSlack);
+ expect(await handleEditorMessage(toggleSlack)).toMatchObject({ok:true,view:{revision:1,slackPreference:{...slackPreference,enabled:false}}});
+ const after=(await readProof(tabId))!;expect(after.request).toEqual(before.request);expect(await after.screenshot.arrayBuffer()).toEqual(await before.screenshot.arrayBuffer());expect(after.identity).toEqual(before.identity);
+ expect(await handleEditorMessage(load)).toMatchObject({ok:true,view:{revision:1,slackPreference:{enabled:false}}});expect(fetch).not.toHaveBeenCalled();
+});
+it('refuses Slack channel injection, stale revisions, absent channels and frozen reports',async()=>{
+ expect((await handleEditorMessage(load)).ok).toBe(true);expect((await handleEditorMessage(toggleSlack)).ok).toBe(false);
+ for(const value of [{...toggleSlack,enabled:'false'},{...toggleSlack,channel:{id:'COTHER',name:'foreign'}},{...toggleSlack,teamId:'TOTHER'}])expect(parseEditorMessage(value)).toBeNull();
+ await withSlack();await handleEditorMessage(toggleSlack);expect((await handleEditorMessage(toggleSlack)).ok).toBe(false);
+ const saved=(await readProof(tabId))!;await writeProof({...saved,requestFrozen:true});expect((await handleEditorMessage({...toggleSlack,revision:1,enabled:true})).ok).toBe(false);expect((await readProof(tabId))?.slackPreference?.enabled).toBe(false);
+});
+it('keeps old drafts readable and rejects mismatched destination metadata without erasing the saved report',async()=>{
+ const old=(await readProof(tabId))!;expect(old.slackPreference).toBeUndefined();await withSlack();
+ await expect(writeProof({...old,slackPreference:{...slackPreference,destination:{...slackPreference.destination,project:'Other'}}})).rejects.toThrow('different destination');
+ expect((await readProof(tabId))?.slackPreference).toEqual(slackPreference);
+ await expect(writeProof({...old,slackPreference:{...slackPreference,enabled:'false' as any}})).rejects.toThrow();expect((await readProof(tabId))?.request).toEqual(old.request);
+});
+it.each(['person','workspace'])('refuses Slack toggle by another %s without any provider call',async kind=>{
+ await withSlack();await fakeBrowser.storage.local.set({'chirp:connection':{credential,session:{...identity,...(kind==='person'?{notionUserId:crypto.randomUUID()}:{workspaceId:crypto.randomUUID()})}}});
+ expect((await handleEditorMessage(toggleSlack)).ok).toBe(false);expect((await readProof(tabId))?.slackPreference).toEqual(slackPreference);expect(fetch).not.toHaveBeenCalled();
+});
+it('clears the saved channel when a report destination changes',async()=>{
+ await withSlack();vi.mocked(fetch).mockResolvedValue(Response.json(alternative));
+ const reply=await handleEditorMessage({type:'EDITOR_DESTINATION',tabId,chirpId,revision:0,destination:{dataSourceId:alternative.id,project:'Client A'}});
+ expect(reply).toMatchObject({ok:true,view:{revision:1,destination:{dataSourceId:alternative.id,project:'Client A'}}});expect((await readProof(tabId))?.slackPreference).toBeUndefined();
+});

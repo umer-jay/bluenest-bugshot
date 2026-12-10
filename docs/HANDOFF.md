@@ -8,6 +8,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Durable per-report Slack preference prepared:** [full317 local/types/build](staging/slack-draft-2026-12-10/README.md).
+  Optional destination-bound snapshot, boolean-only revisioned editor mutation, frozen/identity
+  guards; old drafts and outbound request/ledger unchanged. Destination change clears channel.
+  No capture seed or composer toggle yet. Next optional version negotiation on existing mapping
+  GET (no extra Slack lookup per capture), then pin matching site snapshot and wire composer.
+  Keep old strict client responses/older/inactive backend behavior; Slack inactive, no deploy/grants.
+
 - **Slack Settings dropdown/default controls implemented, live inactive:** [types/build/103units/two native cases](staging/slack-settings-ui-2026-12-10/README.md).
   Explicit load/pagination/retry, unavailable state, default on/off, provider name, stale409/reload,
   remove and disconnect reset; zero startup traffic/errors in mock-backed actual browser. Figma

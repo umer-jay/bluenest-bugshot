@@ -1,0 +1,42 @@
+
+> chirp-workspace@0.0.0 test /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+> vitest run && pnpm --filter @chirp/extension test && pnpm --filter @chirp/worker test
+
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+
+
+ Test Files  10 passed (10)
+      Tests  47 passed (47)
+   Start at  12:56:37
+   Duration  1.12s (tests 72%, import 20%, transform 6%, worker 2%)
+
+
+> @chirp/extension@0.0.0 test /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension
+> vitest run
+
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension
+
+
+ Test Files  11 passed (11)
+      Tests  109 passed (109)
+   Start at  12:56:39
+   Duration  1.00s (tests 44%, import 25%, transform 24%, setup 5%, worker 1%)
+
+
+> @chirp/worker@0.0.0 test /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/worker
+> vitest run
+
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/worker
+
+
+ Test Files  12 passed (12)
+      Tests  139 passed (139)
+   Start at  12:56:41
+   Duration  2.76s (transform 53%, tests 30%, import 14%, worker 3%)
+
+    Isolate  12 workers spawned · ~519ms startup each (spawn + environment, per file)
+             at least ~371ms faster with isolate: false — reuses workers across files instead of one per file
+

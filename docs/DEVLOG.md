@@ -1,5 +1,15 @@
 # Dev log
 
+## 2026-12-10: Persist destination-bound report Slack choice without changing send payload
+
+- Added optional local preference schema/storage/view and boolean-only EDITOR_SLACK mutation with
+  existing pinned identity/revision/freeze guards. Destination changes clear channel; old drafts stay
+  readable and malformed metadata does not erase data. Request/image/identity and ledger unchanged.
+- [Full317 local/types/build](staging/slack-draft-2026-12-10/README.md) pass, including6new units and
+  all22 native cases (~1minute). Passing Close case is not a historical cause/fix claim. No capture
+  seed/composer UI/live calls/permission/config/migration/deploy. Next compatible optional mapping
+  GET negotiation to seed snapshots without another capture lookup, then durable toggle integration.
+
 ## 2026-12-10: Add on-demand Slack Settings dropdown and mapping defaults
 
 - Added scoped component using existing Settings styles: saved mapping/channel dropdowns, manual

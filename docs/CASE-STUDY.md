@@ -1,5 +1,15 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Keep the report's Slack choice across recovery
+
+Local drafts can now retain a destination-bound channel preference, changed only through the same
+identity/revision/frozen-report guards as other editor changes. Old drafts stay readable, changing
+destination clears the channel, and Notion request/image bytes stay unchanged. Types/build and all
+317 local checks pass, including22 native cases and6new storage/mutation cases.
+[Evidence and limits](staging/slack-draft-2026-12-10/README.md). Capture snapshot and composer toggle
+wiring are still pending; no new UI screenshot or live Slack success is claimed. Figma/speed/Close
+remain open; actual posting stays Phase2.
+
 ## 2026-12-10 — Choose Slack channels without typing IDs
 
 Settings now offers explicit Slack loading, site/channel dropdowns and a default posting preference.

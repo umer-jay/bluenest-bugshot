@@ -1,3 +1,4 @@
+import type { SlackReportPreference } from '@chirp/shared/slack';
 import { databasePeopleCursorSchema,type databasePeoplePageSchema } from '@chirp/shared/database-people';
 import { type AttachmentReference } from '@chirp/shared/attachments';
 import { selectedDestinationSchema,type DestinationInfo,type destinationPageSchema } from '@chirp/shared/destinations';
@@ -12,6 +13,7 @@ export interface EditableReport {
 }
 export interface SavedEditorFields { revision: number; fields: EditableReport }
 export type EditorMessage =
+  | {type:'EDITOR_SLACK';tabId:number;chirpId:string;revision:number;enabled:boolean}
   | {type:'EDITOR_DATABASE_PEOPLE';tabId:number;chirpId:string;cursor?:string}
   | { type: 'EDITOR_DESTINATION';tabId:number;chirpId:string;revision:number;destination:{dataSourceId:string;project:string} }
   | { type:'EDITOR_DESTINATIONS';tabId:number;chirpId:string;cursor?:string }
@@ -40,6 +42,7 @@ function validPngMessage(value:unknown):value is string { return typeof value ==
 export function parseEditorMessage(value: unknown): EditorMessage | null {
   if (!record(value) || typeof value.tabId !== 'number' || !Number.isSafeInteger(value.tabId) || value.tabId < 0 ||
     typeof value.chirpId !== 'string' || !/^[A-Za-z0-9_-]{16,32}$/.test(value.chirpId)) return null;
+  if(value.type==='EDITOR_SLACK'&&exactKeys(value,['type','tabId','chirpId','revision','enabled'])&&validRevision(value.revision)&&typeof value.enabled==='boolean')return value as EditorMessage;
   if(value.type==='EDITOR_DATABASE_PEOPLE'&&exactKeys(value,value.cursor===undefined?['type','tabId','chirpId']:['type','tabId','chirpId','cursor'])&&(value.cursor===undefined||databasePeopleCursorSchema.safeParse(value.cursor).success))return value as EditorMessage;
   if((value.type==='EDITOR_ATTACH'||value.type==='EDITOR_REMOVE_ATTACHMENT')&&exactKeys(value,['type','tabId','chirpId','revision','assetId'])&&validRevision(value.revision)&&typeof value.assetId==='string'&&/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(value.assetId))return value as EditorMessage;
   if(value.type==='EDITOR_DESTINATION'&&exactKeys(value,['type','tabId','chirpId','revision','destination'])&&validRevision(value.revision)&&selectedDestinationSchema.safeParse(value.destination).success)return value as EditorMessage;
@@ -55,6 +58,7 @@ export function fieldsEqual(a: EditableReport, b: EditableReport) {
 }
 
 export interface SavedEditorView {
+  slackPreference?:SlackReportPreference;
   tabId: number;
   chirpId: string;
   revision: number;

@@ -41,6 +41,7 @@ function view(draft: ProofDraft): SavedEditorView {
     revision: draft.editor?.revision ?? 0,
     fields: draft.editor?.fields ?? { title: draft.request.title, description: draft.request.description, priority: draft.request.priority, ...(draft.request.deadline?{deadline:draft.request.deadline}:{}), ...(draft.request.assigneeId?{assigneeId:draft.request.assigneeId}:{}) },
     destination: draft.request.destination,
+    ...(draft.slackPreference?{slackPreference:draft.slackPreference}:{}),
     ...(draft.request.destinationVersion===1?{destinationVersion:1 as const}:{}),
     databasePeopleAvailable:draft.delivery==='direct'&&draft.state!=='sent',
     attachments:draft.attachments??draft.request.attachments??[],
@@ -83,6 +84,14 @@ export async function handleEditorMessage(message: EditorMessage): Promise<Edito
       return {ok:true,view:{...view(draft),options}};
     }
     if (message.type !== 'EDITOR_LOAD' && message.revision !== (draft.editor?.revision ?? 0)) throw new EditorFailure('Another editor saved a newer version. Your local edits are kept open; reload the saved draft before continuing.');
+    if(message.type==='EDITOR_SLACK'){
+      if(draft.requestFrozen||draft.state!=='draft')throw new EditorFailure('This report is locked for retry. Its Slack preference cannot change.');
+      if(!draft.slackPreference)throw new EditorFailure('This report has no saved Slack channel. Your report was kept.');
+      const revision=(draft.editor?.revision??0)+1;if(!validRevision(revision))throw new EditorFailure('This report cannot accept another revision.');
+      const fields=view(draft).fields;
+      draft={...draft,slackPreference:{...draft.slackPreference,enabled:message.enabled},editor:{revision,fields}};
+      await writeProof(draft);return {ok:true,view:view(draft)};
+    }
     if(message.type==='EDITOR_ATTACH'||message.type==='EDITOR_REMOVE_ATTACHMENT'){
       if(draft.requestFrozen||draft.state!=='draft')throw new EditorFailure('This report is locked for retry. Its files cannot change.');
       const previous=draft.attachments??draft.request.attachments??[];let attachments=previous;
@@ -106,7 +115,10 @@ export async function handleEditorMessage(message: EditorMessage): Promise<Edito
       if(info.id!==message.destination.dataSourceId||info.issues.length||!info.projects.includes(message.destination.project))throw new EditorFailure(info.issues.join(' ')||'Choose a project available in this database.');
       if(fields.deadline&&!info.editable.includes('deadline')||fields.assigneeId&&!info.editable.includes('assignee'))throw new EditorFailure('Clear Deadline or Assignee before choosing a database that cannot keep them.');
       const revision=(draft.editor?.revision??0)+1;if(!validRevision(revision))throw new EditorFailure('This saved draft cannot accept another revision.');
-      draft={...draft,requiresDestination:false,request:{...draft.request,destinationVersion:1,destination:message.destination},editor:{revision,fields:{title:fields.title,description:fields.description,priority:fields.priority,...(fields.deadline?{deadline:fields.deadline}:{}),...(fields.assigneeId?{assigneeId:fields.assigneeId}:{})}}};
+      // A channel is a saved site's destination-bound preference, not a database-wide default.
+      const keepSlack=draft.slackPreference?.destination.dataSourceId===message.destination.dataSourceId&&draft.slackPreference?.destination.project===message.destination.project;
+      const {slackPreference,...withoutSlack}=draft;
+      draft={...(keepSlack?draft:withoutSlack),requiresDestination:false,request:{...draft.request,destinationVersion:1,destination:message.destination},editor:{revision,fields:{title:fields.title,description:fields.description,priority:fields.priority,...(fields.deadline?{deadline:fields.deadline}:{}),...(fields.assigneeId?{assigneeId:fields.assigneeId}:{})}}};
       await writeProof(draft);return {ok:true,view:{...view(draft),selectedDestination:info}};
     }
     if (message.type === 'EDITOR_ANNOTATE') {
