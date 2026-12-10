@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-10: Recover after both concurrent screenshot acknowledgments are lost
+
+- [Actual ordinary-network native fault](staging/parallel-upload-recovery-2026-12-10/README.md) holds
+  both real HTTP200 replies, verifies2owned roles durable inflight1, stopsworker/newinstance, reopens
+  unchanged report and native Retry completes both new generations. No app/runtime change required.
+- Driver accepts bounded2pauses/default1 and matches exact paused upload→asset roles; original reply
+  actually arrived first, so prior first-is-annotated assumption was invalid under overlap. Syntax
+  checks and actual scenario pass; no extra whole-suite/live-multipart/legacy claim.
+- Independent query1card/both exact whole314,138-byte hashes,42older summaries unchanged/zero browser
+  errors/context closed/login retained. No new permissions/deploy/billing/reference/collector change.
+  Uncertain old uploads can expire unattached. Figma16,913, speedbreadth/inputhistory/beta remain open.
+
 ## 2026-12-10: Measure the real configured-site path and verify cleanup
 
 - [Owned local path mapping/native/real provider sample](staging/mapped-latency-2026-12-10/README.md):

@@ -1,5 +1,19 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Recover when both screenshot replies are lost
+
+Both real Notion uploads returned200 but their replies were withheld. The test verified durable
+in-flight state, stopped the worker, reopened the same saved report and used native Retry. Both
+roles got new complete upload generations, preserving report fields and image hashes. Independent
+query finds one card; both whole downloads match and42older summaries are unchanged.
+[Raw interruption, receipt, hashes and limits](staging/parallel-upload-recovery-2026-12-10/README.md).
+
+![Actual reopened report awaiting Retry after worker loss.](staging/parallel-upload-recovery-2026-12-10/retry.png)
+
+No product fix was needed. The driver now tracks upload→asset roles because original-image response
+arrived first; arrival order cannot identify the annotated role. This is recovery evidence, not a
+healthy speed/CPU/general reliability/Figma pass. No new grants/production/billing changes.
+
 ## 2026-12-10 — Measure the configured-site path with real Notion
 
 A unique owned local test mapping routed native capture straight into the editor. One ordinary-

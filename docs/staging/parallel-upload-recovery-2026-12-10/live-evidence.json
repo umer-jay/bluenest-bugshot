@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-10T08:49:01.902Z",
+  "networkMode": "ordinary",
+  "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+  "ownedStagingOnly": true,
+  "realProvider": true,
+  "modes": [
+    {
+      "mode": "region",
+      "tabId": 914623940,
+      "before": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "frameBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1024
+      },
+      "afterCapture": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "restored": true,
+      "chirpId": "d8921ff4722341f4a6f1e9ed3d2cc56c",
+      "rawCapture": {
+        "bytes": 314138,
+        "width": 864,
+        "height": 615,
+        "sha256": "fa525ca74720cd41f03d3a0bf03631e0cd1478dee3b0c111da3db68b363bab93"
+      },
+      "draftBeforeRestart": {
+        "fields": {
+          "title": "[TEST] Pastael region capture acceptance",
+          "description": "Real public Pastael storefront, v2 staging only. Capture mode region. No Shopify writes, personal inputs, checkout or collector.",
+          "priority": "Medium",
+          "assigneeId": "401d872b-594c-81a8-93a1-00029135b518"
+        },
+        "captureImage": {
+          "bytes": 314138,
+          "width": 864,
+          "height": 615,
+          "sha256": "fa525ca74720cd41f03d3a0bf03631e0cd1478dee3b0c111da3db68b363bab93"
+        },
+        "originalImage": {
+          "bytes": 314138,
+          "width": 864,
+          "height": 615,
+          "sha256": "fa525ca74720cd41f03d3a0bf03631e0cd1478dee3b0c111da3db68b363bab93"
+        }
+      },
+      "workerStopObserved": true,
+      "workerInstanceChanged": true,
+      "workerRestartPreservesDraft": true,
+      "editorBounds": {
+        "x": 135,
+        "y": 174,
+        "width": 1153,
+        "height": 679
+      },
+      "uploadInterruption": {
+        "paused": 2,
+        "serverStatus": 200,
+        "uploadId": "432d8c3b-a715-8186-b707-00b2135f657a",
+        "uploads": [
+          {
+            "uploadId": "432d8c3b-a715-8186-b707-00b2135f657a",
+            "ordinal": 1
+          },
+          {
+            "uploadId": "432d8c3b-a715-8119-8656-00b23203ab4a",
+            "ordinal": 2
+          }
+        ],
+        "error": null,
+        "successfulSendOrdinal": 1,
+        "durableInflightVerified": true,
+        "files": [
+          {
+            "assetId": "87cbed3e-802d-4f12-955f-205434c9823c",
+            "uploadId": "432d8c3b-a715-8186-b707-00b2135f657a",
+            "role": "protectedOriginal",
+            "inflight": true
+          },
+          {
+            "assetId": "e14d4b59-5ba8-4c91-a451-a4cdc51bfa61",
+            "uploadId": "432d8c3b-a715-8119-8656-00b23203ab4a",
+            "role": "annotated",
+            "inflight": true
+          }
+        ],
+        "workerStopObserved": true,
+        "workerInstanceChanged": true,
+        "draftPreserved": true,
+        "newGenerationVerified": true
+      },
+      "sentUrl": "https://app.notion.com/p/TEST-Pastael-region-capture-acceptance-432d8c3ba71581d988a0ce36336ae801",
+      "galleryButtonClickable": true,
+      "complete": true
+    }
+  ],
+  "extensionErrors": [],
+  "siteErrors": [],
+  "startupReloadVerified": true,
+  "loginReused": true,
+  "originalReportsCompared": 42,
+  "oldReportsUnchanged": true,
+  "complete": true
+}

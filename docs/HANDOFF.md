@@ -12,6 +12,11 @@ belongs in [DEVLOG.md](DEVLOG.md).
   Bluenest Bugshot checkout remains untouched. Commit/push each verified step; no main/history/version
   or new grants/paid/production/subagents. Continuous work supersedes noon/paced slices; one-minute
   idle safety continuation remains enabled. Owned caffeinate PID5543/session43623 active.
+- **Both overlapping uploads survive worker loss:** [actual withheld-200/restart/Retry evidence](staging/parallel-upload-recovery-2026-12-10/README.md).
+  Two exact owned role IDs durably inflight, worker stop/new instance, saved report unchanged and
+  both new generations complete. Independent1card/both whole exact image hashes,42older summaries
+  unchanged/zero errors/browser closed. Driver matches exact IDs; original response arrived first.
+  No app change/extra grant/deploy. Not performance, general reliability or legacy-relay acceptance.
 - **Latest evidence:** [configured-site real timing](staging/mapped-latency-2026-12-10/README.md).
   Owned unique localhost path, ordinary network/native toolbar→automatic destination→card14.804s,
   only196ms margin below15; no general/p95/cold/multi-user pass.41older full-record+Blob digests and
