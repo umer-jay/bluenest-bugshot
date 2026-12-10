@@ -8,6 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Saved reload source reuse fixed locally:** [hosted sequence/before-fail/full check](staging/stale-reload-2026-12-10/README.md).
+  New child previously received old media before cleanup revoked it; clear media until fresh source
+  loads. Deterministic regression fails before/passes after, full types/build/248 checks pass (17 native
+  53.3 s), no proof errors/browser closed. Hosted fix confirmation pending. Earlier region pixel
+  reliability issue stays open despite current pass. Next hosted result, raw region evidence on failure.
+
 - **Hosted artifact proves failing image blob:** [downloaded failure and labeled diagnostics](staging/blob-diagnostics-2026-12-10/README.md).
   d58bec0 fails proof GET image blob ERR_FILE_NOT_FOUND; not a missing packaged asset. Artifact upload
   works (1,181,942bytes). Preview release invariant passes, so historical root still open.

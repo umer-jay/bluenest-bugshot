@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Keep the saved editor loading until its fresh screenshot source is ready when discarding stale edits,
+  avoiding a decoder reading the previous load’s released URL. Native regression and full checks pass.
+
 - Fix v2 direct Retry after a lost successful receipt: explicitly read the existing card’s identity
   properties, preserving duplicate guards. Real same-card recovery and exact file downloads verified.
 

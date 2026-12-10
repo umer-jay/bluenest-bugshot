@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Fix stale screenshot source reuse during saved reload
+
+Hosted diagnostics show a decoder receiving the old screenshot URL, followed by revocation and an
+image error. Clearing media before the reload key changes keeps the editor loading until its fresh
+source arrives. A deterministic regression fails before and passes after; full local 248 checks pass.
+
+![Actual failed hosted fixture end state; mocked success does not override console failure.](staging/stale-reload-2026-12-10/hosted-end-state.png)
+
+[Failure sequence, before/after checks and limits](staging/stale-reload-2026-12-10/README.md).
+Hosted confirmation is pending. Strict Figma 16,913 pixels, full-flow speed and intermittent region
+pixel reliability remain open. This step uses mocked providers; no real Notion report was created.
+
+
 ## 2026-12-10 — Identify the failing resource class without hiding the failure
 
 The hosted artifact narrows ERR_FILE_NOT_FOUND to a local image blob. Preview-release assertions

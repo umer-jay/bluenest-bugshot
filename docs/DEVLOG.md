@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Avoid reusing released screenshot source on saved reload
+
+- [Hosted labeled sequence and deterministic before-fail](staging/stale-reload-2026-12-10/README.md)
+  identify a new decoder receiving the old screenshot URL before previous-effect cleanup revokes it.
+  Clear media before incrementing the load key; existing loading guard waits for the fresh source.
+- Native invariant fails before (one old-source assignment), passes after; full types/build/248 checks
+  pass, 17 native in 53.3 s, zero proof errors and browser closed. Existing upload/privacy/conflict
+  guards remain strict. Hosted confirmation pending; prior intermittent region pixel failure remains
+  open despite current pass. No unrelated rerun, suppression, reference or real profile/card change.
+- Repo/Notion case study updated with actual failed hosted screenshot and logs. No Worker deploy,
+  permissions, paid/production/version/collector change. Next hosted check and raw region diagnosis.
+
+
 ## 2026-12-10: Classify hosted image-blob failure and retain ownership across reloads
 
 - [Downloaded actuald58bec0 artifact](staging/blob-diagnostics-2026-12-10/README.md) proves GET

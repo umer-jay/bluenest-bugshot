@@ -490,9 +490,17 @@ test('native saved editor retains edited fields and retries the same capture aft
     await otherEditor.getByLabel('Title', { exact: true }).fill('Stale local edits must not replace the saved report');
     await expect(otherEditor.getByRole('alert')).toContainText('newer version');
     expect((await saved(worker))?.editor?.fields.title).toBe(fields.title);
+    const reloadSource=await otherEditor.evaluate(()=>{
+      const records=(globalThis as any).__nativeBlobDiagnostics.records;
+      return {label:records.find((entry:any)=>entry.event==='create'&&entry.kind==='Blob'&&entry.type==='image/png')?.label,index:records.length};
+    });
+    expect(reloadSource.label).toBeGreaterThan(0);
     await otherEditor.getByRole('button', { name: 'Discard local edits and reload saved draft', exact: true }).click();
     await expect(otherEditor.getByLabel('Title', { exact: true })).toHaveValue(fields.title);
     await expect(otherEditor.getByLabel('Description', { exact: true })).toHaveValue(fields.description);
+    await expect.poll(()=>otherEditor.evaluate(marker=>(globalThis as any).__nativeBlobDiagnostics.records.slice(marker.index).some((entry:any)=>entry.event==='create'&&entry.kind==='Blob'&&entry.type==='image/png'&&entry.label!==marker.label),reloadSource)).toBe(true);
+    expect(await otherEditor.evaluate(marker=>(globalThis as any).__nativeBlobDiagnostics.records.slice(marker.index).filter((entry:any)=>entry.event==='image-assign'&&entry.label===marker.label).length,reloadSource)).toBe(0);
+
     await otherEditor.close();
 
     await editor.getByRole('button',{name:'Change',exact:true}).click();

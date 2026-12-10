@@ -162,7 +162,9 @@ export function SavedEditor({ target,onClose }: { target: Target | null;onClose?
     try {
       const next = await request({ type: 'EDITOR_LOAD', ...target });
       queue.current = Promise.resolve(); current.current = next;
-      setView(next); setDraft(await formDraft(next)); setSaveError(''); setLoadAttempt(value=>value+1);
+      setView(next); setDraft(await formDraft(next)); setSaveError('');
+      // Do not mount a new decoder with the source URL released by the previous load.
+      setMedia(''); setLoadAttempt(value=>value+1);
     } catch (error) { setSaveError(safeError(error)); }
   }
   async function send(nextDraft: EditorDraft) {

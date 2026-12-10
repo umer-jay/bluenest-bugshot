@@ -95,6 +95,12 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Downloadedd58bec0 failure artifact proves GETimage blob ERR_FILE_NOT_FOUND; artifact upload works, preview invariant passes. Added allowlisted integer/blob-kind/type/size/callsite lifecycle streaming across reloads.3initialproof then1final/types pass;67events/11docs no local error, no full248/rootfix claim. [Actual hosted evidence](staging/blob-diagnostics-2026-12-10/README.md). Next hosted owner correlation; raw region reference/crop still open.
 
+- Saved reload URL race: hosted b991e58 stream correlates old-source decoder assignment, revocation,
+  image error. Native regression fails before; clear media during reload prevents old-source reuse.
+  Full types/build/248 pass, 17 native 53.3 s, zero proof errors/browser closed. [Evidence](staging/stale-reload-2026-12-10/README.md).
+  Hosted fix result pending; earlier region intermittency/Figma/speed remain open. No real profile,
+  card, grants or deploy change. Next hosted validation and raw region failure artifacts.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

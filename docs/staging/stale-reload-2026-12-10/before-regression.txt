@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+(node:29900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/proof.spec.ts:113:1 › native saved editor retains edited fields and retries the same capture after reload (7.4s)
+
+
+  1) tests/e2e/proof.spec.ts:113:1 › native saved editor retains edited fields and retries the same capture after reload 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      500 |     await expect(otherEditor.getByLabel('Description', { exact: true })).toHaveValue(fields.description);
+      501 |     await expect.poll(()=>otherEditor.evaluate(marker=>(globalThis as any).__nativeBlobDiagnostics.records.slice(marker.index).some((entry:any)=>entry.event==='create'&&entry.kind==='Blob'&&entry.type==='image/png'&&entry.label!==marker.label),reloadSource)).toBe(true);
+    > 502 |     expect(await otherEditor.evaluate(marker=>(globalThis as any).__nativeBlobDiagnostics.records.slice(marker.index).filter((entry:any)=>entry.event==='image-assign'&&entry.label===marker.label).length,reloadSource)).toBe(0);
+          |                                                                                                                                                                                                                           ^
+      503 |
+      504 |     await otherEditor.close();
+      505 |
+        at /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/tests/e2e/proof.spec.ts:502:219
+
+    Error Context: test-results/proof-native-saved-editor--91751-e-same-capture-after-reload/error-context.md
+
+  1 failed
+    tests/e2e/proof.spec.ts:113:1 › native saved editor retains edited fields and retries the same capture after reload 
