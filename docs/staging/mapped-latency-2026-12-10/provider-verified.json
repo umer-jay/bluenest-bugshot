@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-10T08:46:38.647Z",
+  "method": "Independent real provider filtered query",
+  "pageId": "432d8c3b-a715-81cc-8900-e4cbd7eeb196",
+  "dataSourceId": "431d8c3b-a715-81fe-8efc-000bcd4e435e",
+  "chirpId": "0903b034b4b9426aa1c12c4070c00b2e",
+  "count": 1,
+  "assignee": "401d872b-594c-81a8-93a1-00029135b518",
+  "reportedBy": "401d872b-594c-81a8-93a1-00029135b518",
+  "project": "Destination B",
+  "priority": "Medium",
+  "deadline": null,
+  "title": "[TEST] Chirp configured-site latency",
+  "liveGuest": false,
+  "networkMode": "ordinary",
+  "screenshotDownloads": [
+    {
+      "role": "annotated",
+      "bytes": 61131,
+      "sha256": "1b1affbbadeef650222dd0abae9950f811d57b0aa3cda506a33a6241ca4b2349",
+      "match": true,
+      "method": "whole",
+      "parts": 1
+    },
+    {
+      "role": "protectedOriginal",
+      "bytes": 61131,
+      "sha256": "1b1affbbadeef650222dd0abae9950f811d57b0aa3cda506a33a6241ca4b2349",
+      "match": true,
+      "method": "whole",
+      "parts": 1
+    }
+  ]
+}

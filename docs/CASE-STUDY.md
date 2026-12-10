@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Measure the configured-site path with real Notion
+
+A unique owned local test mapping routed native capture straight into the editor. One ordinary-
+network sample finished the full automated flow in14.804s, just196ms below15. This is a narrow
+single-sample pass; unmapped18.34s still fails, and this synthetic page is not a second client theme.
+[Boundaries, raw timing, exact downloads and cleanup](staging/mapped-latency-2026-12-10/README.md).
+
+![Actual configured-site sent state after timing.](staging/mapped-latency-2026-12-10/sent.png)
+
+Independent query confirms one card and both downloaded image hashes.41previous drafts/settings/
+other mappings unchanged; owned path removed and browser/server closed. Hosted8b18aa7 passes326
+checks. Figma16,913, historical input faults, general speed/live Slack/beta/release remain open.
+
 ## 2026-12-10 — Fix the region test reference without relaxing pixels
 
 The raw failed reference included Chirp’s old picker after Cancel; actual crop showed clear source.

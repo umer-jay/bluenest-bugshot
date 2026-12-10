@@ -12,6 +12,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
   Bluenest Bugshot checkout remains untouched. Commit/push each verified step; no main/history/version
   or new grants/paid/production/subagents. Continuous work supersedes noon/paced slices; one-minute
   idle safety continuation remains enabled. Owned caffeinate PID5543/session43623 active.
+- **Latest evidence:** [configured-site real timing](staging/mapped-latency-2026-12-10/README.md).
+  Owned unique localhost path, ordinary network/native toolbar→automatic destination→card14.804s,
+  only196ms margin below15; no general/p95/cold/multi-user pass.41older full-record+Blob digests and
+  personal preference/other mappings unchanged, exact owned mapping CAS removed. Independent1card/
+  whole image hashes pass; zero errors/browsers/server closed. No new client-theme acceptance.
+  Hosted8b18aa7 run48507425121 passes326/types/build/template dry-run. Next new fault/beta evidence.
 - **Latest change:** [bounded screenshot overlap](staging/screenshot-overlap-2026-12-10/README.md).
   Two frozen PNG roles only; fresh queued permits; both locally validated; settled barrier on failure;
   ordered roles and successful-role reuse on Retry. Types/build/303units pass; native reference fix

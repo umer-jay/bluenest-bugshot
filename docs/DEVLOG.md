@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Measure the real configured-site path and verify cleanup
+
+- [Owned local path mapping/native/real provider sample](staging/mapped-latency-2026-12-10/README.md):
+  ordinary network, popup105.5ms/editor5.35s/submit9.42s/full14.804s. Single sample under15 with196ms
+  margin, not general/p95/cold/multi-user acceptance; unmapped18.34s remains failed. Different source/
+  payload means no pure mapping-effect comparison. No automatic destination chooser intervention.
+- Independent provider query1card/both whole61,131-byte exact image hashes;41old whole-record+Blob
+  digests unchanged, personal preference/other mappings unchanged. Exact unique owned mapping CAS
+  removed; native browser/server closed, zero errors, retained login/reload. Intent/lost-save-reply
+  cleanup hardening syntax checked, not live fault acceptance.
+- Hosted8b18aa7 run48507425121 passes326/types/build/template dry-run. No runtime/deploy/grant/paid/
+  release/collector/reference change. Strict16,913 and historical reliability/broader beta gates open.
+
 ## 2026-12-10: Correct contaminated region oracle with a pre-overlay CDP surface
 
 - Raw failed reference contains picker while actual crop shows source; observed oracle is stale after
