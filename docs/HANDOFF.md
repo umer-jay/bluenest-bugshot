@@ -8,6 +8,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Native field-outage edit regression retained:** [tests/logs/fixture screenshots](staging/field-retry-2026-12-10/README.md).
+  Existing Retry/disabled-send scenario now edits during503, saves, closes/reopens, retries and verifies
+  same report ID/both image hashes/all fields. Existing stale-second-window check retained. Targeted
+  native1test10.8s and workspace typecheck pass; count remains246, no new full run claimed.
+  Retained staging profile untouched; disposable mock fixture only. Hosteda3835d0 full246 green;
+  new head status pending after push. No runtime/product/Figma/deploy change.
+
 - **Field-loading fault/recovery verified:** [native503/Retry and driver correction](staging/field-retry-2026-12-10/README.md).
   Diagnostic503 replaces successful owned schema response; title edits save/Create disabled, native
   Retry restores fields/retains screenshot/destination/identity. No media/card requests. Initial driver
@@ -123,9 +130,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Audit credential-free native coverage for transient field-loading failure/Retry. Add a focused
-   regression if absent, preserving editable drafts/disabled send/identity checks; do not repeat
-   the live owned capture or pretend its initial cleanup failure was a complete successful run.
+1. Audit the staged build and installation instructions against approved permissions/identity and
+   beta constraints. Keep staging-only diagnostics/test gates explicit; prepare reviewable evidence,
+   not a production release or another claim that one client sample proves wider beta.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

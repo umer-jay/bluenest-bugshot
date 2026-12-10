@@ -1,5 +1,16 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Retain outage edits in automated native coverage
+
+The existing field Retry regression now edits while fields are unavailable, closes/reopens, retries
+and compares the same saved report ID, both image hashes and fields. The stale-editor conflict check
+still passes. Targeted native test10.8s and workspace types pass; total stays246 (no extra test case).
+
+![Actual mocked-provider native fixture: edit saved during outage.](staging/field-retry-2026-12-10/field-outage-edits.png)
+
+[Logs and restored-fields screenshot](staging/field-retry-2026-12-10/README.md).
+This extends credential-free coverage; it is not a new live card, runtime change or Figma pass.
+
 ## 2026-12-10 — Ten-minute continuation interval
 
 Umer shortened recurrence again to10 minutes. Next scheduled activation08:27PKT; noon stop and

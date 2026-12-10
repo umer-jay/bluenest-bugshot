@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-10: Retain edit-during-field-outage behavior in the native regression
+
+- Existing native proof already tests field503/Retry/disabled Create. Added saved title edits during
+  outage, actual Close editor/reopen, Retry, same Chirp ID/annotated+original hashes/all fields.
+  Reload primary editor to latest revision before existing deliberate stale-second-window conflict;
+  no conflict assertion removed. [Logs and actual synthetic fixture screenshots](staging/field-retry-2026-12-10/README.md).
+- Targeted native1test passes10.8s; workspace typecheck passes. Count stays246, not247. No full-suite
+  or live provider rerun for test-only changes; hosteda3835d0 full246 green, new head awaits CI.
+- Disposable profile/server closed/removed; retained profile untouched. Repo/Notion case study updated,
+  no runtime/grant/deploy/paid/production/version/collector or reference change. Next staging artifact/
+  beta installation audit, with no production package/release claim.
+
 ## 2026-12-10: Shorten recurrence again to ten minutes
 
 - Umer requests10 rather than15 minutes. Existing recurrence and prompt updated; next03:27:27UTC/

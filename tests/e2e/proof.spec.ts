@@ -448,9 +448,26 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(otherEditor.getByRole('button',{name:'Retry loading fields',exact:true})).toBeVisible();
     await expect(otherEditor.getByRole('button',{name:'Create card',exact:true})).toBeDisabled();
     expect((await saved(worker))?.editor?.fields).toEqual(fields);
+    const beforeFieldRetry = await saved(worker);
+    fields.title += ' Edited while fields unavailable.';
+    await otherEditor.getByLabel('Title',{exact:true}).fill(fields.title);
+    await expect.poll(async()=>(await saved(worker))?.editor?.fields).toEqual(fields);
+    await expect(otherEditor.getByRole('button',{name:'Create card',exact:true})).toBeDisabled();
+    await otherEditor.screenshot({path:test.info().outputPath('field-outage-edits.png'),caret:'hide'});
+    await otherEditor.getByRole('button',{name:'Close editor',exact:true}).click();
+    await expect(otherEditor.getByRole('heading',{name:'Screenshot saved',exact:true})).toBeVisible();
+    await otherEditor.getByRole('button',{name:'Reopen editor',exact:true}).click();
+    await expect(otherEditor.getByLabel('Title',{exact:true})).toHaveValue(fields.title);
     failFieldOptions=false;await otherEditor.getByRole('button',{name:'Retry loading fields',exact:true}).click();
     await expect(otherEditor.getByLabel('Assignee',{exact:true})).toHaveValue(fields.assigneeId);
     await expect(otherEditor.getByRole('button',{name:'Create card',exact:true})).toBeEnabled();
+    await expect(otherEditor.getByLabel('Title',{exact:true})).toHaveValue(fields.title);
+    const afterFieldRetry = await saved(worker);
+    expect(afterFieldRetry?.request.chirpId).toBe(beforeFieldRetry?.request.chirpId);
+    expect(afterFieldRetry?.digest).toBe(beforeFieldRetry?.digest);
+    expect(afterFieldRetry?.originalDigest).toBe(beforeFieldRetry?.originalDigest);
+    expect(afterFieldRetry?.editor?.fields).toEqual(fields);
+    await otherEditor.screenshot({path:test.info().outputPath('field-retry-restored.png'),caret:'hide'});
     omitAssignee=true;await otherEditor.reload();
     await expect(otherEditor.getByLabel('Assignee',{exact:true})).toHaveValue(fields.assigneeId);
     await expect(otherEditor.getByRole('button',{name:'Create card',exact:true})).toBeDisabled();
@@ -460,6 +477,10 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(otherEditor.getByLabel('Title', { exact: true })).toHaveValue(fields.title);
     await expect(otherEditor.getByLabel('Deadline',{exact:true})).toHaveValue(fields.deadline);
     await expect(otherEditor.getByLabel('Assignee',{exact:true})).toHaveValue(fields.assigneeId);
+    // The other editor saved the outage edit; bring this window to that revision before
+    // deliberately making the second window stale in the existing conflict check below.
+    await editor.reload();
+    await expect(editor.getByLabel('Title',{exact:true})).toHaveValue(fields.title);
     fields.description += ' Saved with a second editor open.';
     await editor.getByLabel('Description', { exact: true }).fill(fields.description);
     await expect.poll(async () => (await saved(worker))?.editor?.fields).toEqual(fields);

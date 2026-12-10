@@ -79,6 +79,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Umer shortened recurrence again, from15 to10 minutes; next08:27:27PKT. Existing prompt updated, noon stop/no overlap and scope unchanged.
 
+- Native field Retry coverage extended: existing scenario now saves edits during503, closes/reopens, retries and verifies report ID/both hashes/fields; stale-window check intact. Targetednative1test10.8s/types pass; count stays246, no live rerun. [Evidence](staging/field-retry-2026-12-10/README.md). Next staged-build/beta installation audit.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

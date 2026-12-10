@@ -42,3 +42,28 @@ full246 checks/dry-run](https://github.com/umer-jay/bluenest-bugshot/actions/run
  No performance or real-outage
 reliability claim, no deployment/grants/paid/production/version/collector change. Existing visual/
 speed acceptance remains open. Retained staging profile/drafts must be preserved.
+
+## Credential-free native regression retained
+
+Audit found `tests/e2e/proof.spec.ts` already covers unavailable fields, disabled Create and Retry
+restoring saved Assignee. The missing assertion was **editing during the outage**. The existing
+scenario now saves an edited title while503 persists, checks Create remains disabled, closes/reopens
+the saved editor, then retries. It compares saved report ID, annotated/original digests and complete
+fields before/after Retry. A reload brings the primary window to the new saved revision before the
+existing deliberate stale-second-window conflict check; that conflict check remains intact.
+
+[Targeted native run](native-regression.txt) passes1test/10.8s; [workspace typecheck](typecheck.txt)
+passes. Test count stays246 (assertions added inside an existing test), not247. No repeated product
+suite/live capture/provider card for this tests-only change. Hosted full246 at priora3835d0 is green:
+https://github.com/umer-jay/bluenest-bugshot/actions/runs/48463254728
+New head still needs its own hosted status after push.
+
+![Synthetic native fixture: title saved during field outage, Create disabled.](field-outage-edits.png)
+
+![Synthetic native fixture: Retry restores fields without discarding the title.](field-retry-restored.png)
+
+These are actual native screenshots of a **mocked-provider credential-free fixture**, not another
+real Notion outage or direct-upload receipt. The actual direct ordinary-network sample and its
+cleanup-driver correction remain separately recorded above. Disposable profile/server closed and
+removed by test cleanup; retained staging profile untouched. No runtime/permissions/deploy/paid/
+production/version/collector or Figma reference changes.
