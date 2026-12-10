@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-10: Refresh current staging ZIP and verify disconnected toolbar flow
+
+- [Pinned a8ce8ce candidate](staging/current-review-2026-12-10/README.md),49files/730,435bytes,
+  includes copy fix; exact inventory/checksum retained. Guarded fresh build and extracted native
+  install verify toolbar→disconnected in-page→Open Settings/host removal/worker response, zero
+  provider requests/console errors. Browser/server/temp profile closed/removed; no sign-in/card.
+- Prior a8ce8ce hosted full250/types/build/dry-run green. Current BUILD/matrix/onboarding now point
+  to this exact head/candidate, retaining all intermittent/Figma/speed/Slack/beta/release gates.
+  Repo/Notion case study actual disconnected screenshot updated. No app/key/version/grant/deploy/
+  paid/collector/reference/distribution changes. Older ZIPs remain pinned history, not current.
+
+
 ## 2026-12-10: Remove obsolete repeating-sticky capture hint
 
 - [One-string picker correction](staging/capture-hint-2026-12-10/README.md) removes an outdated

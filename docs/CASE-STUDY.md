@@ -1,5 +1,17 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Verify the current packaged first-time flow
+
+Refreshed the review ZIP from committed a8ce8ce, including the hint fix. Its actual extracted build
+opens Chirp from the toolbar, shows the disconnected screen and opens Settings while removing the
+overlay. The worker responds; zero provider calls/errors, with no sign-in or new card.
+
+![Actual disconnected flow from the current extracted candidate.](staging/current-review-2026-12-10/disconnected-toolbar.png)
+
+[Current candidate, checksum and native evidence](staging/current-review-2026-12-10/README.md).
+49files/730,435bytes; hosted full250 passes. This is staging review, not release or teammate acceptance.
+
+
 ## 2026-12-10 — Remove a warning for behavior already fixed
 
 The picker no longer warns that sticky elements may repeat. It keeps the useful scroll/restoration

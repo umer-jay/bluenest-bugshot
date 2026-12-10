@@ -6,34 +6,17 @@ owned staging receipt proves its sample, not every theme/person/network conditio
 
 ## Current checkpoint
 
-Newest hosted 432c200 full249 **fails** pending-navigation at overlay removal: click returns,
-host does not detach. Types/build/231 units and17 other native pass, including pending worker
-recovery. [Exact hosted stages and added DOM-click/session diagnostics](../close-boundary-2026-12-10/README.md).
-No runtime fix; final types/one native check validate diagnostics, not historical reliability.
+[Hosted a8ce8ce](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48487726516) passes full250
+(44root/84extension/103Worker/19native), typecheck/build and staging dry-run. [Exact job/current
+review ZIP/native extracted first-time flow](../current-review-2026-12-10/README.md). No publication,
+deployment, sign-in or independently observed teammate onboarding. Earlier heads remain dated evidence
+in DEVLOG and their linked records; current green does not erase failed samples.
 
-[New pending-destination worker-restart case](../pending-worker-2026-12-10/README.md) observes CDP
-stopped/running again and exact retained report/request/PNG on the same tab. Types/new native case
-pass, total 249/18 native; no full249 claim or browser-crash recovery claim. Latest prior c98222f
-full248/dry-run passes ([exact job](../pending-worker-2026-12-10/previous-hosted.json)).
-
-Earlier verified hosted 5be6bc4 passes full 248/types/build/staging dry-run
-([exact head/job](../open-editor-identity-2026-12-10/previous-hosted.json)). The prior a2e783e
-pending-navigation timeout remains unresolved; [artifact and precise boundary markers](../navigation-stall-2026-12-10/README.md)
-are retained. Subsequent green is not a root-cause fix. [Native post-open identity refusal](../open-editor-identity-2026-12-10/README.md)
-now verifies person/workspace/disconnection block before requests with saved data kept; mocked-provider
-coverage only, no additional real OAuth/account-switch result or new full local suite claim.
-
-Earlier [hosted cfa5859 run](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48476140459)
-passes all 248 cases (44 root, 84 extension, 103 Worker, 17 native), typecheck/build and staging
-template dry-run: [exact current head/job status](../checkpoint-2026-12-10/hosted.json).
-This is credential-free CI, not a deploy or automatic real-provider run. Earlier linked CI records
-remain historical; future heads require their own status.
-
-The [saved-reload image URL race](../stale-reload-2026-12-10/README.md) has a deterministic
-before-fail/after-pass regression and local/hosted full validation. The earlier intermittent region
-RGBA mismatch remains unresolved; [failure-only raw images and first differing pixel](../region-artifacts-2026-12-10/README.md)
-are now retained. Earlier cancellation/navigation samples also have no proven cause. Subsequent
-passes do not erase their evidence; no masks/tolerance/retry or finalized-product claim.
+[Saved reload URL race](../stale-reload-2026-12-10/README.md) has a causal before/after regression;
+[post-open identity guards](../open-editor-identity-2026-12-10/README.md), [pending worker recovery](../pending-worker-2026-12-10/README.md)
+and [active-tab capture interruption](../tab-switch-2026-12-10/README.md) have native coverage.
+[Intermittent overlay close](../close-boundary-2026-12-10/README.md), region pixels and cancellation
+still have no proven cause. Raw diagnostic evidence remains enabled, with no retry/masks/tolerance.
 
 The core owned screenshot-to-Notion path has actual ordinary-network receipts and exact files,
 including 22 MB multipart and native fault recovery. Phase1 is **not accepted as complete**. Main

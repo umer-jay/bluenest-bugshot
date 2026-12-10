@@ -8,19 +8,23 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Latest verified hosted head:** a725bbb [full250/types/build/dry-run passes](staging/capture-hint-2026-12-10/previous-hosted.json).
+- **Latest verified hosted head:** a8ce8ce [full250/types/build/dry-run passes](staging/current-review-2026-12-10/hosted.json).
   Earlier [432c200 close failure](staging/close-boundary-2026-12-10/README.md) remains unresolved;
   DOM-click/Boolean session markers are ready for recurrence. No runtime fix/waiver from later green.
+- **Current review candidate:** [pinned a8ce8ce ZIP/checksum/install](staging/current-review-2026-12-10/README.md).
+  49files/730,435bytes, includes hint correction. Guarded build/extracted native toolbar disconnected
+  flow→Open Settings/overlay removal/worker pass; zero errors/provider calls, owned profile closed.
+  No release/distribution or teammate setup claim. Older ZIPs retained as pinned history.
 - **Native active-tab guard:** [new capture interruption case](staging/tab-switch-2026-12-10/README.md)
   real tab switch during scroll aborts visibly, restores exact styles/scroll, saves no draft.
   Types/new native pass4.2s, no app fix. Total250/19native; later hosted full250 passes.
   [Obsolete repeating-sticky hint corrected](staging/capture-hint-2026-12-10/README.md), build/two native
-  pass9.8s. No capture logic/reference change. Regenerate review ZIP after this copy commit.
+  pass9.8s. No capture logic/reference change; current review ZIP regenerated.
 - **Review packager source guard:** [controlled dirty refusal/clean rebuild](staging/bundle-source-2026-12-10/README.md).
   One command refuses dirty runtime inputs, rebuilds then checks source/HEAD again. Clean8f988c4
   ZIP matches prior native-tested bytes/checksum; no redundant browser test. Current local ZIP path
   and exact provenance limits linked. Not a toolchain attestation or release.
-- **Staging review ZIP ready locally:** [archive/checksum/install evidence](staging/review-bundle-2026-12-10/README.md).
+- **Initial staging ZIP evidence (superseded candidate):** [archive/checksum/install evidence](staging/review-bundle-2026-12-10/README.md).
   Fresh build,2policy checks and actual extracted-ZIP native install pass; same ID/Settings/worker,
   zero errors/provider calls.49files/730,460bytes, font license kept, exact round-trip inventory.
   Generated ZIP ignored in dist; script/evidence committed. Not distributed/released, diagnostic

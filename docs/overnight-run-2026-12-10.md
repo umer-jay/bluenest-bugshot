@@ -160,6 +160,12 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
   Official Figma metadata read, no reference/logic/parity change. [Actual updated picker](staging/capture-hint-2026-12-10/README.md).
   Prior a725bbb hosted250 green; old ZIPs pinned. Next current review bundle after copy commit.
 
+- Current a8ce8ce review ZIP refreshed49files/730,435bytes, checksum c1ea66fe…7555d5f. Guarded build/
+  actual extracted toolbar→disconnected→Open Settings/overlay removal/worker passes, zero requests/
+  errors; browser/server/temp profile closed. [Exact candidate/evidence](staging/current-review-2026-12-10/README.md).
+  Hosted a8ce8ce full250 green; BUILD/matrix/onboarding current, all acceptance limits preserved.
+  No runtime/release/distribution/deploy/grant/version change. Next final evidence/morning checkpoint.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

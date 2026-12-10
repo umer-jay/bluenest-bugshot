@@ -48,7 +48,7 @@ For Worker work: `cd worker && npm install` (if needed), then `npx wrangler logi
 
 ## Local v2 staging review ZIP
 
-A prepared [review bundle and checksum](staging/review-bundle-2026-12-10/README.md) can be unpacked
+A prepared [current review bundle and checksum](staging/current-review-2026-12-10/README.md) can be unpacked
 and loaded through Chrome Developer mode in an isolated profile. Keep the extracted folder in
 place and select the folder containing manifest.json. It uses the existing extension ID, so use a
 separate profile from team v1. It is staging-only, includes diagnostic pages and is not release approval.

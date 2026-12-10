@@ -1,6 +1,6 @@
 # Build checklist
 
-_Last updated: 2026-12-10. Hosted 432c200 full249 fails overlay close; acceptance gates stay open._
+_Last updated: 2026-12-10. Hosted a8ce8ce full250 checks pass; remaining acceptance gates stay open._
 
 [SPEC.md](SPEC.md) v1.1 with D28 is the signed-off scope. This is the current route through it;
 [acceptance evidence](staging/phase1-acceptance-2026-12-10/README.md), [HANDOFF](HANDOFF.md) and
@@ -8,11 +8,12 @@ _Last updated: 2026-12-10. Hosted 432c200 full249 fails overlay close; acceptanc
 
 ## Current screenshot milestone
 
-Latest [hosted 432c200](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48481437674)
-fails pending-navigation at overlay removal; types/build/231units and17 other native pass.
-[Precise close evidence](staging/close-boundary-2026-12-10/README.md) shows click returns/host stays.
-New DOM-click/session diagnostics pass locally; no runtime fix or full249 acceptance claim.
-Earlier hosted full248 passes remain historical; no deployment occurred.
+Latest [hosted a8ce8ce](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48487726516)
+passes full250 (44root/84extension/103Worker/19native), types/build and staging dry-run.
+[Current pinned review ZIP](staging/current-review-2026-12-10/README.md) has guarded build/checksum
+and actual extracted native toolbar→disconnected→Settings/overlay removal/worker verification.
+No sign-in/provider calls, release or deploy. Earlier [intermittent close failure](staging/close-boundary-2026-12-10/README.md)
+remains unresolved; later green is not a causal fix or acceptance waiver.
 
 The [saved reload URL race](staging/stale-reload-2026-12-10/README.md) is fixed with a before/after
 native regression and local/hosted validation. The intermittent region pixel failure remains
