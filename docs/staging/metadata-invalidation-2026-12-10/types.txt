@@ -1,0 +1,8 @@
+
+> @chirp/extension@0.0.0 typecheck /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension
+> wxt prepare && tsc --noEmit
+
+
+WXT 0.21.5
+ℹ Generating types...
+✔ Finished in 170 ms

@@ -114,3 +114,6 @@ Next review repeated metadata with scoped invalidation tests; retain fresh send 
 
 Current product verification: [same-person send lookup](staging/same-person-2026-12-10/README.md),
 full243 checks and rebuilt native/provider receipt pass; full22.19s remains above15s target.
+
+[Metadata invalidation](staging/metadata-invalidation-2026-12-10/README.md):84 extension tests/types
+pass, hosted036f78c full243 green. Runtime unchanged. Next audit ordinary large direct attachment evidence.

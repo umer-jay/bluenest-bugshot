@@ -1,5 +1,19 @@
 # Dev log
 
+## 2026-12-10: Guard metadata invalidation before considering broader caching
+
+- Reviewed remaining schema reads across destination preview/confirmation, field load and sending.
+  They are distinct freshness boundaries; no runtime/global cache or concurrency change introduced.
+- [Three new regressions](staging/metadata-invalidation-2026-12-10/README.md): load valid options,
+  then remove project/Assignee or switch workspace with same person. New send/metadata refuses
+  safely before reservation/upload/new provider fetch as appropriate, preserving saved choices/files.
+- All84 extension tests (15 direct-send) and types pass. Hosted036f78c full243 check green; prior
+  dfeab78 canceled by newer push. No redundant full/native/provider run for tests-only change;
+ 246 combined checks is not claimed as one new full run. Case study updated with existing actual
+  screenshot evidence linked, no fabricated new UI. No deploy/grant/paid/production/version/collector.
+- Next audit existing direct multipart evidence, then one ordinary large synthetic attachment check
+  if absent. Speed/Figma remain open; avoid repeating screenshot-only success without a new assertion.
+
 ## 2026-12-10: Verify a self-assigned person once per direct send attempt
 
 - Replace duplicate reporter/assignee GETs with one strict workspacePerson lookup when IDs match.

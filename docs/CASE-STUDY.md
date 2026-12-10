@@ -1,5 +1,17 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Keep metadata fresh when the destination or workspace changes
+
+The remaining repeated schema checks happen at distinct confirmation/edit/send stages. Before
+considering broader caching, three new regressions confirm that removing Project/Assignee after
+editor options load or switching workspaces blocks sending safely and preserves the screenshot.
+All84 extension tests/types pass; hosted full243 checks at036f78c are also green. Runtime unchanged.
+
+[Regression evidence and hosted head](staging/metadata-invalidation-2026-12-10/README.md).
+[Existing actual sent screenshot and independently verified files](staging/same-person-2026-12-10/README.md)
+remain the UI evidence; no new provider card or fabricated screenshot for this tests-only step.
+Speed and strict Figma acceptance remain open.
+
 ## 2026-12-10 — One person check covers matching reporter and assignee
 
 A self-assigned report verified the same person twice. Direct sending now shares one fresh strict

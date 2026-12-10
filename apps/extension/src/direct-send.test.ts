@@ -91,3 +91,37 @@ it.each(['bot','wrong-id','revoked'])('rejects a %s reporter before reserving or
  expect(p.fetcher.mock.calls.some(([url])=>String(url).endsWith('/v1/direct/reserve'))).toBe(false);
  expect((await readProof(9))?.state).not.toBe('sent');expect((await readProof(9))?.screenshot.size).toBe(bytes.length);
 });
+
+it.each(['project-removed','assignee-removed'])('revalidates a %s destination after editor options were loaded',async change=>{
+ const p=provider(),base=p.fetcher.getMockImplementation()!;
+ const {editorApi}=await import('./direct-metadata');
+ const fields=await(await editorApi(draft,'/v1/destinations/'+sourceId+'/fields','a'.repeat(43))).json();
+ expect(fields.projects).toContain('Test');expect(fields.editable).toContain('assignee');
+ const before=p.fetcher.mock.calls.length;
+ p.fetcher.mockImplementation(async(url,init)=>{
+  const response=await base(url,init);
+  if(String(url)==='https://api.notion.com/v1/data_sources/'+sourceId){
+   const schema=await response.json();
+   if(change==='project-removed')schema.properties.Project.select.options=[{name:'Different project'}];
+   else delete schema.properties.Assignee;
+   return Response.json(schema);
+  }
+  return response;
+ });
+ await expect(sendSavedProof(9)).rejects.toThrow();expect(p.files.size).toBe(0);
+ const calls=p.fetcher.mock.calls.slice(before);
+ expect(calls.some(([url])=>String(url)==='https://api.notion.com/v1/data_sources/'+sourceId)).toBe(true);
+ expect(calls.some(([url])=>String(url).endsWith('/v1/direct/reserve'))).toBe(false);
+ const saved=await readProof(9);expect(saved?.request.destination).toEqual(draft.request.destination);
+ expect(saved?.request.assigneeId).toBe(identity.notionUserId);expect(saved?.screenshot.size).toBe(bytes.length);expect(saved?.state).not.toBe('sent');
+});
+it('does not reuse editor metadata across a workspace switch, even for the same person',async()=>{
+ const p=provider();const {editorApi}=await import('./direct-metadata');
+ await editorApi(draft,'/v1/destinations/'+sourceId+'/fields','a'.repeat(43));
+ const before=p.fetcher.mock.calls.length;
+ await fakeBrowser.storage.local.set({'chirp:connection':{credential:'b'.repeat(43),session:{...identity,workspaceId:crypto.randomUUID()}}});
+ await expect(editorApi(draft,'/v1/destinations/'+sourceId+'/fields','b'.repeat(43))).rejects.toThrow('person');
+ await expect(sendSavedProof(9)).rejects.toThrow('person');
+ expect(p.fetcher).toHaveBeenCalledTimes(before);expect(p.files.size).toBe(0);
+ const saved=await readProof(9);expect(saved?.identity).toEqual(identity);expect(saved?.screenshot.size).toBe(bytes.length);expect(saved?.state).not.toBe('sent');
+});

@@ -8,6 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Metadata invalidation boundaries verified:** [three new regressions](staging/metadata-invalidation-2026-12-10/README.md).
+  A project/Assignee removed after editor options load blocks reserve/upload and preserves saved
+  choices/files; same-person workspace switch blocks new metadata/send requests. All84 extension
+  tests/types pass. Runtime caching is unchanged: remaining schema reads cross deliberate stages.
+  Hosted036f78c full check is green. No new live card/browser; prior full243 plus3 focused checks.
+
 - **Fresh same-person lookup deduplicated:** [code/tests/actual receipt](staging/same-person-2026-12-10/README.md).
   Self-assigned send verifies reporter once for both roles; different assignees/retries still get fresh
   checks. No cross-request cache or provider-attempt auth/ledger change. Full 243 checks pass.
@@ -90,9 +96,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Review repeated metadata request costs for safe scoped reuse/concurrent UI loading. Add identity/
-   destination invalidation coverage before product changes; preserve fresh send validation and
-   provider-attempt authorization/queues/ledger. Retain both slow samples; targets stay <1s/<15s.
+1. Audit existing direct multipart live evidence; if missing, verify one large synthetic attachment
+   on ordinary networking with exact provider/download receipts. Keep all existing slow samples,
+   identity/schema invalidation, provider authorization and immutable ledger guards. No global cache.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

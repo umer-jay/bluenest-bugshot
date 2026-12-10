@@ -65,6 +65,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Same-person send optimization: full243 checks and actual rebuilt/reloaded ordinary receipt pass. One person GET/11permits/25submitrequests, exact1card/files,34old summaries unchanged. [Evidence](staging/same-person-2026-12-10/README.md). Full22.19s remains over15s; no Worker deploy. Next hosted check and remaining UI metadata review, with no repeated receipt unless a new assertion requires it.
 
+- Metadata review/regressions: post-options project/Assignee removal and workspace switch safely block sending with files kept. All84 extension tests/types pass; hosted036f78c full243 green. [Evidence](staging/metadata-invalidation-2026-12-10/README.md). No runtime cache/livecard changes. Next audit direct multipart evidence before one ordinary large-attachment proof if needed.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.
