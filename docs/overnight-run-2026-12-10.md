@@ -57,6 +57,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Restricted native dispatch/guards pass on Chrome settings/other extension/real Store:3notifications accepted/listed,0capture/injection/auth/provider/report.239combined checks/types. [Evidence/OS limits](staging/restricted-pages-2026-12-10/README.md). Visible OS toast remains manual. Next controlled healthy-flow wall time; run still ends noon Pakistan as reaffirmed.
 
+- Hosted CI1a0a61e fails existing proof image decode after reopen; new restricted test passes. Readiness synchronization correction keeps strict decode;3local repeats/types pass. [Evidence](staging/image-readiness-2026-12-10/README.md). New hosted result pending after push. Next check it, then measure signed-off<1s popup/<15s card (not older30s preference).
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

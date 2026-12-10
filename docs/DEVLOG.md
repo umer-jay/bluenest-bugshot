@@ -1,5 +1,16 @@
 # Dev log
 
+## 2026-12-10: Tighten saved-editor preview readiness after hosted CI failure
+
+- Hosted1a0a61e fails existing proof img.decode after Close/Reopen; restricted-page regression
+  passes on Ubuntu. Inspect source: original URL asynchronously swaps to sampled thumbnail.
+  Test now waits expected image data-preview-ready before screenshots/unchanged decode.
+  No fixed sleep/blanket retry/error suppression or provider/draft assertion removed.
+- [Hosted failure and narrow validation](staging/image-readiness-2026-12-10/README.md). Focused native
+  proof passes3fresh-browser repeats/28.8s; type-check passes. New hosted result pending after push.
+  No product/UI/provider/deploy/permission/paid/version change; case study updated without a new
+  UI screenshot. Latency deferred for this failure; next hosted check then S-11.1<1s/<15s sample.
+
 ## 2026-12-10: Verify native restricted-page notification/zero-capture guards
 
 - Fresh disposable native profile tests Chrome settings/other extension plus optional real Web Store

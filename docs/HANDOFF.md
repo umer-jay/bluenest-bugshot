@@ -8,7 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Latest restricted-page check passes at native API level:** [reports/limits](staging/restricted-pages-2026-12-10/README.md).
+- **Hosted CI follow-up:** [saved-editor image readiness](staging/image-readiness-2026-12-10/README.md).
+  Hosted1a0a61e fails existing proof img.decode after reopen;14native tests, including the
+  restricted case, pass. Test now waits expected preview-ready before unchanged
+  decode.3focused repeats/types pass; NEW HOSTED RESULT PENDING, do not claim current CI green.
+  No product change. Read next pushed-head result, then resume healthy latency measurement.
+- **Restricted-page check passes at native API level:** [reports/limits](staging/restricted-pages-2026-12-10/README.md).
   Chrome settings/other extension/live Web Store dispatch correct accepted/listed notifications;
   0injection/capture/auth/provider/report/session. Fresh disposable profile; staging login untouched.
   Headless run does NOT prove visible OS toast.239combined checks/types valid; new native test
@@ -68,10 +73,11 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Controlled healthy screenshot-to-card wall time without forced worker stops/pauses. Label
-   automated input latency separately from human completion/broader beta performance.
-2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
+1. Read hosted result for the image-readiness test fix; fix any remaining concrete failure.
+2. Controlled healthy screenshot-to-card wall time without forced worker stops/pauses. S-11.1
+   targets popup<1s/card<15s; distinguish automated input from human/broader beta performance.
+3. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
-3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.
-4. At noon Pakistan time disable the recurring schedule, checkpoint unfinished work, close owned
+4. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.
+5. At noon Pakistan time disable the recurring schedule, checkpoint unfinished work, close owned
    browsers, commit/push and update the case study/morning report with exact remaining blockers.

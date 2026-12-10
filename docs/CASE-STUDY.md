@@ -8,6 +8,15 @@ Last updated: 2026-12-10. Living case study; v2 is in development.
 reference now exists and the original is unchanged. Native button-paint fixes reproduce in the
 production build; exact aligned matching remains failed at16,913 pixels, without masks or tolerance.
 
+## Waiting for the actual image before checking it — 2026-12-10
+
+Hosted CI catches an image-decode failure in the existing saved-editor test after reopening. The
+new restricted-page test passes. Preview code replaces the original URL with a sampled thumbnail;
+the screenshot check now waits for that image's ready signal, keeping its strict decode assertion.
+Three fresh native runs and type-check pass. [Failure/source reasoning and exact validation](staging/image-readiness-2026-12-10/README.md).
+The new hosted result is pending, so CI is not marked green from local tests. No product render
+changed; existing actual screenshots remain current. Healthy latency measurement follows this fix.
+
 ## Restricted pages stop before capture or sign-in — 2026-12-10
 
 Native Chrome accepts/lists the correct notification on its settings page, another extension and

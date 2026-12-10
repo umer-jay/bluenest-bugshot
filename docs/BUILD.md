@@ -32,7 +32,9 @@ bug; same-card recovery/file proof passes. [Relay counterpart rollout](staging/r
 is verified; a live legacy fault case remains unverified. [Direct upload worker-stop recovery](staging/upload-recovery-2026-12-10/README.md) now passes with one
 card/exact files. [Rapid native submit](staging/rapid-submit-2026-12-10/README.md) also produces exactly1card for3form
 events. [Restricted-page native API/guard checks](staging/restricted-pages-2026-12-10/README.md) pass; visible
-OS toast remains a manual beta check. Next controlled healthy-flow wall time. Do not
+OS toast remains a manual beta check. [Hosted saved-editor readiness correction](staging/image-readiness-2026-12-10/README.md) passes3local
+repeats/types; new hosted result pending. Check it before the healthy-flow wall-time sample (<1s
+popup/<15s card per S-11.1). Do not
 repeat successful sends blindly.
 Older phase/CPU results below remain historical checkpoints, not waivers of the spec.
 

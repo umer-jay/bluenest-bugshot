@@ -1,0 +1,23 @@
+{
+  "hostedFailure": {
+    "runId": 48436168040,
+    "head": "1a0a61e7ecda52c7faa106492578b757c84f9d62",
+    "url": "https://github.com/umer-jay/bluenest-bugshot/actions/runs/48436168040",
+    "test": "tests/e2e/proof.spec.ts:112",
+    "failedAtLine": 524,
+    "error": "EncodingError: The source image cannot be decoded.",
+    "restrictedPageTest": "passed",
+    "otherNativePassed": 14
+  },
+  "localCorrection": {
+    "focusedNativeRepeats": 3,
+    "passed": 3,
+    "durationSeconds": 28.8,
+    "typecheckExit": 0,
+    "decodeAssertionRetained": true,
+    "fixedSleepAdded": false,
+    "blanketRetryAdded": false
+  },
+  "latestHostedCorrection": "Pending next pushed-head result; not claimed green",
+  "productCodeChanged": false
+}

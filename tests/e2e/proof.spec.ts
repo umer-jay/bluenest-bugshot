@@ -514,6 +514,7 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(editor.getByRole('button',{name:'Remove pasted-note.txt',exact:true})).toBeVisible();
     await expect(editor.getByRole('button',{name:'Remove dropped.pdf',exact:true})).toBeVisible();
     await expect(editor.getByRole('button',{name:'Create card',exact:true})).toBeEnabled();
+    await expect(editor.locator('.attachment-image[alt="evidence.png"]')).toHaveAttribute('data-preview-ready','true');
     await editor.screenshot({path:test.info().outputPath('saved-attachments.png'),caret:'hide'});
 
 
@@ -521,6 +522,9 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(editor.getByRole('heading', { name: 'Screenshot saved' })).toBeVisible();
     await editor.getByRole('button', { name: 'Reopen editor', exact: true }).click();
     await expect(editor.getByLabel('Title', { exact: true })).toHaveValue(fields.title);
+    // File preview swaps its original blob URL for a sampled thumbnail. Decode only the final
+    // current source; a real corrupt image must still fail the decode assertion below.
+    await expect(editor.locator('.attachment-image[alt="evidence.png"]')).toHaveAttribute('data-preview-ready','true');
     await editor.locator('img').evaluateAll(async (images) => Promise.all(images.map((image) => (image as HTMLImageElement).decode())));
     await editor.screenshot({ path: test.info().outputPath('saved-editor-before-send.png'), caret: 'hide' });
     await editor.locator('form').evaluate((form) => { (form as HTMLFormElement).requestSubmit(); (form as HTMLFormElement).requestSubmit(); });
