@@ -24,8 +24,7 @@ reply gate, confirms popup closure and verifies a real native Cancel removes the
 navigation, exact pixels/styles, identity, worker loss and tab switch. [After controlled markers](controlled-after-diagnostics.json),
 [navigation click/session/removal markers](navigation-after-diagnostics.json) and cleanup retained.
 Total255:44root/88extension/103Worker/20native; no new full255local run claimed for test-only change.
-Latest runtime metadata step had full254local pass. Hosted confirmation of this readiness correction
-is pending; no universal claim that every historical close/region/cancel failure is resolved.
+Latest runtime metadata step had full254local pass. Hosted confirmation now passes: [run48494294387 at4a85210](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48494294387), full255/types/build/dry-run. No universal claim that every historical close/region/cancel failure is resolved.
 
 ## Continuous work and publication
 

@@ -8,10 +8,18 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Slack readonly adapter prepared, not activated:** [mocked adapter/111 Worker checks](staging/slack-directory-2026-12-10/README.md).
+  Team-bound bot authentication/public cursor page, sanitized errors/body/deadline bounds. No route,
+  secret, provider call, grant or deployment. Next disabled route with Notion-workspace binding,
+  then compatible mapping/UI preparation. S-1.5/S-6.3 still open; delivery remains Phase2.
+- **Hosted readiness confirmation:** [run48494294387](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48494294387)
+  passes255/types/build/dry-run at4a85210. Controlled readiness correction verified on CI;
+  historical intermittent region/cancel/input failures are not universally closed.
+
 - **Native readiness corrected:** [controlled before-fail/types/15capture cases](staging/launch-readiness-2026-12-10/README.md).
   Actual heading can exist while own bootstrap popup stays open; wait for popup closure and source
   foreground before declaring ready. Native clicks/assertions unchanged, no sleeps/retries/app fix.
-  Total255/20native, no full255local claim; hosted result pending. Earlier region/cancel remain open.
+  Total255/20native, no full255local claim; hosted full255 now passes. Earlier region/cancel remain open.
 - **Continuous idle safety continuation enabled:** same prior task ID,1minute interval, no deadline,
   new short prompt; noon-stop task stays disabled. This is idle recovery, not a pacing instruction.
   [Exact configuration](staging/launch-readiness-2026-12-10/continuation.json). Caffeinate43623 active.

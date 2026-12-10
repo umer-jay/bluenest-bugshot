@@ -1,5 +1,16 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Prepare Slack discovery without opening access
+
+The readonly public-channel adapter is prepared with8 mocked safety cases. All111 Worker checks,
+types and build pass; no active route imports it. No Slack connection, permission or real message
+was added. Workspace-bound route and mapping/toggle integration remain before activation review.
+[Code evidence and limits](staging/slack-directory-2026-12-10/README.md). No UI changed, so no new
+screenshot is represented as Slack proof; earlier actual screenshots remain below.
+
+Hosted readiness run48494294387 also passes the complete255 checks/types/build/dry-run. This
+confirms the controlled readiness correction on CI; strict Figma and full-flow speed still fail.
+
 ## 2026-12-10 — Wait until Chrome can receive the test’s click
 
 A controlled test shows the frame can look ready while Chrome’s temporary launch popup remains

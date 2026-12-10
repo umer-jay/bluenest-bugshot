@@ -1,5 +1,15 @@
 # Dev log
 
+## 2026-12-10: Prepare public Slack directory without activating it
+
+- Added an unimported readonly Worker adapter and8 mocked safety cases. Team-bound bot identity,
+  public/unarchived paged metadata only, bounded body/deadline, fixed errors and no rate-limit retry.
+  Worker types/build/all111 checks pass; marker absent from runtime bundle. No real Slack call,
+  grant, secret, route, deployment or browser acceptance claimed. [Evidence](staging/slack-directory-2026-12-10/README.md).
+- Hosted4a85210 full255/types/build/dry-run succeeds; this confirms the controlled popup-readiness
+  fix on CI without universally closing historical intermittent failures. Figma16,913 and full-flow
+  speed remain open. Next disabled route with explicit Notion-workspace/Slack-team binding.
+
 ## 2026-12-10: Wait for the native launch popup before delivering capture input
 
 - [Controlled readiness test](staging/launch-readiness-2026-12-10/README.md) holds a successful
