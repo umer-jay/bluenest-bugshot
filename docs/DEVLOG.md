@@ -1,5 +1,15 @@
 # Dev log
 
+## 2026-12-10: Expose disabled Slack mapping API and retain hosted Close recurrence
+
+- Separate GET/POST route uses existing primary auth/workspace/origin gates, strict4096-byte JSON,
+  fresh channel evidence and atomic storage guards. Safe rate-limit/errors shared with discovery.
+  Legacy mapping response unchanged. Worker types/build/all139 tests pass (6new route cases).
+- [Evidence](staging/slack-mapping-api-2026-12-10/README.md): no live migration/config/grant/deploy/UI.
+  Earlier adc3cb0 CI48495867735 repeats Close timeout despite popup-closed/source-front markers;
+  no DOM-click/session stays5s. Downloaded artifact and actual screenshot retained. Next505657d CI
+  green is not a universal fix. Next native input/hit-target investigation before UI, no guessed fix.
+
 ## 2026-12-10: Verify selected Slack channel and recheck access atomically on save
 
 - Shared bounded bot adapter now verifies selected public channel via conversations.info. Saves use

@@ -8,17 +8,26 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Next priority: Close recurrence after readiness correction.** [adc3cb0 failed hosted run/artifact](staging/slack-mapping-api-2026-12-10/README.md).
+  Popup closed/source front before screenshot/Close; still no DOM-click marker, page session remains5s.
+  Later505657d CI passes, without resolving this failure. Inspect native input/hit target before UI;
+  no blind retries/sleeps/runtime guess. Raw bundle secrets/chirp-staging/hosted-48495867735.
+- **Gated Slack mapping route prepared:** [139 Worker checks/types/build](staging/slack-mapping-api-2026-12-10/README.md).
+  GET/POST separate version2 endpoint, strict bounded write/origin/primary auth, provider verification,
+  atomic access/revision, safe failures; legacy endpoint unchanged. No live migration/config/grant/
+  deploy/UI. Migration0006 required before live use. Slack remains inactive, delivery Phase2.
+
 - **Selected Slack channel freshly verified before storage:** [133 Worker checks/before-failing revocation case](staging/slack-selection-2026-12-10/README.md).
   Provider-owned name/public metadata only; pending verification cannot save after session revoke,
   generation change or competing destination edit. Types/build pass, no full/live/browser/CPU claim.
-  Helpers still unrouted; next separate gated mapping route then design-backed mapping/toggle UI.
+  Separate gated mapping route is now prepared; design-backed mapping/toggle UI still pending.
   No live migration/grant/config/deploy; Slack remains inactive and posting Phase2.
 
 - **Slack mapping storage prepared, not routed:** [separate contract/additive migration/CAS](staging/slack-mappings-2026-12-10/README.md).
   Legacy strict response unchanged, old saves preserve metadata, old removes trigger channel clear;
   shared revisions stop stale overwrites. Workspace types/build/257unit checks pass,7new cases.
   No live migration/config/grant/provider call/deploy/UI. Fresh selected-channel verification is now
-  prepared below the future separate gated mapping route; design-backed toggle UI remains.
+  prepared under the separate gated mapping route; design-backed toggle UI remains.
 
 - **Slack discovery route prepared, disabled:** [adapter/route and118 Worker checks](staging/slack-directory-2026-12-10/README.md).
   Primary session/origin + configured Notion-workspace gate before team-bound public metadata.

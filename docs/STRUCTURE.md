@@ -7,7 +7,7 @@ _Last updated: 2026-12-08 (v1.6.0 and local v2 foundation)_
 `packages/shared/src/slack.ts` holds the separate version2 contracts.
 `apps/worker/src/slack-mappings.ts` prepares internal CAS storage/catalog helpers behind
 `slack-access.ts`; migration0006 adds metadata and a legacy-compatible delete trigger. Existing
-mapping response shape stays unchanged. No live migration or write route. [Evidence and next
+mapping response shape stays unchanged. `slack-mapping-route.ts` now exposes a separate gated GET/POST endpoint. No live migration/config activation. [Evidence and next
 provider verification](staging/slack-mappings-2026-12-10/README.md).
 
 ## Prepared v2 Slack discovery

@@ -1,3 +1,4 @@
+import { slackMappingsRoute } from './slack-mapping-route';
 import { slackDirectory } from './slack-route';
 import { siteMappings } from './site-mappings';
 import { directSendRoute } from './direct-send';
@@ -59,11 +60,13 @@ export default {
     const assetMatch = path.match(/^\/v1\/assets\/([a-fA-F0-9-]{36})$/);
     const slackRoute=path==='/v1/slack/channels';
     const mappingsRoute=path==='/v1/site-mappings';
+    const slackMappings=path==='/v1/slack/mappings';
+    const multiMethodRoute=mappingsRoute||slackMappings;
     const destinationsRoute=path==='/v1/destinations';
     const destinationMatch=path.match(/^\/v1\/destinations\/([a-fA-F0-9-]{36})(\/fields)?$/);
     const fieldsRoute = path === '/v1/proof/fields';
     const configRoute = slackRoute || attachmentConfig || destinationsRoute || Boolean(destinationMatch) || fieldsRoute || path === '/v1/proof/config' || path === '/v1/proof/outputs';
-    if (!mappingsRoute && !directRoute && !directProofRoute && path !== '/v1/chirps' && !assetMatch && !attachmentMatch && !configRoute)
+    if (!multiMethodRoute && !directRoute && !directProofRoute && path !== '/v1/chirps' && !assetMatch && !attachmentMatch && !configRoute)
       return fail('INVALID_REQUEST', 'Route not found.', 404);
     if (
       !env.AUTH_DB ||
@@ -75,7 +78,7 @@ export default {
         return fail('ORIGIN_DENIED', 'An extension origin is required.', 403);
       headers.set(
         'Access-Control-Allow-Methods',
-        mappingsRoute ? 'GET, POST' : assetMatch || attachmentMatch?.[2] ? 'PUT' : configRoute ? 'GET' : 'POST',
+        multiMethodRoute ? 'GET, POST' : assetMatch || attachmentMatch?.[2] ? 'PUT' : configRoute ? 'GET' : 'POST',
       );
       headers.set(
         'Access-Control-Allow-Headers',
@@ -83,7 +86,7 @@ export default {
       );
       return new Response(null, { status: 204, headers });
     }
-    if (!(mappingsRoute && ['GET','POST'].includes(request.method)) && request.method !== (assetMatch || attachmentMatch?.[2] ? 'PUT' : configRoute ? 'GET' : 'POST'))
+    if (!(multiMethodRoute && ['GET','POST'].includes(request.method)) && request.method !== (assetMatch || attachmentMatch?.[2] ? 'PUT' : configRoute ? 'GET' : 'POST'))
       return fail('INVALID_REQUEST', 'Use POST for this route.', 405);
     try {
       const session = await authenticate(request, env);
@@ -93,6 +96,7 @@ export default {
           'Reconnect to Notion. Your draft is saved.',
           401,
         );
+      if (slackMappings) return await slackMappingsRoute(request,env,session,headers);
       if (slackRoute) return await slackDirectory(request,env,session,headers);
       if (mappingsRoute) return await siteMappings(request,env,session,headers);
       if (directRoute) return await directSendRoute(request, env, session, headers);

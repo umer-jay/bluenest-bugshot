@@ -1,5 +1,17 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Wire the verified mapping API and keep the Close failure open
+
+The separate Slack mapping endpoint is prepared with strict access/input/provider/revision guards.
+Worker types/build and139 checks pass (6new). It is inactive and undeployed; no live scope/config/
+migration. [Route proof and exact remaining work](staging/slack-mapping-api-2026-12-10/README.md).
+
+An earlier hosted run still fails native Close after the popup-readiness correction. Popup closed
+and source front markers were present, but no DOM click arrived/session remained. A subsequent
+passing run does not resolve it; the next task is this preserved failure's input/hit-target cause.
+
+![Actual credential-free hosted Close failure.](staging/slack-mapping-api-2026-12-10/hosted-close.png)
+
 ## 2026-12-10 — Verify channel identity and stop delayed writes after sign-out
 
 Prepared mapping saves now ask Slack for the selected public channel and use its current name.

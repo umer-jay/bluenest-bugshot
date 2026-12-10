@@ -4,7 +4,7 @@ import { AuthFailure } from './auth';
 import { requireSlackWorkspace } from './slack-access';
 import type { Env,Session } from './session';
 
-// Internal preparation, not routed. Every non-null selection is freshly verified before storage.
+// Every non-null selection is freshly verified before storage; callers authenticate the session.
 export async function saveVerifiedSlackMapping(env:Env,session:Session,input:unknown){
  const {teamId,token}=requireSlackWorkspace(env,session);
  const parsed=slackMappingWriteSchema.safeParse(input);
