@@ -85,6 +85,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Pending-draft navigation regression exposes missing original-source notice before destination choice. Existing notice reused; exact PNG/request kept, notice on different page/absent on original/return. Full247 checks/types/build pass. [Before/after evidence](staging/draft-navigation-2026-12-10/README.md). No live card/profile/reference/deploy change. Next hosted check and draft dismissal/identity guard audit.
 
+- Native draft identity/dismissal passes: different person/workspace refused before frame mount, original URL hidden/PNG-request intact, original identity reopens.12capture-native/types pass;248combined no full248local claim. [Evidence/initial assumption](staging/draft-identity-2026-12-10/README.md). Hostedc73ad14 full247 green. Actual popup is cramped80px; next preserve safety but fix error layout.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

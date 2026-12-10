@@ -8,6 +8,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Native pending-draft identity/dismissal guards pass:** [person/workspace popup and recovery](staging/draft-identity-2026-12-10/README.md).
+  Toolbar refuses another identity before mounting a frame; no source URL exposed/PNG overwritten.
+  Original identity reopens the same pending draft.12capture-native cases/types pass, one new native
+  case (248combined, no new full248local claim). Initial test wrongly expected a picker; retained
+  assumption failure and corrected actual-popup assertion. Hostedc73ad14 full247 green.
+  Native screenshot exposes cramped80px refusal popup; separate usability fix next. No runtime change.
+
 - **Pending-draft navigation warning fixed:** [before-fail/native fixture/full checks](staging/draft-navigation-2026-12-10/README.md).
   Draft/source PNG already survived navigation; pending destination omitted notice shown in editor.
   Reuse existing source notice in pending state. New native test verifies whole saved state equality,
@@ -143,9 +150,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Confirm hosted247-check result for the navigation fix, then audit unsent-draft protection when
-   destination selection is dismissed/reopened or identity changes. Prefer an uncovered assertion
-   in existing native coverage; avoid another live provider receipt without a new failure scenario.
+1. Fix the observed cramped launch-error popup (80px, heavily wrapped native screenshot), preserving
+   refusal/Settings behavior and saved draft. Add width/readability assertions in the existing guard
+   native case; no new permission/auth behavior or Figma-reference change.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

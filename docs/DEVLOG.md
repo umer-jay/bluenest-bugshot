@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-10: Verify native pending-draft dismissal and identity guards
+
+- [Native synthetic person/workspace switches](staging/draft-identity-2026-12-10/README.md) refuse
+  toolbar before mounting another editor/picker; original URL absent and entire saved PNG/request
+  unchanged. Restoring original identity reopens same draft, another dismissal keeps it. No runtime fix.
+- Initial test assumes picker opens; retained failure/source correction to stronger actual launch-popup
+  refusal. Targeted1case2.8s/all12capture cases39.1s/workspace types pass; one new native =248combined,
+  not a new full248local run. Hostedc73ad14 full247 green. Mock profile/server cleaned, retained profile
+  untouched; no Notion/live identity/card/grant/deploy. Case study has actual popup screenshot.
+- That screenshot reveals80px auto-sized error popup with heavy wrapping. Separate usability task
+  next; preserve guard/Settings and draft, no permission/reference/auth change. Speed/Figma stay open.
+
 ## 2026-12-10: Show original-source notice for a pending draft after navigation
 
 - [Native regression](staging/draft-navigation-2026-12-10/README.md) proves request/PNG already stay

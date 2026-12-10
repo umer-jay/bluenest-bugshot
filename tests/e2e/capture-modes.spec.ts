@@ -14,10 +14,11 @@ async function setup(dpr:number,zoom:number,height=2200,gutter=false){
  await context.route('https://api.notion.com/**',()=>{throw Error('Capture-only test must not call Notion');});
  const page=await context.newPage();await page.goto('chrome://extensions/');await page.evaluate('chrome.developerPrivate.updateProfileConfiguration({inDeveloperMode:true})');await page.close();const debug=await context.browser()!.newBrowserCDPSession();const {id}=await debug.send('Extensions.loadUnpacked',{path:resolve('apps/extension/.output/chrome-mv3')});const own=await context.newPage();await own.goto('chrome-extension://'+id+'/settings.html');const worker=context.serviceWorkers()[0]??await context.waitForEvent('serviceworker');await worker.evaluate(async identity=>{await (globalThis as any).chrome.storage.local.setAccessLevel({accessLevel:'TRUSTED_CONTEXTS'});await (globalThis as any).chrome.storage.session.setAccessLevel({accessLevel:'TRUSTED_CONTEXTS'});await (globalThis as any).chrome.storage.local.set({'chirp:connection':{credential:'a'.repeat(43),session:identity}});},identity);await own.close();
  const fixture=await context.newPage();await fixture.goto('http://127.0.0.1:'+port+'/');await fixture.bringToFront();const tabId=await worker.evaluate(async()=> (await (globalThis as any).chrome.tabs.query({active:true,currentWindow:true}))[0].id);await worker.evaluate(async({tabId,zoom})=>{await (globalThis as any).chrome.tabs.setZoom(tabId,zoom);},{tabId,zoom});await fixture.waitForTimeout(150);
- async function open(expectedHeading='Capture a screenshot'){await fixture.bringToFront();const targets=await debug.send('Target.getTargets',{filter:[{type:'tab'},{exclude:true}]}),target=targets.targetInfos.find(t=>t.type==='tab'&&t.url===fixture.url());if(!target)throw Error('Missing native target');await debug.send('Extensions.triggerAction',{id,targetId:target.targetId});await expect.poll(()=>fixture.frames().some(f=>f.url().startsWith('chrome-extension://'+id+'/inpage.html?'))).toBe(true);const frame=fixture.frames().find(f=>f.url().startsWith('chrome-extension://'+id+'/inpage.html?'))!;await frame.getByRole('heading',{name:expectedHeading,exact:true}).waitFor();return frame;}
+ async function trigger(){await fixture.bringToFront();const targets=await debug.send('Target.getTargets',{filter:[{type:'tab'},{exclude:true}]}),target=targets.targetInfos.find(t=>t.type==='tab'&&t.url===fixture.url());if(!target)throw Error('Missing native target');await debug.send('Extensions.triggerAction',{id,targetId:target.targetId});}
+ async function open(expectedHeading='Capture a screenshot'){await trigger();await expect.poll(()=>fixture.frames().some(f=>f.url().startsWith('chrome-extension://'+id+'/inpage.html?'))).toBe(true);const frame=fixture.frames().find(f=>f.url().startsWith('chrome-extension://'+id+'/inpage.html?'))!;await frame.getByRole('heading',{name:expectedHeading,exact:true}).waitFor();return frame;}
  async function saved(){return worker.evaluate(async tabId=>{const db=await new Promise<IDBDatabase>((ok,bad)=>{const r=indexedDB.open('chirp-proof');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});try{if(!db.objectStoreNames.contains('drafts'))return null;const v:any=await new Promise(ok=>{const r=db.transaction('drafts').objectStore('drafts').get(tabId);r.onsuccess=()=>ok(r.result)});if(!v)return null;const b=new Uint8Array(await v.screenshot.arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return {png:btoa(s),request:v.request,requiresDestination:v.requiresDestination};}finally{db.close()}},tabId);}
  async function cleanup(){await context.close();await new Promise<void>(ok=>server.close(()=>ok()));await rm(profile,{recursive:true,force:true});}
- return {context,fixture,worker,debug,id,tabId,open,saved,cleanup};
+ return {context,fixture,worker,debug,id,tabId,open,trigger,saved,cleanup};
 }
 for(const {dpr,zoom,gutter} of [{dpr:1,zoom:1,gutter:false},{dpr:2,zoom:1.25,gutter:false},{dpr:1,zoom:1,gutter:true},{dpr:2,zoom:1.25,gutter:true}])test(`region preserves exact viewport pixels at DPR${dpr} and zoom${zoom}${gutter?' with a stable scrollbar gutter':''}`,async()=>{
  const s=await setup(dpr,zoom,2200,gutter);try{const grant=await s.open();await grant.getByRole('button',{name:'Cancel capture',exact:true}).click();await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached'});const raw=await s.worker.evaluate(async()=>(globalThis as any).chrome.tabs.captureVisibleTab(undefined,{format:'png'}));const before=PNG.sync.read(Buffer.from(raw.split(',')[1],'base64'));const frame=await s.open();await frame.getByRole('button',{name:'Select region',exact:true}).click();const area=await frame.getByLabel('Select screenshot region',{exact:true}).boundingBox();if(!area)throw Error('Region surface missing');if(gutter){const source=await s.fixture.evaluate(()=>({width:innerWidth,client:document.documentElement.clientWidth}));expect(source.client).toBeLessThan(source.width);expect(area.width).toBe(source.width);}await s.fixture.mouse.move(area.x+area.width*.25,area.y+area.height*.2);await s.fixture.mouse.down();await s.fixture.mouse.move(area.x+area.width*.75,area.y+area.height*.7,{steps:4});await expect.poll(async()=> (await frame.locator('.capture-selection').boundingBox())?.width??0).toBeGreaterThan(2);await s.fixture.mouse.up();await frame.getByRole('heading',{name:'Where should this report go?',exact:true}).waitFor();const saved=await s.saved();if(!saved)throw Error('No capture saved');const actual=PNG.sync.read(Buffer.from(saved.png,'base64')),x=Math.floor(before.width*.25),y=Math.floor(before.height*.2),width=Math.ceil(before.width*.75)-x,height=Math.ceil(before.height*.7)-y;expect([actual.width,actual.height]).toEqual([width,height]);for(let row=0;row<height;row++)expect(actual.data.subarray(row*width*4,(row+1)*width*4).equals(before.data.subarray(((row+y)*before.width+x)*4,((row+y)*before.width+x+width)*4))).toBe(true);expect(saved.requiresDestination).toBe(true);await frame.getByRole('button',{name:'Close Chirp',exact:true}).click();await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached',timeout:5000});}finally{await s.cleanup();}
@@ -117,5 +118,33 @@ test('pending destination draft keeps its original source and warns after same-t
   expect(await s.saved()).toEqual(before);
   await s.fixture.goto(before.request.page.url);const originalPage=await s.open('Where should this report go?');
   await expect(originalPage.locator('aside.saved-status')).toHaveCount(0);expect(await s.saved()).toEqual(before);
+ }finally{await s.cleanup();}
+});
+
+test('dismissed pending draft is hidden and cannot be overwritten by another person or workspace',async()=>{
+ const s=await setup(1,1,1200);
+ try{
+  const frame=await s.open();await frame.getByRole('button',{name:'Visible area',exact:true}).click();
+  await frame.getByRole('heading',{name:'Where should this report go?',exact:true}).waitFor();
+  const original=await s.saved();if(!original)throw Error('Saved draft missing');
+  await frame.getByRole('button',{name:'Close Chirp',exact:true}).click();await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached'});
+  for(const changed of [{...identity,notionUserId:'77777777-7777-4777-8777-777777777777'},{...identity,workspaceId:'88888888-8888-4888-8888-888888888888'}]){
+   // Synthetic fixture identity only; the retained real staging profile is never opened.
+   await s.worker.evaluate(async session=>{await (globalThis as any).chrome.storage.local.set({'chirp:connection':{credential:'b'.repeat(43),session}});},changed);
+   await s.trigger();
+   const popupUrl='chrome-extension://'+s.id+'/launch.html';
+   await expect.poll(()=>s.context.pages().some(p=>p.url()===popupUrl)).toBe(true);
+   const blocked=s.context.pages().find(p=>p.url()===popupUrl)!;
+   await expect(blocked.locator('#status')).toContainText('your saved reports are kept');
+   await expect(blocked.locator('#settings')).toBeVisible();
+   expect(s.fixture.frames().some(f=>f.url().startsWith('chrome-extension://'+s.id+'/inpage.html?'))).toBe(false);
+   await expect(blocked.getByText(original.request.page.url,{exact:false})).toHaveCount(0);
+   expect(await s.saved()).toEqual(original);
+   await blocked.screenshot({path:test.info().outputPath(changed.notionUserId===identity.notionUserId?'workspace-blocked.png':'person-blocked.png')});
+   await blocked.close();
+  }
+  await s.worker.evaluate(async session=>{await (globalThis as any).chrome.storage.local.set({'chirp:connection':{credential:'a'.repeat(43),session}});},identity);
+  const recovered=await s.open('Where should this report go?');expect(await s.saved()).toEqual(original);
+  await recovered.getByRole('button',{name:'Close Chirp',exact:true}).click();await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached'});expect(await s.saved()).toEqual(original);
  }finally{await s.cleanup();}
 });

@@ -1,0 +1,32 @@
+
+Running 1 test using 1 worker
+
+(node:40051) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/capture-modes.spec.ts:123:1 › dismissed pending draft is hidden and cannot be overwritten by another person or workspace (6.9s)
+
+
+  1) tests/e2e/capture-modes.spec.ts:123:1 › dismissed pending draft is hidden and cannot be overwritten by another person or workspace 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      15 |  const page=await context.newPage();await page.goto('chrome://extensions/');await page.evaluate('chrome.developerPrivate.updateProfileConfiguration({inDeveloperMode:true})');await page.close();const debug=await context.browser()!.newBrowserCDPSession();const {id}=await debug.send('Extensions.loadUnpacked',{path:resolve('apps/extension/.output/chrome-mv3')});const own=await context.newPage();await own.goto('chrome-extension://'+id+'/settings.html');const worker=context.serviceWorkers()[0]??await context.waitForEvent('serviceworker');await worker.evaluate(async identity=>{await (globalThis as any).chrome.storage.local.setAccessLevel({accessLevel:'TRUSTED_CONTEXTS'});await (globalThis as any).chrome.storage.session.setAccessLevel({accessLevel:'TRUSTED_CONTEXTS'});await (globalThis as any).chrome.storage.local.set({'chirp:connection':{credential:'a'.repeat(43),session:identity}});},identity);await own.close();
+      16 |  const fixture=await context.newPage();await fixture.goto('http://127.0.0.1:'+port+'/');await fixture.bringToFront();const tabId=await worker.evaluate(async()=> (await (globalThis as any).chrome.tabs.query({active:true,currentWindow:true}))[0].id);await worker.evaluate(async({tabId,zoom})=>{await (globalThis as any).chrome.tabs.setZoom(tabId,zoom);},{tabId,zoom});await fixture.waitForTimeout(150);
+    > 17 |  async function open(expectedHeading='Capture a screenshot'){await fixture.bringToFront();const targets=await debug.send('Target.getTargets',{filter:[{type:'tab'},{exclude:true}]}),target=targets.targetInfos.find(t=>t.type==='tab'&&t.url===fixture.url());if(!target)throw Error('Missing native target');await debug.send('Extensions.triggerAction',{id,targetId:target.targetId});await expect.poll(()=>fixture.frames().some(f=>f.url().startsWith('chrome-extension://'+id+'/inpage.html?'))).toBe(true);const frame=fixture.frames().find(f=>f.url().startsWith('chrome-extension://'+id+'/inpage.html?'))!;await frame.getByRole('heading',{name:expectedHeading,exact:true}).waitFor();return frame;}
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^
+      18 |  async function saved(){return worker.evaluate(async tabId=>{const db=await new Promise<IDBDatabase>((ok,bad)=>{const r=indexedDB.open('chirp-proof');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});try{if(!db.objectStoreNames.contains('drafts'))return null;const v:any=await new Promise(ok=>{const r=db.transaction('drafts').objectStore('drafts').get(tabId);r.onsuccess=()=>ok(r.result)});if(!v)return null;const b=new Uint8Array(await v.screenshot.arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return {png:btoa(s),request:v.request,requiresDestination:v.requiresDestination};}finally{db.close()}},tabId);}
+      19 |  async function cleanup(){await context.close();await new Promise<void>(ok=>server.close(()=>ok()));await rm(profile,{recursive:true,force:true});}
+      20 |  return {context,fixture,worker,debug,id,tabId,open,saved,cleanup};
+        at Object.open (/Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/tests/e2e/capture-modes.spec.ts:17:489)
+        at /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/tests/e2e/capture-modes.spec.ts:133:18
+
+    Error Context: test-results/capture-modes-dismissed-pe-92cc1-another-person-or-workspace/error-context.md
+
+  1 failed
+    tests/e2e/capture-modes.spec.ts:123:1 › dismissed pending draft is hidden and cannot be overwritten by another person or workspace 

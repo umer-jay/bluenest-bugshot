@@ -1,5 +1,17 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Refuse another identity without losing the pending draft
+
+Native synthetic person/workspace switches cannot open an editor or overwrite an unsent draft;
+the saved source URL is absent from refusal UI. Returning to the original identity reopens the same
+PNG/request. All12capture-native cases/types pass; no runtime identity change or real account test.
+
+![Actual native refusal popup; narrow wrapping is the next usability issue.](staging/draft-identity-2026-12-10/person-blocked.png)
+
+[Evidence and corrected initial test assumption](staging/draft-identity-2026-12-10/README.md).
+The guard is stronger than the first test expected. Its80px popup is cramped; that separate layout
+follow-up does not mean draft/identity protection failed. No live card, grants or deployment.
+
 ## 2026-12-10 — Keep the original page clear when a draft moves across navigation
 
 A native regression exposed a real warning gap: pending destination kept the old screenshot/source
