@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Verify a second real client theme without another user lookup
+
+Connected QA records and BlueNest’s public portfolio identify Poubel. Actual native popup is ready
+in373ms; sampled page styles/scroll/attributes remain unchanged and Product Details toggles after
+Cancel. No capture/Notion request,43saved drafts unchanged and browser closed.
+[Public sources, exact checks and limits](staging/poubel-popup-2026-12-10/README.md).
+
+![Actual native popup on Poubel product page.](staging/poubel-popup-2026-12-10/popup.png)
+
+One site/unattributed error remains unexplained; no general no-slowdown claim. This is second client
+popup evidence after Pastael, not a new screenshot/card receipt or all3themes. Picante is password-
+gated and not counted. Figma16,913 and broader live Slack/performance/release gates remain open.
+
 ## 2026-12-10 — Make Full page test clicks prove readiness
 
 Latest CI stopped before active capture: its picker stayed visible and scroll remained137. The test

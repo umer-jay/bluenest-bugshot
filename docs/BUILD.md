@@ -50,7 +50,9 @@ Existing assertions stay strict; no masks, tolerance, retries or rerun-to-green 
    Disabled staging rollout/readback is verified; no Slack scopes/token/activation are installed.
    [Latest deployment](staging/slack-rollout-2026-12-10/README.md). Slack delivery belongs to Phase2.
 4. **Broader beta:** another tester sets up from README; verify three actual client themes and
-   visible restricted-page OS notification. Only Pastael is an actual public client sample so far.
+   visible restricted-page OS notification. Pastael has actual flow receipts; [Poubel popup/style/close](staging/poubel-popup-2026-12-10/README.md)
+   adds a second client sample, with one unexplained site error and no capture/card/slowdown claim.
+   Third client popup remains open.
    Automated guest checks are accepted for now. Legacy relay fault coverage remains limited.
 5. **Release:** finish all affected privacy/permission/quality checks and private beta/store delivery.
    Umer owns version/release approval. No production/main push or new permission is authorized by

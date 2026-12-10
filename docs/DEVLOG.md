@@ -1,5 +1,16 @@
 # Dev log
 
+## 2026-12-10: Verify Poubel as a second actual client popup sample
+
+- Connected QA/public agency case establish Poubel; [actual ordinary native product popup](staging/poubel-popup-2026-12-10/README.md)
+  frame363ms/picker373ms, styles/scroll/attributes unchanged, closedShadow/font isolation and native
+  Cancel/session removal. Product Details still toggles;0capture/staging/Notioncalls,43older whole-
+  record+Blob digests unchanged/login reused/browser closed. New reusable read-only QA script.
+- No extension-origin errors identified,1site/unattributed page error without phase retained; cause
+  unproven, no error-free/no-slowdown claim. DOM/resource counts are page snapshot, not heavy label.
+- Second client popup only, not Poubel capture/card or full3-theme acceptance. Picante password
+  gated/notcounted, public Lexxola case nextcandidate. No app/deploy/grant/paid/version/Figma change.
+
 ## 2026-12-10: Require native actionability for Full page test inputs
 
 - Latest97c1050 hosted48509403907 fails plain cancel test scroll137 after bare coordinate click;

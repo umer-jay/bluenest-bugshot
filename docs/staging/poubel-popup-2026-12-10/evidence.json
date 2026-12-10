@@ -1,0 +1,42 @@
+{
+  "startedAt": "2026-12-10T09:06:32.305Z",
+  "client": "poubel",
+  "url": "https://poubel.com/products/evil-eye-charm-silver",
+  "ordinaryNetwork": true,
+  "retainedProfile": true,
+  "captures": 0,
+  "providerRequests": 0,
+  "extensionErrors": 0,
+  "siteErrors": 1,
+  "complete": true,
+  "previousDraftCount": 43,
+  "loginReused": true,
+  "workerReloaded": true,
+  "httpStatus": 200,
+  "page": {
+    "shopifyPresent": true,
+    "themeRole": "main",
+    "domElements": 6134,
+    "scripts": 128,
+    "stylesheets": 67,
+    "resourceEntries": 286,
+    "totalHeight": 3825,
+    "themeFingerprint": "18a3414315b5a2b068f53022bbba0096aae2d1819129a328278659134e7bf30f"
+  },
+  "frameAttachedMs": 362.8734590000022,
+  "pickerReadyMs": 373.1742919999997,
+  "sourceStylesDuringUnchanged": true,
+  "closedShadow": true,
+  "directChirpIframeCount": 0,
+  "popupFont": "\"Chirp Inter Tight\", sans-serif",
+  "hostRemoved": true,
+  "sourceStylesAfterUnchanged": true,
+  "siteControl": {
+    "kind": "details-summary",
+    "toggled": true
+  },
+  "draftsUnchanged": true,
+  "sessionRemoved": true,
+  "browserClosed": true,
+  "finishedAt": "2026-12-10T09:06:51.422Z"
+}
