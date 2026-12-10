@@ -8,11 +8,17 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Selected Slack channel freshly verified before storage:** [133 Worker checks/before-failing revocation case](staging/slack-selection-2026-12-10/README.md).
+  Provider-owned name/public metadata only; pending verification cannot save after session revoke,
+  generation change or competing destination edit. Types/build pass, no full/live/browser/CPU claim.
+  Helpers still unrouted; next separate gated mapping route then design-backed mapping/toggle UI.
+  No live migration/grant/config/deploy; Slack remains inactive and posting Phase2.
+
 - **Slack mapping storage prepared, not routed:** [separate contract/additive migration/CAS](staging/slack-mappings-2026-12-10/README.md).
   Legacy strict response unchanged, old saves preserve metadata, old removes trigger channel clear;
   shared revisions stop stale overwrites. Workspace types/build/257unit checks pass,7new cases.
-  No live migration/config/grant/provider call/deploy/UI. Next fresh selected-channel verification,
-  separate gated mapping contract route and design-backed toggle UI; no direct client-ID writes.
+  No live migration/config/grant/provider call/deploy/UI. Fresh selected-channel verification is now
+  prepared below the future separate gated mapping route; design-backed toggle UI remains.
 
 - **Slack discovery route prepared, disabled:** [adapter/route and118 Worker checks](staging/slack-directory-2026-12-10/README.md).
   Primary session/origin + configured Notion-workspace gate before team-bound public metadata.

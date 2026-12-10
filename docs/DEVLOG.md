@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-10: Verify selected Slack channel and recheck access atomically on save
+
+- Shared bounded bot adapter now verifies selected public channel via conversations.info. Saves use
+  provider-owned current name, rejecting private/archived/mismatched identities. Clear avoids provider
+  calls. Existing discovery/error/rate/deadline policy retained; no new activated Slack scope.
+- Controlled pending verification reproduces revoked-session/generation writes before guard (2fail).
+  SQL write now atomically checks active session/expiry/connection generation/person/workspace and
+  mapping revision. Both pass after; concurrent destination edit also cannot be overwritten.
+- Worker types/build/all133 checks pass (11new); [raw before/after evidence](staging/slack-selection-2026-12-10/README.md).
+  No live requests, route/UI, migration/config/grant/deploy or native/CPU claim. Next separate gated
+  mapping route. Strict Figma16,913 and full-flow speed remain open; actual posting stays Phase2.
+
 ## 2026-12-10: Preserve legacy mapping clients while preparing Slack metadata
 
 - Added separate strict Slack/version2 catalog contract, internal gated metadata read/CAS write,

@@ -1,6 +1,6 @@
 # Slack mapping storage preparation — 2026-12-10
 
-S-1.4/S-1.5/S-6.3 remain incomplete. This step prepares a separate version2 catalog contract and
+Storage checkpoint505657d. Later [fresh channel verification and atomic access guards](../slack-selection-2026-12-10/README.md) are now prepared. S-1.4/S-1.5/S-6.3 remain incomplete. This step prepares a separate version2 catalog contract and
 internal storage helpers. No new write/catalog route or UI consumes them; real channel selection
 must be verified against Slack before a future handler calls `saveVerifiedSlackMapping`.
 No staging migration/config/grant/secret/deployment or actual provider request occurred.

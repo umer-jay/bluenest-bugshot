@@ -1,5 +1,14 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Verify channel identity and stop delayed writes after sign-out
+
+Prepared mapping saves now ask Slack for the selected public channel and use its current name.
+A controlled test caught writes finishing after access was revoked during verification; the database
+write now checks access and revision atomically. Both before-failing cases pass, along with all133
+Worker checks/types/build. [Actual mock/D1 failure and correction](staging/slack-selection-2026-12-10/README.md).
+No live Slack calls, activation, migration or deployment. Mapping route/UI still pending; backend
+work adds no new screenshot, and prior actual screenshots remain below. Figma/speed stay open.
+
 ## 2026-12-10 — Add Slack metadata without breaking older builds
 
 A separate mapping contract keeps the existing strict response unchanged. Channel/destination edits

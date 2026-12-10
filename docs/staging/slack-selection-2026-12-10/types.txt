@@ -1,0 +1,4 @@
+
+> @chirp/worker@0.0.0 typecheck /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/worker
+> tsc --noEmit
+

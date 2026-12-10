@@ -1,0 +1,16 @@
+
+> @chirp/worker@0.0.0 test /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/worker
+> vitest run
+
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/worker
+
+
+ Test Files  11 passed (11)
+      Tests  133 passed (133)
+   Start at  12:33:08
+   Duration  2.86s (transform 55%, tests 30%, import 13%, worker 2%)
+
+    Isolate  11 workers spawned · ~545ms startup each (spawn + environment, per file)
+             at least ~311ms faster with isolate: false — reuses workers across files instead of one per file
+

@@ -1,0 +1,40 @@
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/worker
+
+ ❯ tests/slack-mappings.test.ts (8 tests | 2 failed) 46ms
+   × refuses mapping persistence after session revoked during channel verification 6ms
+   × refuses mapping persistence after connection generation replaced during channel verification 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/slack-mappings.test.ts > refuses mapping persistence after session revoked during channel verification
+ FAIL  tests/slack-mappings.test.ts > refuses mapping persistence after connection generation replaced during channel verification
+AssertionError: promise resolved "2" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+2
+
+ ❯ tests/slack-mappings.test.ts:73:67
+     71|   reached();return new Promise<Response>(resolve=>{release=resolve;});
+     72|  });
+     73|  const pending=expect(saveVerifiedSlackMapping(env,session,patch)).rej…
+       |                                                                   ^
+     74|  if(kind==='session revoked')await bindings.AUTH_DB.prepare('UPDATE se…
+     75|  else await bindings.AUTH_DB.prepare('UPDATE connections SET generatio…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  12:32:41
+   Duration  591ms (transform 62%, import 22%, tests 13%, worker 2%)
+
+undefined
+/Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/worker:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run tests/slack-mappings.test.ts

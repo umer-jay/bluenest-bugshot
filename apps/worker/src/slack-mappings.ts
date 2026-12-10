@@ -1,18 +1,27 @@
 import { slackMappingCatalogSchema,slackMappingSchema,slackMappingWriteSchema } from '@chirp/shared/slack';
+import { slackChannelInfo } from './slack-directory';
 import { AuthFailure } from './auth';
 import { requireSlackWorkspace } from './slack-access';
 import type { Env,Session } from './session';
 
-// Internal preparation, not routed. Future handler must verify the selected public channel with
-// Slack before calling this; a typed channel ID/name from the extension is not provider evidence.
+// Internal preparation, not routed. Every non-null selection is freshly verified before storage.
 export async function saveVerifiedSlackMapping(env:Env,session:Session,input:unknown){
- const {teamId}=requireSlackWorkspace(env,session);
+ const {teamId,token}=requireSlackWorkspace(env,session);
  const parsed=slackMappingWriteSchema.safeParse(input);
  if(!parsed.success)throw new AuthFailure(422,'INVALID_REQUEST','Check the selected channel and mapping revision.');
  const value=parsed.data;
  if(value.slack&&value.slack.teamId!==teamId)throw new AuthFailure(403,'INVALID_REQUEST','Choose a channel from the configured Slack workspace.');
- const changed=await env.AUTH_DB.prepare('UPDATE site_mappings SET slack_config=?,revision=revision+1 WHERE workspace_id=? AND domain=? AND path_prefix=? AND revision=? AND deleted=0 RETURNING revision')
-  .bind(value.slack?JSON.stringify(value.slack):null,session.workspaceId,value.domain,value.pathPrefix,value.expectedRevision).first<{revision:number}>();
+ const verified=value.slack?await slackChannelInfo({token,expectedTeamId:teamId,channelId:value.slack.channel.id}):null;
+ const config=verified?{...verified,enabled:value.slack!.enabled}:null;
+ // Verification can take seconds. Recheck revocation/identity in the write statement itself,
+ // not just before the provider call; no intervening logout may persist a delayed selection.
+ const changed=await env.AUTH_DB.prepare(`UPDATE site_mappings SET slack_config=?,revision=revision+1
+  WHERE workspace_id=? AND domain=? AND path_prefix=? AND revision=? AND deleted=0
+  AND EXISTS (SELECT 1 FROM sessions s JOIN connections c ON c.id=s.connection_id AND c.generation=s.generation
+   WHERE s.credential_hash=? AND s.revoked_at IS NULL AND s.expires_at>?
+   AND c.id=? AND c.generation=? AND c.workspace_id=? AND c.notion_user_id=? AND c.status='active')
+  RETURNING revision`)
+  .bind(config?JSON.stringify(config):null,session.workspaceId,value.domain,value.pathPrefix,value.expectedRevision,session.credentialHash,Date.now(),session.connectionId,session.generation,session.workspaceId,session.notionUserId).first<{revision:number}>();
  if(!changed)throw new AuthFailure(409,'INVALID_REQUEST','This mapping changed. Reload site mappings before trying again.');
  return changed.revision;
 }

@@ -43,3 +43,20 @@ it('aborts a stalled provider request within one deadline and sanitizes transpor
  const pending=expect(slackChannelPage(input,fetcher)).rejects.toMatchObject({code:'UNAVAILABLE',message:'Slack channel discovery: UNAVAILABLE.'});
  await vi.advanceTimersByTimeAsync(10_000);await pending;expect(signal?.aborted).toBe(true);expect(fetcher).toHaveBeenCalledTimes(1);
 });
+
+it('verifies a selected channel using fresh bot identity and provider-owned display fields',async()=>{
+ const {slackChannelInfo}=await import('../src/slack-directory');
+ const fetcher=mock([identity,{ok:true,channel:{...channel,name:'renamed-qa',context_team_id:'T123',topic:{value:'not returned'}}}]);
+ expect(await slackChannelInfo({...input,channelId:'C123'},fetcher)).toEqual({teamId:'T123',channel:{id:'C123',name:'renamed-qa'}});
+ const url=new URL(String(fetcher.mock.calls[1]![0]));expect(url.pathname).toBe('/api/conversations.info');expect(url.searchParams.get('channel')).toBe('C123');expect(url.searchParams.get('include_num_members')).toBe('false');
+});
+it.each([{is_private:true},{is_archived:true},{is_channel:false},{id:'COTHER'},{context_team_id:'TOTHER'}])('rejects a selected channel outside the permitted public identity (%j)',async override=>{
+ const {slackChannelInfo}=await import('../src/slack-directory');const fetcher=mock([identity,{ok:true,channel:{...channel,...override}}]);
+ await expect(slackChannelInfo({...input,channelId:'C123'},fetcher)).rejects.toMatchObject({code:'ACCESS_DENIED'});
+});
+it('refuses malformed channel IDs before network and missing channels without leaking provider details',async()=>{
+ const {slackChannelInfo}=await import('../src/slack-directory');const fetcher=mock([]);
+ await expect(slackChannelInfo({...input,channelId:'C123&token=bad'},fetcher)).rejects.toMatchObject({code:'CONFIGURATION'});expect(fetcher).not.toHaveBeenCalled();
+ const missing=mock([identity,{ok:false,error:'channel_not_found',details:input.token}]);
+ await expect(slackChannelInfo({...input,channelId:'C123'},missing)).rejects.toMatchObject({code:'ACCESS_DENIED',message:'Slack channel discovery: ACCESS_DENIED.'});
+});
