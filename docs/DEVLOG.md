@@ -1,5 +1,16 @@
 # Dev log
 
+## 2026-12-10: Verify disconnect during both in-flight screenshot requests
+
+- [Controlled local integration](staging/parallel-disconnect-2026-12-10/README.md) removes connection
+  after2screenshot sends start, releases replies, verifies no context upload/claim/create and failed
+  draft with unchanged request/images. Same-person/workspace newcredential Retry reuses bothroles,
+  creates1card; eachimage sent once. Existing runtime passes; no app/security-boundary change.
+- All23direct-send tests and workspace typecheck recorded; no full-suite/native/live-auth/new-card
+  claim. Prior actual worker-loss screenshots/receipts remain separate. No fabricated new screenshot.
+- No new permission/deploy/paid/version/collector/Figma change. Historical input faults, strict16,913,
+  general speed/live Slack/beta/release remain open. Continue specific independent acceptance work.
+
 ## 2026-12-10: Recover after both concurrent screenshot acknowledgments are lost
 
 - [Actual ordinary-network native fault](staging/parallel-upload-recovery-2026-12-10/README.md) holds

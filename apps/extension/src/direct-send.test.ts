@@ -226,3 +226,30 @@ it('validates both local PNG roles before starting either provider upload',async
  expect(p.files.size).toBe(0);expect(p.fetcher.mock.calls.some(([url])=>String(url)==='https://api.notion.com/v1/file_uploads')).toBe(false);
  expect(p.state).toBe('prepared');expect((await readProof(9))?.state).toBe('failed');
 });
+
+it('disconnect during both screenshot uploads blocks later uploads and card creation, then reconnect reuses completed roles',async()=>{
+ const p=provider(),base=p.fetcher.getMockImplementation()!;let release!:()=>void,started=0;
+ const gate=new Promise<void>(resolve=>{release=resolve;});
+ p.fetcher.mockImplementation(async(url,init)=>{
+  const u=new URL(String(url)),file=p.files.get(u.pathname.split('/')[3]!);
+  if(u.hostname==='api.notion.com'&&u.pathname.endsWith('/send')&&['annotated.png','screenshot.png'].includes(file?.name??'')){started++;await gate;}
+  return base(url,init);
+ });
+ const before=await readProof(9),sending=sendSavedProof(9),outcome=sending.catch(()=>undefined);
+ try{
+  await vi.waitFor(()=>expect(started).toBe(2));
+  await fakeBrowser.storage.local.remove('chirp:connection');release();
+  await expect(sending).rejects.toThrow(/Reconnect/);await outcome;
+  const failed=await readProof(9);expect(failed?.state).toBe('failed');expect(failed?.request).toEqual(before?.request);
+  expect(new Uint8Array(await failed!.screenshot.arrayBuffer())).toEqual(bytes);
+  expect(new Uint8Array(await failed!.originalOutput!.arrayBuffer())).toEqual(bytes);
+  expect(p.files.size).toBe(2);expect([...p.files.values()].every(f=>f.status==='uploaded')).toBe(true);
+  expect(p.state).toBe('prepared');expect(p.fetcher.mock.calls.some(([url])=>String(url).endsWith('/claim')||String(url)==='https://api.notion.com/v1/pages')).toBe(false);
+  const ids=[...p.files.keys()],sends=()=>ids.map(id=>p.fetcher.mock.calls.filter(([url])=>String(url).endsWith('/file_uploads/'+id+'/send')).length);
+  expect(sends()).toEqual([1,1]);
+  await fakeBrowser.storage.local.set({'chirp:connection':{credential:'b'.repeat(43),session:identity}});
+  await sendSavedProof(9);expect((await readProof(9))?.state).toBe('sent');expect(p.state).toBe('done');
+  expect(sends()).toEqual([1,1]);expect(p.files.size).toBe(3);
+  expect(p.fetcher.mock.calls.filter(([url])=>String(url)==='https://api.notion.com/v1/pages')).toHaveLength(1);
+ }finally{release();await outcome;}
+});

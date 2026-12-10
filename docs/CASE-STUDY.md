@@ -1,5 +1,16 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Disconnect safely while both screenshots are uploading
+
+A controlled local test removes the connection after both screenshot requests start. Existing calls
+finish, but no context upload/card claim/create follows; saved request and images remain intact.
+Retry after same-person/workspace reconnect reuses both completed uploads and creates one card.
+All23direct-send cases pass; runtime needed no change. [Test scope and raw checks](staging/parallel-disconnect-2026-12-10/README.md).
+
+This is synthetic auth evidence, not an actual logout/reconnect or new live receipt. The preceding
+[actual worker-loss Retry screenshot](staging/parallel-upload-recovery-2026-12-10/retry.png) illustrates
+a different fault. No new screenshot fabricated; visual/performance/beta acceptance stays open.
+
 ## 2026-12-10 — Recover when both screenshot replies are lost
 
 Both real Notion uploads returned200 but their replies were withheld. The test verified durable

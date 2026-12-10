@@ -1,0 +1,9 @@
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension
+
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  13:51:46
+   Duration  977ms (tests 86%, import 7%, transform 6%, setup 1%)
+

@@ -12,6 +12,10 @@ belongs in [DEVLOG.md](DEVLOG.md).
   Bluenest Bugshot checkout remains untouched. Commit/push each verified step; no main/history/version
   or new grants/paid/production/subagents. Continuous work supersedes noon/paced slices; one-minute
   idle safety continuation remains enabled. Owned caffeinate PID5543/session43623 active.
+- **Disconnect boundary verified locally:** [23 direct-send cases/types](staging/parallel-disconnect-2026-12-10/README.md).
+  Remove connection while both image requests held; replies may finish, but no context/claim/create.
+  Request/images retained; same-person/workspace newcredential Retry reuses images/creates1card.
+  Existing runtime passes, no live logout/newcard/native/full-suite claim. Prior live evidence separate.
 - **Both overlapping uploads survive worker loss:** [actual withheld-200/restart/Retry evidence](staging/parallel-upload-recovery-2026-12-10/README.md).
   Two exact owned role IDs durably inflight, worker stop/new instance, saved report unchanged and
   both new generations complete. Independent1card/both whole exact image hashes,42older summaries
