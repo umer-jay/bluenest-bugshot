@@ -1,5 +1,19 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Where the request time goes
+
+One diagnostic native flow took 22.17 seconds overall and 13.95 seconds after Create card.
+The send phase made 27 requests: Notion durations total 8.51 seconds, staging 5.27 seconds.
+Twelve fresh access checks account for 4.29 seconds. Network timing is not Worker CPU, and these
+numbers do not promise equivalent savings. Repeated metadata deserves scoped reuse/invalidation
+review; existing authorization, duplicate detection and durable ledger checks stay intact.
+
+![Actual profiled sent screen, captured after timing ended.](staging/request-timing-2026-12-10/sent.png)
+
+[Trace, conditions, chart and independent receipt](staging/request-timing-2026-12-10/README.md).
+Exactly one card/both screenshots verified, 33 earlier reports unchanged. No product/deployment
+change; full speed target and strict Figma remain open. Original slower sample remains recorded.
+
 [Notion edition](https://app.notion.com/p/430d8c3ba7158135bb89cc4bf905d3b0)
 
 Last updated: 2026-12-10. Living case study; v2 is in development.

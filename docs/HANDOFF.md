@@ -8,6 +8,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Request costs measured:** [native trace and limits](staging/request-timing-2026-12-10/README.md).
+  One ordinary flow: 22.17 s overall / 13.95 s submit. Submit makes 27 requests: Notion 8.51 s,
+  staging 5.27 s (including 12 fresh access checks / 4.29 s). Network durations are not Worker CPU.
+  Exactly one card/both 310,452-byte files independently verified; 33 earlier reports unchanged.
+  Next inspect repeated metadata for safe scoped reuse/concurrent reads with identity/destination
+  invalidation tests; retain fresh send validation, every provider attempt's authorization and ledger.
+
 - **Latest healthy latency sample:** [conditions/timings/card proof](staging/healthy-latency-2026-12-10/README.md).
   Frame104ms/picker115ms, submit→card13.93s, complete automated unmapped-site path23.70s.
   Full path exceeds15s; no general S-11.1 pass. Exactly1card/both310,452-byte files verified;
@@ -76,9 +83,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Profile healthy pre-submit metadata and send-phase request durations/counts, without skipping
-   authorization/queues or changing the immutable/create ledger. Compare configured setup only
-   with explicit conditions; retain full-path23.70s sample. S-11.1 targets remain<1s/<15s.
+1. Review repeated metadata request costs for safe scoped reuse/concurrent UI loading. Add identity/
+   destination invalidation coverage before product changes; preserve fresh send validation and
+   provider-attempt authorization/queues/ledger. Retain both slow samples; targets stay <1s/<15s.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

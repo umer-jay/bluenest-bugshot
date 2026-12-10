@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "phase": "capture-and-fields",
+      "service": "notion",
+      "requests": 6,
+      "sumDurationMs": 3533.383000030881
+    },
+    {
+      "phase": "capture-and-fields",
+      "service": "staging",
+      "requests": 8,
+      "sumDurationMs": 2757.489000010537
+    },
+    {
+      "phase": "submit",
+      "service": "notion",
+      "requests": 12,
+      "sumDurationMs": 8508.127000008244
+    },
+    {
+      "phase": "submit",
+      "service": "staging",
+      "requests": 15,
+      "sumDurationMs": 5271.67700001155
+    }
+  ],
+  "limit": "Sums of CDP request durations, not independent CPU or guaranteed optimization savings. One worker observed; no headers/bodies/query values persisted."
+}

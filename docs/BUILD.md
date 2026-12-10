@@ -108,3 +108,6 @@ No device-emulation detection, real-mobile support, desktop app, Shopify alert s
 buffer, debugger-based deep capture or theme snippet. Later opt-ins and ideas live in
 [FEATURES.md](FEATURES.md), outside this checklist. Product decisions D9–D21 are settled; the spike
 results are technical unknowns, not a reason to reopen those decisions.
+
+Latest diagnostic: [request timing](staging/request-timing-2026-12-10/README.md), full flow 22.17 s.
+Next review repeated metadata with scoped invalidation tests; retain fresh send authorization/ledger.

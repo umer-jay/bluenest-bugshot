@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-10: Profile healthy metadata and submit request costs
+
+- Diagnostic native CDP observer records allowlisted route labels, monotonic durations/status only;
+  no interception, headers, bodies, query values, credentials or signed asset URLs persisted.
+- [Trace/actual screenshot/receipt](staging/request-timing-2026-12-10/README.md): one ordinary region
+  flow 22.17 s overall, 13.95 s submit. Submit has 27 requests, Notion 8.51 s / staging 5.27 s;
+  12 access checks account for 4.29 s. No speed pass, CPU inference or guaranteed savings claim.
+- Exactly one card/both 310,452-byte files verified; 33 prior report summaries unchanged, zero
+  extension errors. Browser closed, login/drafts kept. Node syntax/diff checks pass, case study
+  updated. No product/deploy/permission/paid/production/version/collector change. Next review scoped
+  metadata reuse/concurrent reads with identity/destination invalidation; preserve all send guards.
+
 ## 2026-12-10: Measure a healthy direct flow; retain the slow complete-path result
 
 - Hosted e14fe6c passes all239checks/staging dry-run. One no-fault/no-restart native ordinary-network

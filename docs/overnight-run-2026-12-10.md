@@ -61,6 +61,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Healthy latency: hosted e14fe6c green; native frame104ms/picker115ms, submit13.93s, complete automated unmapped path23.70s (>15s).1card/both310,452-byte files verified;32old summaries unchanged. [Conditions/chart](staging/healthy-latency-2026-12-10/README.md). Next safe metadata/send profiling; no speed waiver or deleted slow sample.
 
+- Request profiling: one ordinary flow 22.17 s overall / 13.95 s submit. Submit27requests: Notion8.51s/staging5.27s; 12access checks4.29s. [Trace/receipt](staging/request-timing-2026-12-10/README.md). One card/files verified,33older reports unchanged. No product change; next scoped metadata reuse/invalidation review.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.
