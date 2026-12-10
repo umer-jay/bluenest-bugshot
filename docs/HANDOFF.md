@@ -8,6 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Extension Slack client prepared, unimported:** [identity/credential/body-race guards and99extension checks](staging/slack-client-2026-12-10/README.md).
+  Existing Worker host only, strict paginated team/workspace contracts, safe typed stale/rate/errors,
+  no retries/storage/draft changes. Workspace types/build pass; no live API/native/UI/CPU claim.
+  Next check completed CI trace if available, otherwise design-backed setup/client-handler integration.
+  Latest50b7799 input-trace CI48497760513 still in progress when checked. Slack remains inactive.
+
 - **Close input probe/trace ready, cause still open:** [successful local native delivery and controlled failure export](staging/close-input-2026-12-10/README.md).
   Focus/hit/enabled/rect/trusted pointer events plus failure-only native action trace; exact click,
   removal and draft assertions unchanged. Types/affected case pass3.1s; forced export validated

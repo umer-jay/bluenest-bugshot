@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-10",
+  "workspaceTypes": "passed",
+  "initialUnitCounts": {
+    "root": 47,
+    "extension": 97,
+    "worker": 139
+  },
+  "finalExtensionChecks": 99,
+  "newClientCases": 11,
+  "workspaceBuild": "passed",
+  "finalExtensionBuild": "passed",
+  "clientImportedInRuntime": false,
+  "realApiRequests": 0,
+  "permissionsAdded": false,
+  "deployed": false,
+  "hostedInputTraceRun": {
+    "id": 48497760513,
+    "stateWhenInspected": "in_progress"
+  }
+}

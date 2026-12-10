@@ -1,5 +1,14 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Reject late Slack setup replies after an account change
+
+The prepared extension client pins identity and sign-in credential even while response data is being
+decoded. Strict team/workspace checks prevent mixing channel pages or mappings; errors are safe
+and no retry/draft write is automatic. Final99 extension checks, workspace types/build and the prior
+root/Worker unit suites pass. [Evidence and limits](staging/slack-client-2026-12-10/README.md).
+The client remains unimported; no UI, live permission/API activation or deployment. No new screenshot
+is claimed for this code-only preparation. CI input-trace result still pending; Close stays open.
+
 ## 2026-12-10 — Observe the lost Close click without hiding it
 
 The native fixture now records focus, hit target and trusted input events, with action traces on

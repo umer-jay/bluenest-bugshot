@@ -2,6 +2,12 @@
 
 _Last updated: 2026-12-08 (v1.6.0 and local v2 foundation)_
 
+## Prepared v2 Slack extension client
+
+`apps/extension/src/slack-setup.ts` is an unimported typed client using the existing Worker API host,
+with identity/credential checks through response decoding and strict shared channel/mapping schemas.
+No Slack token, activation or UI is added. [Evidence](staging/slack-client-2026-12-10/README.md).
+
 ## Prepared v2 Slack mapping metadata
 
 `packages/shared/src/slack.ts` holds the separate version2 contracts.

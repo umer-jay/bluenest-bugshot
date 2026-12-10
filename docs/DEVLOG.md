@@ -1,5 +1,16 @@
 # Dev log
 
+## 2026-12-10: Prepare identity-bound Slack setup client without activating UI
+
+- Added shared strict directory page/cursor schemas and unimported extension client for channel and
+  mapping requests. Pin identity+credential through headers and body decoding, validate workspace/
+  team pagination, normalize strict write/default-on; safe typed stale/rate/auth errors, no retries.
+- Workspace types/build and initial47root/97extension/139Worker unit checks pass;2added boundary
+  cases bring final extension suite to99. [Evidence](staging/slack-client-2026-12-10/README.md).
+  Marker absent from runtime; no live requests/UI/import/grant/config/migration/deploy/native claim.
+  No new CI failure evidence yet (50b7799 run48497760513 in progress). Next completed trace or
+  design-backed setup/handler integration; strict Figma and speed remain failed, Slack inactive.
+
 ## 2026-12-10: Capture native input routing rather than guess another Close fix
 
 - Added synthetic-only source/frame focus/hit/rect/enabled and trusted pointer/mouse/click probe,
