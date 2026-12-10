@@ -169,3 +169,60 @@ it('keeps the longest persisted backoff when overlapping validation requests bot
   expect(p.fetcher.mock.calls.some(([url])=>String(url).endsWith('/reserve'))).toBe(false);
  }finally{releaseShort();await outcome;}
 });
+
+it('overlaps only the two screenshot roles while a held upload prevents context and card creation',async()=>{
+ const p=provider(),base=p.fetcher.getMockImplementation()!;let release!:()=>void,held=false;
+ const gate=new Promise<void>(resolve=>{release=resolve;});
+ p.fetcher.mockImplementation(async(url,init)=>{
+  const u=new URL(String(url)),file=p.files.get(u.pathname.split('/')[3]!);
+  if(u.hostname==='api.notion.com'&&u.pathname.endsWith('/send')&&file?.name==='annotated.png'){held=true;await gate;}
+  return base(url,init);
+ });
+ const sending=sendSavedProof(9),outcome=sending.catch(()=>undefined);
+ try{
+  await vi.waitFor(()=>expect(held).toBe(true));
+  await vi.waitFor(()=>expect([...p.files.values()].find(f=>f.name==='screenshot.png')?.status).toBe('uploaded'));
+  expect([...p.files.values()].some(f=>f.name==='chirp-context.json')).toBe(false);expect(p.state).toBe('prepared');
+  expect(p.fetcher.mock.calls.some(([url])=>String(url)==='https://api.notion.com/v1/pages')).toBe(false);
+  release();await sending;expect(p.state).toBe('done');expect(p.files.size).toBe(3);
+  const annotated=[...p.files].find(([,f])=>f.name==='annotated.png')!,original=[...p.files].find(([,f])=>f.name==='screenshot.png')!;
+  expect(p.body.children.find((b:any)=>b.type==='image').image.file_upload.id).toBe(annotated[0]);
+  expect(p.body.children.find((b:any)=>b.file?.name==='screenshot.png').file.file_upload.id).toBe(original[0]);
+  const accesses=p.fetcher.mock.calls.filter(([url])=>String(url).endsWith('/v1/direct/access')).length;
+  const providerRequests=p.fetcher.mock.calls.filter(([url])=>new URL(String(url)).hostname==='api.notion.com').length;
+  expect(accesses).toBe(providerRequests);
+ }finally{release();await outcome;}
+});
+
+it('settles both screenshot uploads after one fails and reuses the successful role on retry',async()=>{
+ const p=provider(),base=p.fetcher.getMockImplementation()!;let release!:()=>void,secondStarted=false,fail=true,settled=false;
+ const gate=new Promise<void>(resolve=>{release=resolve;});
+ p.fetcher.mockImplementation(async(url,init)=>{
+  const u=new URL(String(url)),file=p.files.get(u.pathname.split('/')[3]!);
+  if(u.hostname==='api.notion.com'&&u.pathname.endsWith('/send')){
+   if(file?.name==='annotated.png'&&fail){fail=false;return new Response('',{status:503});}
+   if(file?.name==='screenshot.png'){secondStarted=true;await gate;}
+  }
+  return base(url,init);
+ });
+ const sending=sendSavedProof(9),outcome=sending.catch(()=>undefined).finally(()=>{settled=true;});
+ try{
+  await vi.waitFor(()=>expect(secondStarted).toBe(true));
+  expect(settled).toBe(false);expect((await readProof(9))?.state).toBe('sending');
+  expect(p.files.size).toBe(2);expect(p.state).toBe('prepared');
+  release();await expect(sending).rejects.toThrow();await outcome;
+  expect((await readProof(9))?.state).toBe('failed');expect(p.state).toBe('prepared');
+  expect(p.fetcher.mock.calls.some(([url])=>String(url).endsWith('/claim'))).toBe(false);
+  const original=[...p.files].find(([,f])=>f.name==='screenshot.png')!;expect(original[1].status).toBe('uploaded');
+  const originalSends=()=>p.fetcher.mock.calls.filter(([url])=>String(url).endsWith('/file_uploads/'+original[0]+'/send')).length;
+  expect(originalSends()).toBe(1);await sendSavedProof(9);expect(p.state).toBe('done');expect(originalSends()).toBe(1);
+  expect(p.fetcher.mock.calls.filter(([url])=>String(url)==='https://api.notion.com/v1/pages')).toHaveLength(1);
+ }finally{release();await outcome;}
+});
+
+it('validates both local PNG roles before starting either provider upload',async()=>{
+ const p=provider();draft.originalOutput=new Blob([new Uint8Array(bytes.length)],{type:'image/png'});await writeProof(draft);
+ await expect(sendSavedProof(9)).rejects.toThrow('screenshot format');
+ expect(p.files.size).toBe(0);expect(p.fetcher.mock.calls.some(([url])=>String(url)==='https://api.notion.com/v1/file_uploads')).toBe(false);
+ expect(p.state).toBe('prepared');expect((await readProof(9))?.state).toBe('failed');
+});

@@ -1,0 +1,36 @@
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension
+
+ ❯ src/direct-send.test.ts (22 tests | 1 failed | 21 skipped) 40ms
+   × validates both local PNG roles before starting either provider upload 39ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/direct-send.test.ts > validates both local PNG roles before starting either provider upload
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/direct-send.test.ts:226:23
+    224|  const p=provider();draft.originalOutput=new Blob([new Uint8Array(byte…
+    225|  await expect(sendSavedProof(9)).rejects.toThrow('screenshot format');
+    226|  expect(p.files.size).toBe(0);expect(p.fetcher.mock.calls.some(([url])…
+       |                       ^
+    227|  expect(p.state).toBe('prepared');expect((await readProof(9))?.state).…
+    228| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 skipped (22)
+   Start at  13:36:39
+   Duration  319ms (import 38%, transform 32%, tests 23%, setup 5%, worker 1%)
+
+undefined
+/Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/direct-send.test.ts -t validates both local PNG

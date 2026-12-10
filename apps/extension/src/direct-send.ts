@@ -52,8 +52,15 @@ export async function sendDirect(draft:ProofDraft):Promise<string>{
  const found=await existingPage(notion,identity,report);if(found)return finish(found);
  if(slot.state!=='prepared')throw Error('The card result is uncertain. Your report is saved. Retry to check again.');
  const outputs=report.transportVersion===2?[{id:report.screenshot.assetId,blob:draft.screenshot,name:'annotated.png'},{id:report.originalScreenshot.assetId,blob:draft.originalOutput!,name:'screenshot.png'}]:[{id:report.screenshot.assetId,blob:draft.screenshot,name:'screenshot.png'}];
+ // At most two frozen PNG roles. Keep part uploads within each role sequential and retain
+ // per-request queued authorization. Settle both before returning (even on failure), so no late
+ // progress/backoff write can outlive the send lock or race Retry. Result order preserves roles.
+ const screenshotFiles:FileInput[]=[];
+ // Validate both local formats before either role can create an external upload.
+ for(const file of outputs){const prefix=new Uint8Array(await file.blob.slice(0,24).arrayBuffer());if(prefix.length<24||![137,80,78,71,13,10,26,10].every((v,i)=>prefix[i]===v))throw Error('Could not verify the screenshot format.');screenshotFiles.push({...file,type:'image/png',parts:[await sha256(new Uint8Array(await file.blob.arrayBuffer()))]});}
+ const screenshotUploads=await Promise.allSettled(screenshotFiles.map(file=>upload(notion,p,file)));
  const uploads:string[]=[];
- for(const file of outputs){const prefix=new Uint8Array(await file.blob.slice(0,24).arrayBuffer());if(prefix.length<24||![137,80,78,71,13,10,26,10].every((v,i)=>prefix[i]===v))throw Error('Could not verify the screenshot format.');uploads.push(await upload(notion,p,{...file,type:'image/png',parts:[await sha256(new Uint8Array(await file.blob.arrayBuffer()))]}));}
+ for(const result of screenshotUploads){if(result.status==='rejected')throw result.reason;uploads.push(result.value);}
  const extras=[];
  for(const reference of report.attachments??[]){const local=await readAttachment(reference.assetId);if(local.tabId!==draft.tabId||local.descriptor.chirpId!==report.chirpId||local.descriptor.digest!==reference.digest||(['name','contentType','bytes'] as const).some(k=>local.descriptor[k]!==reference[k]))throw Error('Could not verify a saved attachment.');const uploadId=await upload(notion,p,{id:reference.assetId,name:reference.name,type:reference.contentType,blob:local.blob,parts:local.descriptor.parts});extras.push({reference,uploadId});}
  const context=new Blob([JSON.stringify(contextFile(report,identity))],{type:'application/json'});const contextId=await upload(notion,p,{id:'context',name:'chirp-context.json',type:'application/json',blob:context,parts:[await sha256(new Uint8Array(await context.arrayBuffer()))]});

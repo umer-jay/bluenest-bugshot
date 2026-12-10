@@ -1,0 +1,56 @@
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension
+
+ ❯ src/direct-send.test.ts (21 tests | 2 failed | 19 skipped) 2099ms
+   × overlaps only the two screenshot roles while a held upload prevents context and card creation 1089ms
+   × settles both screenshot uploads after one fails and reuses the successful role on retry 1010ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/direct-send.test.ts > overlaps only the two screenshot roles while a held upload prevents context and card creation
+AssertionError: expected undefined to be 'uploaded' // Object.is equality
+
+- Expected:
+"uploaded"
+
++ Received:
+undefined
+
+ ❯ src/direct-send.test.ts:184:97
+    182|  try{
+    183|   await vi.waitFor(()=>expect(held).toBe(true));
+    184|   await vi.waitFor(()=>expect([...p.files.values()].find(f=>f.name==='…
+       |                                                                                                 ^
+    185|   expect([...p.files.values()].some(f=>f.name==='chirp-context.json'))…
+    186|   expect(p.fetcher.mock.calls.some(([url])=>String(url)==='https://api…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/direct-send.test.ts > settles both screenshot uploads after one fails and reuses the successful role on retry
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/direct-send.test.ts:207:46
+    205|  const sending=sendSavedProof(9),outcome=sending.catch(()=>undefined).…
+    206|  try{
+    207|   await vi.waitFor(()=>expect(secondStarted).toBe(true));
+       |                                              ^
+    208|   expect(settled).toBe(false);expect((await readProof(9))?.state).toBe…
+    209|   expect(p.files.size).toBe(2);expect(p.state).toBe('prepared');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 19 skipped (21)
+   Start at  13:35:17
+   Duration  2.36s (tests 95%, import 3%, transform 2%)
+
+undefined
+/Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/direct-send.test.ts -t overlaps only the two screenshot|settles both screenshot

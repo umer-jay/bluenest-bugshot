@@ -1,0 +1,80 @@
+{
+  "test": "region preserves exact viewport pixels at DPR2 and zoom1.25",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 1,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 384,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 384,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 389,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 492,
+      "stage": "frame-found:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 503,
+      "stage": "heading-ready:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 503,
+      "stage": "launch-popup-closed"
+    },
+    {
+      "elapsedMs": 504,
+      "stage": "source-front-ready"
+    },
+    {
+      "elapsedMs": 603,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 603,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 608,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 711,
+      "stage": "frame-found:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 721,
+      "stage": "heading-ready:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 721,
+      "stage": "launch-popup-closed"
+    },
+    {
+      "elapsedMs": 722,
+      "stage": "source-front-ready"
+    },
+    {
+      "elapsedMs": 1852,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 1943,
+      "stage": "browser-closed"
+    },
+    {
+      "elapsedMs": 1943,
+      "stage": "server-closed"
+    }
+  ],
+  "blobEvents": [],
+  "blobLifetimes": []
+}

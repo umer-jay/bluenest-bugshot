@@ -37,11 +37,14 @@ Existing assertions stay strict; no masks, tolerance, retries or rerun-to-green 
    functional work may continue with this failure recorded. Do not reopen semantic/reference approval.
 2. **Speed:** S-11.1 is popup<1s/card<15s. Native no-fault samples have popup 104–105ms,
    submit 13.43–13.95s, full unmapped automated path 22.17–23.70s. Overall speed remains open.
+   Latest [two-image overlap](staging/screenshot-overlap-2026-12-10/README.md) sample:10.43s submit/18.34s
+   total, still fails full-flow target; independent whole image hashes pass. No median/p95 claim.
    [Boundaries/profile/limits](staging/request-timing-2026-12-10/README.md). Never bypass current
    identity, schema, queued permits or immutable duplicate ledger to meet a timing number.
 3. **Slack setup/toggle:** integrate channel setup/discovery and mapping-backed toggle (S-1.5/S-6.3).
    [Settings dropdown/default controls](staging/slack-settings-ui-2026-12-10/README.md) and [per-report toggle](staging/slack-composer-2026-12-10/README.md) now pass mock-backed native checks; approved live activation remains.
-   Static UI alone does not satisfy it. Slack delivery belongs to Phase2.
+   Disabled staging rollout/readback is verified; no Slack scopes/token/activation are installed.
+   [Latest deployment](staging/slack-rollout-2026-12-10/README.md). Slack delivery belongs to Phase2.
 4. **Broader beta:** another tester sets up from README; verify three actual client themes and
    visible restricted-page OS notification. Only Pastael is an actual public client sample so far.
    Automated guest checks are accepted for now. Legacy relay fault coverage remains limited.

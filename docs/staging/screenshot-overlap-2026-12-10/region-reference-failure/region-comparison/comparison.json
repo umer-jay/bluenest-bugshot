@@ -1,0 +1,35 @@
+{
+  "scope": "credential-free synthetic fixture",
+  "rect": {
+    "x": 400,
+    "y": 205,
+    "width": 800,
+    "height": 514
+  },
+  "viewport": {
+    "width": 1600,
+    "height": 1026
+  },
+  "actual": {
+    "width": 800,
+    "height": 514
+  },
+  "dimensionsMatch": true,
+  "differingExpectedPixels": 411200,
+  "firstDifference": {
+    "x": 0,
+    "y": 0,
+    "expected": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "actual": [
+      255,
+      0,
+      0,
+      255
+    ]
+  }
+}

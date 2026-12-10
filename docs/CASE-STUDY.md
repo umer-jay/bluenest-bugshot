@@ -1,5 +1,22 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Overlap the two screenshots without skipping safety checks
+
+The two frozen image roles now upload together, with fresh authorization per request and an
+all-settled barrier before Retry/context/create. Controlled failures verify successful-role reuse,
+correct role order and local validation before uploads.303 units/types/build pass;22of23 final
+native cases pass, with a stale region reference failure preserved.
+
+One actual normal-network sample completes submit in10.43s/full unmapped flow18.34s, still above
+the15s total target. Independent query confirms one card; both whole image downloads match exact
+SHA256 and40 older reports stay unchanged. [Raw sample/tests/remaining failure](staging/screenshot-overlap-2026-12-10/README.md).
+
+![Actual sent screen after timing.](staging/screenshot-overlap-2026-12-10/sent.png)
+
+The region failure reference contains the picker while actual crop contains source pixels; next fix
+the independent reference capture. Strict Figma16,913, historical Close/cancel causes and beta gates
+remain open. One sample is not a latency distribution or general speed acceptance.
+
 ## 2026-12-10 — Investigate the failed foundation email
 
 Latest hosted run failed the full-page cancellation check: the page never scrolled after a native

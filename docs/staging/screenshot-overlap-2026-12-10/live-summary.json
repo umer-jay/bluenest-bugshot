@@ -1,0 +1,79 @@
+{
+  "latency": {
+    "clock": "Node performance.now monotonic wall time",
+    "frameAttachedMs": 103.85825000000023,
+    "headless": true,
+    "automatedInputs": true,
+    "initialSiteLoadExcluded": true,
+    "unmappedDestinationChoiceIncluded": true,
+    "workerStopInjected": false,
+    "screenshotEvidenceOutsideTimedPath": true,
+    "pickerReadyMs": 115.77416600000015,
+    "captureStartedMs": 129.9088329999995,
+    "captureReadyMs": 1607.2223329999997,
+    "editorReadyMs": 7914.165875,
+    "sendMs": 10428.304625,
+    "totalMs": 18342.836458,
+    "targets": {
+      "popupMs": 1000,
+      "cardMs": 15000
+    },
+    "sampleChecks": {
+      "frameUnder1s": true,
+      "pickerReadyUnder1s": true,
+      "submitToCardUnder15s": true,
+      "completeAutomatedFlowUnder15s": false
+    },
+    "sampleTargetsMet": false
+  },
+  "fileRequests": [
+    {
+      "path": "/v1/file_uploads",
+      "status": 200,
+      "startMs": 10553.676999988966,
+      "durationMs": 1185.2990000043064,
+      "complete": true
+    },
+    {
+      "path": "/v1/file_uploads",
+      "status": 200,
+      "startMs": 10860.76700000558,
+      "durationMs": 370.24099999689497,
+      "complete": true
+    },
+    {
+      "path": "/v1/file_uploads/:id/send",
+      "status": 200,
+      "startMs": 11615.10999998427,
+      "durationMs": 751.6300000133924,
+      "complete": true
+    },
+    {
+      "path": "/v1/file_uploads/:id/send",
+      "status": 200,
+      "startMs": 12099.772999994457,
+      "durationMs": 1097.6779999909922,
+      "complete": true
+    },
+    {
+      "path": "/v1/file_uploads",
+      "status": 200,
+      "startMs": 13709.30300001055,
+      "durationMs": 374.0549999929499,
+      "complete": true
+    },
+    {
+      "path": "/v1/file_uploads/:id/send",
+      "status": 200,
+      "startMs": 14459.895000007236,
+      "durationMs": 459.0709999902174,
+      "complete": true
+    }
+  ],
+  "maximumObservedOverlappingFileRequests": 2,
+  "previousReportSummariesUnchanged": true,
+  "extensionErrors": 0,
+  "siteErrors": 0,
+  "wholeFlowTargetPassed": false,
+  "limit": "One ordinary-network automated unmapped sample. Timings are wall time, not Worker CPU or median/p95; runtime safety is separately checked."
+}

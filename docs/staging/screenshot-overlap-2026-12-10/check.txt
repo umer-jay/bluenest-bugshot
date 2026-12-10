@@ -1,0 +1,167 @@
+
+> chirp-workspace@0.0.0 check /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+> pnpm typecheck && pnpm build && pnpm test && pnpm test:e2e
+
+
+> chirp-workspace@0.0.0 typecheck /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+> pnpm -r typecheck && tsc -p tsconfig.tools.json
+
+Scope: 3 of 4 workspace projects
+packages/shared typecheck$ tsc --noEmit
+packages/shared typecheck: Done
+apps/worker typecheck$ tsc --noEmit
+apps/extension typecheck$ wxt prepare && tsc --noEmit
+apps/extension typecheck: WXT 0.21.5
+apps/extension typecheck: ℹ Generating types...
+apps/extension typecheck: ✔ Finished in 300 ms
+apps/worker typecheck: Done
+apps/extension typecheck: Done
+
+> chirp-workspace@0.0.0 build /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+> pnpm -r build
+
+Scope: 3 of 4 workspace projects
+packages/shared build$ tsc --noEmit
+packages/shared build: Done
+apps/extension build$ wxt build
+apps/worker build$ esbuild src/index.ts --bundle --format=esm --platform=browser --target=es2022 --outfile=dist/index.js
+apps/worker build:   dist/index.js  847.4kb
+apps/worker build: ⚡ Done in 70ms
+apps/worker build: Done
+apps/extension build: WXT 0.21.5
+apps/extension build: ℹ Building chrome-mv3 for production with Vite 8.4.2
+apps/extension build: [?25l
+apps/extension build: ⠋ Preparing...[K
+apps/extension build: ⠋ [1/2] background[K
+apps/extension build: ⠙ [1/2] background[K
+apps/extension build: ⠙ [2/2] editor, inpage, launch, popup, proof, settings[K
+apps/extension build: ⠹ [2/2] editor, inpage, launch, popup, proof, settings[K
+apps/extension build: [K[?25h
+apps/extension build: [K[?25h✔ Built extension in 215 ms
+apps/extension build:   ├─ .output/chrome-mv3/manifest.json                        1.20 kB  
+apps/extension build:   ├─ .output/chrome-mv3/editor.html                          774 B    
+apps/extension build:   ├─ .output/chrome-mv3/inpage.html                          800 B    
+apps/extension build:   ├─ .output/chrome-mv3/launch.html                          425 B    
+apps/extension build:   ├─ .output/chrome-mv3/popup.html                           544 B    
+apps/extension build:   ├─ .output/chrome-mv3/proof.html                           724 B    
+apps/extension build:   ├─ .output/chrome-mv3/settings.html                        675 B    
+apps/extension build:   ├─ .output/chrome-mv3/background.js                        191.85 kB
+apps/extension build:   ├─ .output/chrome-mv3/chunks/assets-DMmg15y2.js            9.63 kB  
+apps/extension build:   ├─ .output/chrome-mv3/chunks/browser-DKnVyUgM.js           760 B    
+apps/extension build:   ├─ .output/chrome-mv3/chunks/editor-DbhjzTYB.js            1.75 kB  
+apps/extension build:   ├─ .output/chrome-mv3/chunks/inpage-CPgAPLl3.js            8.39 kB  
+apps/extension build:   ├─ .output/chrome-mv3/chunks/jsxRuntime-DfIOB28t.js        13.37 kB 
+apps/extension build:   ├─ .output/chrome-mv3/chunks/launch-DBkHIAYv.js            355 B    
+apps/extension build:   ├─ .output/chrome-mv3/chunks/popup-HXoCExhF.js             954 B    
+apps/extension build:   ├─ .output/chrome-mv3/chunks/proof-store-C0W_fFX5.js       15.21 kB 
+apps/extension build:   ├─ .output/chrome-mv3/chunks/proof-X3Ujt9_B.js             3.56 kB  
+apps/extension build:   ├─ .output/chrome-mv3/chunks/SavedEditor-CUUPiuzY.js       40.73 kB 
+apps/extension build:   ├─ .output/chrome-mv3/chunks/settings-MphAi6Dy.js          15.49 kB 
+apps/extension build:   ├─ .output/chrome-mv3/chunks/site-mappings-DToXV1Ql.js     96.58 kB 
+apps/extension build:   ├─ .output/chrome-mv3/assets/launch-CXUnPGOV.css           499 B    
+apps/extension build:   ├─ .output/chrome-mv3/assets/settings-CGeZIJsI.css         2.27 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/style-ygZ8eT00.css            496 B    
+apps/extension build:   ├─ .output/chrome-mv3/assets/0a3c8-DROfAiJG.svg            253 B    
+apps/extension build:   ├─ .output/chrome-mv3/assets/0a7eb-BFrWJVyw.svg            254 B    
+apps/extension build:   ├─ .output/chrome-mv3/assets/142c3-DplbXIqz.svg            1.28 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/23c0d-CLQXTGD4.svg            3.82 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/26f74-BplHQcRZ.svg            496 B    
+apps/extension build:   ├─ .output/chrome-mv3/assets/3c372-BCHV_EAI.svg            2.85 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/40781-ChzNcmNy.svg            1.69 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/4876a-Ci_4ilv7.svg            1.00 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/4b6e8-CFMPRwz-.png            59.05 kB 
+apps/extension build:   ├─ .output/chrome-mv3/assets/51417-iAIdTVz3.svg            3.76 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/5da90-Do8FEGUs.svg            1.69 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/63e06-C-dsnenT.svg            1.94 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/77bcc-BjGOj8DA.svg            1.31 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/7b4cf-Cr73NDFF.svg            1.19 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/ad04a-Dwu1DIfq.svg            1.51 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/ba637-ysdhXpH3.svg            256 B    
+apps/extension build:   ├─ .output/chrome-mv3/assets/c1516-CJTgawP2.svg            1.18 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/capture-layer-CLoHfobq.png    213.77 kB
+apps/extension build:   ├─ .output/chrome-mv3/assets/f5bae-BPBREZ8v.svg            2.64 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/fc08a-_JdUEpkx.svg            647 B    
+apps/extension build:   ├─ .output/chrome-mv3/assets/inter-tight-400-BBdFBZlZ.ttf  298.26 kB
+apps/extension build:   ├─ .output/chrome-mv3/assets/inter-tight-500-SB3qK8yR.ttf  301.47 kB
+apps/extension build:   ├─ .output/chrome-mv3/assets/pencil-idle-BXiKBdSZ.svg      1.26 kB  
+apps/extension build:   ├─ .output/chrome-mv3/icons/128.png                        8.93 kB  
+apps/extension build:   └─ .output/chrome-mv3/licenses/Inter-Tight-OFL.txt         4.38 kB  
+apps/extension build: Σ Total size: 1.32 MB                                      
+apps/extension build: ✔ Finished in 346 ms
+apps/extension build: Done
+
+> chirp-workspace@0.0.0 test /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+> vitest run && pnpm --filter @chirp/extension test && pnpm --filter @chirp/worker test
+
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+
+
+ Test Files  10 passed (10)
+      Tests  47 passed (47)
+   Start at  13:35:56
+   Duration  1.12s (tests 74%, import 19%, transform 5%, worker 2%)
+
+
+> @chirp/extension@0.0.0 test /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension
+> vitest run
+
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension
+
+
+ Test Files  11 passed (11)
+      Tests  113 passed (113)
+   Start at  13:35:58
+   Duration  1.09s (tests 52%, import 26%, transform 15%, setup 5%, worker 1%)
+
+
+> @chirp/worker@0.0.0 test /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/worker
+> vitest run
+
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/worker
+
+
+ Test Files  12 passed (12)
+      Tests  142 passed (142)
+   Start at  13:36:00
+   Duration  2.82s (transform 53%, tests 30%, import 15%, worker 3%)
+
+    Isolate  12 workers spawned · ~524ms startup each (spawn + environment, per file)
+             at least ~374ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+> chirp-workspace@0.0.0 test:e2e /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+> playwright test
+
+
+Running 23 tests using 1 worker
+
+(node:33115) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/capture-modes.spec.ts:29:150 › region preserves exact viewport pixels at DPR1 and zoom1 (2.7s)
+  ✓   2 tests/e2e/capture-modes.spec.ts:29:150 › region preserves exact viewport pixels at DPR2 and zoom1.25 (2.3s)
+  ✓   3 tests/e2e/capture-modes.spec.ts:29:150 › region preserves exact viewport pixels at DPR1 and zoom1 with a stable scrollbar gutter (1.6s)
+  ✓   4 tests/e2e/capture-modes.spec.ts:29:150 › region preserves exact viewport pixels at DPR2 and zoom1.25 with a stable scrollbar gutter (2.2s)
+  ✓   5 tests/e2e/capture-modes.spec.ts:32:1 › full-page stitching exactly matches independent full-document pixels and restores scroll/styles (5.5s)
+  ✓   6 tests/e2e/capture-modes.spec.ts:47:1 › full-page capture includes fixed and sticky content once and restores exact inline styles (5.5s)
+  ✓   7 tests/e2e/capture-modes.spec.ts:61:1 › canceling an active full-page capture restores the page and saves no partial draft (2.8s)
+  ✓   8 tests/e2e/capture-modes.spec.ts:65:1 › cancel preserves site style mutations made between full-page tiles (3.8s)
+  ✓   9 tests/e2e/capture-modes.spec.ts:84:1 › oversized pages fail visibly and immediately restore scroll and original attributes (1.0s)
+  ✓  10 tests/e2e/capture-modes.spec.ts:87:1 › source watchdog restores the page after native service-worker termination without a partial draft (8.1s)
+  ✓  11 tests/e2e/capture-modes.spec.ts:115:1 › pending destination draft keeps its original source and warns after same-tab navigation (1.7s)
+  ✓  12 tests/e2e/capture-modes.spec.ts:149:1 › dismissed pending draft is hidden and cannot be overwritten by another person or workspace (1.8s)
+  ✓  13 tests/e2e/capture-modes.spec.ts:181:1 › pending destination survives worker restart on the same tab without replacing its saved capture (1.7s)
+  ✓  14 tests/e2e/capture-modes.spec.ts:209:1 › switching the active tab during full-page capture restores source and saves no partial report (3.2s)
+  ✓  15 tests/e2e/capture-modes.spec.ts:228:1 › native open waits for its successful launch popup to close before declaring the frame ready (1.4s)
+  ✓  16 tests/e2e/capture-modes.spec.ts:251:1 › captures negotiated Slack metadata with the existing lookup and no Slack provider call (1.6s)
+  ✓  17 tests/e2e/editor.spec.ts:6:1 › editor preserves its draft, isolates styles, and uses the real bundled design assets (1.4s)
+  ✓  18 tests/e2e/foundation.spec.ts:7:1 › popup reaches its real worker before and after an extension reload (865ms)
+  ✓  19 tests/e2e/inpage.spec.ts:6:1 › native toolbar opens an isolated extension frame on the page and closes it without a new report or tab (952ms)
+  ✓  20 tests/e2e/proof.spec.ts:113:1 › native saved editor retains edited fields and retries the same capture after reload (9.2s)
+  ✓  21 tests/e2e/restricted-pages.spec.ts:6:1 › restricted native tabs request the correct notification without injection, capture, auth or a report (1.0s)
+  ✓  22 tests/e2e/slack-settings.spec.ts:6:1 › only the exact Settings page invokes explicit Slack setup actions; startup stays quiet (713ms)
+  ✓  23 tests/e2e/slack-settings.spec.ts:36:1 › Slack Settings loads on demand, retries paging, saves defaults and handles a stale mapping safely (1.1s)
+
+  23 passed (1.0m)

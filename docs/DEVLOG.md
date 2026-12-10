@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-10: Bound two screenshot uploads with settled failure/retry safety
+
+- Both PNG roles overlap; local format/hash preflight before either upload, per-role parts/extras/
+  context sequential; every request retains queued permit/identity/backoff. Barrier waits both even
+  after failure before lock release, role order/ledger unchanged. Three causal regressions added.
+- [Types/build/303units and22of23 final native](staging/screenshot-overlap-2026-12-10/README.md):
+  region oracle contains picker while actual crop contains source; preserved raw images, no clean
+  full-suite claim. Intermediate325 check passed; extra preflight regression caught/fixed early flaw.
+- Actual ordinary sample: popup104ms, editor7.91s, submit10.43s, total18.34s stillfails15. Twofile
+  overlap observed; independent query1card/exact whole image hashes,40old summaries unchanged/zero
+  errors/browsers closed. No latency-distribution/CPU/Figma acceptance. Next independent oracle fix.
+
 ## 2026-12-10: Capture input evidence for hosted full-page cancellation failure
 
 - Hosted48503786533 scrollY0 after click; popup/source ready, no recorded errors, final picker visible.
