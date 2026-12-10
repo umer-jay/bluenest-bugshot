@@ -1,6 +1,8 @@
 # Chirp overnight run — 2026-12-10
 
-Status: In progress. User explicitly approved starting now, extended the finish to noon Pakistan time, and continuing functional screenshot-to-Notion checks after a focused visual investigation. No exact-match waiver.
+Status: Superseded by Umer’s continuous-work instruction at11:54PKT. Both recurring and noon-stop schedules disabled; active work continues without pacing gaps. The historical run record below remains.
+
+Historical status: In progress. User explicitly approved starting now, extended the finish to noon Pakistan time, and continuing functional screenshot-to-Notion checks after a focused visual investigation. No exact-match waiver.
 
 - Start: 2026-12-09 21:48:48 UTC / 2026-12-10 02:48:48 Pakistan time.
 - Stop new work: 2026-12-10 07:00:00 UTC / 12:00:00 Pakistan time.

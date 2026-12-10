@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+(node:97861) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/proof.spec.ts:113:1 › native saved editor retains edited fields and retries the same capture after reload (2.1s)
+
+
+  1) tests/e2e/proof.spec.ts:113:1 › native saved editor retains edited fields and retries the same capture after reload 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 2
+
+      393 |     await expect(editor.getByLabel('Deadline', { exact: true })).toBeVisible();
+      394 |     await expect(editor.getByRole('button', { name: 'Add attachments', exact: true })).toBeVisible();
+    > 395 |     expect(catalogRequests).toBe(0);
+          |                             ^
+      396 |     const document=async()=> (await saved(worker))!.annotations!;
+      397 |     await test.step('lost pointer capture cancels an unfinished mark without persisting it', async () => {
+      398 |       await editor.bringToFront();
+        at /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/tests/e2e/proof.spec.ts:395:29
+
+    Error Context: test-results/proof-native-saved-editor--91751-e-same-capture-after-reload/error-context.md
+
+  1 failed
+    tests/e2e/proof.spec.ts:113:1 › native saved editor retains edited fields and retries the same capture after reload 

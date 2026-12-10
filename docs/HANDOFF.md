@@ -8,12 +8,21 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Continuous work active (Umer11:54PKT):** old recurring/noon-stop schedules disabled; no old
+  noon shutdown pending. Standing grant/billing/release/source/reference limits remain. Active
+  caffeinate session43623 keeps Mac awake; old overnight assertion expired naturally.
+- **Startup catalog deferred:** [code/full250/native/actual trace](staging/lazy-catalog-2026-12-10/README.md).
+  Discovery on Change retains pagination/Retry/in-flight/epoch guards. Native before2vs0 failure,
+  full250 pass; actual setup14→12 requests, submit25 unchanged. Full22.88s/submit13.91s remains
+  over target/no latency improvement established. One card/38old unchanged/zero errors. New image
+  download proof blocked by Notion connector incident, explicitly not accepted. Next independent
+  send-time metadata overlap with every fresh auth/schema/ledger guard kept.
+
 - **Latest verified hosted head:** 06cc440 [full250/types/build/dry-run passes](staging/morning-checkpoint-2026-12-10/hosted.json).
   Earlier [432c200 close failure](staging/close-boundary-2026-12-10/README.md) remains unresolved;
   DOM-click/Boolean session markers are ready for recurrence. No runtime fix/waiver from later green.
 - **Preliminary morning handoff ready:** [11:47PKT evidence/gates](overnight-morning-report-2026-12-10.md).
-  No owned Chirp browser process, ZIP hash matches, upstream aligned before docs. Final noon
-  schedule disable/run-owned caffeinate stop/Git/process checkpoint still pending; no completion claim.
+  Historical checkpoint only; noon shutdown superseded by continuous-work instruction.
 - **Current review candidate:** [pinned a8ce8ce ZIP/checksum/install](staging/current-review-2026-12-10/README.md).
   49files/730,435bytes, includes hint correction. Guarded build/extracted native toolbar disconnected
   flow→Open Settings/overlay removal/worker pass; zero errors/provider calls, owned profile closed.
@@ -101,5 +110,5 @@ See [AGENTS.md](../AGENTS.md).
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.
-4. At noon Pakistan time disable the recurring schedule, checkpoint unfinished work, close owned
-   browsers, commit/push and update the case study/morning report with exact remaining blockers.
+4. Continue without paced gaps under Umer’s latest instruction; old schedules are disabled. Keep
+   owned browser cleanup, stepwise commit/push and actual-evidence case updates.

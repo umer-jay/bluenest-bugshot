@@ -1,6 +1,6 @@
 # Chirp morning handoff — 2026-12-10
 
-**Preliminary checkpoint: 11:47 Pakistan / 06:47 UTC. Noon shutdown has not happened yet.**
+**Historical preliminary checkpoint:11:47 Pakistan /06:47UTC. Superseded by Umer’s11:54PKT continuous-work instruction: old pacing/noon-stop schedules are disabled; active work continues.**
 The core staging screenshot workflow works in the tested samples. Chirp is **not a finalized product**;
 Phase1 acceptance and later product phases remain open.
 
@@ -46,6 +46,6 @@ version05f1c6f3-893f-40c4-834c-42502001d5ca, Workers Free; see [deployment recor
 Chirp browser processes, archive hash unchanged, Git aligned before this docs-only checkpoint.
 No new tests/provider card were needed for this summary. Repo/Notion case study retains actual images.
 
-At07:00UTC/noonPakistan, stop new work, disable the recurring schedule, check owned processes,
-stop only the run’s caffeinate, commit/push final documentation and replace this preliminary status
-with actual final schedule/Git/process state. Until then the existing schedule remains active.
+The old noon shutdown was superseded by Umer before the deadline. Both old schedules are disabled
+and active work continues without pacing gaps. Current progress is in HANDOFF/DEVLOG; this report
+remains a historical snapshot, not a current stop instruction or finalized-product claim.

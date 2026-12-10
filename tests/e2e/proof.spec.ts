@@ -151,6 +151,7 @@ test('native saved editor retains edited fields and retries the same capture aft
   let failFieldOptions=false;
   let omitAssignee=false;
   let failCatalog=false;
+  let catalogRequests=0;
   const extraUploads=new Map<string,{uploadId:string;descriptor:{parts:string[];name:string};parts:Map<number,Buffer>;complete:boolean}>();
   const currentInfo={destinationVersion:1,id:destination.dataSourceId,name:'Staging Bugs',projects:[destination.project],editable:['priority','deadline','assignee'],issues:[],statusType:'select'};
   const alternativeInfo={...currentInfo,id:'88888888-8888-4888-8888-888888888888',name:'Client Bugs',projects:['Client A','Client B']};
@@ -190,6 +191,7 @@ test('native saved editor retains edited fields and retries the same capture aft
         await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({assetId:id,uploadId:file.uploadId,uploadedParts:[...file.parts.keys()],complete:file.complete})});return;
       }
       if(url.pathname==='/v1/destinations'){
+        catalogRequests++;
         if(failCatalog){await route.fulfill({status:503,body:'Synthetic database-list outage'});return;}
         const second=request.headers()['x-chirp-cursor']==='databases-page-2';
         await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({destinationVersion:1,destinations:second?[alternativeInfo,brokenInfo]:[currentInfo],nextCursor:second?null:'databases-page-2'})});return;
@@ -390,6 +392,7 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(editor.getByLabel('Assignee', { exact: true })).toBeVisible();
     await expect(editor.getByLabel('Deadline', { exact: true })).toBeVisible();
     await expect(editor.getByRole('button', { name: 'Add attachments', exact: true })).toBeVisible();
+    expect(catalogRequests).toBe(0);
     const document=async()=> (await saved(worker))!.annotations!;
     await test.step('lost pointer capture cancels an unfinished mark without persisting it', async () => {
       await editor.bringToFront();
@@ -503,6 +506,7 @@ test('native saved editor retains edited fields and retries the same capture aft
 
     await otherEditor.close();
 
+    expect(catalogRequests).toBe(0);
     await editor.getByRole('button',{name:'Change',exact:true}).click();
     await expect(editor.getByLabel('Database',{exact:true}).locator(`option[value="${brokenInfo.id}"]`)).toBeDisabled();
     await editor.getByLabel('Database',{exact:true}).selectOption(alternativeInfo.id);
@@ -525,6 +529,7 @@ test('native saved editor retains edited fields and retries the same capture aft
     await editor.getByLabel('Assignee',{exact:true}).selectOption(fields.assigneeId);
     await expect.poll(async()=>(await saved(worker))?.editor?.fields).toEqual(fields);
     failCatalog=true;await editor.reload();
+    await editor.getByRole('button',{name:'Change',exact:true}).click();
     await expect(editor.getByRole('button',{name:'Retry loading databases',exact:true})).toBeVisible();
     await expect(editor.getByLabel('Project',{exact:true})).toHaveValue('Client B');
     await expect(editor.getByLabel('Deadline',{exact:true})).toHaveValue(fields.deadline);

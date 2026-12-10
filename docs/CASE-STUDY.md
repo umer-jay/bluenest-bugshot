@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Remove work the normal editor does not need
+
+Database discovery now waits for Change instead of running on every editor open. Full250 checks
+pass, and actual setup makes two fewer requests. This sample still takes22.88s overall, so speed
+acceptance remains open; the request reduction is not presented as a measured latency gain.
+
+![Actual staging receipt after timing.](staging/lazy-catalog-2026-12-10/sent.png)
+
+[Before/after request evidence and limits](staging/lazy-catalog-2026-12-10/README.md).
+Exactly one card independently queried; new whole-file download verification is blocked by a Notion
+connector incident. Continuous work replaces the old pacing/noon stop; both schedules are disabled.
+
+
 ## 2026-12-10 — Prepare an evidence-based morning handoff
 
 The preliminary11:47PKT report separates the working tested staging path/current ZIP from Figma,

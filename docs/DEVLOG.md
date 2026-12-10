@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Move unused database discovery off editor startup
+
+- [Lazy catalog](staging/lazy-catalog-2026-12-10/README.md): native regression fails before2vs0
+  calls; load on Change with in-flight/epoch/pagination/Retry guards. Full types/build250 pass,
+  including unchanged identity/schema/privacy/upload/receipt checks. No fresh send guard removed.
+- Actual ordinary Pastael flow uses12 setup requests versus14, submit25 unchanged. Overall22.88s/
+  submit13.91s does not establish faster latency or meet15s; all prior samples retained. One card
+  independently queried,38old summaries unchanged,0errors/browser closed. New whole-file download
+  verification blocked by Notion download-URL incident; no pass claimed. Actual case screenshot saved.
+- Umer requests continuous work; both old pacing/noon-stop schedules disabled and recorded. No
+  new grants/paid/production/main/version/Worker deploy. Next safe independent metadata overlap.
+
+
 ## 2026-12-10: Prepare preliminary morning evidence handoff
 
 - [11:47PKT report](overnight-morning-report-2026-12-10.md) lists exact ready/failed/unverified

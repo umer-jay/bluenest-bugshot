@@ -39,8 +39,10 @@ export function SavedEditor({ target,onClose }: { target: Target | null;onClose?
   const [catalogError,setCatalogError]=useState('');
   const [selectedInfo,setSelectedInfo]=useState<DestinationInfo|null>(null);
   const catalogEpoch=useRef(0);
+  const catalogPending=useRef<number|null>(null);
+  const [loadingCatalog,setLoadingCatalog]=useState(false);
   async function loadCatalog(){
-    if(!target)return;const epoch=++catalogEpoch.current;setCatalogError('');
+    if(!target||catalogPending.current===catalogEpoch.current)return;const epoch=++catalogEpoch.current;catalogPending.current=epoch;setLoadingCatalog(true);setCatalogError('');
     try{
       let cursor:string|undefined;const seen=new Set<string>(),items=new Map<string,DestinationInfo>();
       for(let page=0;page<20;page++){
@@ -50,6 +52,7 @@ export function SavedEditor({ target,onClose }: { target: Target | null;onClose?
         if(seen.has(data.nextCursor))throw Error('Database pagination repeated.');seen.add(data.nextCursor);cursor=data.nextCursor;
       }throw Error('Too many databases.');
     }catch{if(alive.current&&catalogEpoch.current===epoch)setCatalogError('Could not finish loading databases. Your selected database and report are kept. Retry.');}
+    finally{if(catalogPending.current===epoch){catalogPending.current=null;if(alive.current&&catalogEpoch.current===epoch)setLoadingCatalog(false);}}
   }
   const [fieldOptions,setFieldOptions]=useState<{editable:ProofFieldOptions['editable'];people:ProofFieldOptions['people']}|null>(null);
   const [fieldError,setFieldError]=useState('');
@@ -101,6 +104,7 @@ export function SavedEditor({ target,onClose }: { target: Target | null;onClose?
 
   useEffect(() => {
     alive.current = true;
+    setCatalog(null);setCatalogError('');setLoadingCatalog(false);
     let url = '';
     void (async () => {
       if (!target) { setFatal('This saved editor link is invalid. Reopen it from the capture page.'); return; }
@@ -111,7 +115,7 @@ export function SavedEditor({ target,onClose }: { target: Target | null;onClose?
         if ((saved.editor?.revision ?? 0) !== next.revision) throw Error('The saved draft changed while loading. Retry opening it.');
         url = URL.createObjectURL(saved.sourceScreenshot ?? saved.screenshot);
         if (!alive.current) { URL.revokeObjectURL(url); return; }
-        current.current = next; setView(next); setDraft(await formDraft(next)); setAnnotations(saved.annotations ?? null); setSourceBlob(saved.sourceScreenshot ?? saved.screenshot); setPrepareOriginal(saved.request.transportVersion===1&&!next.locked); setMedia(url);if(next.state!=='sent'){void loadFields();void loadCatalog();}
+        current.current = next; setView(next); setDraft(await formDraft(next)); setAnnotations(saved.annotations ?? null); setSourceBlob(saved.sourceScreenshot ?? saved.screenshot); setPrepareOriginal(saved.request.transportVersion===1&&!next.locked); setMedia(url);if(next.state!=='sent'){void loadFields();}
       } catch (error) { if (alive.current) setFatal(safeError(error)); }
     })();
     return () => { alive.current = false; optionsEpoch.current++;catalogEpoch.current++; if (url) URL.revokeObjectURL(url); };
@@ -204,11 +208,12 @@ export function SavedEditor({ target,onClose }: { target: Target | null;onClose?
   const active=destinations.find(item=>item.id===draft.destinationId);
   if(active){active.people=fieldOptions?.people??[];active.editable=[...(activeInfo?.editable.includes('priority')??true?['priority' as const]:[]),...(fieldOptions?.editable??[])];}
   return <>
-    <AnnotatedEditor key={loadAttempt} source={media} sourceBlob={sourceBlob} prepareOriginal={prepareOriginal} document={annotations} onAnnotation={annotate} onInteraction={setInteracting} draft={draft} destinations={destinations} reporter={view.reporter} onChange={change} onClose={() => void close()} onSubmit={send}
+    <AnnotatedEditor key={loadAttempt} source={media} sourceBlob={sourceBlob} prepareOriginal={prepareOriginal} document={annotations} onAnnotation={annotate} onInteraction={setInteracting} draft={draft} destinations={destinations} reporter={view.reporter} onChange={change} onClose={() => void close()} onSubmit={send} onDestinationOpen={()=>{if(catalog===null)void loadCatalog();}}
       readOnly={view.locked || Boolean(saveError) || transmitting} allowAttachments={true} preserveAssigneeOnDestinationChange={true} attachmentLimits={{count:ATTACHMENT_MAX_FILES,bytes:ATTACHMENT_MAX_BYTES}} submitDisabled={Boolean(saveError) || saving || transmitting || interacting || unsupportedSaved || Boolean(view.destinationVersion===1&&!fieldOptions) || Boolean(activeInfo&&(activeInfo.issues.length||!activeInfo.projects.includes(draft.projectId))) || (Boolean(draft.deadline||draft.assigneeId)&&!fieldOptions) || Boolean(draft.assigneeId&&fieldOptions&&!fieldOptions.people.some(person=>person.id===draft.assigneeId))} submitLabel={transmitting ? 'Creating card…' : view.state === 'failed' ? 'Retry' : 'Create card'} limits={{ title: 200, description: 2000 }} />
     <aside class="saved-status" aria-live="polite">
       <p role={saveError ? 'alert' : 'status'}>{saveError || (saving ? 'Saving changes…' : view.locked ? view.message || 'This report is locked for retry. Its screenshot and fields are saved.' : 'All changes saved. Full capture attaches without drawings; pixelated areas stay hidden in both images.')}</p>
       {unsupportedSaved&&<><p role="status">This database no longer supports your saved Deadline or Assignee. Clear those choices or choose another database.</p><button disabled={saving||transmitting||view.locked} onClick={()=>change({...draft,deadline:fieldOptions?.editable.includes('deadline')?draft.deadline:'',assigneeId:fieldOptions?.editable.includes('assignee')?draft.assigneeId:''})}>Clear unsupported fields</button></>}
+      {loadingCatalog&&<p role="status">Loading databases…</p>}
       {catalogError&&<p role="status">{catalogError}</p>}
       {catalogError&&<button onClick={()=>void loadCatalog()}>Retry loading databases</button>}
       {loadingFields&&<p role="status">Loading report fields…</p>}

@@ -4,6 +4,8 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Defer v2 database discovery until Change is opened; retain fresh selected-field/send validation.
+
 - Remove the obsolete repeating-sticky warning from the v2 capture picker after the capture fix.
 
 - Keep the saved editor loading until its fresh screenshot source is ready when discarding stale edits,

@@ -1,0 +1,67 @@
+{
+  "latency": {
+    "clock": "Node performance.now monotonic wall time",
+    "frameAttachedMs": 103.38229199999932,
+    "headless": true,
+    "automatedInputs": true,
+    "initialSiteLoadExcluded": true,
+    "unmappedDestinationChoiceIncluded": true,
+    "workerStopInjected": false,
+    "screenshotEvidenceOutsideTimedPath": true,
+    "pickerReadyMs": 114.42099999999937,
+    "captureStartedMs": 116.13566699999956,
+    "captureReadyMs": 1611.001083,
+    "editorReadyMs": 8972.882083,
+    "sendMs": 13907.883083,
+    "totalMs": 22881.312375,
+    "targets": {
+      "popupMs": 1000,
+      "cardMs": 15000
+    },
+    "sampleChecks": {
+      "frameUnder1s": true,
+      "pickerReadyUnder1s": true,
+      "submitToCardUnder15s": true,
+      "completeAutomatedFlowUnder15s": false
+    },
+    "sampleTargetsMet": false
+  },
+  "phases": [
+    {
+      "phase": "capture-and-fields",
+      "requests": 12,
+      "routes": {
+        "/v1/proof/outputs": 1,
+        "[other-staging-route]": 1,
+        "/v1/direct/access": 5,
+        "/v1/search": 1,
+        "/v1/data_sources/:id": 3,
+        "/v1/users": 1
+      },
+      "notionMs": 4331.778000021586,
+      "stagingMs": 2446.2229999771807
+    },
+    {
+      "phase": "submit",
+      "requests": 25,
+      "routes": {
+        "/v1/direct/access": 11,
+        "/v1/data_sources/:id": 1,
+        "/v1/users/:id": 1,
+        "/v1/direct/reserve": 1,
+        "/v1/data_sources/:id/query": 2,
+        "/v1/file_uploads": 3,
+        "/v1/file_uploads/:id/send": 3,
+        "/v1/direct/claim": 1,
+        "/v1/pages": 1,
+        "/v1/direct/receipt": 1
+      },
+      "notionMs": 8057.3939999740105,
+      "stagingMs": 5322.298999933992
+    }
+  ],
+  "complete": true,
+  "oldReportsCompared": 38,
+  "oldReportsUnchanged": true,
+  "note": "Download URL connector incident blocks new independent whole-file check; no such pass claimed."
+}

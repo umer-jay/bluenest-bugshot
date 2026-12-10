@@ -44,6 +44,7 @@ export interface EditorProps {
   onChange: (draft: EditorDraft) => void;
   onClose: () => void;
   onSubmit: (draft: EditorDraft) => Promise<void>;
+  onDestinationOpen?: () => void;
   readOnly?: boolean;
   allowAttachments?: boolean;
   preserveAssigneeOnDestinationChange?:boolean;
@@ -178,7 +179,7 @@ export function Editor(props: EditorProps) {
         onDragLeave={(event) => { if (dragDepth.current > 0) { event.preventDefault(); if (--dragDepth.current <= 0) setDragging(false); } }}
         onDragOver={(event) => { if (isFiles(event)) event.preventDefault(); }}
         onDrop={(event) => { if (isFiles(event)) { event.preventDefault(); addFiles(Array.from(event.dataTransfer?.files ?? [])); dragDepth.current = 0; setDragging(false); } }}>
-        <header class="destination-header"><p>Files to <strong>{destination?.name ?? 'Choose database'}</strong> · {project?.name ?? 'Choose project'}</p><button type="button" class="change-destination" disabled={fieldsDisabled || props.destinations.length < 2} onClick={() => setChoosingDestination(!choosingDestination)} aria-expanded={choosingDestination}>Change</button></header>
+        <header class="destination-header"><p>Files to <strong>{destination?.name ?? 'Choose database'}</strong> · {project?.name ?? 'Choose project'}</p><button type="button" class="change-destination" disabled={fieldsDisabled || (props.destinations.length < 2 && !props.onDestinationOpen)} onClick={() => { if(!choosingDestination)props.onDestinationOpen?.(); setChoosingDestination(!choosingDestination); }} aria-expanded={choosingDestination}>Change</button></header>
         <img class="header-divider" src={icons.divider} alt="" />
         {choosingDestination && <div class="destination-picker"><label>Database<select aria-label="Database" value={draft.destinationId} onChange={(event) => {
           const next = props.destinations.find((item) => item.id === event.currentTarget.value);
