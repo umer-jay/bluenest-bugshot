@@ -1,5 +1,17 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Keep the original page clear when a draft moves across navigation
+
+A native regression exposed a real warning gap: pending destination kept the old screenshot/source
+but omitted the original-page notice after navigating. The existing editor notice now appears there
+as well. The whole saved state stays identical; returning to the original page removes the notice.
+
+![Actual native fixture showing source notice before choosing destination.](staging/draft-navigation-2026-12-10/after.png)
+
+[Before failure and full247-check validation](staging/draft-navigation-2026-12-10/README.md).
+No Notion card/live profile or reference change. This functional safety fix does not close strict
+Figma/speed acceptance. New hosted head still requires its result after push.
+
 ## 2026-12-10 — Make the staging handoff accurate
 
 Artifact identity/grants/CSP/entrypoints and both policy tests pass. README/ONBOARDING now use the

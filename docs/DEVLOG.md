@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-10: Show original-source notice for a pending draft after navigation
+
+- [Native regression](staging/draft-navigation-2026-12-10/README.md) proves request/PNG already stay
+  intact, but pending destination lacks original-source notice. Before-fix test fails at notice.
+  Reused existing selected-editor warning/style in pending destination, no capture/mapping/auth change.
+- New test captures/navigates/reopens, checks exact saved state, notice, close preservation and notice
+  absence on original/return. Full247 checks/type/build pass (44root/84extension/103Worker/16native),
+  new native1.7s. Disposable mock profile/server cleaned; Notion calls forbidden, retained profile
+  untouched. Official Figma metadata read, no reference edit/new parity claim; last16,913 stays open.
+- Actual before/after fixture shots and full log in repo/Notion case study. No Worker deploy/new
+  grants/paid/production/version/collector or speed claim. Next hosted status/draft dismissal guards.
+
 ## 2026-12-10: Audit staging identity/grants and correct stale installation guidance
 
 - [Current local artifact](staging/beta-build-audit-2026-12-10/README.md) preserves key/version/ID,

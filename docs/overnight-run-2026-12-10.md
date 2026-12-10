@@ -83,6 +83,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Staging build/onboarding audit passes identity/grants/CSP/entrypoints and2policy tests. Corrected stale proof-action/501/planned-CI instructions; isolated-profile/staging-only boundaries retained. [Audit](staging/beta-build-audit-2026-12-10/README.md). Hosted7758dfe full246 green. No production package/new install. Next saved-draft same-tab navigation coverage audit.
 
+- Pending-draft navigation regression exposes missing original-source notice before destination choice. Existing notice reused; exact PNG/request kept, notice on different page/absent on original/return. Full247 checks/types/build pass. [Before/after evidence](staging/draft-navigation-2026-12-10/README.md). No live card/profile/reference/deploy change. Next hosted check and draft dismissal/identity guard audit.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

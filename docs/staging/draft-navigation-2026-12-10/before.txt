@@ -1,0 +1,35 @@
+
+Running 1 test using 1 worker
+
+(node:27591) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/capture-modes.spec.ts:104:1 › pending destination draft keeps its original source and warns after same-tab navigation (7.3s)
+
+
+  1) tests/e2e/capture-modes.spec.ts:104:1 › pending destination draft keeps its original source and warns after same-tab navigation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('This saved screenshot is from http://127.0.0.1:51565/. Its original page and destination are kept.', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('This saved screenshot is from http://127.0.0.1:51565/. Its original page and destination are kept.', { exact: true }) with timeout 5000ms
+      - waiting for getByText('This saved screenshot is from http://127.0.0.1:51565/. Its original page and destination are kept.', { exact: true })
+
+
+      112 |   const after=await s.saved();expect(after).toEqual(before);
+      113 |   await s.fixture.screenshot({path:test.info().outputPath('pending-draft-navigation.png')});
+    > 114 |   await expect(reopened.getByText('This saved screenshot is from '+before.request.page.url+'. Its original page and destination are kept.',{exact:true})).toBeVisible();
+          |                                                                                                                                                           ^
+      115 |   await reopened.getByRole('button',{name:'Close Chirp',exact:true}).click();await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached'});
+      116 |   expect(await s.saved()).toEqual(before);
+      117 |  }finally{await s.cleanup();}
+        at /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/tests/e2e/capture-modes.spec.ts:114:155
+
+    Error Context: test-results/capture-modes-pending-dest-2e4d5-s-after-same-tab-navigation/error-context.md
+
+  1 failed
+    tests/e2e/capture-modes.spec.ts:104:1 › pending destination draft keeps its original source and warns after same-tab navigation 

@@ -8,6 +8,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Pending-draft navigation warning fixed:** [before-fail/native fixture/full checks](staging/draft-navigation-2026-12-10/README.md).
+  Draft/source PNG already survived navigation; pending destination omitted notice shown in editor.
+  Reuse existing source notice in pending state. New native test verifies whole saved state equality,
+  warning after navigation/none on original/return, close preservation. Full247 checks/types/build pass
+  (44root/84extension/103Worker/16native). No live card/profile, reference or permissions/deploy change.
+  Official Figma metadata read; normal-editor strict mismatch remains last16,913, not a parity fix.
+
 - **Staged build/install guide audited:** [artifact identity/grants/inventory](staging/beta-build-audit-2026-12-10/README.md).
   Exact approved grants/hosts/identity/CSP and entrypoints pass;2policy tests pass. README/ONBOARDING
   corrected from proof/Check Chirp/planned-CI/501 to current isolated-profile toolbar/Settings/Retry.
@@ -136,9 +143,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Audit saved-draft behavior across same-tab navigation for an uncovered native acceptance case.
-   A reopened draft must retain its original source and clearly indicate a different current page;
-   do not overwrite it or create a provider card merely to test navigation.
+1. Confirm hosted247-check result for the navigation fix, then audit unsent-draft protection when
+   destination selection is dismissed/reopened or identity changes. Prefer an uncovered assertion
+   in existing native coverage; avoid another live provider receipt without a new failure scenario.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.
