@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-10 by Codex (healthy latency measured; speed and Figma remain open)_
+_Last updated: 2026-12-10 by Codex (region oracle corrected; speed/Figma/beta remain open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -14,13 +14,15 @@ belongs in [DEVLOG.md](DEVLOG.md).
   idle safety continuation remains enabled. Owned caffeinate PID5543/session43623 active.
 - **Latest change:** [bounded screenshot overlap](staging/screenshot-overlap-2026-12-10/README.md).
   Two frozen PNG roles only; fresh queued permits; both locally validated; settled barrier on failure;
-  ordered roles and successful-role reuse on Retry. Types/build/303units pass;22of23 final native.
+  ordered roles and successful-role reuse on Retry. Types/build/303units pass; native reference fix
+  below restores all23 local native checks. Separate command evidence, no single full-check claim.
   Actual ordinary sample:104ms popup/10.43s submit/18.34s total, still misses15s full-flow target.
   Independent1card/exact whole images;40older summaries unchanged/zero errors/browsers closed.
-- **Concrete next failure:** region DPR2/zoom1.25 reference PNG contains Chirp picker, actual crop is
-  clear source. Raw oracle/actual inputs retained in the overlap record. Fix independent reference
-  capture before calling the suite clean. No masks/tolerance/retry-to-green. Earlier b7e45a7 hosted
-  323 checks pass but does not erase this new sample or historical faults.
+- **Observed region oracle fixed:** [independent pre-overlay CDP surface](staging/region-reference-2026-12-10/README.md).
+  Previous reference contained picker while actual crop showed source. Initial high-level clipping
+  mismatch at zoom retained/corrected; no-clip reference preserves device pixels. Types/all23native
+  pass (1.1min), production unchanged, exact assertions/no masks/tolerance/sleeps/retries. Historical
+  other region samples unproven; strict Figma unchanged. Next independent performance/beta gap.
 - **Other native reliability:** [cancel-style input diagnostics](staging/cancel-input-2026-12-10/README.md)
   and [Close probe](staging/close-input-2026-12-10/README.md) preserve trusted events, geometry/focus/fonts
   and failure trace. Historical causes remain open; no runtime workaround or relaxed assertions.
@@ -56,9 +58,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Replace the contaminated region reference capture with an independent pre-overlay viewport
-   reference; preserve exact pixel comparisons and retained failed images. Inspect native input
-   traces on real Close/cancel recurrence; no blind repeats or sleeps.
+1. Continue a concrete remaining performance/recovery/beta gap; inspect native input traces on a
+   real Close/cancel recurrence. Region oracle fixed for the observed contamination; preserve exact
+   pixels and historical failures, no blind repeats/sleeps.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

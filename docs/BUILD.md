@@ -16,9 +16,10 @@ No sign-in/provider calls, release or deploy. Earlier [intermittent close failur
 remains unresolved; later green is not a causal fix or acceptance waiver.
 
 The [saved reload URL race](staging/stale-reload-2026-12-10/README.md) is fixed with a before/after
-native regression and local/hosted validation. The intermittent region pixel failure remains
-unresolved; [raw inputs and exact first-pixel diagnostics](staging/region-artifacts-2026-12-10/README.md)
-will persist on recurrence. Earlier cancel/navigation failures remain unproven, despite later passes.
+native regression and local/hosted validation. The observed stale-picker region reference is
+[corrected by independent pre-overlay capture](staging/region-reference-2026-12-10/README.md); types
+and all23 local native cases pass. Other historical region samples remain unproven; raw inputs and
+exact first-pixel diagnostics persist on recurrence. Earlier cancel/navigation failures remain unproven, despite later passes.
 Existing assertions stay strict; no masks, tolerance, retries or rerun-to-green claims.
 
 - Native in-page region/visible/full capture, annotations/privacy, fields, destinations, setup/repair,

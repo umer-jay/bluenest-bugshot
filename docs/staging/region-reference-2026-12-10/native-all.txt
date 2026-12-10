@@ -1,0 +1,34 @@
+
+> chirp-workspace@0.0.0 test:e2e /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+> playwright test
+
+
+Running 23 tests using 1 worker
+
+(node:58605) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/capture-modes.spec.ts:38:150 › region preserves exact viewport pixels at DPR1 and zoom1 (3.0s)
+  ✓   2 tests/e2e/capture-modes.spec.ts:38:150 › region preserves exact viewport pixels at DPR2 and zoom1.25 (2.3s)
+  ✓   3 tests/e2e/capture-modes.spec.ts:38:150 › region preserves exact viewport pixels at DPR1 and zoom1 with a stable scrollbar gutter (2.0s)
+  ✓   4 tests/e2e/capture-modes.spec.ts:38:150 › region preserves exact viewport pixels at DPR2 and zoom1.25 with a stable scrollbar gutter (2.1s)
+  ✓   5 tests/e2e/capture-modes.spec.ts:41:1 › full-page stitching exactly matches independent full-document pixels and restores scroll/styles (5.5s)
+  ✓   6 tests/e2e/capture-modes.spec.ts:56:1 › full-page capture includes fixed and sticky content once and restores exact inline styles (5.5s)
+  ✓   7 tests/e2e/capture-modes.spec.ts:70:1 › canceling an active full-page capture restores the page and saves no partial draft (2.9s)
+  ✓   8 tests/e2e/capture-modes.spec.ts:74:1 › cancel preserves site style mutations made between full-page tiles (4.0s)
+  ✓   9 tests/e2e/capture-modes.spec.ts:93:1 › oversized pages fail visibly and immediately restore scroll and original attributes (1.0s)
+  ✓  10 tests/e2e/capture-modes.spec.ts:96:1 › source watchdog restores the page after native service-worker termination without a partial draft (8.1s)
+  ✓  11 tests/e2e/capture-modes.spec.ts:124:1 › pending destination draft keeps its original source and warns after same-tab navigation (1.6s)
+  ✓  12 tests/e2e/capture-modes.spec.ts:158:1 › dismissed pending draft is hidden and cannot be overwritten by another person or workspace (1.7s)
+  ✓  13 tests/e2e/capture-modes.spec.ts:190:1 › pending destination survives worker restart on the same tab without replacing its saved capture (1.8s)
+  ✓  14 tests/e2e/capture-modes.spec.ts:218:1 › switching the active tab during full-page capture restores source and saves no partial report (3.2s)
+  ✓  15 tests/e2e/capture-modes.spec.ts:237:1 › native open waits for its successful launch popup to close before declaring the frame ready (1.4s)
+  ✓  16 tests/e2e/capture-modes.spec.ts:260:1 › captures negotiated Slack metadata with the existing lookup and no Slack provider call (1.7s)
+  ✓  17 tests/e2e/editor.spec.ts:6:1 › editor preserves its draft, isolates styles, and uses the real bundled design assets (1.3s)
+  ✓  18 tests/e2e/foundation.spec.ts:7:1 › popup reaches its real worker before and after an extension reload (853ms)
+  ✓  19 tests/e2e/inpage.spec.ts:6:1 › native toolbar opens an isolated extension frame on the page and closes it without a new report or tab (951ms)
+  ✓  20 tests/e2e/proof.spec.ts:113:1 › native saved editor retains edited fields and retries the same capture after reload (9.4s)
+  ✓  21 tests/e2e/restricted-pages.spec.ts:6:1 › restricted native tabs request the correct notification without injection, capture, auth or a report (1.3s)
+  ✓  22 tests/e2e/slack-settings.spec.ts:6:1 › only the exact Settings page invokes explicit Slack setup actions; startup stays quiet (718ms)
+  ✓  23 tests/e2e/slack-settings.spec.ts:36:1 › Slack Settings loads on demand, retries paging, saves defaults and handles a stale mapping safely (1.2s)
+
+  23 passed (1.1m)

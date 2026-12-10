@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Fix the region test reference without relaxing pixels
+
+The raw failed reference included Chirp’s old picker after Cancel; actual crop showed clear source.
+The test now captures an independent CDP device surface before any overlay. Initial high-level
+clipping failed at zoom, retained and corrected with a no-clip surface capture. Exact crop dimensions
+and every pixel remain required; no product change, rescale, masks, tolerance, sleep or retries.
+Types and all23 native cases pass. [Failed inputs, corrected source and checks](staging/region-reference-2026-12-10/README.md).
+
+![Actual pre-overlay source at DPR2/zoom1.25.](staging/region-reference-2026-12-10/independent-source.png)
+
+This fixes the observed oracle contamination, not historical Close/cancel causes or Figma16,913.
+Whole-flow speed still18.34s in the latest actual sample; beta/live Slack/release remain open.
+
 ## 2026-12-10 — Overlap the two screenshots without skipping safety checks
 
 The two frozen image roles now upload together, with fresh authorization per request and an

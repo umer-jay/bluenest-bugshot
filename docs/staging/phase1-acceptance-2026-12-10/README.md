@@ -15,8 +15,10 @@ in DEVLOG and their linked records; current green does not erase failed samples.
 [Saved reload URL race](../stale-reload-2026-12-10/README.md) has a causal before/after regression;
 [post-open identity guards](../open-editor-identity-2026-12-10/README.md), [pending worker recovery](../pending-worker-2026-12-10/README.md)
 and [active-tab capture interruption](../tab-switch-2026-12-10/README.md) have native coverage.
-[Intermittent overlay close](../close-boundary-2026-12-10/README.md), region pixels and cancellation
-still have no proven cause. Raw diagnostic evidence remains enabled, with no retry/masks/tolerance.
+[Intermittent overlay close](../close-boundary-2026-12-10/README.md), and cancellation
+still have no proven cause. One region failure is traced to a contaminated test reference and
+[corrected with a pre-overlay device surface](../region-reference-2026-12-10/README.md), all23 local
+native cases pass; other historical region samples stay unproven. Raw diagnostic evidence remains enabled, with no retry/masks/tolerance.
 
 The core owned screenshot-to-Notion path has actual ordinary-network receipts and exact files,
 including 22 MB multipart and native fault recovery. Phase1 is **not accepted as complete**. Main

@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Correct contaminated region oracle with a pre-overlay CDP surface
+
+- Raw failed reference contains picker while actual crop shows source; observed oracle is stale after
+  preparatory Cancel/host detach. Use independent device surface before first overlay/native grant,
+  preserving exact dimensions/every pixel and production capture code.
+- Initial Playwright clipped reference fails zoom1.25 dimensions1280x820 vs1600x1026; pinned engine
+  clip inspected, raw inputs retained. No-clip CDP surface correct, no scale/mask/tolerance/sleep/retry.
+- [Types/four region/all23 native](staging/region-reference-2026-12-10/README.md) pass8.9s/1.1min;
+  fresh1600x1026 source PNG retained, browser/server cleanup.303unit/build evidence from preceding
+  unchanged production sources remains separate. No provider card/deploy/permission/reference edit.
+- Historical Close/cancel and other unproven region samples stay open, strictFigma16,913 failed,
+  latest total18.34s stillabove15. Next specific performance/reliability/authorized beta gate.
+
 ## 2026-12-10: Bound two screenshot uploads with settled failure/retry safety
 
 - Both PNG roles overlap; local format/hash preflight before either upload, per-role parts/extras/
