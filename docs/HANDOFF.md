@@ -8,6 +8,16 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Fresh metadata overlap implemented:** [code/254checks/actual trace](staging/metadata-overlap-2026-12-10/README.md).
+  Schema/person reads overlap with all-settled barrier before reserve; every permit/identity/rate/
+  ledger/upload guard kept. Concurrent429 preserves longest wait. Full254 local pass, native57.6s.
+  Actual overlap308ms; full22.45s/submit14.47s still misses15s/no general latency-gain claim.
+  Exactly1card/39old unchanged/zero errors; new downloads remain connector-blocked. Current ZIP older.
+- **Latest hosted ca385dd fails known Close/input case:** run48492406826, artifact under ignored
+  secrets/chirp-staging/hosted-48492406826. No DOM-click marker; session remains after5s. Input did
+  not reach button in this sample. Next controlled launch-popup/input-readiness investigation;
+  possible bootstrap popup consuming click, not proven. Do not guess a runtime-close fix.
+
 - **Continuous work active (Umer11:54PKT):** old recurring/noon-stop schedules disabled; no old
   noon shutdown pending. Standing grant/billing/release/source/reference limits remain. Active
   caffeinate session43623 keeps Mac awake; old overnight assertion expired naturally.

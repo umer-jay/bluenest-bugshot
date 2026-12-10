@@ -1,0 +1,60 @@
+{
+  "latency": {
+    "clock": "Node performance.now monotonic wall time",
+    "frameAttachedMs": 104.13499999999931,
+    "headless": true,
+    "automatedInputs": true,
+    "initialSiteLoadExcluded": true,
+    "unmappedDestinationChoiceIncluded": true,
+    "workerStopInjected": false,
+    "screenshotEvidenceOutsideTimedPath": true,
+    "pickerReadyMs": 116.97629199999938,
+    "captureStartedMs": 119.88829199999964,
+    "captureReadyMs": 1613.3925,
+    "editorReadyMs": 7978.1235,
+    "sendMs": 14473.595917000002,
+    "totalMs": 22452.104667,
+    "targets": {
+      "popupMs": 1000,
+      "cardMs": 15000
+    },
+    "sampleChecks": {
+      "frameUnder1s": true,
+      "pickerReadyUnder1s": true,
+      "submitToCardUnder15s": true,
+      "completeAutomatedFlowUnder15s": false
+    },
+    "sampleTargetsMet": false
+  },
+  "metadataWindows": [
+    {
+      "service": "notion",
+      "path": "/v1/data_sources/:id",
+      "method": "GET",
+      "phase": "submit",
+      "startMs": 8070.223999995505,
+      "status": 200,
+      "protocol": "h2",
+      "responseMs": 624.7959999891464,
+      "complete": true,
+      "durationMs": 624.4810000061989
+    },
+    {
+      "service": "notion",
+      "path": "/v1/users/:id",
+      "method": "GET",
+      "phase": "submit",
+      "startMs": 8386.272999981884,
+      "status": 200,
+      "protocol": "h2",
+      "responseMs": 623.347000015201,
+      "complete": true,
+      "durationMs": 623.1890000053681
+    }
+  ],
+  "overlapMs": 308.4320000198204,
+  "oldReportsCompared": 39,
+  "oldReportsUnchanged": true,
+  "complete": true,
+  "downloadProof": "Blocked by previously observed Notion download URL incident; not claimed."
+}

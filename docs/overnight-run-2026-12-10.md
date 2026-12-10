@@ -173,6 +173,11 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
   Latest06cc440 hosted250 green, no owned browser, archive hash unchanged; final noon stop/disable/
   caffeinate/Git checkpoint still pending. Docs only, no new test/card/scope change.
 
+- Continuous follow-up: fresh schema/person checks overlap behind all-settled pre-reserve barrier;
+  longest concurrent429 wait retained. Full254 local pass; actual metadata overlap308ms, overall
+ 22.45s still above15/no general gain. [Evidence](staging/metadata-overlap-2026-12-10/README.md).
+  Exactly1card/39old unchanged/zero errors. Next input-readiness fix for CI DOM-click miss.
+
 ## Morning report
 
 [Preliminary11:47PKT handoff](overnight-morning-report-2026-12-10.md) prepared. Final noon stop/disable/process/Git state remains pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

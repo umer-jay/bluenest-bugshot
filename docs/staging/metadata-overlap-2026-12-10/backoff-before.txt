@@ -1,0 +1,37 @@
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension
+
+ ❯ src/direct-send.test.ts (19 tests | 2 failed | 15 skipped) 399ms
+   × overlaps schema and reporter validation with a complete pre-reservation barrier: valid 116ms
+   × keeps the longest persisted backoff when overlapping validation requests both return429 66ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/direct-send.test.ts > overlaps schema and reporter validation with a complete pre-reservation barrier: valid
+Error: Could not send. Your report and files are saved. Retry.
+ ❯ sendSavedProof src/proof.ts:176:240
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/direct-send.test.ts > keeps the longest persisted backoff when overlapping validation requests both return429
+AssertionError: expected 1796886328854 to be greater than or equal to 1796886332805
+ ❯ src/direct-send.test.ts:168:38
+    166|   await vi.waitFor(()=>expect(p.fetcher.mock.calls.some(([url,init])=>…
+    167|   const long=(await progress()).retryAt;releaseShort();await expect(se…
+    168|   expect((await progress()).retryAt).toBeGreaterThanOrEqual(long);expe…
+       |                                      ^
+    169|   expect(p.fetcher.mock.calls.some(([url])=>String(url).endsWith('/res…
+    170|  }finally{releaseShort();await outcome;}
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed | 15 skipped (19)
+   Start at  12:05:27
+   Duration  696ms (tests 71%, setup 11%, import 10%, transform 8%)
+
+undefined
+/Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/direct-send.test.ts -t overlaps schema|longest persisted

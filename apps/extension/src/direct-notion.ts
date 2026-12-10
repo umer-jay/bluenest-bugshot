@@ -30,7 +30,7 @@ export function directNotion(identity:Identity,clock:DirectClock):NotionClient{
   let result=await run();
   if(result.response.status===401){await result.response.body?.cancel();await directControl('refresh',{fingerprint:result.fingerprint},identity);result=await run();}
   const response=result.response;
-  if(response.status===429){const raw=response.headers.get('Retry-After');const seconds=raw&&/^\d+(?:\.\d+)?$/.test(raw)?Number(raw):raw?Math.max(0,(Date.parse(raw)-Date.now())/1000):1;const delay=Math.max(1000,Number.isFinite(seconds)?seconds*1000:1000);clock.retryAt=Date.now()+delay;await clock.save();await directControl('backoff',{delayMs:Math.min(86400000,Math.ceil(delay))},identity).catch(()=>undefined);}
+  if(response.status===429){const raw=response.headers.get('Retry-After');const seconds=raw&&/^\d+(?:\.\d+)?$/.test(raw)?Number(raw):raw?Math.max(0,(Date.parse(raw)-Date.now())/1000):1;const delay=Math.max(1000,Number.isFinite(seconds)?seconds*1000:1000);clock.retryAt=Math.max(clock.retryAt,Date.now()+delay);await clock.save();await directControl('backoff',{delayMs:Math.min(86400000,Math.ceil(delay))},identity).catch(()=>undefined);}
   if(!response.ok){await response.body?.cancel();throw new NotionFailure(response.status,response.status>=500);}
   if(!response.body)throw new NotionFailure(502,true);
   const reader=response.body.getReader(),chunks:Uint8Array[]=[];let total=0;

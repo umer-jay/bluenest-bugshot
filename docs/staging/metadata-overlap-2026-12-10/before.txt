@@ -1,0 +1,38 @@
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension
+
+ ❯ src/direct-send.test.ts (19 tests | 1 failed | 18 skipped) 1057ms
+   × overlaps schema and reporter validation with a complete pre-reservation barrier: valid 1057ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/direct-send.test.ts > overlaps schema and reporter validation with a complete pre-reservation barrier: valid
+AssertionError: expected [ 'schema' ] to deeply equal [ 'reporter', 'schema' ]
+
+- Expected
++ Received
+
+  [
+-   "reporter",
+    "schema",
+  ]
+
+ ❯ src/direct-send.test.ts:142:52
+    140|  const sending=sendSavedProof(9),outcome=sending.then(()=>{settled=tru…
+    141|  try{
+    142|   await vi.waitFor(()=>expect([...started].sort()).toEqual(['reporter'…
+       |                                                    ^
+    143|   expect(p.fetcher.mock.calls.some(([url])=>String(url).endsWith('/res…
+    144|   releaseSchema();await vi.waitFor(()=>expect(schemaReturned).toBe(tru…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 skipped (19)
+   Start at  12:05:07
+   Duration  1.31s (tests 90%, import 5%, transform 4%, setup 1%)
+
+undefined
+/Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/direct-send.test.ts -t overlaps schema.*valid$

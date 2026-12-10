@@ -1,5 +1,19 @@
 # Dev log
 
+## 2026-12-10: Overlap fresh readonly send validation with a complete barrier
+
+- [Metadata overlap/backoff guards](staging/metadata-overlap-2026-12-10/README.md): schema/person
+  reads start together; all settle before reserve/return. Each keeps fresh queued authorization.
+  Concurrent429 keeps longest retryAt. Upload/ledger ordering unchanged. Before tests reproduce
+  serial behavior/shortened backoff; initial result-scope/type error retained and corrected.
+- Full types/build254 pass (4new cases), native57.6s. Actual ordinary flow has308ms metadata
+  overlap, one independently queried card/39old unchanged/zero errors/browser closed. Total22.45s/
+  submit14.47s still misses15s; no general latency-gain claim. Actual download verification remains
+  blocked by Notion connector incident, no pass claimed. Repo/Notion actual sent image updated.
+- Prior ca385dd CI fails known Close case: DOM click not observed/session stays after5s. Next
+  controlled input/bootstrap readiness test; no guessed runtime-close fix. Other scope limits intact.
+
+
 ## 2026-12-10: Move unused database discovery off editor startup
 
 - [Lazy catalog](staging/lazy-catalog-2026-12-10/README.md): native regression fails before2vs0

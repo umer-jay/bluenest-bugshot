@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Overlap checks without crossing the safety barrier
+
+Fresh schema/person reads now overlap, but every check must finish successfully before reservation.
+Tests also preserve the longest concurrent rate-limit wait. All254 checks pass; actual metadata
+requests overlap308ms. The full sample remains22.45s, so overall speed acceptance stays open.
+
+![Actual staging receipt after the timed flow.](staging/metadata-overlap-2026-12-10/sent.png)
+
+[Guard tests, trace and honest limits](staging/metadata-overlap-2026-12-10/README.md).
+One card independently queried; whole-file download proof still blocked by the connector incident.
+Next address input readiness indicated by the intermittent CI Close failure.
+
+
 ## 2026-12-10 — Remove work the normal editor does not need
 
 Database discovery now waits for Change instead of running on every editor open. Full250 checks

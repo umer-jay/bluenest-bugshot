@@ -36,11 +36,17 @@ export async function sendDirect(draft:ProofDraft):Promise<string>{
  const p=progress;await write(p);
  const clock={get retryAt(){return p.retryAt;},set retryAt(v:number){p.retryAt=v;},save:()=>write(p)};
  const notion=directNotion(identity,clock);
- const info=await readDestination(notion,report.destination.dataSourceId);assertDestination(info,report.destination.project,report);
- // One fresh lookup verifies both roles when they name the same person. Keep this scoped to
- // this send attempt: another assignee and every retry still require their own validation.
- await workspacePerson(notion,identity.notionUserId);
- if(report.assigneeId&&report.assigneeId!==identity.notionUserId)await workspacePerson(notion,report.assigneeId);
+ // These readonly checks are independent. Each request still obtains a fresh queued permit.
+ // Wait for every settlement before leaving the attempt, including failures, so no metadata read
+ // or backoff persistence can outlive the send lock or race the next retry's progress.
+ const [schema,...people]=await Promise.allSettled([
+  (async()=>{const info=await readDestination(notion,report.destination.dataSourceId);assertDestination(info,report.destination.project,report);return info;})(),
+  workspacePerson(notion,identity.notionUserId),
+  ...(report.assigneeId&&report.assigneeId!==identity.notionUserId?[workspacePerson(notion,report.assigneeId)]:[]),
+ ] as const);
+ if(schema.status==='rejected')throw schema.reason;
+ for(const check of people)if(check.status==='rejected')throw check.reason;
+ const info=schema.value;
  const slot=await directControl('reserve',reservation,identity);
  const finish=async(result:any)=>{if(!result.ok)throw Error('Could not confirm this card.');await directControl('receipt',{reservation,result},identity);return result.pageUrl as string;};
  const found=await existingPage(notion,identity,report);if(found)return finish(found);

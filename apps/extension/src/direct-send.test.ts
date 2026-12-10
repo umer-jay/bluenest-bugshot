@@ -125,3 +125,47 @@ it('does not reuse editor metadata across a workspace switch, even for the same 
  expect(p.fetcher).toHaveBeenCalledTimes(before);expect(p.files.size).toBe(0);
  const saved=await readProof(9);expect(saved?.identity).toEqual(identity);expect(saved?.screenshot.size).toBe(bytes.length);expect(saved?.state).not.toBe('sent');
 });
+
+it.each(['valid','schema-fails','reporter-fails'])('overlaps schema and reporter validation with a complete pre-reservation barrier: %s',async kind=>{
+ const p=provider(),base=p.fetcher.getMockImplementation()!;
+ let releaseSchema!:()=>void,releaseReporter!:()=>void,schemaReturned=false,settled=false;
+ const schemaGate=new Promise<void>(resolve=>{releaseSchema=resolve;}),reporterGate=new Promise<void>(resolve=>{releaseReporter=resolve;});
+ const started=new Set<string>();
+ p.fetcher.mockImplementation(async(url,init)=>{
+  const path=new URL(String(url)).pathname;
+  if(path==='/v1/data_sources/'+sourceId){started.add('schema');await schemaGate;const response=await base(url,init);schemaReturned=true;if(kind==='schema-fails'){const data=await response.json();data.properties.Project.select.options=[{name:'Removed project'}];return Response.json(data);}return response;}
+  if(path==='/v1/users/'+identity.notionUserId){started.add('reporter');await reporterGate;if(kind==='reporter-fails')return Response.json({id:identity.notionUserId,type:'bot'});}
+  return base(url,init);
+ });
+ const sending=sendSavedProof(9),outcome=sending.then(()=>{settled=true;},()=>{settled=true;});
+ try{
+  await vi.waitFor(()=>expect([...started].sort()).toEqual(['reporter','schema']));
+  expect(p.fetcher.mock.calls.some(([url])=>String(url).endsWith('/reserve'))).toBe(false);
+  releaseSchema();await vi.waitFor(()=>expect(schemaReturned).toBe(true));await new Promise<void>(resolve=>setImmediate(resolve));
+  expect(settled).toBe(false);expect(p.files.size).toBe(0);
+  expect(p.fetcher.mock.calls.some(([url])=>String(url).endsWith('/reserve'))).toBe(false);
+  releaseReporter();
+  if(kind==='valid'){await sending;expect(p.state).toBe('done');}
+  else{await expect(sending).rejects.toThrow();expect(p.files.size).toBe(0);expect(p.fetcher.mock.calls.some(([url])=>String(url).endsWith('/reserve'))).toBe(false);expect((await readProof(9))?.request.chirpId).toBe(draft.request.chirpId);}
+ }finally{releaseSchema();releaseReporter();await outcome;}
+});
+
+it('keeps the longest persisted backoff when overlapping validation requests both return429',async()=>{
+ const p=provider(),base=p.fetcher.getMockImplementation()!;let releaseShort!:()=>void,reporterStarted=false;
+ const shortGate=new Promise<void>(resolve=>{releaseShort=resolve;});
+ p.fetcher.mockImplementation(async(url,init)=>{
+  const u=new URL(String(url));
+  if(u.hostname==='api.notion.com'&&u.pathname==='/v1/data_sources/'+sourceId)return new Response('',{status:429,headers:{'Retry-After':'5'}});
+  if(u.hostname==='api.notion.com'&&u.pathname==='/v1/users/'+identity.notionUserId){reporterStarted=true;await shortGate;return new Response('',{status:429,headers:{'Retry-After':'1'}});}
+  return base(url,init);
+ });
+ async function progress(){const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open('chirp-proof');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});try{return await new Promise<any>(resolve=>{const r=db.transaction('direct').objectStore('direct').get(draft.request.chirpId);r.onsuccess=()=>resolve(r.result);});}finally{db.close();}}
+ const sending=sendSavedProof(9),outcome=sending.catch(()=>undefined);
+ try{
+  await vi.waitFor(()=>expect(reporterStarted).toBe(true));
+  await vi.waitFor(()=>expect(p.fetcher.mock.calls.some(([url,init])=>String(url).endsWith('/backoff')&&JSON.parse(String(init?.body)).delayMs===5000)).toBe(true));
+  const long=(await progress()).retryAt;releaseShort();await expect(sending).rejects.toThrow();
+  expect((await progress()).retryAt).toBeGreaterThanOrEqual(long);expect(p.files.size).toBe(0);
+  expect(p.fetcher.mock.calls.some(([url])=>String(url).endsWith('/reserve'))).toBe(false);
+ }finally{releaseShort();await outcome;}
+});

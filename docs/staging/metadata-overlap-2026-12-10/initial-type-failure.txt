@@ -1,0 +1,25 @@
+
+> chirp-workspace@0.0.0 check /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+> pnpm typecheck && pnpm build && pnpm test && pnpm test:e2e
+
+
+> chirp-workspace@0.0.0 typecheck /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+> pnpm -r typecheck && tsc -p tsconfig.tools.json
+
+Scope: 3 of 4 workspace projects
+packages/shared typecheck$ tsc --noEmit
+packages/shared typecheck: Done
+apps/extension typecheck$ wxt prepare && tsc --noEmit
+apps/worker typecheck$ tsc --noEmit
+apps/extension typecheck: WXT 0.21.5
+apps/extension typecheck: ℹ Generating types...
+apps/extension typecheck: ✔ Finished in 280 ms
+apps/worker typecheck: Done
+apps/extension typecheck: src/direct-send.ts(62,90): error TS2304: Cannot find name 'info'.
+apps/extension typecheck: src/direct-send.ts(62,131): error TS2304: Cannot find name 'info'.
+apps/extension typecheck: Failed
+/Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @chirp/extension@0.0.0 typecheck: `wxt prepare && tsc --noEmit`
+Exit status 2
+ ELIFECYCLE  Command failed with exit code 2.
+ ELIFECYCLE  Command failed with exit code 2.
