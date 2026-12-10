@@ -15,8 +15,8 @@ prior code (two lookups instead of one); all 12 direct-send tests pass with the 
 ## Verification and actual result
 
 Full `pnpm check` passes: 44 root + 81 extension + 103 Worker + 15 native = **243 checks**,
-including typecheck/build and native reload/recovery. [Full log](check.log), [before regression
-log](before-regression.log), [machine summary](validation.json).
+including typecheck/build and native reload/recovery. [Full log](check.txt), [before regression
+log](before-regression.txt), [machine summary](validation.json).
 
 One actual ordinary-network retained-login region flow, after rebuilding/reloading the extension,
 observes **one** reporter/assignee GET and 11 permits: 25 submit requests versus the prior 27.

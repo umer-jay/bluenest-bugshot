@@ -1,0 +1,51 @@
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension
+
+ ❯ src/direct-send.test.ts (12 tests | 2 failed) 114ms
+   × sends both screenshot roles/context/fields directly; completion and re-send retain one card with no provider traffic 34ms
+   × rechecks a self-assigned reporter on retry instead of retaining a prior person result 2ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)
+   Start at  06:21:50
+   Duration  301ms (tests 65%, import 23%, transform 8%, setup 4%, worker 1%)
+
+undefined
+/Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/direct-send.test.ts
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/direct-send.test.ts > sends both screenshot roles/context/fields directly; completion and re-send retain one card with no provider traffic
+AssertionError: expected [ [ …(2) ], [ …(2) ] ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ src/direct-send.test.ts:48:269
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/direct-send.test.ts > rechecks a self-assigned reporter on retry instead of retaining a prior person result
+AssertionError: expected [ [ …(2) ], [ …(2) ] ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ src/direct-send.test.ts:83:20
+     81|  const p=provider();p.losePart();await expect(sendSavedProof(9)).rejec…
+     82|  const lookups=()=>p.fetcher.mock.calls.filter(([url])=>String(url)===…
+     83|  expect(lookups()).toHaveLength(1);await sendSavedProof(9);expect(look…
+       |                    ^
+     84| });
+     85| it.each(['bot','wrong-id','revoked'])('rejects a %s reporter before re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
