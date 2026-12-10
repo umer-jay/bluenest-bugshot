@@ -1,5 +1,16 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Remove a warning for behavior already fixed
+
+The picker no longer warns that sticky elements may repeat. It keeps the useful scroll/restoration
+hint. Build and the existing sticky-content/tab-switch checks pass, with no capture logic change.
+
+![Actual native picker with corrected hint.](staging/capture-hint-2026-12-10/updated-picker.png)
+
+[Evidence and limits](staging/capture-hint-2026-12-10/README.md). No Figma reference/parity claim or
+new report; old staging ZIPs remain pinned until regenerated from this committed source.
+
+
 ## 2026-12-10 — Stop capture when the tester changes tabs
 
 A real tab switch during full-page capture produces a visible refusal, restores the source page

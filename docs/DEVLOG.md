@@ -1,5 +1,16 @@
 # Dev log
 
+## 2026-12-10: Remove obsolete repeating-sticky capture hint
+
+- [One-string picker correction](staging/capture-hint-2026-12-10/README.md) removes an outdated
+  warning after fixed/sticky capture was fixed. No logic/style/reference change. Official Figma
+  metadata read; aligned strict16,913 remains failed, no new visual investigation.
+- Build/two existing relevant native cases pass9.8s, zero errors/complete cleanup. No new test or
+  full250local rerun; prior a725bbb hosted250/dry-run green. Actual picker screenshot repo/Notion
+  updated. No retained profile/draft/provider/card/deploy/grants/version/paid/collector change.
+  Existing ZIPs stay pinned older; next regenerate a current reviewed candidate after commit.
+
+
 ## 2026-12-10: Verify native tab switch aborts full-page capture
 
 - [Real active-tab switch](staging/tab-switch-2026-12-10/README.md) after scroll>500 refuses visibly,

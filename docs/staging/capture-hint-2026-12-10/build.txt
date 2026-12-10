@@ -1,0 +1,59 @@
+
+> @chirp/extension@0.0.0 build /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension
+> wxt build
+
+
+WXT 0.21.5
+ℹ Building chrome-mv3 for production with Vite 8.4.2
+[?25l⠋ Preparing...[K⠋ [1/2] background[K⠙ [1/2] background[K⠙ [2/2] editor, inpage, launch, popup, proof, settings[K⠹ [2/2] editor, inpage, launch, popup, proof, settings[K[K[?25h[K[?25h✔ Built extension in 238 ms
+  ├─ .output/chrome-mv3/manifest.json                        1.20 kB  
+  ├─ .output/chrome-mv3/editor.html                          773 B    
+  ├─ .output/chrome-mv3/inpage.html                          799 B    
+  ├─ .output/chrome-mv3/launch.html                          425 B    
+  ├─ .output/chrome-mv3/popup.html                           544 B    
+  ├─ .output/chrome-mv3/proof.html                           807 B    
+  ├─ .output/chrome-mv3/settings.html                        756 B    
+  ├─ .output/chrome-mv3/background.js                        185.91 kB
+  ├─ .output/chrome-mv3/chunks/assets-DMmg15y2.js            9.63 kB  
+  ├─ .output/chrome-mv3/chunks/browser-DKnVyUgM.js           760 B    
+  ├─ .output/chrome-mv3/chunks/destinations-DLiMLYdt.js      95.26 kB 
+  ├─ .output/chrome-mv3/chunks/editor-eLWion5p.js            1.75 kB  
+  ├─ .output/chrome-mv3/chunks/inpage-BKe9wyo4.js            8.39 kB  
+  ├─ .output/chrome-mv3/chunks/jsxRuntime-DfIOB28t.js        13.37 kB 
+  ├─ .output/chrome-mv3/chunks/launch-DBkHIAYv.js            355 B    
+  ├─ .output/chrome-mv3/chunks/popup-HXoCExhF.js             954 B    
+  ├─ .output/chrome-mv3/chunks/proof-lZh-gEMb.js             3.59 kB  
+  ├─ .output/chrome-mv3/chunks/proof-store-DQ3Evs64.js       14.37 kB 
+  ├─ .output/chrome-mv3/chunks/SavedEditor-Cl8DgVqY.js       39.41 kB 
+  ├─ .output/chrome-mv3/chunks/settings-CG3uCA1b.js          10.74 kB 
+  ├─ .output/chrome-mv3/chunks/site-mappings-ajqKcHLl.js     1.33 kB  
+  ├─ .output/chrome-mv3/assets/launch-CXUnPGOV.css           499 B    
+  ├─ .output/chrome-mv3/assets/settings-BDeF_N8z.css         2.13 kB  
+  ├─ .output/chrome-mv3/assets/style-ygZ8eT00.css            496 B    
+  ├─ .output/chrome-mv3/assets/0a3c8-DROfAiJG.svg            253 B    
+  ├─ .output/chrome-mv3/assets/0a7eb-BFrWJVyw.svg            254 B    
+  ├─ .output/chrome-mv3/assets/142c3-DplbXIqz.svg            1.28 kB  
+  ├─ .output/chrome-mv3/assets/23c0d-CLQXTGD4.svg            3.82 kB  
+  ├─ .output/chrome-mv3/assets/26f74-BplHQcRZ.svg            496 B    
+  ├─ .output/chrome-mv3/assets/3c372-BCHV_EAI.svg            2.85 kB  
+  ├─ .output/chrome-mv3/assets/40781-ChzNcmNy.svg            1.69 kB  
+  ├─ .output/chrome-mv3/assets/4876a-Ci_4ilv7.svg            1.00 kB  
+  ├─ .output/chrome-mv3/assets/4b6e8-CFMPRwz-.png            59.05 kB 
+  ├─ .output/chrome-mv3/assets/51417-iAIdTVz3.svg            3.76 kB  
+  ├─ .output/chrome-mv3/assets/5da90-Do8FEGUs.svg            1.69 kB  
+  ├─ .output/chrome-mv3/assets/63e06-C-dsnenT.svg            1.94 kB  
+  ├─ .output/chrome-mv3/assets/77bcc-BjGOj8DA.svg            1.31 kB  
+  ├─ .output/chrome-mv3/assets/7b4cf-Cr73NDFF.svg            1.19 kB  
+  ├─ .output/chrome-mv3/assets/ad04a-Dwu1DIfq.svg            1.51 kB  
+  ├─ .output/chrome-mv3/assets/ba637-ysdhXpH3.svg            256 B    
+  ├─ .output/chrome-mv3/assets/c1516-CJTgawP2.svg            1.18 kB  
+  ├─ .output/chrome-mv3/assets/capture-layer-CLoHfobq.png    213.77 kB
+  ├─ .output/chrome-mv3/assets/f5bae-BPBREZ8v.svg            2.64 kB  
+  ├─ .output/chrome-mv3/assets/fc08a-_JdUEpkx.svg            647 B    
+  ├─ .output/chrome-mv3/assets/inter-tight-400-BBdFBZlZ.ttf  298.26 kB
+  ├─ .output/chrome-mv3/assets/inter-tight-500-SB3qK8yR.ttf  301.47 kB
+  ├─ .output/chrome-mv3/assets/pencil-idle-BXiKBdSZ.svg      1.26 kB  
+  ├─ .output/chrome-mv3/icons/128.png                        8.93 kB  
+  └─ .output/chrome-mv3/licenses/Inter-Tight-OFL.txt         4.38 kB  
+Σ Total size: 1.31 MB                                      
+✔ Finished in 409 ms

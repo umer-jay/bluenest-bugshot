@@ -156,6 +156,10 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
   and saves no draft. Types/new native pass4.2s; total250/19native, no full250 claim. [Screenshot/logs](staging/tab-switch-2026-12-10/README.md).
   No app/profile/card/deploy change; priorbc8f3ea hosted249 green. Outdated sticky-repeat hint noted.
 
+- Corrected obsolete sticky-repeat picker hint; build/two native checks pass9.8s, zero errors/cleanup.
+  Official Figma metadata read, no reference/logic/parity change. [Actual updated picker](staging/capture-hint-2026-12-10/README.md).
+  Prior a725bbb hosted250 green; old ZIPs pinned. Next current review bundle after copy commit.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

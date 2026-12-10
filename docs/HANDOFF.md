@@ -8,13 +8,14 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Latest verified hosted head:** bc8f3ea [full249/types/build/dry-run passes](staging/tab-switch-2026-12-10/previous-hosted.json).
+- **Latest verified hosted head:** a725bbb [full250/types/build/dry-run passes](staging/capture-hint-2026-12-10/previous-hosted.json).
   Earlier [432c200 close failure](staging/close-boundary-2026-12-10/README.md) remains unresolved;
   DOM-click/Boolean session markers are ready for recurrence. No runtime fix/waiver from later green.
 - **Native active-tab guard:** [new capture interruption case](staging/tab-switch-2026-12-10/README.md)
   real tab switch during scroll aborts visibly, restores exact styles/scroll, saves no draft.
-  Types/new native pass4.2s, no app fix. Total250/19native, no full250 claim. Picker still has
-  outdated fixed/sticky-repeat hint; separate copy follow-up before final report.
+  Types/new native pass4.2s, no app fix. Total250/19native; later hosted full250 passes.
+  [Obsolete repeating-sticky hint corrected](staging/capture-hint-2026-12-10/README.md), build/two native
+  pass9.8s. No capture logic/reference change. Regenerate review ZIP after this copy commit.
 - **Review packager source guard:** [controlled dirty refusal/clean rebuild](staging/bundle-source-2026-12-10/README.md).
   One command refuses dirty runtime inputs, rebuilds then checks source/HEAD again. Clean8f988c4
   ZIP matches prior native-tested bytes/checksum; no redundant browser test. Current local ZIP path
