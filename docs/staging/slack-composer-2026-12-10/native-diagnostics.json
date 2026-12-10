@@ -1,0 +1,115 @@
+{
+  "test": "captures negotiated Slack metadata with the existing lookup and no Slack provider call",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 3,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 466,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 466,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 471,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 578,
+      "stage": "frame-found:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 593,
+      "stage": "heading-ready:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 593,
+      "stage": "launch-popup-closed"
+    },
+    {
+      "elapsedMs": 595,
+      "stage": "source-front-ready"
+    },
+    {
+      "elapsedMs": 1166,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 1170,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 1426,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 1531,
+      "stage": "browser-closed"
+    },
+    {
+      "elapsedMs": 1531,
+      "stage": "server-closed"
+    }
+  ],
+  "blobEvents": [
+    {
+      "elapsedMs": 998,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/inpage.html",
+      "event": "create",
+      "document": 1796890702231.2,
+      "label": 1,
+      "kind": "Blob",
+      "bytes": 10251,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-CUUPiuzY.js:1:33036"
+      ]
+    },
+    {
+      "elapsedMs": 1014,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/inpage.html",
+      "event": "image-assign",
+      "document": 1796890702231.2,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-CUUPiuzY.js:1:22610",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 1246,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/inpage.html",
+      "event": "create",
+      "document": 1796890702904.6,
+      "label": 1,
+      "kind": "Blob",
+      "bytes": 10251,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-CUUPiuzY.js:1:33036"
+      ]
+    },
+    {
+      "elapsedMs": 1253,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/inpage.html",
+      "event": "image-assign",
+      "document": 1796890702904.6,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-CUUPiuzY.js:1:22610",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    }
+  ],
+  "blobLifetimes": []
+}

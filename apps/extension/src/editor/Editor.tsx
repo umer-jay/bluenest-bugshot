@@ -46,6 +46,7 @@ export interface EditorProps {
   onSubmit: (draft: EditorDraft) => Promise<void>;
   onDestinationOpen?: () => void;
   readOnly?: boolean;
+  slackNotice?:string|undefined;
   allowAttachments?: boolean;
   preserveAssigneeOnDestinationChange?:boolean;
   attachmentLimits?:{count:number;bytes:number};
@@ -206,6 +207,7 @@ export function Editor(props: EditorProps) {
             {destination?.editable.includes('assignee') && <label class="property"><span>Assignee</span><select aria-label="Assignee" value={draft.assigneeId} onChange={(event) => patch({ assigneeId: event.currentTarget.value })} disabled={fieldsDisabled}><option value="">Select user</option>{draft.assigneeId&&!destination.people.some(person=>person.id===draft.assigneeId)&&<option value={draft.assigneeId} disabled>Unavailable person</option>}{destination.people.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}</select><img src={icons.caret} alt="" /></label>}
           </div>
           {destination?.slackChannel && <label class="slack-toggle"><input type="checkbox" checked={draft.postToSlack} onChange={(event) => patch({ postToSlack: event.currentTarget.checked })} disabled={fieldsDisabled} /> Post to #{destination.slackChannel}</label>}
+          {destination?.slackChannel&&props.slackNotice&&<p class="slack-notice">{props.slackNotice}</p>}
           {(error || notice) && <p class="send-error" role="alert">{error || notice}</p>}
           <button type="submit" class="create-card" disabled={pending || props.submitDisabled} aria-busy={pending} aria-keyshortcuts="Meta+Enter Control+Enter"><span>{pending ? 'Creating card…' : error ? 'Retry' : props.submitLabel ?? 'Create card'}</span><kbd aria-hidden="true">⌘↵</kbd></button>
         </div>

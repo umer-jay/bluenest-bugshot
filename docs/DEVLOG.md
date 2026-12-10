@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Wire durable composer Slack choice and keep unavailable delivery explicit
+
+- Existing conditional checkbox now uses saved snapshot and revisioned boolean-only update; queue
+  and send freeze retain final choice. No redundant field save for a pure toggle, no workspace
+  mapping/Notion request change. Posting-unavailable notice visible; old/no-channel state unchanged.
+- [Types/build/111unit/three native cases](staging/slack-composer-2026-12-10/README.md) pass13.4s: on
+  survives native close/reopen then off;2local revisions/request+site default unchanged/zero errors.
+  Initial new driver used wrong Close label/heading, retained/fixed. Actual notice obstruction at
+  small height fixed with Slack-only status positioning; geometry overlap0. No general Close fix.
+- Official Figma44:65 read; no Slack variant/reference edits/exact match, baseline16,913 stillfailed.
+  No live scope/config/migration/deploy. Next concrete staging-only activation proposal and disabled
+  rollout validation, independent remaining blockers; actual Slack posting remains Phase2.
+
 ## 2026-12-10: Pin Slack capture snapshot without another provider lookup
 
 - Existing mapping GET negotiates optional version2; old strict clients/inactive/foreign workspaces

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-10",
+  "workspaceTypes": "passed",
+  "extensionBuild": "passed",
+  "extensionChecks": 111,
+  "affectedNativeCases": 3,
+  "nativeSeconds": 13.4,
+  "nativeLocalRevisions": 2,
+  "providerDefaultChanged": false,
+  "outboundNotionRequestChanged": false,
+  "noticeStatusOverlap": 0,
+  "realProviderCalls": 0,
+  "permissionsAdded": false,
+  "deployed": false
+}

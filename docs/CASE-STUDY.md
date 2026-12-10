@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Save the Slack choice for this report only
+
+The composer checkbox now follows its captured site default and saves on/off locally across reopen.
+Native evidence confirms2 revisions, no global default or Notion request change, and an unobscured
+posting-unavailable notice. Types/build,111 extension checks and three affected native cases pass.
+[Raw evidence, corrected test mistake and design limits](staging/slack-composer-2026-12-10/README.md).
+
+![Actual native report with a saved on preference; Slack posting is still unavailable.](staging/slack-composer-2026-12-10/slack-toggle.png)
+
+This completes mock-backed Settings→capture→local toggle wiring, not live Slack acceptance. Scope/
+config/migration/rollout approval and checks remain; actual posting is Phase2. Configured Slack lacks
+a Figma reference variant; baseline16,913, speed, Close and beta/release gates stay open.
+
 ## 2026-12-10 — Pin the site's Slack default without another lookup
 
 Capture now negotiates optional metadata on the existing site lookup, keeping older response formats

@@ -8,6 +8,14 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Composer Slack toggle wired, live inactive:** [types/build/111units/three native cases](staging/slack-composer-2026-12-10/README.md).
+  Captured off→on→native close/reopen→off,2 local revisions, request/global default unchanged;
+  no extra Slack lookup. Visible posting-unavailable notice and zero overlap in small-height variant.
+  Initial new test Close label/heading mistake retained/corrected, not historical Close fix. Official
+  Figma footer44:65 lacks configured-Slack state; baseline16,913 still failed, references preserved.
+  Next concrete staging-only activation proposal (channels:read only), disabled rollout/rollback
+  verification and independent reliability/performance. No new scopes/config/migration/deploy yet.
+
 - **Capture now pins site Slack snapshot via existing mapping lookup:** [types/build/units/three native cases](staging/slack-capture-2026-12-10/README.md).
   Optional GET version2, exact legacy response preserved, inactive/foreign fallback; broken active
   config fails loudly. One mapping lookup/no extra Slack call; local default/destination snapshot,

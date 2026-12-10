@@ -1,0 +1,16 @@
+
+Running 1 test using 1 worker
+
+(node:53628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/capture-modes.spec.ts:247:1 › captures negotiated Slack metadata with the existing lookup and no Slack provider call (30.0s)
+
+
+  1) tests/e2e/capture-modes.spec.ts:247:1 › captures negotiated Slack metadata with the existing lookup and no Slack provider call 
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: test-results/capture-modes-captures-neg-19a48--and-no-Slack-provider-call/error-context.md
+
+  1 failed
+    tests/e2e/capture-modes.spec.ts:247:1 › captures negotiated Slack metadata with the existing lookup and no Slack provider call 

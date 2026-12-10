@@ -1,0 +1,120 @@
+{
+  "scope": "actual native capture/IDB/editor toggle; mock APIs only",
+  "stored": {
+    "slackPreference": {
+      "teamId": "T123",
+      "channel": {
+        "id": "C123",
+        "name": "qa"
+      },
+      "enabled": false,
+      "destination": {
+        "dataSourceId": "11111111-1111-4111-8111-111111111111",
+        "project": "Test"
+      }
+    },
+    "request": {
+      "transportVersion": 2,
+      "chirpId": "4f61578e37b5439b89bcf1a05aad2468",
+      "destinationVersion": 1,
+      "destination": {
+        "dataSourceId": "11111111-1111-4111-8111-111111111111",
+        "project": "Test"
+      },
+      "title": "Untitled screenshot",
+      "description": "",
+      "priority": "Medium",
+      "page": {
+        "url": "http://127.0.0.1:65258/",
+        "title": "Captured page"
+      },
+      "capture": {
+        "capturedAt": "2026-12-10T08:18:22.659Z",
+        "timezone": "Asia/Karachi",
+        "browser": "Chrome/159.0.0.0",
+        "os": "macOS",
+        "width": 800,
+        "height": 513,
+        "pixelRatio": 1,
+        "locale": "en-US"
+      },
+      "screenshot": {
+        "assetId": "82a25560-2a3c-4928-949f-c8bcaf6b7e0d",
+        "contentType": "image/png",
+        "bytes": 10251
+      },
+      "originalScreenshot": {
+        "assetId": "4550a1c2-f5e4-444c-8629-c4ff9fed4882",
+        "contentType": "image/png",
+        "bytes": 10251,
+        "privacyRedacted": false
+      }
+    },
+    "requiresDestination": false,
+    "revision": 0
+  },
+  "final": {
+    "slackPreference": {
+      "teamId": "T123",
+      "channel": {
+        "id": "C123",
+        "name": "qa"
+      },
+      "enabled": false,
+      "destination": {
+        "dataSourceId": "11111111-1111-4111-8111-111111111111",
+        "project": "Test"
+      }
+    },
+    "request": {
+      "transportVersion": 2,
+      "chirpId": "4f61578e37b5439b89bcf1a05aad2468",
+      "destinationVersion": 1,
+      "destination": {
+        "dataSourceId": "11111111-1111-4111-8111-111111111111",
+        "project": "Test"
+      },
+      "title": "Untitled screenshot",
+      "description": "",
+      "priority": "Medium",
+      "page": {
+        "url": "http://127.0.0.1:65258/",
+        "title": "Captured page"
+      },
+      "capture": {
+        "capturedAt": "2026-12-10T08:18:22.659Z",
+        "timezone": "Asia/Karachi",
+        "browser": "Chrome/159.0.0.0",
+        "os": "macOS",
+        "width": 800,
+        "height": 513,
+        "pixelRatio": 1,
+        "locale": "en-US"
+      },
+      "screenshot": {
+        "assetId": "82a25560-2a3c-4928-949f-c8bcaf6b7e0d",
+        "contentType": "image/png",
+        "bytes": 10251
+      },
+      "originalScreenshot": {
+        "assetId": "4550a1c2-f5e4-444c-8629-c4ff9fed4882",
+        "contentType": "image/png",
+        "bytes": 10251,
+        "privacyRedacted": false
+      }
+    },
+    "requiresDestination": false,
+    "revision": 2
+  },
+  "providerDefault": false,
+  "noticeStatusOverlap": 0,
+  "workerPaths": [
+    "/v1/proof/outputs",
+    "/v1/site-mappings",
+    "/v1/direct/access",
+    "/v1/direct/access",
+    "/v1/direct/access",
+    "/v1/direct/access",
+    "/v1/direct/access"
+  ]
+}

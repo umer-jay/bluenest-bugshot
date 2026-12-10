@@ -4,6 +4,8 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Save v2 per-report Slack preferences across editor reopen; posting remains unavailable.
+
 - Add on-demand v2 Slack channel/mapping preference controls in Settings; live integration remains
   inactive and posting is not available yet.
 

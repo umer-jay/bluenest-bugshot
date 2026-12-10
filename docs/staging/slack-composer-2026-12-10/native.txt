@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+(node:64037) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/capture-modes.spec.ts:247:1 › captures negotiated Slack metadata with the existing lookup and no Slack provider call (2.3s)
+  ✓  2 tests/e2e/editor.spec.ts:6:1 › editor preserves its draft, isolates styles, and uses the real bundled design assets (1.3s)
+  ✓  3 tests/e2e/proof.spec.ts:113:1 › native saved editor retains edited fields and retries the same capture after reload (9.3s)
+
+  3 passed (13.4s)

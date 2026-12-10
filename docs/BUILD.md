@@ -40,7 +40,7 @@ Existing assertions stay strict; no masks, tolerance, retries or rerun-to-green 
    [Boundaries/profile/limits](staging/request-timing-2026-12-10/README.md). Never bypass current
    identity, schema, queued permits or immutable duplicate ledger to meet a timing number.
 3. **Slack setup/toggle:** integrate channel setup/discovery and mapping-backed toggle (S-1.5/S-6.3).
-   [Settings dropdown/default controls](staging/slack-settings-ui-2026-12-10/README.md) now pass mock-backed native checks; per-report toggle and approved live activation remain.
+   [Settings dropdown/default controls](staging/slack-settings-ui-2026-12-10/README.md) and [per-report toggle](staging/slack-composer-2026-12-10/README.md) now pass mock-backed native checks; approved live activation remains.
    Static UI alone does not satisfy it. Slack delivery belongs to Phase2.
 4. **Broader beta:** another tester sets up from README; verify three actual client themes and
    visible restricted-page OS notification. Only Pastael is an actual public client sample so far.

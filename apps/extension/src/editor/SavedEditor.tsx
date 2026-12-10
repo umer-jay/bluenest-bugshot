@@ -7,7 +7,7 @@ import { browser } from 'wxt/browser';
 import { proofFieldOptionsSchema, type ProofFieldOptions } from '@chirp/shared/fields';
 import { sendResultSchema } from '@chirp/shared/send';
 import { readProof } from '../proof-store';
-import { validEditableReport, validRevision, type EditableReport, type EditorMessage, type EditorReply, type SavedEditorView } from '../editor-contract';
+import { fieldsEqual, validEditableReport, validRevision, type EditableReport, type EditorMessage, type EditorReply, type SavedEditorView } from '../editor-contract';
 import { type Destination, type EditorDraft } from './Editor';
 import { AnnotatedEditor } from './AnnotatedEditor';
 import type { AnnotationDocument, AnnotationOutputs } from './annotations';
@@ -30,7 +30,7 @@ async function request(message: EditorMessage): Promise<SavedEditorView> {
 }
 const formFields = (draft: EditorDraft): EditableReport => ({ title: draft.title, description: draft.description, priority: draft.priority, ...(draft.deadline?{deadline:draft.deadline}:{}), ...(draft.assigneeId?{assigneeId:draft.assigneeId}:{}) });
 async function formDraft(view: SavedEditorView): Promise<EditorDraft> {
-  return { ...view.fields, destinationId: view.destination.dataSourceId, projectId: view.destination.project, deadline: view.fields.deadline??'', assigneeId: view.fields.assigneeId??'', postToSlack: false, attachments: await attachmentFiles(view.attachments??[]) };
+  return { ...view.fields, destinationId: view.destination.dataSourceId, projectId: view.destination.project, deadline: view.fields.deadline??'', assigneeId: view.fields.assigneeId??'', postToSlack: view.slackPreference?.enabled??false, attachments: await attachmentFiles(view.attachments??[]) };
 }
 const safeError = (error: unknown) => error instanceof Error ? error.message : 'Could not save this report. Keep the editor open.';
 
@@ -154,7 +154,9 @@ export function SavedEditor({ target,onClose }: { target: Target | null;onClose?
         void enqueue(async revision=>{if(!added.file)throw Error('Could not save this attachment. Keep the editor open.');await stageAttachment(target!.tabId,target!.chirpId,added.id,added.file);return {type:'EDITOR_ATTACH',...target!,revision,assetId:added.id};});
       }
       for(const removed of draft?.attachments.filter(item=>!next.attachments.some(after=>after.id===item.id))??[])void enqueue(async revision=>({type:'EDITOR_REMOVE_ATTACHMENT',...target!,revision,assetId:removed.id}));
-      void persist(formFields(next));
+      const slackChanged=next.postToSlack!==draft?.postToSlack;
+      if(slackChanged)void enqueue(async revision=>({type:'EDITOR_SLACK',...target!,revision,enabled:next.postToSlack}));
+      if(!slackChanged||!draft||!fieldsEqual(formFields(next),formFields(draft)))void persist(formFields(next));
     }
   }
   async function close() {
@@ -177,7 +179,7 @@ export function SavedEditor({ target,onClose }: { target: Target | null;onClose?
     sending.current = true; setTransmitting(true);
     try {
       await queue.current;
-      if (!current.current?.locked) { setDraft(nextDraft); await persist(formFields(nextDraft)); }
+      if (!current.current?.locked) { setDraft(nextDraft); if(current.current?.slackPreference&&current.current.slackPreference.enabled!==nextDraft.postToSlack)await enqueue(async revision=>({type:'EDITOR_SLACK',...target,revision,enabled:nextDraft.postToSlack})); await persist(formFields(nextDraft)); }
       const previous = current.current;
       if (!previous) throw Error('The report is still loading.');
       current.current = { ...previous, locked: true, message: 'Creating the card from this saved report…' };
@@ -204,13 +206,15 @@ export function SavedEditor({ target,onClose }: { target: Target | null;onClose?
   const fallback:Destination={id:view.destination.dataSourceId,name:view.destinationVersion===1?'Saved database':'Staging Bugs',projects:[{id:view.destination.project,name:view.destination.project}],people:[],editable:['priority']};
   const destinations:Destination[]=[...infos.values()].map(info=>({id:info.id,name:info.name,projects:info.projects.map(project=>({id:project,name:project})),editable:info.editable,issues:[...info.issues,...((draft.deadline&&!info.editable.includes('deadline')||draft.assigneeId&&!info.editable.includes('assignee'))?['Clear saved Deadline or Assignee before choosing this database.']:[])],people:info.id===draft.destinationId?fieldOptions?.people??[]:[]}));
   if(!destinations.some(item=>item.id===view.destination.dataSourceId))destinations.unshift(fallback);
+  if(view.slackPreference&&draft.destinationId===view.slackPreference.destination.dataSourceId&&draft.projectId===view.slackPreference.destination.project){const destination=destinations.find(item=>item.id===draft.destinationId);if(destination)destination.slackChannel=view.slackPreference.channel.name;}
   const unsupportedSaved=Boolean(fieldOptions&&(draft.deadline&&!fieldOptions.editable.includes('deadline')||draft.assigneeId&&!fieldOptions.editable.includes('assignee')));
   const active=destinations.find(item=>item.id===draft.destinationId);
   if(active){active.people=fieldOptions?.people??[];active.editable=[...(activeInfo?.editable.includes('priority')??true?['priority' as const]:[]),...(fieldOptions?.editable??[])];}
   return <>
     <AnnotatedEditor key={loadAttempt} source={media} sourceBlob={sourceBlob} prepareOriginal={prepareOriginal} document={annotations} onAnnotation={annotate} onInteraction={setInteracting} draft={draft} destinations={destinations} reporter={view.reporter} onChange={change} onClose={() => void close()} onSubmit={send} onDestinationOpen={()=>{if(catalog===null)void loadCatalog();}}
+      slackNotice={view.slackPreference?'Slack posting is not available yet. This choice is saved with the report.':undefined}
       readOnly={view.locked || Boolean(saveError) || transmitting} allowAttachments={true} preserveAssigneeOnDestinationChange={true} attachmentLimits={{count:ATTACHMENT_MAX_FILES,bytes:ATTACHMENT_MAX_BYTES}} submitDisabled={Boolean(saveError) || saving || transmitting || interacting || unsupportedSaved || Boolean(view.destinationVersion===1&&!fieldOptions) || Boolean(activeInfo&&(activeInfo.issues.length||!activeInfo.projects.includes(draft.projectId))) || (Boolean(draft.deadline||draft.assigneeId)&&!fieldOptions) || Boolean(draft.assigneeId&&fieldOptions&&!fieldOptions.people.some(person=>person.id===draft.assigneeId))} submitLabel={transmitting ? 'Creating card…' : view.state === 'failed' ? 'Retry' : 'Create card'} limits={{ title: 200, description: 2000 }} />
-    <aside class="saved-status" aria-live="polite">
+    <aside class={view.slackPreference?'saved-status slack-status':'saved-status'} aria-live="polite">
       <p role={saveError ? 'alert' : 'status'}>{saveError || (saving ? 'Saving changes…' : view.locked ? view.message || 'This report is locked for retry. Its screenshot and fields are saved.' : 'All changes saved. Full capture attaches without drawings; pixelated areas stay hidden in both images.')}</p>
       {unsupportedSaved&&<><p role="status">This database no longer supports your saved Deadline or Assignee. Clear those choices or choose another database.</p><button disabled={saving||transmitting||view.locked} onClick={()=>change({...draft,deadline:fieldOptions?.editable.includes('deadline')?draft.deadline:'',assigneeId:fieldOptions?.editable.includes('assignee')?draft.assigneeId:''})}>Clear unsupported fields</button></>}
       {loadingCatalog&&<p role="status">Loading databases…</p>}

@@ -1,0 +1,13 @@
+
+> @chirp/extension@0.0.0 test /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension
+> vitest run
+
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension
+
+
+ Test Files  11 passed (11)
+      Tests  111 passed (111)
+   Start at  13:18:18
+   Duration  990ms (tests 48%, import 26%, transform 18%, setup 6%, worker 1%)
+

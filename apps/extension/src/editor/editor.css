@@ -115,3 +115,6 @@ kbd { font: inherit; line-height: 16px; letter-spacing: 0; color: #fff9; padding
 
 .annotation-toolbar.live-tools .selected-tool { background: #ededed; border-radius: 8px; }
 .color-swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #dee0e3; }
+
+.slack-notice { width:100%;margin:0;color:#707176;font-size:12px;line-height:16px; }
+@media(max-height:720px) and (min-width:640px){.saved-status.slack-status{left:16px;transform:none;max-width:calc(100vw - 336px)}}
