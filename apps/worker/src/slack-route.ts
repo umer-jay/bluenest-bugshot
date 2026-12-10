@@ -1,18 +1,15 @@
+import { requireSlackWorkspace } from './slack-access';
 import { AuthFailure } from './auth';
 import { slackChannelPage,SlackDirectoryFailure } from './slack-directory';
 import type { Env,Session } from './session';
 
 export async function slackDirectory(request:Request,env:Env,session:Session,headers:Headers){
  if(new URL(request.url).search)throw new AuthFailure(400,'INVALID_REQUEST','Slack discovery takes no query.');
- if(env.SLACK_DIRECTORY_ENABLED!=='1'||!env.SLACK_NOTION_WORKSPACE_ID||!env.SLACK_TEAM_ID||!env.SLACK_BOT_TOKEN)
-  throw new AuthFailure(503,'UNAVAILABLE','Slack channel discovery is not configured.');
- // A shared company bot must never disclose metadata to arbitrary Notion OAuth workspaces.
- if(session.workspaceId!==env.SLACK_NOTION_WORKSPACE_ID)
-  throw new AuthFailure(403,'INVALID_REQUEST','Slack channel discovery is not available for this workspace.');
+ const config=requireSlackWorkspace(env,session);
  const cursor=request.headers.get('X-Chirp-Cursor')??'';
  if(cursor.length>1024||/[\x00-\x20\x7f]/.test(cursor))throw new AuthFailure(400,'INVALID_REQUEST','Check the Slack channel cursor.');
  try{
-  const result=await slackChannelPage({token:env.SLACK_BOT_TOKEN,expectedTeamId:env.SLACK_TEAM_ID,cursor});
+  const result=await slackChannelPage({token:config.token,expectedTeamId:config.teamId,cursor});
   return Response.json(result,{headers});
  }catch(error){
   if(!(error instanceof SlackDirectoryFailure))throw error;

@@ -15,6 +15,7 @@
     "./notion-composer-fields": "./src/notion-composer-fields.ts",
     "./notion-report": "./src/notion-report.ts",
     "./setup": "./src/setup.ts",
+    "./slack": "./src/slack.ts",
     "./site-mappings": "./src/site-mappings.ts",
     "./database-people": "./src/database-people.ts"
   },

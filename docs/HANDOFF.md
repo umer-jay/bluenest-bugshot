@@ -8,10 +8,16 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Slack mapping storage prepared, not routed:** [separate contract/additive migration/CAS](staging/slack-mappings-2026-12-10/README.md).
+  Legacy strict response unchanged, old saves preserve metadata, old removes trigger channel clear;
+  shared revisions stop stale overwrites. Workspace types/build/257unit checks pass,7new cases.
+  No live migration/config/grant/provider call/deploy/UI. Next fresh selected-channel verification,
+  separate gated mapping contract route and design-backed toggle UI; no direct client-ID writes.
+
 - **Slack discovery route prepared, disabled:** [adapter/route and118 Worker checks](staging/slack-directory-2026-12-10/README.md).
   Primary session/origin + configured Notion-workspace gate before team-bound public metadata.
   No live config, secret, provider call, grant or deployment. Workspace types/Worker build pass.
-  Next version-compatible mapping/channel contracts and UI preparation. S-1.5/S-6.3 still open;
+  Separate mapping contracts/storage now prepared; UI/provider write verification remain. S-1.5/S-6.3 still open;
   activation requires explicit scope approval, delivery remains Phase2.
 - **Hosted readiness confirmation:** [run48494294387](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48494294387)
   passes255/types/build/dry-run at4a85210. Controlled readiness correction verified on CI;

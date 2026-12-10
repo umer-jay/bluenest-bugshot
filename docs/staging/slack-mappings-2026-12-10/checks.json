@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-10",
+  "workspaceTypecheck": "passed",
+  "workspaceBuild": "passed",
+  "rootUnitChecks": 47,
+  "extensionUnitChecks": 88,
+  "workerChecks": 122,
+  "totalUnitChecks": 257,
+  "newSharedContractCases": 3,
+  "newD1Cases": 4,
+  "nativeChecksRun": false,
+  "sqliteIncrementalMigrationPreservedExistingRow": true,
+  "stagingMigrationApplied": false,
+  "realSlackRequests": 0,
+  "permissionsAdded": false,
+  "deployed": false
+}

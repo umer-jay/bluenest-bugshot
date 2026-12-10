@@ -1,5 +1,16 @@
 # Dev log
 
+## 2026-12-10: Preserve legacy mapping clients while preparing Slack metadata
+
+- Added separate strict Slack/version2 catalog contract, internal gated metadata read/CAS write,
+  additive nullable JSON migration and deletion trigger. Existing strict v1 schemas/responses stay
+  unchanged; old saves preserve metadata and old remove/revive clears it. Shared revision rejects
+  stale channel/destination writes. Stored channels from another configured team are not surfaced.
+- Workspace types/build/257unit checks pass (47root/88extension/122Worker),7 new cases. Independent
+  SQLite incremental migration preserves a preexisting row. [Evidence](staging/slack-mappings-2026-12-10/README.md).
+  No native/live-provider/UI/CPU claim, staging migration, config, scope or deployment. Helpers not
+  routed: future handler must freshly verify the dropdown channel with Slack before invoking write.
+
 ## 2026-12-10: Gate prepared Slack directory by authenticated workspace
 
 - Added disabled-by-default GET route with four optional (unconfigured) bindings. Existing primary

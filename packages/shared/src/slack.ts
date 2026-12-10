@@ -1,0 +1,9 @@
+import { z } from 'zod';
+import { domainSchema,pathPrefixSchema,siteMappingSchema } from './site-mappings';
+export const slackTeamIdSchema=z.string().regex(/^T[A-Z0-9]{1,63}$/);
+export const slackChannelSchema=z.strictObject({id:z.string().regex(/^C[A-Z0-9]{1,63}$/),name:z.string().min(1).max(80)});
+export const slackMappingSchema=z.strictObject({teamId:slackTeamIdSchema,channel:slackChannelSchema,enabled:z.boolean().default(true)});
+export type SlackMapping=z.infer<typeof slackMappingSchema>;
+export const slackMappingWriteSchema=z.strictObject({domain:domainSchema,pathPrefix:pathPrefixSchema,expectedRevision:z.number().int().positive().max(Number.MAX_SAFE_INTEGER),slack:slackMappingSchema.nullable()});
+// Separate contract: never add Slack properties to the strict legacy v1 catalog.
+export const slackMappingCatalogSchema=z.strictObject({version:z.literal(2),workspaceId:z.uuid(),mappings:z.array(siteMappingSchema.extend({slack:slackMappingSchema.nullable()})).max(200)});

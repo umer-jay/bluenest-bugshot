@@ -2,6 +2,14 @@
 
 _Last updated: 2026-12-08 (v1.6.0 and local v2 foundation)_
 
+## Prepared v2 Slack mapping metadata
+
+`packages/shared/src/slack.ts` holds the separate version2 contracts.
+`apps/worker/src/slack-mappings.ts` prepares internal CAS storage/catalog helpers behind
+`slack-access.ts`; migration0006 adds metadata and a legacy-compatible delete trigger. Existing
+mapping response shape stays unchanged. No live migration or write route. [Evidence and next
+provider verification](staging/slack-mappings-2026-12-10/README.md).
+
 ## Prepared v2 Slack discovery
 
 `apps/worker/src/slack-directory.ts` is the readonly provider adapter;

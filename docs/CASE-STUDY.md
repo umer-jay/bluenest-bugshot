@@ -1,5 +1,14 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Add Slack metadata without breaking older builds
+
+A separate mapping contract keeps the existing strict response unchanged. Channel/destination edits
+share one revision, old saves preserve the channel, and old delete/recreate cannot resurrect it.
+Workspace types/build and257 unit checks pass, including7 new contract/D1 cases. Storage helpers
+remain internal and migration is not applied to staging; live channel validation/routes/UI and
+activation are still pending. [Exact evidence](staging/slack-mappings-2026-12-10/README.md).
+No UI changed, so no new screenshot is claimed; previous actual screenshots are preserved below.
+
 ## 2026-12-10 — Keep Slack discovery inside the authorized workspace
 
 The prepared GET route requires an active Chirp session and a configured Notion-workspace match
