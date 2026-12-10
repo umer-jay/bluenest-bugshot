@@ -1,0 +1,32 @@
+{
+  "test": "pending destination draft keeps its original source and warns after same-tab navigation",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 3,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 560,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 560,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 1049,
+      "stage": "waiting-frame:Where should this report go?"
+    },
+    {
+      "elapsedMs": 1049,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 29859,
+      "stage": "cleanup-start"
+    }
+  ],
+  "blobEvents": [],
+  "blobLifetimes": []
+}

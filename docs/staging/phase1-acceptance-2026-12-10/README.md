@@ -6,7 +6,13 @@ owned staging receipt proves its sample, not every theme/person/network conditio
 
 ## Current checkpoint
 
-Latest [hosted cfa5859 run](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48476140459)
+**Newer hosted a2e783e fails pending-navigation at 30 seconds**; types/build/231 units and 16 other
+native cases pass. [Exact failed run/artifact and boundary markers](../navigation-stall-2026-12-10/README.md).
+The saved warning screenshot proves reopening succeeded, not why the later step stalled. Types/
+one affected native check validate instrumentation; no runtime fix, timeout increase or new full pass.
+The successful cfa5859 result below is historical and remains preserved.
+
+Earlier [hosted cfa5859 run](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48476140459)
 passes all 248 cases (44 root, 84 extension, 103 Worker, 17 native), typecheck/build and staging
 template dry-run: [exact current head/job status](../checkpoint-2026-12-10/hosted.json).
 This is credential-free CI, not a deploy or automatic real-provider run. Earlier linked CI records

@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Preserve the recurring navigation timeout
+
+A newer hosted run fails pending-draft navigation while its saved-editor proof and region cases
+pass. Its actual screenshot confirms reopening and the warning succeeded; the later close/read/
+return sequence lacks enough timing evidence. Added precise stage markers instead of guessing a fix.
+
+![Actual failed hosted warning screen, captured before the timeout.](staging/navigation-stall-2026-12-10/hosted-warning.png)
+
+[Failure log/artifact and instrumented local check](staging/navigation-stall-2026-12-10/README.md).
+Types/one affected native case pass; no timeout increase or retry. The historical hosted stall
+remains unresolved. No real card/account/application/design change or full acceptance claim.
+
+
 ## 2026-12-10 — Make the current acceptance status unambiguous
 
 The latest hosted cfa5859 passes 248 checks/types/build and staging dry-run. HANDOFF, BUILD and the

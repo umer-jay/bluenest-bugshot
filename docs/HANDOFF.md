@@ -8,10 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Latest verified head:** cfa5859 hosted full check and staging template dry-run pass
-  ([exact job](staging/checkpoint-2026-12-10/hosted.json), [run](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48476140459)).
-  248 cases: 44 root / 84 extension / 103 Worker / 17 native, plus types/build. Credential-free
-  CI is separate from real provider checks. No Worker deployment or finalized-product claim.
+- **Latest hosted result is failed:** a2e783e [pending-navigation timeout](staging/navigation-stall-2026-12-10/README.md).
+  Types/build/231 units and 16 other native cases pass, including saved-editor URL/region checks;
+  full 248 run is not green. The actual saved warning screenshot places the stall after reopening.
+  Added fixed-string markers around close, host removal, draft read and return navigation; types/
+  one affected native case pass 3.2 s with full cleanup. No runtime fix or timeout/retry change.
+  Earlier cfa5859 full check/dry-run success remains historical. Next inspect hosted step evidence.
 - **Fixed:** [saved reload](staging/stale-reload-2026-12-10/README.md) remounted a decoder with a
   screenshot URL about to be revoked. Deterministic regression fails before/passes after; local
   full check and subsequent hosted full checks pass. [Attachment preview lifetime](staging/preview-lifetime-2026-12-10/README.md),
@@ -67,7 +69,7 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Inspect hosted diagnostic update. Saved-reload fix 7604313 full check passes; keep strict
+1. Inspect hosted navigation stage markers after a2e783e timeout; keep strict
    proof console assertions. The intermittent region pixel failure now saves raw independent
    reference/expected/actual crops and first RGBA difference on recurrence; diagnose without masks.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do

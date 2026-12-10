@@ -1,5 +1,19 @@
 # Dev log
 
+## 2026-12-10: Narrow the recurring hosted pending-navigation stall
+
+- [a2e783e hosted failure/artifact](staging/navigation-stall-2026-12-10/README.md): pending-navigation
+  times out at 30 s; types/build/231 units and 16 other native cases pass, including saved-editor
+  URL and all region checks. Actual saved warning screenshot proves second toolbar/frame succeeded;
+  later close/draft-read/return navigation boundary lacked markers. No guessed runtime root/fix.
+- Added fixed-string stage markers around each boundary plus action-return/frame/heading. No
+  data/URL logging, new timeout/retry/assertion relaxation or app change. Workspace types and one
+  native case pass (3.2 s total); markers record complete path/browser-server closure. Not full 248
+  or historical-fix acceptance. Updated current red status instead of hiding it behind old green.
+- Repo/Notion case study actual failed hosted screenshot/logs updated. No real profile/provider/card,
+  deploy/grants/paid/reference/version/collector change. Next hosted stage evidence before fixing.
+
+
 ## 2026-12-10: Reconcile current acceptance records with hosted green
 
 - [Exact cfa5859 hosted checkpoint](staging/checkpoint-2026-12-10/README.md) passes full 248

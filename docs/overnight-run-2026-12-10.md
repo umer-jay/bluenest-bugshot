@@ -113,6 +113,12 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
   [Exact CI/reconciliation](staging/checkpoint-2026-12-10/README.md). Docs links/whitespace verified;
   no extra runtime/test/browser/card action. All visual/speed/Slack/beta/release gates retained.
 
+- Hosted a2e783e fails pending-navigation at 30 s; types/build/231 units +16 native pass, including
+  saved-editor/region cases. Actual warning screenshot locates failure after reopen; added fixed-string
+  close/read/return-navigation markers. Types/one native pass 3.2 s with cleanup; no guessed fix or
+  timeout/retry change. [Failure and diagnostics](staging/navigation-stall-2026-12-10/README.md).
+  Current red status recorded, old green preserved. Next hosted precise stage evidence.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.
