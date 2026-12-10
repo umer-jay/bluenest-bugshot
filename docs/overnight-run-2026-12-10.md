@@ -81,6 +81,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Native field Retry coverage extended: existing scenario now saves edits during503, closes/reopens, retries and verifies report ID/both hashes/fields; stale-window check intact. Targetednative1test10.8s/types pass; count stays246, no live rerun. [Evidence](staging/field-retry-2026-12-10/README.md). Next staged-build/beta installation audit.
 
+- Staging build/onboarding audit passes identity/grants/CSP/entrypoints and2policy tests. Corrected stale proof-action/501/planned-CI instructions; isolated-profile/staging-only boundaries retained. [Audit](staging/beta-build-audit-2026-12-10/README.md). Hosted7758dfe full246 green. No production package/new install. Next saved-draft same-tab navigation coverage audit.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

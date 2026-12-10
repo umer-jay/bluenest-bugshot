@@ -66,46 +66,74 @@ The extension build is `apps/extension/.output/chrome-mv3`; the Worker bundle is
 `apps/worker/dist/index.js`. Shared workspace imports resolve through `@chirp/shared`.
 For manual preview, load the extension build unpacked **in an isolated Chrome profile** with
 Developer mode enabled. It uses the existing Chirp identity/version, so a separate profile keeps
-the team's v1 installation available. Click the toolbar action, then **Check Chirp** to verify
-that its background worker responds. Reload it and check the service-worker console after edits.
+the team's v1 installation available. Click the toolbar action to open Chirp on a normal HTTP(S) page. Use the in-page flow below;
+**Check Chirp** belongs to an older diagnostic page. Reload the extension and check its service-worker
+console after changes.
 
 The automated smoke uses bundled Chromium, a disposable profile, Chrome's own Developer Mode
 configuration and explicit unpacked loading. It tests the declared popup document and a real
 extension reload. It does not use your normal Chrome profile or connect to Notion/Cloudflare.
-The Worker now has strict send-envelope/auth validation and a local workerd test suite.
-`wrangler.test.jsonc` is test-only with a dummy D1 ID and synthetic test-only OAuth/key values; it is not a deployment target. Valid send
-requests return501 until real sending exists. The credential-free PR workflow and staging dry-run are prepared locally; GitHub execution, live
-native extension capture/storage/reload/retry tests now pass under the approved isolated-test grants;
-live Notion consent, deployed staging and live sends remain open. The toolbar opens the developer
-proof screen. [Current proof evidence and approval scope](SCREENSHOT-PROOF.md).
-[Local OAuth/session evidence](AUTH-RESULTS.md). Run
-`npx --yes pnpm@10.23.0 --filter @chirp/worker staging:dry-run` to bundle the closed template without
-deploying. [Staging/auth preparation](STAGING-PREP.md). [Workspace results](FOUNDATION-RESULTS.md), [backend scope](BACKEND-FOUNDATION.md).
+The Worker has strict send-envelope/auth validation, session lifecycle and local workerd tests.
+`wrangler.test.jsonc` uses synthetic test-only configuration and is never a deployment target.
+Hosted CI runs the full credential-free checks and staging dry-run. Actual OAuth, owned staging
+screenshots/files and direct delivery have separate [acceptance evidence](staging/phase1-acceptance-2026-12-10/README.md).
+A passing local mock or dry-run does not deploy anything or grant access to a real workspace.
+
+`npx --yes pnpm@10.23.0 --filter @chirp/worker staging:dry-run` bundles the closed staging template;
+it does not deploy. Preserve the existing extension key/version; Umer owns version changes.
+Never edit test/template configuration to make a real sign-in pass. Use the approved staging
+account/settings and [HANDOFF](HANDOFF.md); deployment and permission rules remain in AGENTS.md.
 
 ## Current v2 staging in-page flow
 
-Load the built extension in an isolated profile and connect your own account in Settings. Choose
-or create/repair an accessible database. Toolbar or Cmd/Ctrl+Shift+U now opens the visible screenshot
-composer on HTTP(S) pages. On an unmapped website, select a database/project and optionally remember
-it for the team. Fill Title, edit/redact, choose fields and create the card. Escape/close preserves
-saved edits; invoking the toolbar again reopens the draft. A repeated click focuses an open editor.
+This is an **unpacked staging build for approved testing**, not a production/private-store release.
+It retains the v1 extension identity, so use a separate Chrome profile to keep the team v1 install
+and its data available. Do not remove/reinstall the retained staging profile or erase its data to
+solve a network error. Retained login normally avoids repeated sign-in; actual expiry/revocation
+can still require reconnecting.
 
-The staging build has Umer-approved scripting/notifications with activeTab; there is no persistent
-content script or broad host grant. Restricted pages show a notification. The private staging login
-is retained for normal live checks. Developer proof.html remains for explicit legacy diagnostics;
-its helper temporarily selects that action and restores launch.html afterward.
+1. Build using the pinned commands above. Open `chrome://extensions` in the isolated profile,
+   enable Developer mode, choose **Load unpacked**, and select `apps/extension/.output/chrome-mv3`
+   (not the root v1 folder). Confirm **Chirp**, version1.6.0 and extension ID
+   `gmknjfdedebmobcefndohefichghmdfj`; the [artifact audit](staging/beta-build-audit-2026-12-10/README.md)
+   records the approved current permissions. Keep the existing key/version.
+2. Open Chirp's **Options/Settings** from Chrome's extension menu. Connect your own Notion identity
+   to Chirp staging only when it is not already connected. Select only approved staging test pages.
+   Use the owned staging workspace/database; never create/repair a client production database as
+   an installation test. If a page/database is missing, check which pages that connection can access;
+   do not broaden permissions, paste tokens or recreate the account without approval.
+3. Open a normal HTTP(S) page and click Chirp's toolbar icon, or use Cmd/Ctrl+Shift+U. If Chrome
+   has a shortcut conflict, inspect `chrome://extensions/shortcuts`. Choose visible area, region or
+   full page. On an unmapped website, choose an approved test database/project; leave team mapping
+   unchanged for acceptance tests unless that mapping change is the task.
+4. Edit/redact, add synthetic files if testing attachments, fill Title/fields and create one test card.
+   Reported by is automatic; Priority defaults to Medium. Verify the Notion card and file roles.
+   Close/Escape keeps saved edits; invoke the toolbar on the same tab to reopen its draft. A repeated
+   toolbar click focuses an open editor. If fields fail, edits remain saved and **Retry loading fields**
+   revalidates them. A send failure keeps the frozen report for **Retry**, rather than making a new ID.
+5. Restricted pages do not receive an injected editor/capture. Native API notification dispatch is
+   tested; visible OS toast delivery still needs a manual check. Do not infer capture support there.
 
-[Actual receipt and limits](staging/inpage-live-2026-12-09/README.md): verified on owned synthetic
-pages. Region/full-page, context collector, real client themes, timing and Figma acceptance remain
-open; no production rollout is implied. Do not interpret older foundation-only descriptions above
-as the current toolbar behavior.
+No persistent content script or broad host permission is granted. Approved capabilities are
+activeTab/storage/identity/scripting/notifications; hosts are the fixed staging Worker and Notion API.
+HTTP(S) patterns under web-accessible resources expose only the in-page document/static assets;
+they do not grant always-on site access. Research context capture remains OFF. Developer proof.html,
+editor.html preview and popup.html diagnostics still ship in this staging build; they are not the
+normal tester entry point or evidence of production packaging readiness.
+
+[Actual capture/files/recovery and remaining gates](staging/phase1-acceptance-2026-12-10/README.md)
+include Pastael and22MB direct multipart. Exact Figma, full-flow speed, Slack setup, another tester's
+README-only setup, three real client themes and private-store/release acceptance remain open.
+This guide has been checked against source/artifact evidence; it is not a second person's setup pass.
+Do not clear drafts/login or repeatedly reauthorize just because networking fails.
 
 ## 4. Make a first change
 
 - **Pick a task:** a small item from [HANDOFF.md](HANDOFF.md) "Next steps", or ask Umer.
 - **Claim it:** add a row to the "In flight" table in HANDOFF.md.
 - **Branch and worktree:** use your own, such as `fix/text-tool-color-freeze`. Follow AGENTS.md;
-  commit or push only when asked, and never push to `main` without explicit approval.
+  commit and push each verified completed step to the current feature branch under Umer's standing
+  authorization. Never push to `main` or rewrite history without explicit approval.
 - **Build:** follow the dev loop in [WORKFLOW.md](WORKFLOW.md). Reload the extension, check the
   service worker console, and test in a real page.
 - **Check:** run the relevant parts of the manual checklist in `plan.md` section 8.

@@ -1,5 +1,15 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Make the staging handoff accurate
+
+Artifact identity/grants/CSP/entrypoints and both policy tests pass. README/ONBOARDING now use the
+correct isolated-profile v2 directory and real toolbar/Settings/Retry flow, preserving login/drafts
+and limiting setup to approved staging pages. Stale proof-action/501/planned-CI text is corrected.
+
+[Audit evidence and limits](staging/beta-build-audit-2026-12-10/README.md).
+Diagnostic pages remain shipped in staging. No production package/new install or claim that another
+teammate completed setup. Existing actual UI screenshots remain linked; no fabricated new visual.
+
 ## 2026-12-10 — Retain outage edits in automated native coverage
 
 The existing field Retry regression now edits while fields are unavailable, closes/reopens, retries

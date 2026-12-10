@@ -1,0 +1,9 @@
+
+ RUN  v5.0.4 /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  08:38:30
+   Duration  135ms (import 42%, transform 21%, worker 19%, tests 16%, environment 1%)
+

@@ -8,6 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Staged build/install guide audited:** [artifact identity/grants/inventory](staging/beta-build-audit-2026-12-10/README.md).
+  Exact approved grants/hosts/identity/CSP and entrypoints pass;2policy tests pass. README/ONBOARDING
+  corrected from proof/Check Chirp/planned-CI/501 to current isolated-profile toolbar/Settings/Retry.
+  Diagnostic pages still ship; no production package or another tester setup pass. Hosted7758dfe
+  full246 green. No runtime/build/release/new install/deploy/permissions change; profile untouched.
+
 - **Native field-outage edit regression retained:** [tests/logs/fixture screenshots](staging/field-retry-2026-12-10/README.md).
   Existing Retry/disabled-send scenario now edits during503, saves, closes/reopens, retries and verifies
   same report ID/both image hashes/all fields. Existing stale-second-window check retained. Targeted
@@ -130,9 +136,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Audit the staged build and installation instructions against approved permissions/identity and
-   beta constraints. Keep staging-only diagnostics/test gates explicit; prepare reviewable evidence,
-   not a production release or another claim that one client sample proves wider beta.
+1. Audit saved-draft behavior across same-tab navigation for an uncovered native acceptance case.
+   A reopened draft must retain its original source and clearly indicate a different current page;
+   do not overwrite it or create a provider card merely to test navigation.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

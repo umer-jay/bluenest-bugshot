@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-10",
+  "extensionId": "gmknjfdedebmobcefndohefichghmdfj",
+  "version": "1.6.0",
+  "manifestSha256": "a30661932f2e136d29c9ea7a04b963504b623872d1a83a7ebb90ace7032df9ca",
+  "fileCount": 48,
+  "totalBytes": 1308450,
+  "checks": {
+    "mv3": true,
+    "keyAndVersionPreserved": true,
+    "expectedExtensionId": true,
+    "permissionsExact": true,
+    "hostsExact": true,
+    "noPersistentContentScripts": true,
+    "noOptionalGrants": true,
+    "noExternalMessaging": true,
+    "cspExact": true,
+    "entrypointsPresent": true,
+    "noForbiddenArtifactFiles": true
+  },
+  "forbiddenFiles": [],
+  "entrypoints": [
+    "background.js",
+    "launch.html",
+    "settings.html",
+    "inpage.html"
+  ],
+  "permissions": [
+    "activeTab",
+    "storage",
+    "identity",
+    "scripting",
+    "notifications"
+  ],
+  "hosts": [
+    "https://chirp-v2-staging.axel-ece.workers.dev/*",
+    "https://api.notion.com/*"
+  ],
+  "diagnosticPagesPresent": [
+    "proof.html",
+    "editor.html",
+    "popup.html"
+  ],
+  "limits": "Current local artifact inspection, not reproducible-build/source audit or a guarantee that no secret strings exist. No content export, ZIP, publication, install, account grant or version change."
+}

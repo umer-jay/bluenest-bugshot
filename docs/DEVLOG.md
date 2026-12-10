@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Audit staging identity/grants and correct stale installation guidance
+
+- [Current local artifact](staging/beta-build-audit-2026-12-10/README.md) preserves key/version/ID,
+  exact approved permissions/hosts/self-only CSP and required entrypoints;48files/1,308,450bytes.
+  No prohibited profile/env/map/database filenames; not an exhaustive secret audit/reproducibility proof.
+- Existing2manifest policy tests pass. Hosted7758dfe full246/type/build/dry-run green. No redundant
+  full suite/browser/provider/build for docs. Diagnostics remain shipped in staging, no ZIP/store/new
+  install/account grant/production package. Retained profile untouched.
+- README/ONBOARDING now show correct v2 isolated-profile directory, toolbar modes/Settings/Retry,
+  staging pages/databases, retained identity and approved push rule. Removed stale proof-action/
+  Check Chirp/501/planned-CI wording; broader beta and visual/speed/release gates stay open.
+  Repo/Notion case study updated using existing actual UI evidence. Next saved-draft navigation audit.
+
 ## 2026-12-10: Retain edit-during-field-outage behavior in the native regression
 
 - Existing native proof already tests field503/Retry/disabled Create. Added saved title edits during
