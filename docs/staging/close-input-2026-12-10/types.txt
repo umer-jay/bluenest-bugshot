@@ -1,0 +1,14 @@
+
+> chirp-workspace@0.0.0 typecheck /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+> pnpm -r typecheck && tsc -p tsconfig.tools.json
+
+Scope: 3 of 4 workspace projects
+packages/shared typecheck$ tsc --noEmit
+packages/shared typecheck: Done
+apps/extension typecheck$ wxt prepare && tsc --noEmit
+apps/worker typecheck$ tsc --noEmit
+apps/extension typecheck: WXT 0.21.5
+apps/extension typecheck: ℹ Generating types...
+apps/extension typecheck: ✔ Finished in 277 ms
+apps/worker typecheck: Done
+apps/extension typecheck: Done

@@ -8,6 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Close input probe/trace ready, cause still open:** [successful local native delivery and controlled failure export](staging/close-input-2026-12-10/README.md).
+  Focus/hit/enabled/rect/trusted pointer events plus failure-only native action trace; exact click,
+  removal and draft assertions unchanged. Types/affected case pass3.1s; forced export validated
+  trace input point and browser/server cleanup, temporary throw removed. No app fix/full-suite claim.
+  Next inspect real CI recurrence's input record/trace; do independent integration if no new cause.
+
 - **Next priority: Close recurrence after readiness correction.** [adc3cb0 failed hosted run/artifact](staging/slack-mapping-api-2026-12-10/README.md).
   Popup closed/source front before screenshot/Close; still no DOM-click marker, page session remains5s.
   Later505657d CI passes, without resolving this failure. Inspect native input/hit target before UI;

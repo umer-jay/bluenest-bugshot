@@ -1,0 +1,25 @@
+
+Running 1 test using 1 worker
+
+(node:24815) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/capture-modes.spec.ts:110:1 › pending destination draft keeps its original source and warns after same-tab navigation (1.7s)
+
+
+  1) tests/e2e/capture-modes.spec.ts:110:1 › pending destination draft keeps its original source and warns after same-tab navigation 
+
+    Error: Controlled diagnostic export only; not a product failure
+
+      127 |   input=await inputDiagnostics(s.context,s.fixture,reopened,reopened.getByRole('button',{name:'Close Chirp',exact:true}),test.info());
+      128 |   await input.snapshot('before-close');
+    > 129 |   s.mark('close-reopened-start');await reopened.getByRole('button',{name:'Close Chirp',exact:true}).click();s.mark('close-reopened-click-returned');throw Error('Controlled diagnostic export only; not a product failure');
+          |                                                                                                                                                           ^
+      130 |   const sessionPresent=await s.worker.evaluate(async tabId=>{const key='chirp:inpage:'+tabId;return Boolean((await (globalThis as any).chrome.storage.session.get(key))[key]);},s.tabId);
+      131 |   s.mark(sessionPresent?'close-page-session-present':'close-page-session-removed');
+      132 |   try{await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached',timeout:5000});}
+        at /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/tests/e2e/capture-modes.spec.ts:129:155
+
+    Error Context: test-results/capture-modes-pending-dest-2e4d5-s-after-same-tab-navigation/error-context.md
+
+  1 failed
+    tests/e2e/capture-modes.spec.ts:110:1 › pending destination draft keeps its original source and warns after same-tab navigation 

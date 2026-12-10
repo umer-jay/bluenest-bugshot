@@ -1,0 +1,116 @@
+{
+  "scope": "credential-free native fixture",
+  "events": [
+    {
+      "elapsedMs": 35,
+      "document": "extension",
+      "type": "pointerdown",
+      "trusted": true,
+      "target": "BUTTON",
+      "close": true,
+      "x": 626.4000244140625,
+      "y": 112,
+      "button": 0,
+      "focused": true
+    },
+    {
+      "elapsedMs": 35,
+      "document": "extension",
+      "type": "mousedown",
+      "trusted": true,
+      "target": "BUTTON",
+      "close": true,
+      "x": 626,
+      "y": 112,
+      "button": 0,
+      "focused": true
+    },
+    {
+      "elapsedMs": 35,
+      "document": "extension",
+      "type": "focus",
+      "trusted": true,
+      "target": "BUTTON",
+      "close": true,
+      "focused": true
+    },
+    {
+      "elapsedMs": 36,
+      "document": "extension",
+      "type": "pointerup",
+      "trusted": true,
+      "target": "BUTTON",
+      "close": true,
+      "x": 626.4000244140625,
+      "y": 112,
+      "button": 0,
+      "focused": true
+    },
+    {
+      "elapsedMs": 36,
+      "document": "extension",
+      "type": "mouseup",
+      "trusted": true,
+      "target": "BUTTON",
+      "close": true,
+      "x": 626,
+      "y": 112,
+      "button": 0,
+      "focused": true
+    },
+    {
+      "elapsedMs": 36,
+      "document": "extension",
+      "type": "click",
+      "trusted": true,
+      "target": "BUTTON",
+      "close": true,
+      "x": 626,
+      "y": 112,
+      "button": 0,
+      "focused": true
+    },
+    {
+      "elapsedMs": 38,
+      "document": "source",
+      "type": "blur",
+      "trusted": true,
+      "target": "DIV",
+      "close": false,
+      "focused": true
+    }
+  ],
+  "snapshots": [
+    {
+      "stage": "before-close",
+      "elapsedMs": 18,
+      "source": {
+        "focus": true,
+        "visibility": "visible",
+        "active": "DIV",
+        "width": 800,
+        "height": 513
+      },
+      "target": {
+        "focus": true,
+        "visibility": "visible",
+        "active": "BODY",
+        "rect": {
+          "x": 604.8125,
+          "y": 89.75,
+          "width": 43.1875,
+          "height": 44.5
+        },
+        "hit": "BUTTON",
+        "hitIsButton": true,
+        "disabled": false
+      },
+      "absoluteBox": {
+        "x": 604.8125,
+        "y": 89.75,
+        "width": 43.1875,
+        "height": 44.5
+      }
+    }
+  ]
+}

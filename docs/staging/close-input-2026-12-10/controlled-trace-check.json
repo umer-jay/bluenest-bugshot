@@ -1,0 +1,19 @@
+{
+  "scope": "temporary forced export after real native click; not a product failure",
+  "zipValid": true,
+  "traceFiles": 3,
+  "actions": [
+    {
+      "type": "before",
+      "method": "click"
+    },
+    {
+      "type": "input",
+      "point": {
+        "x": 626.4,
+        "y": 112
+      }
+    }
+  ],
+  "temporaryThrowRemoved": true
+}

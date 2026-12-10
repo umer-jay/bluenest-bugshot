@@ -1,5 +1,15 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Observe the lost Close click without hiding it
+
+The native fixture now records focus, hit target and trusted input events, with action traces on
+failure. A local pass proves the button received the native click and closed correctly; it does not
+explain the intermittent hosted failure. A deliberately forced diagnostic-export check also proves
+trace coordinates and cleanup are retained. The temporary throw was removed; assertions stay exact.
+[Checks, raw input and honest limits](staging/close-input-2026-12-10/README.md).
+
+![Actual local synthetic warning before a successfully delivered Close click.](staging/close-input-2026-12-10/pending-draft-navigation.png)
+
 ## 2026-12-10 — Wire the verified mapping API and keep the Close failure open
 
 The separate Slack mapping endpoint is prepared with strict access/input/provider/revision guards.

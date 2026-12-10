@@ -1,5 +1,16 @@
 # Dev log
 
+## 2026-12-10: Capture native input routing rather than guess another Close fix
+
+- Added synthetic-only source/frame focus/hit/rect/enabled and trusted pointer/mouse/click probe,
+  plus failure-only Playwright action trace. Native click/removal/draft assertions unchanged. No
+  runtime fix/retry/sleep. Probe is never attached to retained staging/customer profile.
+- Workspace types/affected case pass3.1s; [record](staging/close-input-2026-12-10/README.md) shows correct
+  native delivery at626,112, removal and cleanup. Does not reproduce or close hosted recurrence.
+  Temporary forced export after native click validates ZIP input metadata and cleanup; throw removed.
+  Export cannot skip browser cleanup; snapshot failure preserves original assertion. Next real CI
+  evidence, independent integration meanwhile; Figma/speed still failed, no scope/config/deploy change.
+
 ## 2026-12-10: Expose disabled Slack mapping API and retain hosted Close recurrence
 
 - Separate GET/POST route uses existing primary auth/workspace/origin gates, strict4096-byte JSON,

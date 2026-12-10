@@ -4,6 +4,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {createServer} from 'node:http';
 import {PNG} from 'pngjs';
+import {inputDiagnostics} from './input-diagnostics';
 import {nativeDiagnostics} from './native-diagnostics';
 import {saveRegionMismatch} from './region-diagnostics';
 const identity={workspaceId:'55555555-5555-4555-8555-555555555555',notionUserId:'44444444-4444-4444-8444-444444444444',workspaceName:'Synthetic workspace',personName:'Synthetic person'};
@@ -108,6 +109,7 @@ test('source watchdog restores the page after native service-worker termination 
 
 test('pending destination draft keeps its original source and warns after same-tab navigation',async()=>{
  const s=await setup(1,1,1200);
+ let input:Awaited<ReturnType<typeof inputDiagnostics>>|undefined;let completed=false;
  try{
   const frame=await s.open();await frame.getByRole('button',{name:'Visible area',exact:true}).click();
   await frame.getByRole('heading',{name:'Where should this report go?',exact:true}).waitFor();
@@ -122,19 +124,21 @@ test('pending destination draft keeps its original source and warns after same-t
   await reopened.getByRole('button',{name:'Close Chirp',exact:true}).evaluate(button=>{
    button.addEventListener('click',()=>{void (globalThis as any).__pendingCloseClick().catch(()=>undefined);},{once:true,capture:true});
   });
+  input=await inputDiagnostics(s.context,s.fixture,reopened,reopened.getByRole('button',{name:'Close Chirp',exact:true}),test.info());
+  await input.snapshot('before-close');
   s.mark('close-reopened-start');await reopened.getByRole('button',{name:'Close Chirp',exact:true}).click();s.mark('close-reopened-click-returned');
   const sessionPresent=await s.worker.evaluate(async tabId=>{const key='chirp:inpage:'+tabId;return Boolean((await (globalThis as any).chrome.storage.session.get(key))[key]);},s.tabId);
   s.mark(sessionPresent?'close-page-session-present':'close-page-session-removed');
   try{await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached',timeout:5000});}
   catch(error){
    const stillPresent=await s.worker.evaluate(async tabId=>{const key='chirp:inpage:'+tabId;return Boolean((await (globalThis as any).chrome.storage.session.get(key))[key]);},s.tabId);
-   s.mark(stillPresent?'close-timeout-session-present':'close-timeout-session-removed');throw error;
+   s.mark(stillPresent?'close-timeout-session-present':'close-timeout-session-removed');await input.snapshot('close-timeout').catch(()=>s.mark('input-snapshot-unavailable'));throw error;
   }
   s.mark('reopened-host-detached');
   s.mark('closed-draft-read-start');expect(await s.saved()).toEqual(before);s.mark('closed-draft-retained');
   s.mark('navigation-original-start');await s.fixture.goto(before.request.page.url);s.mark('navigation-original-ready');const originalPage=await s.open('Where should this report go?');
-  await expect(originalPage.locator('aside.saved-status')).toHaveCount(0);expect(await s.saved()).toEqual(before);s.mark('original-source-restored');
- }finally{await s.cleanup();}
+  await expect(originalPage.locator('aside.saved-status')).toHaveCount(0);expect(await s.saved()).toEqual(before);s.mark('original-source-restored');completed=true;
+ }finally{try{await input?.save(!completed);}finally{await s.cleanup();}}
 });
 
 test('dismissed pending draft is hidden and cannot be overwritten by another person or workspace',async()=>{

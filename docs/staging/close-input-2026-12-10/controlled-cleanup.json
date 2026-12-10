@@ -1,0 +1,116 @@
+{
+  "test": "pending destination draft keeps its original source and warns after same-tab navigation",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 2,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 408,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 408,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 413,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 519,
+      "stage": "frame-found:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 532,
+      "stage": "heading-ready:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 532,
+      "stage": "launch-popup-closed"
+    },
+    {
+      "elapsedMs": 533,
+      "stage": "source-front-ready"
+    },
+    {
+      "elapsedMs": 886,
+      "stage": "navigation-away-start"
+    },
+    {
+      "elapsedMs": 900,
+      "stage": "navigation-away-ready"
+    },
+    {
+      "elapsedMs": 900,
+      "stage": "waiting-frame:Where should this report go?"
+    },
+    {
+      "elapsedMs": 900,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 906,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 1009,
+      "stage": "frame-found:Where should this report go?"
+    },
+    {
+      "elapsedMs": 1019,
+      "stage": "heading-ready:Where should this report go?"
+    },
+    {
+      "elapsedMs": 1019,
+      "stage": "launch-popup-closed"
+    },
+    {
+      "elapsedMs": 1023,
+      "stage": "source-front-ready"
+    },
+    {
+      "elapsedMs": 1023,
+      "stage": "reopened-draft-read-start"
+    },
+    {
+      "elapsedMs": 1025,
+      "stage": "reopened-draft-retained"
+    },
+    {
+      "elapsedMs": 1027,
+      "stage": "source-warning-visible"
+    },
+    {
+      "elapsedMs": 1075,
+      "stage": "warning-screenshot-saved"
+    },
+    {
+      "elapsedMs": 1108,
+      "stage": "close-reopened-start"
+    },
+    {
+      "elapsedMs": 1123,
+      "stage": "close-reopened-dom-click"
+    },
+    {
+      "elapsedMs": 1130,
+      "stage": "close-reopened-click-returned"
+    },
+    {
+      "elapsedMs": 1136,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 1250,
+      "stage": "browser-closed"
+    },
+    {
+      "elapsedMs": 1250,
+      "stage": "server-closed"
+    }
+  ],
+  "blobEvents": [],
+  "blobLifetimes": []
+}
