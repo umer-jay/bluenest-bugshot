@@ -8,6 +8,14 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Field-loading fault/recovery verified:** [native503/Retry and driver correction](staging/field-retry-2026-12-10/README.md).
+  Diagnostic503 replaces successful owned schema response; title edits save/Create disabled, native
+  Retry restores fields/retains screenshot/destination/identity. No media/card requests. Initial driver
+  fails only its incorrect Close Chirp locator; preserved raw failure. Corrected to Close editor;
+  exact same-draft read-only resumption verifies close/reopen, fields/hashes/identity and37other
+  summaries unchanged during resumption only. Browser closed; unsent draft/login retained,0errors.
+  Hostedf2a464e full246 green. No product change; current helper full scenario not rerun unnecessarily.
+
 - **Current acceptance reconciled:** [matrix and remaining beta gates](staging/phase1-acceptance-2026-12-10/README.md),
   [short BUILD](BUILD.md). Removed stale planned-infrastructure/30-second timing wording, retained
   SPEC budgets/history and all open visual/speed/Slack/beta/release/legacy gates. Hosted5e765b4 full246
@@ -115,9 +123,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Assess native recovery from a transient editor-field metadata failure: saved capture/fields kept,
-   visible retry, successful reload without new OAuth or wrong-identity reuse. Use one bounded fault
-   in an owned ordinary-network flow; do not repeat generic successful sends without a new assertion.
+1. Audit credential-free native coverage for transient field-loading failure/Retry. Add a focused
+   regression if absent, preserving editable drafts/disabled send/identity checks; do not repeat
+   the live owned capture or pretend its initial cleanup failure was a complete successful run.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

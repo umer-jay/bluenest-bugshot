@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Retry fields without losing the screenshot or signing in again
+
+A diagnostic schema503 in the actual editor left the screenshot and editable title safe, with Create
+card disabled. Native Retry restored fields and the same report/identity. No file/card was sent.
+
+![Actual unavailable-fields state with saved edits and Retry.](staging/field-retry-2026-12-10/field-error.png)
+
+The driver then failed using a sent-screen close label in the editor. That failure stays recorded;
+correcting the helper and reopening only the same draft verified actual Close editor/reopen, fields,
+image hashes and identity. No new capture/card;37other reports unchanged during this resumption.
+[Initial evidence, limits, corrected same-draft check and recovered screenshot](staging/field-retry-2026-12-10/README.md).
+No product change or new full-run claim; speed/Figma remain open.
+
 ## 2026-12-10 — Current acceptance, without counting tests as product completion
 
 The evidence matrix now includes ordinary multipart files, actual worker-loss recovery, metadata

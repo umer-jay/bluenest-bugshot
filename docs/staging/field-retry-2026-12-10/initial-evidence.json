@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-10T03:07:53.062Z",
+  "networkMode": "ordinary",
+  "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+  "ownedStagingOnly": true,
+  "realProvider": true,
+  "modes": [
+    {
+      "mode": "region",
+      "tabId": 914622813,
+      "before": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "frameBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1024
+      },
+      "afterCapture": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3972,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "restored": true,
+      "chirpId": "52bac95f8e074080832986b750af1e9e",
+      "rawCapture": {
+        "bytes": 314138,
+        "width": 864,
+        "height": 615,
+        "sha256": "fa525ca74720cd41f03d3a0bf03631e0cd1478dee3b0c111da3db68b363bab93"
+      },
+      "fieldFailure": {
+        "successfulSchemaReads": 3,
+        "injected": 1,
+        "serverStatus": 200,
+        "error": null,
+        "createDisabled": true,
+        "editsSaved": true,
+        "sameCaptureAndDestination": true,
+        "nativeRetrySucceeded": true,
+        "connectionRetained": true
+      }
+    }
+  ],
+  "extensionErrors": [],
+  "siteErrors": [],
+  "startupReloadVerified": true,
+  "loginReused": true,
+  "originalReportsCompared": 37,
+  "complete": false,
+  "failure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Close Chirp', exact: true })\u001b[22m\n",
+  "requestTimings": [
+    {
+      "service": "staging",
+      "path": "/v1/proof/outputs",
+      "method": "GET",
+      "phase": "capture-and-fields",
+      "startMs": 0,
+      "status": 200,
+      "protocol": "h3",
+      "responseMs": 204.29399999557063,
+      "complete": true,
+      "durationMs": 203.80099999601953
+    },
+    {
+      "service": "staging",
+      "path": "[other-staging-route]",
+      "method": "GET",
+      "phase": "capture-and-fields",
+      "startMs": 205.71599999675527,
+      "status": 200,
+      "protocol": "h3",
+      "responseMs": 287.2449999995297,
+      "complete": true,
+      "durationMs": 287.12400000949856
+    },
+    {
+      "service": "staging",
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "phase": "capture-and-fields",
+      "startMs": 1316.4399999950547,
+      "status": 200,
+      "protocol": "h3",
+      "responseMs": 446.418999999878,
+      "complete": true,
+      "durationMs": 445.891000010306
+    },
+    {
+      "service": "notion",
+      "path": "/v1/search",
+      "method": "POST",
+      "phase": "capture-and-fields",
+      "startMs": 1764.0899999969406,
+      "status": 200,
+      "protocol": "h2",
+      "responseMs": 594.267000007676,
+      "complete": true,
+      "durationMs": 593.7709999998333
+    },
+    {
+      "service": "staging",
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "phase": "capture-and-fields",
+      "startMs": 2629.98399999924,
+      "status": 200,
+      "protocol": "h3",
+      "responseMs": 450.8029999997234,
+      "complete": true,
+      "durationMs": 450.1529999979539
+    },
+    {
+      "service": "notion",
+      "path": "/v1/data_sources/:id",
+      "method": "GET",
+      "phase": "capture-and-fields",
+      "startMs": 3082.2599999955855,
+      "status": 200,
+      "protocol": "h2",
+      "responseMs": 619.0500000084285,
+      "complete": true,
+      "durationMs": 617.1170000015991
+    },
+    {
+      "service": "staging",
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "phase": "capture-and-fields",
+      "startMs": 3970.236000008299,
+      "status": 200,
+      "protocol": "h3",
+      "responseMs": 394.0009999932954,
+      "complete": true,
+      "durationMs": 393.07399999233894
+    },
+    {
+      "service": "notion",
+      "path": "/v1/data_sources/:id",
+      "method": "GET",
+      "phase": "capture-and-fields",
+      "startMs": 4365.300999997999,
+      "status": 200,
+      "protocol": "h2",
+      "responseMs": 619.0420000057202,
+      "complete": true,
+      "durationMs": 615.8660000073723
+    },
+    {
+      "service": "staging",
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "phase": "capture-and-fields",
+      "startMs": 5003.389999998035,
+      "status": 200,
+      "protocol": "h3",
+      "responseMs": 407.0740000024671,
+      "complete": true,
+      "durationMs": 406.1080000101356
+    },
+    {
+      "service": "notion",
+      "path": "/v1/data_sources/:id",
+      "method": "GET",
+      "phase": "capture-and-fields",
+      "startMs": 5411.420999997063,
+      "status": 503,
+      "protocol": "http/1.1",
+      "responseMs": 606.2840000085998,
+      "complete": false,
+      "durationMs": 606.9040000002133,
+      "failed": true
+    },
+    {
+      "service": "staging",
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "phase": "capture-and-fields",
+      "startMs": 6026.102000003448,
+      "status": 200,
+      "protocol": "h3",
+      "responseMs": 363.3799999952316,
+      "complete": true,
+      "durationMs": 358.78300000331365
+    },
+    {
+      "service": "notion",
+      "path": "/v1/search",
+      "method": "POST",
+      "phase": "capture-and-fields",
+      "startMs": 6391.264000005322,
+      "status": 200,
+      "protocol": "h2",
+      "responseMs": 372.2790000028908,
+      "complete": true,
+      "durationMs": 370.1749999891035
+    },
+    {
+      "service": "staging",
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "phase": "capture-and-fields",
+      "startMs": 7064.717999994173,
+      "status": 200,
+      "protocol": "h3",
+      "responseMs": 375.64800000109244,
+      "complete": true,
+      "durationMs": 375.4440000047907
+    },
+    {
+      "service": "notion",
+      "path": "/v1/data_sources/:id",
+      "method": "GET",
+      "phase": "capture-and-fields",
+      "startMs": 7442.955999998958,
+      "status": 200,
+      "protocol": "h2",
+      "responseMs": 622.6989999995567,
+      "complete": true,
+      "durationMs": 622.4369999981718
+    },
+    {
+      "service": "staging",
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "phase": "capture-and-fields",
+      "startMs": 8068.685999998706,
+      "status": 200,
+      "protocol": "h3",
+      "responseMs": 377.76299999677576,
+      "complete": true,
+      "durationMs": 377.97600000340026
+    },
+    {
+      "service": "notion",
+      "path": "/v1/users",
+      "method": "GET",
+      "phase": "capture-and-fields",
+      "startMs": 8448.772000003373,
+      "status": 200,
+      "protocol": "h2",
+      "responseMs": 638.8060000026599,
+      "complete": true,
+      "durationMs": 638.4560000005877
+    }
+  ]
+}

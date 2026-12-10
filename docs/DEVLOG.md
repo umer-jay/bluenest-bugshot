@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Verify native transient field Retry; fix the driver's cleanup locator
+
+- [Actual diagnostic503/Retry](staging/field-retry-2026-12-10/README.md) keeps image hashes,
+  destination/title and connection, saves edits while fields unavailable, disables Create then restores
+  fields/enables Create through native Retry. No card/upload. Server200 was replaced; no real outage.
+- Initial driver exits1 at incorrect sent-screen Close Chirp locator. Corrected to actual Close editor,
+  retained failed raw evidence, resumed only exact unsent draft: same fields/images/identity and
+  close/reopen pass,37other report summaries unchanged during resumption (not initial full baseline).
+  Zero browser errors, browser closed/login and unsent draft kept. No second capture/report ID.
+- Helper syntax/diff and bounded native checks pass as described; no product/full-suite/live-receipt
+  claim. Hostedf2a464e full246/dry-run green. Case study has actual error screenshot. No deployment,
+  grants/paid/production/version/collector change. Next audit/add credential-free field-retry coverage.
+
 ## 2026-12-10: Reconcile the current screenshot acceptance and shorten BUILD
 
 - Updated [Phase1 matrix](staging/phase1-acceptance-2026-12-10/README.md) with actual ordinary

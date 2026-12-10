@@ -1,0 +1,70 @@
+{
+  "originalDriverFailure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Close Chirp', exact: true })\u001b[22m\n",
+  "chirpId": "52bac95f8e074080832986b750af1e9e",
+  "errors": [],
+  "newCapture": false,
+  "newCard": false,
+  "sameDraftAndIdentity": true,
+  "otherReportsUnchanged": true,
+  "otherReportCount": 37,
+  "closeReopenVerified": true,
+  "transport": [
+    {
+      "service": "staging",
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "phase": "setup",
+      "startMs": 0,
+      "status": 200,
+      "protocol": "h3",
+      "responseMs": 450.172000011662,
+      "complete": true,
+      "durationMs": 448.93700000829995
+    },
+    {
+      "service": "notion",
+      "path": "/v1/data_sources/:id",
+      "method": "GET",
+      "phase": "setup",
+      "startMs": 452.2070000093663,
+      "status": 200,
+      "protocol": "h2",
+      "responseMs": 784.4099999929313,
+      "complete": true,
+      "durationMs": 784.8099999973783
+    },
+    {
+      "service": "staging",
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "phase": "setup",
+      "startMs": 1251.4130000054138,
+      "status": 200,
+      "protocol": "h3",
+      "responseMs": 363.64500000490807,
+      "complete": true,
+      "durationMs": 363.40800000471063
+    },
+    {
+      "service": "notion",
+      "path": "/v1/users",
+      "method": "GET",
+      "phase": "setup",
+      "startMs": 1617.2440000082133,
+      "status": 200,
+      "protocol": "h2",
+      "responseMs": 616.4009999920381,
+      "complete": true,
+      "durationMs": 616.00300000282
+    },
+    {
+      "service": "staging",
+      "path": "/v1/direct/access",
+      "method": "POST",
+      "phase": "setup",
+      "startMs": 2249.606000012136
+    }
+  ],
+  "noMediaOrCardRequests": true,
+  "complete": true
+}

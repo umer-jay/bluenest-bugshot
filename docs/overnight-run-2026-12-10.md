@@ -73,6 +73,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Acceptance reconciled: shorter current BUILD, updated requirement/evidence/beta gates and exact1s/15s targets; obsolete planned-CI/relay-rollout wording corrected, SPEC budgets/history retained. Hosted5e765b4 full246 green. [Matrix](staging/phase1-acceptance-2026-12-10/README.md). Docs-only; next native field-metadata transient failure/retry if not already evidenced.
 
+- Field Retry: injected503 leaves screenshot/edits safe and Create disabled; native Retry restores same fields/image hashes/identity. Driver cleanup fails wrong Close Chirp label; corrected to Close editor, exact same-draft resumption verifies close/reopen/no newcapture/card/37others unchanged during resumption. [Explicit evidence/limits](staging/field-retry-2026-12-10/README.md). Browser closed/login/draft kept. Next credential-free field Retry regression audit.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.
