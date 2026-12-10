@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Choose Slack channels without typing IDs
+
+Settings now offers explicit Slack loading, site/channel dropdowns and a default posting preference.
+Actual native tests with a synthetic API verify default on, saving off, paging retry, stale-write
+refusal/reload, removal and disconnect reset. Types/build,103 extension checks and both native cases
+pass. No startup traffic or unexpected browser errors. Posting remains unavailable and live Slack
+is inactive. [Evidence and design limits](staging/slack-settings-ui-2026-12-10/README.md).
+
+![Actual native Settings after saving an off preference; synthetic API only.](staging/slack-settings-ui-2026-12-10/slack-preference-saved.png)
+
+Settings has no Figma reference frame; no pixel-parity claim. Editor16,913, Close reliability and
+speed remain open. Per-report toggle/live activation are still pending, actual delivery stays Phase2.
+
 ## 2026-12-10 — Connect Slack setup actions through the real extension worker
 
 Explicit Settings actions now use the prepared client with identity/team guards. All103 extension

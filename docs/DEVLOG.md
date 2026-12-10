@@ -1,5 +1,15 @@
 # Dev log
 
+## 2026-12-10: Add on-demand Slack Settings dropdown and mapping defaults
+
+- Added scoped component using existing Settings styles: saved mapping/channel dropdowns, manual
+  pagination/retry, default-on/off/save/clear, canonical names and parent revision refresh. Identity/
+  unmount guards; unavailable/reconnect handling. Posting unavailable text, no startup API request.
+- Types/build/103extension units/two native cases pass2.8s; [actual UI/receipt](staging/slack-settings-ui-2026-12-10/README.md).
+  Synthetic initial/page503 and stale409 retain safety, clear/reload/disconnect work, zero unexpected
+  browser errors. No real Slack activation/config/scope/migration/deploy/full-suite claim. Settings
+  Figma frame absent, editor16,913 unchanged. Next saved per-report preference/toggle; delivery Phase2.
+
 ## 2026-12-10: Integrate explicit Slack Settings messages and verify real sender boundary
 
 - Strict expected-person/workspace/team Settings actions call the client before Notion metadata;

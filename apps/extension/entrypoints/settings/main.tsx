@@ -1,3 +1,4 @@
+import { SlackSettings } from '../../src/SlackSettings';
 import { domainSchema,pathPrefixSchema,type SiteMapping } from '@chirp/shared/site-mappings';
 import { render } from 'preact';
 import { useEffect,useState,useRef } from 'preact/hooks';
@@ -13,13 +14,14 @@ function App(){
  const [selectedId,setSelectedId]=useState(''),[project,setProject]=useState(''),[review,setReview]=useState<SetupReview|null>(null),[mode,setMode]=useState<'existing'|'create'>('existing');
  const [parentId,setParentId]=useState(''),[title,setTitle]=useState('Bugs'),[newProject,setNewProject]=useState('General'),[operationId,setOperationId]=useState<string>(()=>crypto.randomUUID());
  const [mappings,setMappings]=useState<SiteMapping[]|null>(null),[domain,setDomain]=useState(''),[pathPrefix,setPathPrefix]=useState('/');
+ const [mappingEpoch,setMappingEpoch]=useState(0);
  const epochRef=useRef(0);
  async function run(action:SettingsAction,success=''){
   const epoch=++epochRef.current;
   setBusy(true);setMessage('');
   try{const mutation=['SETTINGS_CREATE','SETTINGS_REPAIR','SETTINGS_SELECT','SETTINGS_DISCONNECT','SETTINGS_MAPPINGS','SETTINGS_MAPPING_WRITE'].includes(action.type);if(mutation&&!view?.session)throw Error('Connect to Notion first.');const message=mutation?{...action,expected:{workspaceId:view!.session!.workspaceId,notionUserId:view!.session!.notionUserId}}:action;const result=await browser.runtime.sendMessage(message) as SettingsResult;if(epoch!==epochRef.current)return false;if(!result||typeof result.ok!=='boolean')throw Error('Could not reach Chirp. Reload this page and retry.');
    if(result.view){if(view?.session?.workspaceId!==result.view.session?.workspaceId||view?.session?.notionUserId!==result.view.session?.notionUserId){setMappings(null);setDomain('');setPathPrefix('/');setDatabases([]);setDatabaseCursor(null);setParents([]);setPageCursor(null);setReview(null);setSelectedId('');setProject('');setParentId('');setTitle('Bugs');setNewProject('General');setOperationId(crypto.randomUUID());}setView(result.view);const creation=result.view.creation;if(creation&&(['prepared','creating','uncertain','created'].includes(creation.state)||action.type==='SETTINGS_STATUS'&&creation.state==='ready')){setOperationId(creation.operationId);setParentId(creation.parentPageId);setTitle(creation.title);setNewProject(creation.project);}}
-   if(result.mappings)setMappings(result.mappings);
+   if(result.mappings){setMappings(result.mappings);setMappingEpoch(v=>v+1);}
    if(result.catalog){setDatabases(old=>[...new Map([...old,...result.catalog!.destinations].map(item=>[item.id,item])).values()]);setDatabaseCursor(result.catalog.nextCursor);}
    if(result.parents){setParents(old=>[...new Map([...old,...result.parents!.pages].map(item=>[item.id,item])).values()]);setPageCursor(result.parents.nextCursor);}
    if(result.review){setReview(result.review);setSelectedId(result.review.id);setProject(old=>result.review!.projects.includes(old)?old:result.view?.selected?.dataSourceId===result.review!.id?result.view.selected.project:result.review!.projects[0]??'');}
@@ -79,6 +81,7 @@ function App(){
     </>}
    </div>
   </section>}
+  {view?.session&&<SlackSettings key={view.session.workspaceId+view.session.notionUserId+mappingEpoch} identity={view.session} onMappingsUpdated={rows=>setMappings(rows)}/>}
   <p class="status" role="status" aria-live="polite">{busy?'Working…':message}</p>
  </main>;
 }

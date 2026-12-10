@@ -4,6 +4,9 @@ Format: newest first. One entry per version in `manifest.json`. Dates come from 
 
 ## Unreleased
 
+- Add on-demand v2 Slack channel/mapping preference controls in Settings; live integration remains
+  inactive and posting is not available yet.
+
 - Overlap independent v2 pre-send metadata checks while preserving complete validation before
   reservation; concurrent rate-limit responses retain the longest saved backoff.
 

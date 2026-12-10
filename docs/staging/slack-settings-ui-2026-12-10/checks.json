@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-10",
+  "workspaceTypes": "passed",
+  "extensionBuild": "passed",
+  "extensionUnitChecks": 103,
+  "affectedNativeCases": 2,
+  "nativeSeconds": 2.8,
+  "injectedFailureStatuses": [
+    503,
+    503,
+    409
+  ],
+  "unexpectedBrowserErrors": 0,
+  "actualProviderCalls": 0,
+  "permissionsAdded": false,
+  "liveMigrationApplied": false,
+  "deployed": false,
+  "figmaSettingsReferenceExists": false,
+  "strictEditorDiff": 16913
+}

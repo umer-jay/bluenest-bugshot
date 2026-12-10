@@ -1,0 +1,83 @@
+{
+  "scope": "actual extension UI/worker; synthetic API responses only",
+  "requests": [
+    {
+      "path": "/v1/slack/channels",
+      "method": "GET"
+    },
+    {
+      "path": "/v1/slack/channels",
+      "method": "GET"
+    },
+    {
+      "path": "/v1/slack/mappings",
+      "method": "GET"
+    },
+    {
+      "path": "/v1/slack/channels",
+      "method": "GET"
+    },
+    {
+      "path": "/v1/slack/channels",
+      "method": "GET"
+    },
+    {
+      "path": "/v1/slack/mappings",
+      "method": "POST",
+      "body": {
+        "domain": "example.com",
+        "pathPrefix": "/",
+        "expectedRevision": 1,
+        "slack": {
+          "teamId": "T123",
+          "channel": {
+            "id": "C456",
+            "name": "dev"
+          },
+          "enabled": false
+        }
+      }
+    },
+    {
+      "path": "/v1/slack/mappings",
+      "method": "POST",
+      "body": {
+        "domain": "example.com",
+        "pathPrefix": "/",
+        "expectedRevision": 2,
+        "slack": null
+      }
+    },
+    {
+      "path": "/v1/slack/channels",
+      "method": "GET"
+    },
+    {
+      "path": "/v1/slack/mappings",
+      "method": "GET"
+    },
+    {
+      "path": "/v1/slack/mappings",
+      "method": "POST",
+      "body": {
+        "domain": "example.com",
+        "pathPrefix": "/",
+        "expectedRevision": 2,
+        "slack": null
+      }
+    },
+    {
+      "path": "/v1/auth/session",
+      "method": "DELETE"
+    }
+  ],
+  "expectedInjectedStatuses": [
+    503,
+    503,
+    409
+  ],
+  "unexpectedErrors": [],
+  "finalRevision": 3,
+  "finalSlack": null,
+  "disconnectClearsUi": true
+}

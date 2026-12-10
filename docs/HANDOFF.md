@@ -8,6 +8,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Slack Settings dropdown/default controls implemented, live inactive:** [types/build/103units/two native cases](staging/slack-settings-ui-2026-12-10/README.md).
+  Explicit load/pagination/retry, unavailable state, default on/off, provider name, stale409/reload,
+  remove and disconnect reset; zero startup traffic/errors in mock-backed actual browser. Figma
+  Settings frame absent; functional layout only, no1:1 claim. Editor diff16,913 still failed.
+  Next saved per-report Slack preference/composer toggle; posting remains Phase2. No live config/
+  scope/migration/deploy. Review activation only after remaining concrete preparation.
+
 - **Slack Settings messages now integrated, UI pending:** [103extension checks/native exact-sender receipt](staging/slack-settings-actions-2026-12-10/README.md).
   Expected identity/team through strict Settings actions; no Notion token fetch, no automatic requests.
   Types/build/native1.6s pass, zero startup Slack requests/errors, other extension page refused.
