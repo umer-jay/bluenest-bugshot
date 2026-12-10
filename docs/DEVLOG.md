@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Fix cramped launch-refusal popup; retain separate hosted failures
+
+- [Actual80px before/320px after](staging/launch-error-2026-12-10/README.md), width assertion fails
+  before. Launch-only CSS adds padding/readable line-height/full-width Settings/focus; status wording,
+  hidden action/handler/success-close/refusal/draft/auth remain unchanged. Official Figma metadata read,
+  no reference change/parity claim. Exceptional error state outside supplied normal-editor reference.
+- Full248 local checks/types/build pass, native17/52.9s; guard asserts both identities, width320/no
+  overflow/button>=280/focus, source nondisclosure/exact draft/original identity recovery. No live
+  profile/card/new grant/deploy/paid/production/version/collector. Case study actual after screenshot.
+- Hostedc32ec41 fails unrelated native cancel scroll137 and pending-navigation timeout, identity passes.
+  Logs/status retained, local pass not claimed as fix; new head awaits CI. Next investigate readiness/
+  focus/cleanup without retries/timeouts/errors suppressed. Central checklist now reflects open CI.
+
 ## 2026-12-10: Verify native pending-draft dismissal and identity guards
 
 - [Native synthetic person/workspace switches](staging/draft-identity-2026-12-10/README.md) refuse

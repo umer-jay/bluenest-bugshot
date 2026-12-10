@@ -8,6 +8,14 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Launch error width/focus fixed:** [before-fail/actual popup/full local checks](staging/launch-error-2026-12-10/README.md).
+ 320px layout replaces observed80px; wrapped status/full-width Settings/focus, unchanged launch/refusal
+  logic. Existing guard asserts width/no overflow/focus plus same draft/identity. Full248 local checks
+  pass (44root/84extension/103Worker/17native), types/build. No live profile/reference/deploy change.
+- **Hosted regression unresolved:** c32ec41 fails native cancel (scroll stays137) and pending-navigation
+  timeout; identity guard passes. [Exact previous CI log/status](staging/launch-error-2026-12-10/README.md).
+  Current local pass is not a hosted fix. No retry/timeout/error suppression; next focused investigation.
+
 - **Native pending-draft identity/dismissal guards pass:** [person/workspace popup and recovery](staging/draft-identity-2026-12-10/README.md).
   Toolbar refuses another identity before mounting a frame; no source URL exposed/PNG overwritten.
   Original identity reopens the same pending draft.12capture-native cases/types pass, one new native
@@ -150,9 +158,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Fix the observed cramped launch-error popup (80px, heavily wrapped native screenshot), preserving
-   refusal/Settings behavior and saved draft. Add width/readability assertions in the existing guard
-   native case; no new permission/auth behavior or Figma-reference change.
+1. Investigate hostedc32ec41 cancellation/navigation failures from recorded logs/artifacts. Check new
+   head status; use deterministic native readiness/focus evidence before changing tests or product.
+   Keep cancellation/source restoration/whole-draft assertions, no blanket retries or ignored errors.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

@@ -87,6 +87,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Native draft identity/dismissal passes: different person/workspace refused before frame mount, original URL hidden/PNG-request intact, original identity reopens.12capture-native/types pass;248combined no full248local claim. [Evidence/initial assumption](staging/draft-identity-2026-12-10/README.md). Hostedc73ad14 full247 green. Actual popup is cramped80px; next preserve safety but fix error layout.
 
+- Launch error fixed80→320px with Settings/focus/overflow guards; full248 local/types/build pass. [Before/after/evidence](staging/launch-error-2026-12-10/README.md). Previous hostedc32ec41 fails cancellation/nav, identity passes; exact logs retained. Local pass not a hosted fix. Next investigate readiness/focus/cleanup without retry/suppression.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

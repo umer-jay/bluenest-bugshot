@@ -6,6 +6,9 @@ owned staging receipt proves its sample, not every theme/person/network conditio
 
 ## Current checkpoint
 
+Latest observed hostedc32ec41 fails cancellation/navigation while identity passes; [logs/status](../launch-error-2026-12-10/README.md). Current full248 local checks pass after the launch-error layout fix, but are not a hosted fix. Earlier successful heads below remain historical evidence.
+
+
 [Hosted run48458167131](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48458167131)
 at 5e765b4 passes full 246 checks (44 root,84 extension,103 Worker,15 native), typecheck/build and
 staging dry-run: [exact head/job status](latest-ci.json). This is credential-free CI, not a deploy or

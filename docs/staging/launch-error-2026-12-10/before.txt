@@ -1,0 +1,31 @@
+
+Running 1 test using 1 worker
+
+(node:54735) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/capture-modes.spec.ts:124:1 › dismissed pending draft is hidden and cannot be overwritten by another person or workspace (7.8s)
+
+
+  1) tests/e2e/capture-modes.spec.ts:124:1 › dismissed pending draft is hidden and cannot be overwritten by another person or workspace 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 300
+    Received:    80
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      138 |    await expect(blocked.locator('#status')).toContainText('your saved reports are kept');
+      139 |    await expect(blocked.locator('#settings')).toBeVisible();
+    > 140 |    await expect.poll(()=>blocked.evaluate(()=>innerWidth)).toBeGreaterThanOrEqual(300);
+          |                                                            ^
+      141 |    expect(await blocked.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}))).toMatchObject({width:320,scroll:320});
+      142 |    const action=blocked.locator('#settings');await action.focus();await expect(action).toBeFocused();
+      143 |    expect((await action.boundingBox())!.width).toBeGreaterThanOrEqual(280);
+        at /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/tests/e2e/capture-modes.spec.ts:140:60
+
+    Error Context: test-results/capture-modes-dismissed-pe-92cc1-another-person-or-workspace/error-context.md
+
+  1 failed
+    tests/e2e/capture-modes.spec.ts:124:1 › dismissed pending draft is hidden and cannot be overwritten by another person or workspace 

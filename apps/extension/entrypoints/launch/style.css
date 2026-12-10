@@ -1,0 +1,7 @@
+/* Chrome otherwise sizes this refusal popup to its narrowest content. Keep the message
+   and recovery action usable without changing the launch/refusal behavior. */
+:root { font: 400 14px/1.5 system-ui, sans-serif; color: #14151a; background: #f4f5f5; color-scheme: light; }
+body { box-sizing: border-box; width: 320px; margin: 0; padding: 16px; }
+#status { margin: 0 0 16px; overflow-wrap: anywhere; }
+button { box-sizing: border-box; width: 100%; min-height: 40px; padding: 10px 12px; border: 1px solid #14151a; border-radius: 12px; background: #14151a; color: white; font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #646edf; outline-offset: 2px; }

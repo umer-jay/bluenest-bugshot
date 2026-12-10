@@ -137,6 +137,10 @@ test('dismissed pending draft is hidden and cannot be overwritten by another per
    const blocked=s.context.pages().find(p=>p.url()===popupUrl)!;
    await expect(blocked.locator('#status')).toContainText('your saved reports are kept');
    await expect(blocked.locator('#settings')).toBeVisible();
+   await expect.poll(()=>blocked.evaluate(()=>innerWidth)).toBeGreaterThanOrEqual(300);
+   expect(await blocked.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}))).toMatchObject({width:320,scroll:320});
+   const action=blocked.locator('#settings');await action.focus();await expect(action).toBeFocused();
+   expect((await action.boundingBox())!.width).toBeGreaterThanOrEqual(280);
    expect(s.fixture.frames().some(f=>f.url().startsWith('chrome-extension://'+s.id+'/inpage.html?'))).toBe(false);
    await expect(blocked.getByText(original.request.page.url,{exact:false})).toHaveCount(0);
    expect(await s.saved()).toEqual(original);

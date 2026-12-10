@@ -1,12 +1,17 @@
 # Build checklist
 
-_Last updated: 2026-12-10. Full246 hosted checks pass; Phase1 remains open._
+_Last updated: 2026-12-10. Full248 checks pass locally; two previous hosted native failures remain open._
 
 [SPEC.md](SPEC.md) v1.1 with D28 is the signed-off scope. This is the current route through it;
 [acceptance evidence](staging/phase1-acceptance-2026-12-10/README.md), [HANDOFF](HANDOFF.md) and
 [WORKFLOW](WORKFLOW.md) carry results and the development loop. Requirements are unchanged.
 
 ## Current screenshot milestone
+
+Latest [hostedc32ec41 failure evidence](staging/launch-error-2026-12-10/README.md) records native
+cancellation/navigation failures. Local248 checks pass after the popup fix; hosted recovery is not
+claimed. Investigate without masking errors or blanket retries before advancing release claims.
+
 
 - Native in-page region/visible/full capture, annotations/privacy, fields, destinations, setup/repair,
   shared mappings, extra files and saved drafts have local and actual staging evidence.

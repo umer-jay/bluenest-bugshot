@@ -1,5 +1,17 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Readable refusal without changing the guard
+
+The native error popup was80px wide. A launch-only stylesheet gives it320px, wrapped status text,
+a full-width Settings action and visible focus. All248 checks pass locally, including width/overflow/
+focus and the same draft/identity protections. The normal editor/reference is unchanged.
+
+![Actual native popup after width/focus fix.](staging/launch-error-2026-12-10/after-person-blocked.png)
+
+[Before failure, complete local log and separate hosted failures](staging/launch-error-2026-12-10/README.md).
+Previous hostedc32ec41 failed cancellation/navigation while identity passed. These remain unresolved;
+local success is not a hosted fix. No retries/suppression, new grants, production or Worker deployment.
+
 ## 2026-12-10 — Refuse another identity without losing the pending draft
 
 Native synthetic person/workspace switches cannot open an editor or overwrite an unsent draft;
