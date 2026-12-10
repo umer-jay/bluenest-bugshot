@@ -111,3 +111,6 @@ results are technical unknowns, not a reason to reopen those decisions.
 
 Latest diagnostic: [request timing](staging/request-timing-2026-12-10/README.md), full flow 22.17 s.
 Next review repeated metadata with scoped invalidation tests; retain fresh send authorization/ledger.
+
+Current product verification: [same-person send lookup](staging/same-person-2026-12-10/README.md),
+full243 checks and rebuilt native/provider receipt pass; full22.19s remains above15s target.

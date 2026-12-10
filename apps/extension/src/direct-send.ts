@@ -37,8 +37,10 @@ export async function sendDirect(draft:ProofDraft):Promise<string>{
  const clock={get retryAt(){return p.retryAt;},set retryAt(v:number){p.retryAt=v;},save:()=>write(p)};
  const notion=directNotion(identity,clock);
  const info=await readDestination(notion,report.destination.dataSourceId);assertDestination(info,report.destination.project,report);
- const user=z.object({id:z.uuid(),type:z.literal('person')}).parse(await notion('/users/'+identity.notionUserId));if(user.id!==identity.notionUserId)throw Error('Could not verify the reporting person.');
- if(report.assigneeId)await workspacePerson(notion,report.assigneeId);
+ // One fresh lookup verifies both roles when they name the same person. Keep this scoped to
+ // this send attempt: another assignee and every retry still require their own validation.
+ await workspacePerson(notion,identity.notionUserId);
+ if(report.assigneeId&&report.assigneeId!==identity.notionUserId)await workspacePerson(notion,report.assigneeId);
  const slot=await directControl('reserve',reservation,identity);
  const finish=async(result:any)=>{if(!result.ok)throw Error('Could not confirm this card.');await directControl('receipt',{reservation,result},identity);return result.pageUrl as string;};
  const found=await existingPage(notion,identity,report);if(found)return finish(found);

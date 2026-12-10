@@ -1,5 +1,20 @@
 # Chirp — Living case study
 
+## 2026-12-10 — One person check covers matching reporter and assignee
+
+A self-assigned report verified the same person twice. Direct sending now shares one fresh strict
+verification for those matching roles; different assignees and every retry retain fresh validation.
+There is no cross-request cache, and provider authorization/duplicate/card ledger guards remain.
+
+All 243 checks pass, including retry, wrong-person and unavailable-person regressions. The actual
+rebuilt extension confirms 25 submit requests instead of27, one real card and both exact files.
+
+![Actual sent screen after this change.](staging/same-person-2026-12-10/sent.png)
+
+[Code rationale, failing-before regression, full logs and independently verified files](staging/same-person-2026-12-10/README.md).
+Full flow still takes22.19seconds in this single sample, so speed acceptance remains open. Earlier
+samples stay recorded; no general improvement claim, Worker deployment or billing/permission change.
+
 ## 2026-12-10 — Where the request time goes
 
 One diagnostic native flow took 22.17 seconds overall and 13.95 seconds after Create card.

@@ -1,5 +1,19 @@
 # Dev log
 
+## 2026-12-10: Verify a self-assigned person once per direct send attempt
+
+- Replace duplicate reporter/assignee GETs with one strict workspacePerson lookup when IDs match.
+  Different assignees still get their own check; every retry verifies again, no cross-request cache.
+  Actual provider-attempt authorization, schema, duplicate queries and durable ledger are unchanged.
+- [Before-failure and full verification](staging/same-person-2026-12-10/README.md): two assertions fail
+  before fix; all 12 direct-send tests / full243 checks pass, including bot/wrong-ID/inaccessible
+  reporter safety and retry revalidation. Built/reloaded native ordinary flow confirms one person
+  GET, 11 permits, 25 submit requests versus27. Exactly one card/both310,452-byte PNGs verified;
+  34 prior report summaries unchanged, zero extension errors. Browser closed, login/drafts kept.
+- Submit13.43s / full22.19s: full speed acceptance remains open, all prior samples retained; no
+  general speed improvement claim. Repo/Notion case study updated with actual screenshot. No Worker
+  deployment/new permission/paid/production/version/collector or frontend visual changes.
+
 ## 2026-12-10: Profile healthy metadata and submit request costs
 
 - Diagnostic native CDP observer records allowlisted route labels, monotonic durations/status only;

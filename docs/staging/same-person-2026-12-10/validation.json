@@ -1,0 +1,19 @@
+{
+  "before": {
+    "directSendTests": 12,
+    "failed": 2,
+    "passed": 10,
+    "reason": "self-assigned and retry assertions expect one fresh person lookup per attempt; old implementation makes two"
+  },
+  "after": {
+    "pnpmCheckExit": 0,
+    "root": 44,
+    "extension": 81,
+    "worker": 103,
+    "native": 15,
+    "total": 243,
+    "typecheck": true,
+    "build": true
+  },
+  "workerDeployed": false
+}

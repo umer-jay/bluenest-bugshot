@@ -45,7 +45,7 @@ function provider(){
  return {files,fetcher,get state(){return state;},get body(){return body;},get refreshed(){return refreshed;},loseCreate(empty=false){loseCreate=true;emptyQuery=empty;},failReceipt(){failReceipt=true;},expire(){expireToken=true;},losePart(){failPart=true;},loseComplete(){loseComplete=true;},limit(){rateLimit=true;}};
 }
 it('sends both screenshot roles/context/fields directly; completion and re-send retain one card with no provider traffic',async()=>{
- const p=provider();await sendSavedProof(9);expect(p.state).toBe('done');expect((await readProof(9))?.state).toBe('sent');expect(p.files.size).toBe(3);expect(p.body.properties.Deadline).toEqual({date:{start:'2026-12-31'}});expect(p.body.properties.Assignee.people[0].id).toBe(identity.notionUserId);expect(p.body.properties['Reported by'].people[0].id).toBe(identity.notionUserId);expect(p.body.properties.Priority.select.name).toBe('Medium');expect(p.body.children.some((b:any)=>b.file?.name==='screenshot.png')).toBe(true);
+ const p=provider();await sendSavedProof(9);expect(p.state).toBe('done');expect((await readProof(9))?.state).toBe('sent');expect(p.files.size).toBe(3);expect(p.fetcher.mock.calls.filter(([url])=>String(url)==='https://api.notion.com/v1/users/'+identity.notionUserId)).toHaveLength(1);expect(p.body.properties.Deadline).toEqual({date:{start:'2026-12-31'}});expect(p.body.properties.Assignee.people[0].id).toBe(identity.notionUserId);expect(p.body.properties['Reported by'].people[0].id).toBe(identity.notionUserId);expect(p.body.properties.Priority.select.name).toBe('Medium');expect(p.body.children.some((b:any)=>b.file?.name==='screenshot.png')).toBe(true);
  const context=[...p.files.values()].find(f=>f.name==='chirp-context.json')!;expect(JSON.parse(await context.parts.get(1)!.text()).chirp.reporter.notionUserId).toBe(identity.notionUserId);
  const calls=p.fetcher.mock.calls.length;await sendSavedProof(9);expect(p.fetcher).toHaveBeenCalledTimes(calls);expect(JSON.stringify(await readProof(9))).not.toMatch(/synthetic-access|synthetic-next|refresh_token/);
 });
@@ -75,4 +75,19 @@ it('rejects an inaccessible guest or bot before uploading anything, preserving t
  p.fetcher.mockImplementation(async(url,init)=>new URL(String(url)).pathname==='/v1/users/'+guest?Response.json({id:guest,type:'bot'}):base(url,init));
  const {editorApi}=await import('./direct-metadata');const options=await(await editorApi(draft,'/v1/destinations/'+sourceId+'/fields','a'.repeat(43))).json();expect(options.editable).toContain('assignee');expect(options.people.some((v:any)=>v.id===guest)).toBe(false);
  await expect(sendSavedProof(9)).rejects.toThrow('verify');expect(p.files.size).toBe(0);expect((await readProof(9))?.request.assigneeId).toBe(guest);expect((await readProof(9))?.state).not.toBe('sent');
+});
+
+it('rechecks a self-assigned reporter on retry instead of retaining a prior person result',async()=>{
+ const p=provider();p.losePart();await expect(sendSavedProof(9)).rejects.toThrow();
+ const lookups=()=>p.fetcher.mock.calls.filter(([url])=>String(url)==='https://api.notion.com/v1/users/'+identity.notionUserId);
+ expect(lookups()).toHaveLength(1);await sendSavedProof(9);expect(lookups()).toHaveLength(2);expect(p.state).toBe('done');
+});
+it.each(['bot','wrong-id','revoked'])('rejects a %s reporter before reserving or uploading a self-assigned report',async kind=>{
+ const p=provider(),base=p.fetcher.getMockImplementation()!;
+ p.fetcher.mockImplementation(async(url,init)=>String(url)==='https://api.notion.com/v1/users/'+identity.notionUserId
+  ?kind==='revoked'?Response.json({error:'not_found'},{status:404}):Response.json({id:kind==='wrong-id'?crypto.randomUUID():identity.notionUserId,type:kind==='bot'?'bot':'person'})
+  :base(url,init));
+ await expect(sendSavedProof(9)).rejects.toThrow();expect(p.files.size).toBe(0);
+ expect(p.fetcher.mock.calls.some(([url])=>String(url).endsWith('/v1/direct/reserve'))).toBe(false);
+ expect((await readProof(9))?.state).not.toBe('sent');expect((await readProof(9))?.screenshot.size).toBe(bytes.length);
 });

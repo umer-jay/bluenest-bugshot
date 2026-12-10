@@ -8,12 +8,19 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Fresh same-person lookup deduplicated:** [code/tests/actual receipt](staging/same-person-2026-12-10/README.md).
+  Self-assigned send verifies reporter once for both roles; different assignees/retries still get fresh
+  checks. No cross-request cache or provider-attempt auth/ledger change. Full 243 checks pass.
+  Native rebuilt/reloaded ordinary flow observes 25 submit requests, one person GET / 11 permits.
+  Exactly one card/both 310,452-byte files verified; 34 prior reports unchanged, zero extension errors.
+  Submit 13.43 s / complete unmapped flow 22.19 s; no speed acceptance or general improvement claim.
+
 - **Request costs measured:** [native trace and limits](staging/request-timing-2026-12-10/README.md).
   One ordinary flow: 22.17 s overall / 13.95 s submit. Submit makes 27 requests: Notion 8.51 s,
   staging 5.27 s (including 12 fresh access checks / 4.29 s). Network durations are not Worker CPU.
   Exactly one card/both 310,452-byte files independently verified; 33 earlier reports unchanged.
-  Next inspect repeated metadata for safe scoped reuse/concurrent reads with identity/destination
-  invalidation tests; retain fresh send validation, every provider attempt's authorization and ledger.
+  One self-assigned duplicate is now removed (above). Remaining UI metadata reuse/concurrent loading
+  needs identity/destination invalidation coverage and fresh send validation.
 
 - **Latest healthy latency sample:** [conditions/timings/card proof](staging/healthy-latency-2026-12-10/README.md).
   Frame104ms/picker115ms, submit→card13.93s, complete automated unmapped-site path23.70s.
@@ -48,8 +55,8 @@ belongs in [DEVLOG.md](DEVLOG.md).
   [Ordinary-network actual Pastael send](staging/ordinary-send-2026-12-10/README.md) and exact downloads
   pass; [sticky/fixed repeats](staging/sticky-full-page-2026-12-09/README.md) are fixed. Earlier network
   failures remain intermittent; successful IPv6/h2/h3 samples do not prove general reliability.
-- **Checks:** full238pass plus1new focused native regression (44root/77extension/103Worker/15native),
- 239combined; types pass. Hosted foundation CI
+- **Checks:** current full243 pass (44 root / 81 extension / 103 Worker / 15 native),
+  types/build pass. Hosted foundation CI
   and staging dry-run are verified at recorded heads. Live provider checks run separately. Current
   diagnostic-only follow-ups do not justify repeating the whole suite without new product changes.
 - **Strict Figma still fails:** [aligned16,913/original18,702](design/aligned-button-2026-12-10/README.md).

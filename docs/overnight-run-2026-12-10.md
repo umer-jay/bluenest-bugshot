@@ -63,6 +63,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Request profiling: one ordinary flow 22.17 s overall / 13.95 s submit. Submit27requests: Notion8.51s/staging5.27s; 12access checks4.29s. [Trace/receipt](staging/request-timing-2026-12-10/README.md). One card/files verified,33older reports unchanged. No product change; next scoped metadata reuse/invalidation review.
 
+- Same-person send optimization: full243 checks and actual rebuilt/reloaded ordinary receipt pass. One person GET/11permits/25submitrequests, exact1card/files,34old summaries unchanged. [Evidence](staging/same-person-2026-12-10/README.md). Full22.19s remains over15s; no Worker deploy. Next hosted check and remaining UI metadata review, with no repeated receipt unless a new assertion requires it.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.
