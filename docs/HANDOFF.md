@@ -8,6 +8,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Hosted artifact proves failing image blob:** [downloaded failure and labeled diagnostics](staging/blob-diagnostics-2026-12-10/README.md).
+  d58bec0 fails proof GET image blob ERR_FILE_NOT_FOUND; not a missing packaged asset. Artifact upload
+  works (1,181,942bytes). Preview release invariant passes, so historical root still open.
+  Test-only URL/image labels now stream across reloads with kind/type/size/code callsite; no blob IDs/
+  content/auth/query fields exported. Initial3proof probes pass28.4s; final streamed1proof9.7s/types
+  pass,67events/11documents/no errors. Not a full248run or root fix. Retained profile/Notion unused.
+
 - **Preview URL lifetime hazard fixed:** [native before-fail/source/validation](staging/preview-lifetime-2026-12-10/README.md).
   Failed-send refresh replaces File objects; old cleanup revokes URL still referenced by image.
   Detach old owned src before revoke/clear decoder attribute, existing sampling/File/stale guards intact.
@@ -175,9 +182,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Investigate the latest DPR1/zoom1 region pixel mismatch. Preserve raw independent reference and
-   cropped PNGs/first differing pixel plus source/paint readiness evidence. Do not mask/tolerate
-   pixels, rerun away the failure, or claim preview cleanup fixes a different capture path.
+1. Read new hosted result/artifact to correlate failing image blob creation/release callsite. If no
+   failure artifact, keep cause open rather than rerun-to-green. The local DPR1/zoom1 region pixel
+   mismatch also needs raw independent reference/crop/first-difference artifacts, no mask/tolerance.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

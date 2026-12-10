@@ -1,0 +1,14 @@
+
+Running 3 tests using 1 worker
+
+(node:13588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/proof.spec.ts:113:1 › native saved editor retains edited fields and retries the same capture after reload (9.4s)
+(node:13846) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 tests/e2e/proof.spec.ts:113:1 › native saved editor retains edited fields and retries the same capture after reload (8.9s)
+(node:14089) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 tests/e2e/proof.spec.ts:113:1 › native saved editor retains edited fields and retries the same capture after reload (9.1s)
+
+  3 passed (28.4s)

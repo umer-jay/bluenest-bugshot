@@ -93,6 +93,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Hosted2c2 full248 green, no failure artifact. Reproduced separate preview URL lifetime hazard on failed-send File refresh; detach displayed src before release, native invariant/upload/privacy proof passes. Final fullcheck fails firstDPR1 region equality (types/build/231unit+16native pass), no full248claim/rerun hiding. [Evidence](staging/preview-lifetime-2026-12-10/README.md). Next raw reference/crop pixel diagnosis.
 
+- Downloadedd58bec0 failure artifact proves GETimage blob ERR_FILE_NOT_FOUND; artifact upload works, preview invariant passes. Added allowlisted integer/blob-kind/type/size/callsite lifecycle streaming across reloads.3initialproof then1final/types pass;67events/11docs no local error, no full248/rootfix claim. [Actual hosted evidence](staging/blob-diagnostics-2026-12-10/README.md). Next hosted owner correlation; raw region reference/crop still open.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

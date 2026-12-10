@@ -1,5 +1,19 @@
 # Dev log
 
+## 2026-12-10: Classify hosted image-blob failure and retain ownership across reloads
+
+- [Downloaded actuald58bec0 artifact](staging/blob-diagnostics-2026-12-10/README.md) proves GET
+  image blob ERR_FILE_NOT_FOUND; upload pipeline works,1,181,942bytes. Preview lifetime invariant
+  passes there; not claimed as complete cause/fix. Actual hosted end screenshot is mocked-provider
+  Card created with console failure, not an accepted pass. Region pixel mismatch remains separate.
+- Test-only extension-page instrumentation labels creation/revoke/image src/error with kind/type/size/
+  code callsite. Native calls forwarded, metadata allowlisted and streamed across document reloads;
+  no blob IDs/contents/filenames/auth/query data. Existing assertions stay strict, no app changes.
+- Initial3proof probes28.4s pass; after streaming final1proof9.7s/types pass,67events across11documents
+  retained with no bad assignment/error. Not full248 or reproduced-hosted/root-fix claim. No real
+  profile/Notion/card/deploy/grant/paid/production/version/collector/reference change. Repo/Notion case
+  study actual hosted screenshot/logs updated. Next hosted ownership evidence, region raw PNG follow-up.
+
 ## 2026-12-10: Fix displayed attachment src before releasing owned preview URLs
 
 - Hosted2c2c0e4 full248/dry-run green; no failure-only artifacts, historical issues not marked fixed.

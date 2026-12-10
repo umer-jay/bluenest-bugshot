@@ -1,5 +1,17 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Identify the failing resource class without hiding the failure
+
+The hosted artifact narrows ERR_FILE_NOT_FOUND to a local image blob. Preview-release assertions
+pass, so this is not declared fixed. Test-only labels now preserve creation/release/image ownership
+across reloads without opaque URL IDs or contents. Final native1probe/types pass, not a new full suite.
+
+![Actual failed hosted fixture end state, despite its mocked success screen.](staging/blob-diagnostics-2026-12-10/hosted-end-state.png)
+
+[Actual failure and67-event/11-document local diagnostic](staging/blob-diagnostics-2026-12-10/README.md).
+Next correlate failing blob owner; region pixel, exact Figma and speed remain open. No real account/card
+or production change. A success screen alone is not acceptance when console checks fail.
+
 ## 2026-12-10 — Stop a displayed preview pointing at a released URL
 
 A native failed-send transition reproduces cleanup releasing an attachment URL while the image

@@ -1,0 +1,32 @@
+{
+  "test": "native saved editor retains edited fields and retries the same capture after reload",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 1,
+      "stage": "context-ready"
+    },
+    {
+      "kind": "request-failed",
+      "url": "blob:[local-resource]",
+      "method": "GET",
+      "resource": "image",
+      "code": "net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "kind": "console-error",
+      "code": "net::ERR_FILE_NOT_FOUND",
+      "url": "blob:[local-resource]",
+      "line": 0,
+      "column": 0
+    },
+    {
+      "elapsedMs": 9083,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 9197,
+      "stage": "browser-closed"
+    }
+  ]
+}

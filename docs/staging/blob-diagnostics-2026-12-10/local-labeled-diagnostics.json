@@ -1,0 +1,1020 @@
+{
+  "test": "native saved editor retains edited fields and retries the same capture after reload",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 2,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 8525,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 8678,
+      "stage": "browser-closed"
+    }
+  ],
+  "blobEvents": [
+    {
+      "elapsedMs": 795,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877674641.4,
+      "label": 1,
+      "kind": "Blob",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:32506"
+      ]
+    },
+    {
+      "elapsedMs": 807,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877674641.4,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:22263",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 4974,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877678842.3,
+      "label": 1,
+      "kind": "Blob",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:32506"
+      ]
+    },
+    {
+      "elapsedMs": 4982,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877678842.3,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:22263",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 5626,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877679488.5,
+      "label": 1,
+      "kind": "Blob",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:32506"
+      ]
+    },
+    {
+      "elapsedMs": 5630,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877679488.5,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:22263",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 5805,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877679488.5,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:22263",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11677"
+      ]
+    },
+    {
+      "elapsedMs": 5908,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877679776.2,
+      "label": 1,
+      "kind": "Blob",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:32506"
+      ]
+    },
+    {
+      "elapsedMs": 5915,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877679776.2,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:22263",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 5975,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877679841.7,
+      "label": 1,
+      "kind": "Blob",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:32506"
+      ]
+    },
+    {
+      "elapsedMs": 5983,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877679841.7,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:22263",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 6035,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877679904.4,
+      "label": 1,
+      "kind": "Blob",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:32506"
+      ]
+    },
+    {
+      "elapsedMs": 6044,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877679904.4,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:22263",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 6391,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877680255.1,
+      "label": 1,
+      "kind": "Blob",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:32506"
+      ]
+    },
+    {
+      "elapsedMs": 6402,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680255.1,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:22263",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 6560,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877680428.2,
+      "label": 1,
+      "kind": "Blob",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:32506"
+      ]
+    },
+    {
+      "elapsedMs": 6568,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680428.2,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:22263",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 6627,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877680502.3,
+      "label": 1,
+      "kind": "Blob",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:32506"
+      ]
+    },
+    {
+      "elapsedMs": 6637,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680502.3,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:22263",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 6858,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877680502.3,
+      "label": 2,
+      "kind": "File",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1776",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11677"
+      ]
+    },
+    {
+      "elapsedMs": 6858,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680502.3,
+      "label": 2,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1879",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11677"
+      ]
+    },
+    {
+      "elapsedMs": 6859,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680502.3,
+      "label": 2,
+      "revoked": false,
+      "sites": [
+        "chunks/jsxRuntime-DfIOB28t.js:1:4039",
+        "chunks/jsxRuntime-DfIOB28t.js:1:8356",
+        "chunks/jsxRuntime-DfIOB28t.js:1:6930"
+      ]
+    },
+    {
+      "elapsedMs": 6874,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877680502.3,
+      "label": 3,
+      "kind": "Blob",
+      "bytes": 1244,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1927"
+      ]
+    },
+    {
+      "elapsedMs": 6874,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680502.3,
+      "label": 3,
+      "revoked": false,
+      "sites": [
+        "chunks/jsxRuntime-DfIOB28t.js:1:4039",
+        "chunks/jsxRuntime-DfIOB28t.js:1:8356",
+        "chunks/jsxRuntime-DfIOB28t.js:1:6930"
+      ]
+    },
+    {
+      "elapsedMs": 7041,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877680905.1,
+      "label": 1,
+      "kind": "Blob",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:32506"
+      ]
+    },
+    {
+      "elapsedMs": 7049,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:22263",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 7051,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877680905.1,
+      "label": 2,
+      "kind": "File",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1776",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 7051,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 2,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1879",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 7051,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 2,
+      "revoked": false,
+      "sites": [
+        "chunks/jsxRuntime-DfIOB28t.js:1:4039",
+        "chunks/jsxRuntime-DfIOB28t.js:1:8356",
+        "chunks/jsxRuntime-DfIOB28t.js:1:6930"
+      ]
+    },
+    {
+      "elapsedMs": 7093,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877680905.1,
+      "label": 3,
+      "kind": "Blob",
+      "bytes": 1244,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1927"
+      ]
+    },
+    {
+      "elapsedMs": 7094,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 3,
+      "revoked": false,
+      "sites": [
+        "chunks/jsxRuntime-DfIOB28t.js:1:4039",
+        "chunks/jsxRuntime-DfIOB28t.js:1:8356",
+        "chunks/jsxRuntime-DfIOB28t.js:1:6930"
+      ]
+    },
+    {
+      "elapsedMs": 7170,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "revoke",
+      "document": 1796877680905.1,
+      "label": 2,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:2156",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12811",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11475"
+      ]
+    },
+    {
+      "elapsedMs": 7171,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "revoke",
+      "document": 1796877680905.1,
+      "label": 3,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:2156",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12811",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11475"
+      ]
+    },
+    {
+      "elapsedMs": 7204,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877680905.1,
+      "label": 4,
+      "kind": "File",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1776",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11677"
+      ]
+    },
+    {
+      "elapsedMs": 7205,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 4,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1879",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11677"
+      ]
+    },
+    {
+      "elapsedMs": 7206,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:22263",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11677"
+      ]
+    },
+    {
+      "elapsedMs": 7206,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 4,
+      "revoked": false,
+      "sites": [
+        "chunks/jsxRuntime-DfIOB28t.js:1:4039",
+        "chunks/jsxRuntime-DfIOB28t.js:1:8356",
+        "chunks/jsxRuntime-DfIOB28t.js:1:6930"
+      ]
+    },
+    {
+      "elapsedMs": 7222,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877680905.1,
+      "label": 5,
+      "kind": "Blob",
+      "bytes": 1244,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1927"
+      ]
+    },
+    {
+      "elapsedMs": 7222,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 5,
+      "revoked": false,
+      "sites": [
+        "chunks/jsxRuntime-DfIOB28t.js:1:4039",
+        "chunks/jsxRuntime-DfIOB28t.js:1:8356",
+        "chunks/jsxRuntime-DfIOB28t.js:1:6930"
+      ]
+    },
+    {
+      "elapsedMs": 7351,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "revoke",
+      "document": 1796877680905.1,
+      "label": 4,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:2156",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12811",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11823"
+      ]
+    },
+    {
+      "elapsedMs": 7351,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "revoke",
+      "document": 1796877680905.1,
+      "label": 5,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:2156",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12811",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11823"
+      ]
+    },
+    {
+      "elapsedMs": 7352,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877680905.1,
+      "label": 6,
+      "kind": "File",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1776",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 7352,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 6,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1879",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 7352,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 6,
+      "revoked": false,
+      "sites": [
+        "chunks/jsxRuntime-DfIOB28t.js:1:4039",
+        "chunks/jsxRuntime-DfIOB28t.js:1:8356",
+        "chunks/jsxRuntime-DfIOB28t.js:1:6930"
+      ]
+    },
+    {
+      "elapsedMs": 7362,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877680905.1,
+      "label": 7,
+      "kind": "Blob",
+      "bytes": 1244,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1927"
+      ]
+    },
+    {
+      "elapsedMs": 7362,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 7,
+      "revoked": false,
+      "sites": [
+        "chunks/jsxRuntime-DfIOB28t.js:1:4039",
+        "chunks/jsxRuntime-DfIOB28t.js:1:8356",
+        "chunks/jsxRuntime-DfIOB28t.js:1:6930"
+      ]
+    },
+    {
+      "elapsedMs": 7604,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "revoke",
+      "document": 1796877680905.1,
+      "label": 6,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:2156",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12811",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11475"
+      ]
+    },
+    {
+      "elapsedMs": 7604,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "revoke",
+      "document": 1796877680905.1,
+      "label": 7,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:2156",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12811",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11475"
+      ]
+    },
+    {
+      "elapsedMs": 7638,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877680905.1,
+      "label": 8,
+      "kind": "File",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1776",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11677"
+      ]
+    },
+    {
+      "elapsedMs": 7639,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 8,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1879",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11677"
+      ]
+    },
+    {
+      "elapsedMs": 7639,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:22263",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11677"
+      ]
+    },
+    {
+      "elapsedMs": 7643,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 8,
+      "revoked": false,
+      "sites": [
+        "chunks/jsxRuntime-DfIOB28t.js:1:4039",
+        "chunks/jsxRuntime-DfIOB28t.js:1:8356",
+        "chunks/jsxRuntime-DfIOB28t.js:1:6930"
+      ]
+    },
+    {
+      "elapsedMs": 7654,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "revoke",
+      "document": 1796877680905.1,
+      "label": 8,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:2156",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12811",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11663"
+      ]
+    },
+    {
+      "elapsedMs": 7655,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877680905.1,
+      "label": 9,
+      "kind": "File",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1776",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11677"
+      ]
+    },
+    {
+      "elapsedMs": 7655,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 9,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1879",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11677"
+      ]
+    },
+    {
+      "elapsedMs": 7655,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 9,
+      "revoked": false,
+      "sites": [
+        "chunks/jsxRuntime-DfIOB28t.js:1:4039",
+        "chunks/jsxRuntime-DfIOB28t.js:1:8356",
+        "chunks/jsxRuntime-DfIOB28t.js:1:6930"
+      ]
+    },
+    {
+      "elapsedMs": 7671,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877680905.1,
+      "label": 10,
+      "kind": "Blob",
+      "bytes": 1244,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1927"
+      ]
+    },
+    {
+      "elapsedMs": 7671,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877680905.1,
+      "label": 10,
+      "revoked": false,
+      "sites": [
+        "chunks/jsxRuntime-DfIOB28t.js:1:4039",
+        "chunks/jsxRuntime-DfIOB28t.js:1:8356",
+        "chunks/jsxRuntime-DfIOB28t.js:1:6930"
+      ]
+    },
+    {
+      "elapsedMs": 8138,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877681967.6,
+      "label": 1,
+      "kind": "Blob",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:32506"
+      ]
+    },
+    {
+      "elapsedMs": 8147,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877681967.6,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:22263",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 8151,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877681967.6,
+      "label": 2,
+      "kind": "File",
+      "bytes": 28002,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1776",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 8152,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877681967.6,
+      "label": 2,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1879",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    },
+    {
+      "elapsedMs": 8152,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877681967.6,
+      "label": 2,
+      "revoked": false,
+      "sites": [
+        "chunks/jsxRuntime-DfIOB28t.js:1:4039",
+        "chunks/jsxRuntime-DfIOB28t.js:1:8356",
+        "chunks/jsxRuntime-DfIOB28t.js:1:6930"
+      ]
+    },
+    {
+      "elapsedMs": 8179,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "create",
+      "document": 1796877681967.6,
+      "label": 3,
+      "kind": "Blob",
+      "bytes": 1244,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:1927"
+      ]
+    },
+    {
+      "elapsedMs": 8180,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "image-assign",
+      "document": 1796877681967.6,
+      "label": 3,
+      "revoked": false,
+      "sites": [
+        "chunks/jsxRuntime-DfIOB28t.js:1:4039",
+        "chunks/jsxRuntime-DfIOB28t.js:1:8356",
+        "chunks/jsxRuntime-DfIOB28t.js:1:6930"
+      ]
+    },
+    {
+      "elapsedMs": 8253,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "revoke",
+      "document": 1796877681967.6,
+      "label": 2,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:2156",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12811",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11475"
+      ]
+    },
+    {
+      "elapsedMs": 8253,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "event": "revoke",
+      "document": 1796877681967.6,
+      "label": 3,
+      "sites": [
+        "chunks/SavedEditor-BO67J0tV.js:1:2156",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12811",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11475"
+      ]
+    }
+  ],
+  "blobLifetimes": [
+    {
+      "url": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/editor.html",
+      "events": [
+        {
+          "event": "create",
+          "label": 1,
+          "kind": "Blob",
+          "bytes": 28002,
+          "type": "image/png",
+          "revoked": false,
+          "sites": [
+            "chunks/SavedEditor-BO67J0tV.js:1:32506"
+          ]
+        },
+        {
+          "event": "image-assign",
+          "label": 1,
+          "revoked": false,
+          "sites": [
+            "chunks/SavedEditor-BO67J0tV.js:1:22263",
+            "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+            "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+          ]
+        },
+        {
+          "event": "create",
+          "label": 2,
+          "kind": "File",
+          "bytes": 28002,
+          "type": "image/png",
+          "revoked": false,
+          "sites": [
+            "chunks/SavedEditor-BO67J0tV.js:1:1776",
+            "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+            "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+          ]
+        },
+        {
+          "event": "image-assign",
+          "label": 2,
+          "revoked": false,
+          "sites": [
+            "chunks/SavedEditor-BO67J0tV.js:1:1879",
+            "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+            "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+          ]
+        },
+        {
+          "event": "image-assign",
+          "label": 2,
+          "revoked": false,
+          "sites": [
+            "chunks/jsxRuntime-DfIOB28t.js:1:4039",
+            "chunks/jsxRuntime-DfIOB28t.js:1:8356",
+            "chunks/jsxRuntime-DfIOB28t.js:1:6930"
+          ]
+        },
+        {
+          "event": "create",
+          "label": 3,
+          "kind": "Blob",
+          "bytes": 1244,
+          "type": "image/png",
+          "revoked": false,
+          "sites": [
+            "chunks/SavedEditor-BO67J0tV.js:1:1927"
+          ]
+        },
+        {
+          "event": "image-assign",
+          "label": 3,
+          "revoked": false,
+          "sites": [
+            "chunks/jsxRuntime-DfIOB28t.js:1:4039",
+            "chunks/jsxRuntime-DfIOB28t.js:1:8356",
+            "chunks/jsxRuntime-DfIOB28t.js:1:6930"
+          ]
+        },
+        {
+          "event": "revoke",
+          "label": 2,
+          "sites": [
+            "chunks/SavedEditor-BO67J0tV.js:1:2156",
+            "chunks/jsxRuntime-DfIOB28t.js:1:12811",
+            "chunks/jsxRuntime-DfIOB28t.js:1:11475"
+          ]
+        },
+        {
+          "event": "revoke",
+          "label": 3,
+          "sites": [
+            "chunks/SavedEditor-BO67J0tV.js:1:2156",
+            "chunks/jsxRuntime-DfIOB28t.js:1:12811",
+            "chunks/jsxRuntime-DfIOB28t.js:1:11475"
+          ]
+        }
+      ]
+    }
+  ]
+}

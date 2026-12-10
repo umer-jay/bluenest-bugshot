@@ -170,7 +170,7 @@ test('native saved editor retains edited fields and retries the same capture aft
       ignoreDefaultArgs: ['--disable-extensions'],
       args: ['--enable-unsafe-extension-debugging'],
     });
-    diagnostics=nativeDiagnostics(context,test.info());
+    diagnostics=nativeDiagnostics(context,test.info());await diagnostics.ready;
     context.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text());
     });
