@@ -1,5 +1,19 @@
 # Dev log
 
+## 2026-12-10: Require native actionability for Full page test inputs
+
+- Latest97c1050 hosted48509403907 fails plain cancel test scroll137 after bare coordinate click;
+  popup/source ready, picker remains,22other native cases/units/types/build pass. [Raw failure and
+  controlled before/after](staging/full-page-actionability-2026-12-10/README.md) preserved. Original
+  event/compositor cause remains unproven; no app capture/restoration fix claimed.
+- Controlled covered button proves old helper falsely completes without delivering a button click.
+  Native locator actionability refuses it, then delivers1trusted click after mask removal; capture/
+  Escape/restoration/no draft enforced. All Full page buttons use same helper; dragging unchanged.
+- Workspace types/all24 native pass1.1min. No force/explicit retries/sleeps/test-timeout increases or
+  relaxed pixel/style/restore assertions. No runtime/ZIP/profile/provider/deploy/grant changes.
+- Next beta candidate Poubel public product confirmed from connected QA; not yet tested. Picante
+  public portfolio link is password-gated, not counted. Strict16,913/speed/liveSlack/beta remain open.
+
 ## 2026-12-10: Refresh exact internal review archive and native extracted install
 
 - [Pinned0419537 candidate](staging/current-review-2026-12-10/README.md),48files/733,537bytes,

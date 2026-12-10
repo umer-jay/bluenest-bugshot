@@ -1,0 +1,52 @@
+{
+  "test": "canceling an active full-page capture restores the page and saves no partial draft",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 1,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 532,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 532,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 536,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 638,
+      "stage": "frame-found:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 655,
+      "stage": "heading-ready:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 656,
+      "stage": "launch-popup-closed"
+    },
+    {
+      "elapsedMs": 656,
+      "stage": "source-front-ready"
+    },
+    {
+      "elapsedMs": 5539,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 5612,
+      "stage": "browser-closed"
+    },
+    {
+      "elapsedMs": 5612,
+      "stage": "server-closed"
+    }
+  ],
+  "blobEvents": [],
+  "blobLifetimes": []
+}

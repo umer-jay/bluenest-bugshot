@@ -1,5 +1,5 @@
 import { bugsProperties } from '../../packages/shared/src/setup';
-import {test,expect,chromium,type BrowserContext,type Page,type Worker,type CDPSession} from '@playwright/test';
+import {test,expect,chromium,type BrowserContext,type Page,type Frame,type Worker,type CDPSession} from '@playwright/test';
 import {mkdtemp,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
@@ -26,6 +26,11 @@ async function setup(dpr:number,zoom:number,height=2200,gutter=false){
  async function cleanup(){await diagnostics.finish();await context.close();mark('browser-closed');await diagnostics.save();await new Promise<void>(ok=>server.close(()=>ok()));mark('server-closed');await diagnostics.save();await rm(profile,{recursive:true,force:true});}
  return {context,fixture,worker,debug,id,tabId,open,trigger,saved,cleanup,mark,stages};
 }
+// Full-page button input must retain native pointer delivery; the control below detects clicks
+// that silently return while another element covers the target.
+async function clickFullPage(frame:Frame,timeout=5000){
+ await frame.getByRole('button',{name:'Full page',exact:true}).click({timeout});
+}
 // Independent CDP surface before any overlay. No clip: Playwright's viewport clipping uses
 // rounded CSS dimensions under browser zoom and can omit device pixels. No rescale/tolerance.
 async function independentViewport(page:Page){
@@ -39,7 +44,7 @@ for(const {dpr,zoom,gutter} of [{dpr:1,zoom:1,gutter:false},{dpr:2,zoom:1.25,gut
  const s=await setup(dpr,zoom,2200,gutter);try{await expect(s.fixture.locator('[data-chirp-host]')).toHaveCount(0);const before=await independentViewport(s.fixture);if(dpr===2&&zoom===1.25&&!gutter)await writeFile(test.info().outputPath('independent-source.png'),PNG.sync.write(before));const frame=await s.open();await frame.getByRole('button',{name:'Select region',exact:true}).click();const area=await frame.getByLabel('Select screenshot region',{exact:true}).boundingBox();if(!area)throw Error('Region surface missing');if(gutter){const source=await s.fixture.evaluate(()=>({width:innerWidth,client:document.documentElement.clientWidth}));expect(source.client).toBeLessThan(source.width);expect(area.width).toBe(source.width);}await s.fixture.mouse.move(area.x+area.width*.25,area.y+area.height*.2);await s.fixture.mouse.down();await s.fixture.mouse.move(area.x+area.width*.75,area.y+area.height*.7,{steps:4});await expect.poll(async()=> (await frame.locator('.capture-selection').boundingBox())?.width??0).toBeGreaterThan(2);await s.fixture.mouse.up();await frame.getByRole('heading',{name:'Where should this report go?',exact:true}).waitFor();const saved=await s.saved();if(!saved)throw Error('No capture saved');const actual=PNG.sync.read(Buffer.from(saved.png,'base64')),x=Math.floor(before.width*.25),y=Math.floor(before.height*.2),width=Math.ceil(before.width*.75)-x,height=Math.ceil(before.height*.7)-y;await saveRegionMismatch(before,actual,{x,y,width,height},test.info().outputPath('region-comparison'));expect([actual.width,actual.height]).toEqual([width,height]);for(let row=0;row<height;row++)expect(actual.data.subarray(row*width*4,(row+1)*width*4).equals(before.data.subarray(((row+y)*before.width+x)*4,((row+y)*before.width+x+width)*4))).toBe(true);expect(saved.requiresDestination).toBe(true);await frame.getByRole('button',{name:'Close Chirp',exact:true}).click();await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached',timeout:5000});}finally{await s.cleanup();}
 });
 test('full-page stitching exactly matches independent full-document pixels and restores scroll/styles',async()=>{
- const s=await setup(1,1,2200);try{await s.fixture.evaluate(()=>{document.documentElement.style.setProperty('scroll-behavior','smooth');document.documentElement.style.setProperty('overflow-anchor','auto');window.scrollTo({top:137,behavior:'instant'});});const original=await s.fixture.evaluate(()=>({x:scrollX,y:scrollY,style:document.documentElement.getAttribute('style')}));const reference=PNG.sync.read(await s.fixture.screenshot({fullPage:true}));const frame=await s.open();await frame.getByRole('button',{name:'Full page',exact:true}).click();await frame.getByRole('heading',{name:'Where should this report go?',exact:true}).waitFor({timeout:30000});const saved=await s.saved();if(!saved)throw Error('No full-page capture');const actual=PNG.sync.read(Buffer.from(saved.png,'base64'));expect([actual.width,actual.height]).toEqual([reference.width,reference.height]);expect(actual.data.equals(reference.data)).toBe(true);const restored=await s.fixture.evaluate(()=>({x:scrollX,y:scrollY,style:document.documentElement.getAttribute('style')}));expect(restored).toEqual(original);}finally{await s.cleanup();}
+ const s=await setup(1,1,2200);try{await s.fixture.evaluate(()=>{document.documentElement.style.setProperty('scroll-behavior','smooth');document.documentElement.style.setProperty('overflow-anchor','auto');window.scrollTo({top:137,behavior:'instant'});});const original=await s.fixture.evaluate(()=>({x:scrollX,y:scrollY,style:document.documentElement.getAttribute('style')}));const reference=PNG.sync.read(await s.fixture.screenshot({fullPage:true}));const frame=await s.open();await clickFullPage(frame);await frame.getByRole('heading',{name:'Where should this report go?',exact:true}).waitFor({timeout:30000});const saved=await s.saved();if(!saved)throw Error('No full-page capture');const actual=PNG.sync.read(Buffer.from(saved.png,'base64'));expect([actual.width,actual.height]).toEqual([reference.width,reference.height]);expect(actual.data.equals(reference.data)).toBe(true);const restored=await s.fixture.evaluate(()=>({x:scrollX,y:scrollY,style:document.documentElement.getAttribute('style')}));expect(restored).toEqual(original);}finally{await s.cleanup();}
 });
 // Independent Chrome full-document screenshot includes each fixed/sticky fixture once.
 async function movingElements(page:Page){
@@ -59,7 +64,7 @@ test('full-page capture includes fixed and sticky content once and restores exac
   await movingElements(s.fixture);await s.fixture.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   const styles=await movingStyles(s.fixture),reference=PNG.sync.read(await s.fixture.screenshot({fullPage:true}));
   await s.fixture.evaluate(()=>window.scrollTo({top:137,behavior:'instant'}));
-  const frame=await s.open();await frame.getByRole('button',{name:'Full page',exact:true}).click();
+  const frame=await s.open();await clickFullPage(frame);
   await frame.getByRole('heading',{name:'Where should this report go?',exact:true}).waitFor();
   const saved=await s.saved();if(!saved)throw Error('Full-page capture missing');
   const actual=PNG.sync.read(Buffer.from(saved.png,'base64'));
@@ -68,7 +73,7 @@ test('full-page capture includes fixed and sticky content once and restores exac
  }finally{await s.cleanup();}
 });
 test('canceling an active full-page capture restores the page and saves no partial draft',async()=>{
- const s=await setup(1,1,10000);try{await movingElements(s.fixture);const styles=await movingStyles(s.fixture);await s.fixture.evaluate(()=>window.scrollTo({top:137,behavior:'instant'}));const before=await s.fixture.evaluate(()=>({y:scrollY,style:document.documentElement.getAttribute('style')}));const frame=await s.open();const button=await frame.getByRole('button',{name:'Full page',exact:true}).boundingBox();if(!button)throw Error('Missing capture button');await s.fixture.mouse.click(button.x+button.width/2,button.y+button.height/2);await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBeGreaterThan(500);await s.fixture.keyboard.press('Escape');await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached'});await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBe(before.y);await expect.poll(async()=>await s.saved()).toBeNull();expect(await s.fixture.evaluate(()=>document.documentElement.getAttribute('style'))).toBe(before.style);expect(await movingStyles(s.fixture)).toEqual(styles);}finally{await s.cleanup();}
+ const s=await setup(1,1,10000);try{await movingElements(s.fixture);const styles=await movingStyles(s.fixture);await s.fixture.evaluate(()=>window.scrollTo({top:137,behavior:'instant'}));const before=await s.fixture.evaluate(()=>({y:scrollY,style:document.documentElement.getAttribute('style')}));const frame=await s.open();await clickFullPage(frame);await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBeGreaterThan(500);await s.fixture.keyboard.press('Escape');await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached'});await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBe(before.y);await expect.poll(async()=>await s.saved()).toBeNull();expect(await s.fixture.evaluate(()=>document.documentElement.getAttribute('style'))).toBe(before.style);expect(await movingStyles(s.fixture)).toEqual(styles);}finally{await s.cleanup();}
 });
 
 test('cancel preserves site style mutations made between full-page tiles',async()=>{
@@ -78,8 +83,7 @@ test('cancel preserves site style mutations made between full-page tiles',async(
   await movingElements(s.fixture);const frame=await s.open();
   const target=frame.getByRole('button',{name:'Full page',exact:true});
   input=await inputDiagnostics(s.context,s.fixture,frame,target,test.info(),'native-full-page');await input.snapshot('before-full-page');
-  const button=await target.boundingBox();if(!button)throw Error('Missing capture button');
-  s.mark('full-page-click-start');await s.fixture.mouse.click(button.x+button.width/2,button.y+button.height/2);s.mark('full-page-click-returned');
+  s.mark('full-page-click-start');await clickFullPage(frame);s.mark('full-page-click-returned');
   try{await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBeGreaterThan(500);}catch(error){await input.snapshot('scroll-timeout');throw error;}
   s.mark('full-page-scroll-observed');
   await s.fixture.locator('#fixed-once').evaluate(e=>{const s=(e as HTMLElement).style;s.setProperty('background-color','rgb(1, 2, 3)');s.setProperty('opacity','0.5');});
@@ -91,7 +95,7 @@ test('cancel preserves site style mutations made between full-page tiles',async(
 });
 
 test('oversized pages fail visibly and immediately restore scroll and original attributes',async()=>{
- const s=await setup(1,1,20000);try{await s.fixture.evaluate(()=>window.scrollTo({top:137,behavior:'instant'}));const before=await s.fixture.evaluate(()=>({y:scrollY,style:document.documentElement.getAttribute('style')}));const frame=await s.open(),button=await frame.getByRole('button',{name:'Full page',exact:true}).boundingBox();if(!button)throw Error('Missing capture button');await s.fixture.mouse.click(button.x+button.width/2,button.y+button.height/2);await expect(frame.getByRole('alert')).toContainText('too many captures');expect(await s.saved()).toBeNull();expect(await s.fixture.evaluate(()=>({y:scrollY,style:document.documentElement.getAttribute('style')}))).toEqual(before);}finally{await s.cleanup();}
+ const s=await setup(1,1,20000);try{await s.fixture.evaluate(()=>window.scrollTo({top:137,behavior:'instant'}));const before=await s.fixture.evaluate(()=>({y:scrollY,style:document.documentElement.getAttribute('style')}));const frame=await s.open();await clickFullPage(frame);await expect(frame.getByRole('alert')).toContainText('too many captures');expect(await s.saved()).toBeNull();expect(await s.fixture.evaluate(()=>({y:scrollY,style:document.documentElement.getAttribute('style')}))).toEqual(before);}finally{await s.cleanup();}
 });
 test('source watchdog restores the page after native service-worker termination without a partial draft',async()=>{
  const s=await setup(1,1,10000);let control:CDPSession|undefined;
@@ -104,9 +108,8 @@ test('source watchdog restores the page after native service-worker termination 
   await expect.poll(()=>[...versions.values()].some(v=>v.runningStatus==='running'&&v.status==='activated')).toBe(true);
   await movingElements(s.fixture);const styles=await movingStyles(s.fixture);
   await s.fixture.evaluate(()=>window.scrollTo({top:137,behavior:'instant'}));
-  const frame=await s.open(),button=await frame.getByRole('button',{name:'Full page',exact:true}).boundingBox();
-  if(!button)throw Error('Missing capture button');
-  await s.fixture.mouse.click(button.x+button.width/2,button.y+button.height/2);
+  const frame=await s.open();
+  await clickFullPage(frame);
   await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBeGreaterThan(500);
   const current=[...versions.values()].find(v=>v.runningStatus==='running'&&v.status==='activated');
   if(!current)throw Error('Missing running extension worker');
@@ -222,7 +225,7 @@ test('switching the active tab during full-page capture restores source and save
   await s.fixture.evaluate(()=>window.scrollTo({top:137,behavior:'instant'}));
   const original=await s.fixture.evaluate(()=>({y:scrollY,style:document.documentElement.getAttribute('style')}));
   const other=await s.context.newPage();await other.goto('about:blank');await s.fixture.bringToFront();
-  const frame=await s.open();await frame.getByRole('button',{name:'Full page',exact:true}).click();
+  const frame=await s.open();await clickFullPage(frame);
   await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBeGreaterThan(500);
   s.mark('active-tab-switch-start');await other.bringToFront();
   await expect(frame.getByRole('alert')).toContainText('The active tab changed.');s.mark('active-tab-switch-refused');
@@ -291,5 +294,26 @@ test('captures negotiated Slack metadata with the existing lookup and no Slack p
   const reopened=s.fixture.frames().find(frame=>frame.url().startsWith('chrome-extension://'+s.id+'/inpage.html?'))!;await expect(reopened.getByRole('checkbox',{name:'Post to #qa',exact:true})).toBeChecked();
   await reopened.getByRole('checkbox',{name:'Post to #qa',exact:true}).uncheck();await expect.poll(async()=>(await readSnapshot()).slackPreference.enabled).toBe(false);const final=await readSnapshot();expect(final.request).toEqual(stored.request);expect(final.revision).toBe(stored.revision+2);expect(slack.enabled).toBe(false);expect(calls.filter(path=>path==='/v1/site-mappings')).toHaveLength(1);expect(calls.some(path=>path.startsWith('/v1/slack/'))).toBe(false);
   await import('node:fs/promises').then(fs=>fs.writeFile(test.info().outputPath('slack-capture.json'),JSON.stringify({scope:'actual native capture/IDB/editor toggle; mock APIs only',stored,final,providerDefault:slack.enabled,noticeStatusOverlap:overlap,workerPaths:calls},null,2)+'\n'));
+ }finally{await s.cleanup();}
+});
+
+
+test('full-page native input refuses a covered button and then captures after it is uncovered',async()=>{
+ const s=await setup(1,1,10000);
+ try{
+  const frame=await s.open();const button=frame.getByRole('button',{name:'Full page',exact:true});
+  await button.evaluate(b=>{
+   const probe=(globalThis as any).__fullPageInput={clicks:0,trusted:false};b.addEventListener('click',e=>{probe.clicks++;probe.trusted=e.isTrusted;},true);
+   const r=b.getBoundingClientRect(),mask=document.createElement('div');mask.id='native-input-mask';mask.style.cssText=`position:fixed;left:${r.x}px;top:${r.y}px;width:${r.width}px;height:${r.height}px;background:red;z-index:2147483647`;
+   const root=b.getRootNode();(root instanceof ShadowRoot?root:document.body).append(mask);
+  });
+  await expect(clickFullPage(frame,500)).rejects.toThrow(/Timeout/);
+  expect(await frame.evaluate(()=>(globalThis as any).__fullPageInput)).toEqual({clicks:0,trusted:false});
+  expect(await s.fixture.evaluate(()=>scrollY)).toBe(0);expect(await s.saved()).toBeNull();
+  await frame.locator('#native-input-mask').evaluate(e=>e.remove());
+  await clickFullPage(frame);await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBeGreaterThan(500);
+  expect(await frame.evaluate(()=>(globalThis as any).__fullPageInput)).toEqual({clicks:1,trusted:true});
+  await s.fixture.keyboard.press('Escape');await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached'});
+  expect(await s.saved()).toBeNull();expect(await s.fixture.evaluate(()=>scrollY)).toBe(0);
  }finally{await s.cleanup();}
 });

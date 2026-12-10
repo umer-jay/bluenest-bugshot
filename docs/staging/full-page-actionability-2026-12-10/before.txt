@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+(node:32389) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/capture-modes.spec.ts:304:1 › full-page native input refuses a covered button and then captures after it is uncovered (1.9s)
+
+
+  1) tests/e2e/capture-modes.spec.ts:304:1 › full-page native input refuses a covered button and then captures after it is uncovered 
+
+    Error: expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: undefined
+
+      311 |    const root=b.getRootNode();(root instanceof ShadowRoot?root:document.body).append(mask);
+      312 |   });
+    > 313 |   await expect(clickFullPage(frame,500)).rejects.toThrow(/Timeout/);
+          |                                                  ^
+      314 |   expect(await frame.evaluate(()=>(globalThis as any).__fullPageInput)).toEqual({clicks:0,trusted:false});
+      315 |   expect(await s.fixture.evaluate(()=>scrollY)).toBe(0);expect(await s.saved()).toBeNull();
+      316 |   await frame.locator('#native-input-mask').evaluate(e=>e.remove());
+        at /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/tests/e2e/capture-modes.spec.ts:313:50
+
+    Error Context: test-results/capture-modes-full-page-na-477bd-tures-after-it-is-uncovered/error-context.md
+
+  1 failed
+    tests/e2e/capture-modes.spec.ts:304:1 › full-page native input refuses a covered button and then captures after it is uncovered 

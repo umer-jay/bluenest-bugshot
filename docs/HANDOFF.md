@@ -12,6 +12,15 @@ belongs in [DEVLOG.md](DEVLOG.md).
   Bluenest Bugshot checkout remains untouched. Commit/push each verified step; no main/history/version
   or new grants/paid/production/subagents. Continuous work supersedes noon/paced slices; one-minute
   idle safety continuation remains enabled. Owned caffeinate PID5543/session43623 active.
+- **Full page native driver actionability added:** [original failed97c1050 CI/control/type/all24native](staging/full-page-actionability-2026-12-10/README.md).
+  Plain cancel remained scroll137/picker after bare coordinate click. Controlled covered button
+  proves old helper silently returns without click; native locator refuses obstruction then sends
+  1trusted click after uncovering. State/pixel/style/restore/no-draft assertions unchanged. Types/
+  all24 local native pass1.1min; precise original event/compositor cause and Close history unproven.
+  No runtime/ZIP change, no explicit retries/sleeps/force. New hosted result pending after push.
+- **Next beta candidate found without user lookup:** public Poubel product
+  https://poubel.com/products/evil-eye-charm-silver confirmed in connected client QA; not yet tested
+  by Chirp. Picante public portfolio storefront redirects to password, so do not count/bypass it.
 - **Current review candidate refreshed:** [0419537 ZIP/checksum/extracted native check](staging/current-review-2026-12-10/README.md).
   48files/733,537bytes/SHA256346350d5…fd2b26; hosted48508825045 full327/types/build/template green.
   Exact extracted ID/workerreload/native toolbar→disconnected→Settings/removal pass,0provider/errors,

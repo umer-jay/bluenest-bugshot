@@ -1,5 +1,19 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Make Full page test clicks prove readiness
+
+Latest CI stopped before active capture: its picker stayed visible and scroll remained137. The test
+used a bare coordinate click. A controlled covered-button case shows that old helper returns even
+when the button receives no click. Native locator actionability now refuses that obstruction, then
+delivers one trusted click after uncovering. Exact capture/restoration/no-partial-draft checks remain.
+Types and all24native checks pass. [Original failure and controlled proof](staging/full-page-actionability-2026-12-10/README.md).
+
+![Actual failed hosted picker before the driver change.](staging/full-page-actionability-2026-12-10/hosted-picker.png)
+
+No app/runtime change or universal historical failure fix is claimed. Native input data was absent
+for that exact original event; historical Close/cancel causes and Figma16,913 remain open. Candidate
+ZIP/runtime is unchanged; no new packaging/provider card or permission needed.
+
 ## 2026-12-10 — Bring the internal review package up to date
 
 New source0419537 ZIP contains current Slack wiring (still inactive) and upload safeguards. Guarded
