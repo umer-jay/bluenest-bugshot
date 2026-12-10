@@ -8,6 +8,19 @@ Last updated: 2026-12-10. Living case study; v2 is in development.
 reference now exists and the original is unchanged. Native button-paint fixes reproduce in the
 production build; exact aligned matching remains failed at16,913 pixels, without masks or tolerance.
 
+## Measuring a healthy flow without hiding setup time — 2026-12-10
+
+Hosted CI is green after the preview-readiness correction. A native healthy region sample opens
+its frame in104ms and reaches the picker in115ms. Submit-to-card takes13.93s, but the complete
+automated path including first-site destination selection takes23.70s. The15s full-path comparison
+fails; no general speed acceptance is claimed. All clock boundaries/conditions remain explicit.
+
+![Actual measured flow's sent screen; timing evidence is recorded separately.](staging/healthy-latency-2026-12-10/sent.png)
+
+[Raw timings, chart, exactly-one-card query and both complete file hashes](staging/healthy-latency-2026-12-10/README.md).
+Both310,452-byte files match;32older summaries stay unchanged. No product fix or paid upgrade is
+used to disguise the slower sample. Next profile metadata/send costs while retaining all guards.
+
 ## Waiting for the actual image before checking it — 2026-12-10
 
 Hosted CI catches an image-decode failure in the existing saved-editor test after reopening. The

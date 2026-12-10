@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-10: Measure a healthy direct flow; retain the slow complete-path result
+
+- Hosted e14fe6c passes all239checks/staging dry-run. One no-fault/no-restart native ordinary-network
+  region sample: popup frame104ms/picker115ms, fields ready9.77s, submit→card13.93s, whole automated
+  unmapped-site flow23.70s. Full path exceeds15s; no general speed acceptance or30s substitution.
+- [Raw monotonic boundaries/conditions/chart/receipt](staging/healthy-latency-2026-12-10/README.md).
+  Exactly1card/both310,452-byte files independently verified;32old summaries unchanged,0extension/
+  2site errors. Browser closed/login kept. Capture-ready boundary missing in first sample, added
+  for future profiling without rewriting result. Human time excluded; no subtracted overhead.
+- Helper-only change, syntax/diff checks pass; no product rerun/deploy/grant/paid/production/version
+  or collector change. Case study updated. Next safe per-phase network profiling, not guard removal.
+
 ## 2026-12-10: Tighten saved-editor preview readiness after hosted CI failure
 
 - Hosted1a0a61e fails existing proof img.decode after Close/Reopen; restricted-page regression

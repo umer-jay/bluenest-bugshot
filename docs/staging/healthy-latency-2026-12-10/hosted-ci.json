@@ -1,0 +1,7 @@
+{
+  "head": "e14fe6c653ad423c3d35d1b32d7fe170afffd6d3",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/umer-jay/bluenest-bugshot/actions/runs/48439630384",
+  "scope": "Hosted foundation pnpm check and staging dry-run; no live-provider credentials in CI"
+}

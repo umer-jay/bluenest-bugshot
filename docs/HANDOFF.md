@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 2026-12-10 by Codex (native upload recovery verified; Figma16,913 remains open)_
+_Last updated: 2026-12-10 by Codex (healthy latency measured; speed and Figma remain open)_
 
 The "pick up where I left off" note. Read this first if you're taking over, joining mid-stream, or
 starting a new session. **Rewrite it, don't append to it.** It should always describe *now*. History
@@ -8,11 +8,14 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Hosted CI follow-up:** [saved-editor image readiness](staging/image-readiness-2026-12-10/README.md).
-  Hosted1a0a61e fails existing proof img.decode after reopen;14native tests, including the
-  restricted case, pass. Test now waits expected preview-ready before unchanged
-  decode.3focused repeats/types pass; NEW HOSTED RESULT PENDING, do not claim current CI green.
-  No product change. Read next pushed-head result, then resume healthy latency measurement.
+- **Latest healthy latency sample:** [conditions/timings/card proof](staging/healthy-latency-2026-12-10/README.md).
+  Frame104ms/picker115ms, submit→card13.93s, complete automated unmapped-site path23.70s.
+  Full path exceeds15s; no general S-11.1 pass. Exactly1card/both310,452-byte files verified;
+  32old summaries unchanged,0extension/2site errors, browser closed. Next profile metadata/send
+  durations before optimization; retain all auth/queue/duplicate guards and all slow samples.
+- **Hosted CI correction verified:** [saved-editor image readiness](staging/image-readiness-2026-12-10/README.md).
+  Earlier1a0a61e proof decode failure is fixed by preview-ready synchronization.3local repeats/types
+  pass, and hosted e14fe6c now passes all239checks/staging dry-run. No product behavior changed.
 - **Restricted-page check passes at native API level:** [reports/limits](staging/restricted-pages-2026-12-10/README.md).
   Chrome settings/other extension/live Web Store dispatch correct accepted/listed notifications;
   0injection/capture/auth/provider/report/session. Fresh disposable profile; staging login untouched.
@@ -73,11 +76,11 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Read hosted result for the image-readiness test fix; fix any remaining concrete failure.
-2. Controlled healthy screenshot-to-card wall time without forced worker stops/pauses. S-11.1
-   targets popup<1s/card<15s; distinguish automated input from human/broader beta performance.
-3. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
+1. Profile healthy pre-submit metadata and send-phase request durations/counts, without skipping
+   authorization/queues or changing the immutable/create ledger. Compare configured setup only
+   with explicit conditions; retain full-path23.70s sample. S-11.1 targets remain<1s/<15s.
+2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
-4. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.
-5. At noon Pakistan time disable the recurring schedule, checkpoint unfinished work, close owned
+3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.
+4. At noon Pakistan time disable the recurring schedule, checkpoint unfinished work, close owned
    browsers, commit/push and update the case study/morning report with exact remaining blockers.

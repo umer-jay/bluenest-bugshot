@@ -21,8 +21,8 @@ visual tolerance or weakened provider/draft assertion. The static editor already
 
 The focused native saved-editor test passes3consecutive fresh-browser runs in28.8seconds after the
 correction; type-check passes. Existing unit/broader native checks are not redundantly repeated for
-this test-only synchronization change. **The new hosted result is pending after push**, so current
-GitHub CI is not claimed green from local evidence alone.
+this test-only synchronization change. The subsequent [hosted run48439630384](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48439630384)
+at e14fe6c succeeds, verifying the correction on that head.
 
 No product UI/code, provider send, staging profile, Worker deployment, permissions, paid/production/
 main/version or collector change. Tests use disposable browser profiles and synthetic provider

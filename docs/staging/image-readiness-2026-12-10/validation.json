@@ -18,6 +18,10 @@
     "fixedSleepAdded": false,
     "blanketRetryAdded": false
   },
-  "latestHostedCorrection": "Pending next pushed-head result; not claimed green",
+  "latestHostedCorrection": {
+    "head": "e14fe6c653ad423c3d35d1b32d7fe170afffd6d3",
+    "conclusion": "success",
+    "url": "https://github.com/umer-jay/bluenest-bugshot/actions/runs/48439630384"
+  },
   "productCodeChanged": false
 }

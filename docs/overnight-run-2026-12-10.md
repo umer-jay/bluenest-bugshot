@@ -59,6 +59,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Hosted CI1a0a61e fails existing proof image decode after reopen; new restricted test passes. Readiness synchronization correction keeps strict decode;3local repeats/types pass. [Evidence](staging/image-readiness-2026-12-10/README.md). New hosted result pending after push. Next check it, then measure signed-off<1s popup/<15s card (not older30s preference).
 
+- Healthy latency: hosted e14fe6c green; native frame104ms/picker115ms, submit13.93s, complete automated unmapped path23.70s (>15s).1card/both310,452-byte files verified;32old summaries unchanged. [Conditions/chart](staging/healthy-latency-2026-12-10/README.md). Next safe metadata/send profiling; no speed waiver or deleted slow sample.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.
