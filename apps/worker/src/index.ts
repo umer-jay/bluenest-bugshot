@@ -82,7 +82,7 @@ export default {
       );
       headers.set(
         'Access-Control-Allow-Headers',
-        'Authorization, Content-Type, X-Chirp-ID, X-Chirp-Cursor, X-Chirp-Upload',
+        'Authorization, Content-Type, X-Chirp-ID, X-Chirp-Cursor, X-Chirp-Upload, X-Chirp-Mapping-Version',
       );
       return new Response(null, { status: 204, headers });
     }

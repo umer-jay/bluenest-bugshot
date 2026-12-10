@@ -1,0 +1,72 @@
+
+> chirp-workspace@0.0.0 build /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+> pnpm -r build
+
+Scope: 3 of 4 workspace projects
+packages/shared build$ tsc --noEmit
+packages/shared build: Done
+apps/worker build$ esbuild src/index.ts --bundle --format=esm --platform=browser --target=es2022 --outfile=dist/index.js
+apps/extension build$ wxt build
+apps/worker build:   dist/index.js  847.2kb
+apps/worker build: ⚡ Done in 13ms
+apps/worker build: Done
+apps/extension build: WXT 0.21.5
+apps/extension build: ℹ Building chrome-mv3 for production with Vite 8.4.2
+apps/extension build: [?25l
+apps/extension build: ⠋ Preparing...[K
+apps/extension build: ⠋ [1/2] background[K
+apps/extension build: ⠋ [2/2] editor, inpage, launch, popup, proof, settings[K
+apps/extension build: ⠙ [2/2] editor, inpage, launch, popup, proof, settings[K
+apps/extension build: [K[?25h
+apps/extension build: [K[?25h✔ Built extension in 201 ms
+apps/extension build:   ├─ .output/chrome-mv3/manifest.json                        1.20 kB  
+apps/extension build:   ├─ .output/chrome-mv3/editor.html                          774 B    
+apps/extension build:   ├─ .output/chrome-mv3/inpage.html                          800 B    
+apps/extension build:   ├─ .output/chrome-mv3/launch.html                          425 B    
+apps/extension build:   ├─ .output/chrome-mv3/popup.html                           544 B    
+apps/extension build:   ├─ .output/chrome-mv3/proof.html                           724 B    
+apps/extension build:   ├─ .output/chrome-mv3/settings.html                        675 B    
+apps/extension build:   ├─ .output/chrome-mv3/background.js                        191.75 kB
+apps/extension build:   ├─ .output/chrome-mv3/chunks/assets-DMmg15y2.js            9.63 kB  
+apps/extension build:   ├─ .output/chrome-mv3/chunks/browser-DKnVyUgM.js           760 B    
+apps/extension build:   ├─ .output/chrome-mv3/chunks/editor-CqkALy6E.js            1.75 kB  
+apps/extension build:   ├─ .output/chrome-mv3/chunks/inpage-CV5LJIJv.js            8.39 kB  
+apps/extension build:   ├─ .output/chrome-mv3/chunks/jsxRuntime-DfIOB28t.js        13.37 kB 
+apps/extension build:   ├─ .output/chrome-mv3/chunks/launch-DBkHIAYv.js            355 B    
+apps/extension build:   ├─ .output/chrome-mv3/chunks/popup-HXoCExhF.js             954 B    
+apps/extension build:   ├─ .output/chrome-mv3/chunks/proof-DZRtjO3h.js             3.56 kB  
+apps/extension build:   ├─ .output/chrome-mv3/chunks/proof-store-C3wEsB7I.js       15.20 kB 
+apps/extension build:   ├─ .output/chrome-mv3/chunks/SavedEditor-D7gWsavI.js       39.71 kB 
+apps/extension build:   ├─ .output/chrome-mv3/chunks/settings-MphAi6Dy.js          15.49 kB 
+apps/extension build:   ├─ .output/chrome-mv3/chunks/site-mappings-DToXV1Ql.js     96.58 kB 
+apps/extension build:   ├─ .output/chrome-mv3/assets/launch-CXUnPGOV.css           499 B    
+apps/extension build:   ├─ .output/chrome-mv3/assets/settings-CGeZIJsI.css         2.27 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/style-ygZ8eT00.css            496 B    
+apps/extension build:   ├─ .output/chrome-mv3/assets/0a3c8-DROfAiJG.svg            253 B    
+apps/extension build:   ├─ .output/chrome-mv3/assets/0a7eb-BFrWJVyw.svg            254 B    
+apps/extension build:   ├─ .output/chrome-mv3/assets/142c3-DplbXIqz.svg            1.28 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/23c0d-CLQXTGD4.svg            3.82 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/26f74-BplHQcRZ.svg            496 B    
+apps/extension build:   ├─ .output/chrome-mv3/assets/3c372-BCHV_EAI.svg            2.85 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/40781-ChzNcmNy.svg            1.69 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/4876a-Ci_4ilv7.svg            1.00 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/4b6e8-CFMPRwz-.png            59.05 kB 
+apps/extension build:   ├─ .output/chrome-mv3/assets/51417-iAIdTVz3.svg            3.76 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/5da90-Do8FEGUs.svg            1.69 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/63e06-C-dsnenT.svg            1.94 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/77bcc-BjGOj8DA.svg            1.31 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/7b4cf-Cr73NDFF.svg            1.19 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/ad04a-Dwu1DIfq.svg            1.51 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/ba637-ysdhXpH3.svg            256 B    
+apps/extension build:   ├─ .output/chrome-mv3/assets/c1516-CJTgawP2.svg            1.18 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/capture-layer-CLoHfobq.png    213.77 kB
+apps/extension build:   ├─ .output/chrome-mv3/assets/f5bae-BPBREZ8v.svg            2.64 kB  
+apps/extension build:   ├─ .output/chrome-mv3/assets/fc08a-_JdUEpkx.svg            647 B    
+apps/extension build:   ├─ .output/chrome-mv3/assets/inter-tight-400-BBdFBZlZ.ttf  298.26 kB
+apps/extension build:   ├─ .output/chrome-mv3/assets/inter-tight-500-SB3qK8yR.ttf  301.47 kB
+apps/extension build:   ├─ .output/chrome-mv3/assets/pencil-idle-BXiKBdSZ.svg      1.26 kB  
+apps/extension build:   ├─ .output/chrome-mv3/icons/128.png                        8.93 kB  
+apps/extension build:   └─ .output/chrome-mv3/licenses/Inter-Tight-OFL.txt         4.38 kB  
+apps/extension build: Σ Total size: 1.32 MB                                      
+apps/extension build: ✔ Finished in 327 ms
+apps/extension build: Done

@@ -1,4 +1,4 @@
-import { mappedDestination } from './site-mappings';
+import { mappedCapture } from './site-mappings';
 import { preferredDestination } from './settings-store';
 import { sendDirect } from './direct-send';
 import { readAttachment } from './local-attachments';
@@ -52,8 +52,8 @@ export async function captureProof(page?:{tabId:number;verify:()=>Promise<void>;
   if(!parsedDestination.success)throw Error('The two-image output is not available in staging yet. Your saved reports were kept.');
   const {outputVersion:_,directSendVersion,...fallbackDestination}=parsedDestination.data;
   if(page&&directSendVersion!==1)throw Error('Direct sending is not available for this page. Your reports are kept.');
-  const mapped=directSendVersion===1?await mappedDestination(connection.session,url.href):null;
-  const preferred=mapped??(directSendVersion===1?await preferredDestination(connection.session):null);
+  const mapped=directSendVersion===1?await mappedCapture(connection.session,url.href):null;
+  const preferred=mapped?.destination??(directSendVersion===1?await preferredDestination(connection.session):null);
   const destination=preferred??fallbackDestination;
   if(directSendVersion===1&&!browser.runtime.getManifest().host_permissions?.includes('https://api.notion.com/*'))throw Error('Could not enable direct Notion access. Reload the updated extension; your saved reports are kept.');
   if(page)await page.verify();
@@ -122,6 +122,7 @@ export async function captureProof(page?:{tabId:number;verify:()=>Promise<void>;
   });
   const draft:import('./proof-store').ProofDraft={
     tabId: tab.id!,
+    ...(mapped?.slackPreference?{slackPreference:mapped.slackPreference}:{}),
     ...(page?{requiresDestination:!mapped,editor:{revision:0,fields:{title:'',description:'',priority:'Medium' as const}}}:{}),
     delivery: directSendVersion===1 ? 'direct' : 'relay',
     request,

@@ -1,0 +1,20 @@
+
+> chirp-workspace@0.0.0 typecheck /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+> pnpm -r typecheck && tsc -p tsconfig.tools.json
+
+Scope: 3 of 4 workspace projects
+packages/shared typecheck$ tsc --noEmit
+packages/shared typecheck: Done
+apps/worker typecheck$ tsc --noEmit
+apps/extension typecheck$ wxt prepare && tsc --noEmit
+apps/extension typecheck: WXT 0.21.5
+apps/extension typecheck: ℹ Generating types...
+apps/extension typecheck: ✔ Finished in 326 ms
+apps/worker typecheck: Done
+apps/extension typecheck: src/settings.test.ts(96,284): error TS2345: Argument of type '{ id: number; windowId: number; url: string; width: number; height: number; active: boolean; index: number; pinned: boolean; highlighted: boolean; incognito: boolean; selected: boolean; discarded: boolean; autoDiscardable: boolean; }[]' is not assignable to parameter of type 'void'.
+apps/extension typecheck: src/settings.test.ts(96,545): error TS2345: Argument of type 'string' is not assignable to parameter of type 'void'.
+apps/extension typecheck: Failed
+/Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/extension:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @chirp/extension@0.0.0 typecheck: `wxt prepare && tsc --noEmit`
+Exit status 2
+ ELIFECYCLE  Command failed with exit code 2.

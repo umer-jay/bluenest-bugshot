@@ -93,3 +93,16 @@ it('refuses a late Slack Settings response after the connected account changes',
  vi.spyOn(globalThis,'fetch').mockImplementation(async()=>{await fakeBrowser.storage.local.set({'chirp:connection':{credential:'b'.repeat(43),session:{...identity,notionUserId:crypto.randomUUID()}}});return Response.json({teamId:'T123',channels:[],nextCursor:''});});
  const reply=await handleSettingsMessage({type:'SETTINGS_SLACK_CHANNELS',expected});expect(reply).toMatchObject({ok:false,slackErrorCode:'RECONNECT'});expect(reply.slackChannels).toBeUndefined();expect(reply.view).toBeUndefined();
 });
+function captureFixture(){vi.spyOn(fakeBrowser.runtime,'getManifest').mockReturnValue({manifest_version:3,name:'Chirp',version:'1.6.0',permissions:['activeTab','storage','identity'],host_permissions:['https://api.notion.com/*','https://chirp-v2-staging.axel-ece.workers.dev/*']});vi.spyOn(fakeBrowser.tabs,'query').mockImplementation(async()=>[{id:9,windowId:1,url:'http://127.0.0.1:4173/fixture.html',width:1,height:1,active:true,index:0,pinned:false,highlighted:true,incognito:false,selected:true,discarded:false,autoDiscardable:true}]);vi.spyOn(fakeBrowser.tabs,'captureVisibleTab').mockImplementation(async()=>'data:image/png;base64,'+png);}
+it('pins a negotiated mapped Slack snapshot during capture using only one mapping lookup',async()=>{
+ const p=provider();captureFixture();const base=p.network.getMockImplementation()!;
+ const slack={teamId:'T123',channel:{id:'C123',name:'qa'},enabled:false};
+ p.network.mockImplementation(async(url,init)=>new URL(String(url)).pathname==='/v1/site-mappings'?Response.json({version:2,workspaceId:identity.workspaceId,mappings:[{domain:'127.0.0.1',pathPrefix:'/fixture.html',destination:{dataSourceId:sourceId,project:input.project},revision:2,slack}]}):base(url,init));
+ await captureProof();const saved=(await readProof(9))!;expect(saved.slackPreference).toEqual({...slack,destination:{dataSourceId:sourceId,project:input.project}});expect(saved.request).not.toHaveProperty('slackPreference');
+ const calls=p.network.mock.calls.filter(([url])=>new URL(String(url)).pathname==='/v1/site-mappings');expect(calls).toHaveLength(1);expect(new Headers(calls[0]![1]?.headers).get('X-Chirp-Mapping-Version')).toBe('2');expect(p.network.mock.calls.some(([url])=>new URL(String(url)).pathname.startsWith('/v1/slack/'))).toBe(false);
+});
+it('refuses malformed or wrong-workspace negotiated mappings before pixels or local writes',async()=>{
+ const p=provider();captureFixture();const base=p.network.getMockImplementation()!;
+ p.network.mockImplementation(async(url,init)=>new URL(String(url)).pathname==='/v1/site-mappings'?Response.json({version:2,workspaceId:crypto.randomUUID(),mappings:[]}):base(url,init));
+ await expect(captureProof()).rejects.toThrow('mapping workspace');expect(fakeBrowser.tabs.captureVisibleTab).not.toHaveBeenCalled();expect(await readProof(9)).toBeNull();
+});

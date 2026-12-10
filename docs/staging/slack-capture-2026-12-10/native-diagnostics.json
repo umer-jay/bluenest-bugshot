@@ -1,0 +1,80 @@
+{
+  "test": "captures negotiated Slack metadata with the existing lookup and no Slack provider call",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 0,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 397,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 397,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 401,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 502,
+      "stage": "frame-found:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 515,
+      "stage": "heading-ready:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 515,
+      "stage": "launch-popup-closed"
+    },
+    {
+      "elapsedMs": 522,
+      "stage": "source-front-ready"
+    },
+    {
+      "elapsedMs": 942,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 1031,
+      "stage": "browser-closed"
+    },
+    {
+      "elapsedMs": 1032,
+      "stage": "server-closed"
+    }
+  ],
+  "blobEvents": [
+    {
+      "elapsedMs": 871,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/inpage.html",
+      "event": "create",
+      "document": 1796890215773,
+      "label": 1,
+      "kind": "Blob",
+      "bytes": 10251,
+      "type": "image/png",
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-D7gWsavI.js:1:32706"
+      ]
+    },
+    {
+      "elapsedMs": 887,
+      "page": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/inpage.html",
+      "event": "image-assign",
+      "document": 1796890215773,
+      "label": 1,
+      "revoked": false,
+      "sites": [
+        "chunks/SavedEditor-D7gWsavI.js:1:22310",
+        "chunks/jsxRuntime-DfIOB28t.js:1:12838",
+        "chunks/jsxRuntime-DfIOB28t.js:1:11837"
+      ]
+    }
+  ],
+  "blobLifetimes": []
+}

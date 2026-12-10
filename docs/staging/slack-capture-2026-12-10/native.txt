@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+(node:32927) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/capture-modes.spec.ts:29:150 › region preserves exact viewport pixels at DPR1 and zoom1 (3.5s)
+  ✓  2 tests/e2e/capture-modes.spec.ts:247:1 › captures negotiated Slack metadata with the existing lookup and no Slack provider call (1.3s)
+  ✓  3 tests/e2e/proof.spec.ts:113:1 › native saved editor retains edited fields and retries the same capture after reload (9.2s)
+
+  3 passed (14.5s)

@@ -1,0 +1,22 @@
+
+> chirp-workspace@0.0.0 typecheck /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context
+> pnpm -r typecheck && tsc -p tsconfig.tools.json
+
+Scope: 3 of 4 workspace projects
+packages/shared typecheck$ tsc --noEmit
+packages/shared typecheck: Done
+apps/worker typecheck$ tsc --noEmit
+apps/extension typecheck$ wxt prepare && tsc --noEmit
+apps/extension typecheck: WXT 0.21.5
+apps/extension typecheck: ℹ Generating types...
+apps/extension typecheck: ✔ Finished in 303 ms
+apps/worker typecheck: Done
+apps/extension typecheck: Done
+tests/e2e/capture-modes.spec.ts(1,32): error TS2307: Cannot find module '@chirp/shared/setup' or its corresponding type declarations.
+tests/e2e/capture-modes.spec.ts(260,140): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(o: {}): string[]', gave the following error.
+    Argument of type 'unknown' is not assignable to parameter of type '{}'.
+  Overload 2 of 2, '(o: object): string[]', gave the following error.
+    Argument of type 'unknown' is not assignable to parameter of type 'object'.
+tests/e2e/capture-modes.spec.ts(260,146): error TS2698: Spread types may only be created from object types.
+ ELIFECYCLE  Command failed with exit code 2.

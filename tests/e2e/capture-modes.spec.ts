@@ -1,3 +1,4 @@
+import { bugsProperties } from '../../packages/shared/src/setup';
 import {test,expect,chromium,type BrowserContext,type Page,type Worker,type CDPSession} from '@playwright/test';
 import {mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -241,4 +242,29 @@ test('native open waits for its successful launch popup to close before declarin
   await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached',timeout:5000});
   expect(await s.saved()).toBeNull();s.mark('controlled-bootstrap-ready-and-native-cancel');
  }finally{release();await opening?.catch(()=>undefined);await s.cleanup();}
+});
+
+test('captures negotiated Slack metadata with the existing lookup and no Slack provider call',async()=>{
+ const s=await setup(1,1,1200);const calls:string[]=[];
+ const slack={teamId:'T123',channel:{id:'C123',name:'qa'},enabled:false};
+ try{
+  await s.context.route('https://chirp-v2-staging.axel-ece.workers.dev/**',async route=>{
+   const path=new URL(route.request().url()).pathname;calls.push(path);
+   const body=path==='/v1/site-mappings'?{version:2,workspaceId:identity.workspaceId,mappings:[{domain:'127.0.0.1',pathPrefix:'/',destination,revision:2,slack}]}:path==='/v1/proof/outputs'?{...destination,outputVersion:2,directSendVersion:1}:path==='/v1/direct/access'?{...destination,directVersion:1,accessToken:'synthetic-access',session:identity}:null;
+   if(path==='/v1/site-mappings')expect(route.request().headers()['x-chirp-mapping-version']).toBe('2');
+   if(!body)throw Error('Unexpected capture request '+path);await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body),headers:{'Access-Control-Allow-Origin':'*'}});
+  });
+  await s.context.unroute('https://api.notion.com/**');
+  await s.context.route('https://api.notion.com/**',async route=>{
+   const path=new URL(route.request().url()).pathname;
+   const properties=Object.fromEntries(Object.entries(bugsProperties(destination.project)).map(([name,v])=>[name,{id:name,type:Object.keys(v)[0],...v}]));
+   const body=path==='/v1/data_sources/'+destination.dataSourceId?{id:destination.dataSourceId,title:[{plain_text:'Synthetic Bugs'}],properties}:path==='/v1/users'?{results:[{object:'user',id:identity.notionUserId,type:'person',name:'Synthetic person',person:{}}],has_more:false,next_cursor:null}:null;
+   if(!body)throw Error('Unexpected metadata request '+path);await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body),headers:{'Access-Control-Allow-Origin':'*'}});
+  });
+  const picker=await s.open();await picker.getByRole('button',{name:'Visible area',exact:true}).click();
+  await expect.poll(async()=>Boolean(await s.saved())).toBe(true);
+  const stored=await s.worker.evaluate(async tabId=>{const db=await new Promise<IDBDatabase>(resolve=>{const r=indexedDB.open('chirp-proof');r.onsuccess=()=>resolve(r.result);});try{return await new Promise<any>(resolve=>{const r=db.transaction('drafts').objectStore('drafts').get(tabId);r.onsuccess=()=>resolve({slackPreference:r.result.slackPreference,request:r.result.request,requiresDestination:r.result.requiresDestination});});}finally{db.close();}},s.tabId);
+  expect(stored.slackPreference).toEqual({...slack,destination});expect(stored.request).not.toHaveProperty('slackPreference');expect(stored.requiresDestination).toBe(false);expect(calls.filter(p=>p==='/v1/site-mappings')).toHaveLength(1);expect(calls.some(p=>p.startsWith('/v1/slack/'))).toBe(false);
+  await import('node:fs/promises').then(fs=>fs.writeFile(test.info().outputPath('slack-capture.json'),JSON.stringify({scope:'actual native capture/IDB; mock APIs only',stored,workerPaths:calls},null,2)+'\n'));
+ }finally{await s.cleanup();}
 });

@@ -1,5 +1,17 @@
 # Dev log
 
+## 2026-12-10: Pin Slack capture snapshot without another provider lookup
+
+- Existing mapping GET negotiates optional version2; old strict clients/inactive/foreign workspaces
+  retain legacy response. Broken active config503, invalid version/write400, exact CORS header.
+  Client pins identity/credential and schema, stores matched channel/default/destination locally;
+  one mapping lookup, no new Slack call or outbound Notion field/ledger change.
+- [Types/build/unit and targeted native evidence](staging/slack-capture-2026-12-10/README.md) passes:
+  units47root/111extension/142Worker;3native14.5s includes new actual capture→IDB, old-format region
+  and saved Retry. Zero console/page errors, context closed. Two tooling type failures retained/fixed.
+  No live config/migration/grant/deploy or full323/CPU claim. Next durable composer toggle; Slack
+  inactive, posting Phase2, Figma/speed/Close/beta gates open.
+
 ## 2026-12-10: Persist destination-bound report Slack choice without changing send payload
 
 - Added optional local preference schema/storage/view and boolean-only EDITOR_SLACK mutation with

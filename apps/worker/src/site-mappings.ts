@@ -1,3 +1,5 @@
+import { slackConfiguration } from './slack-access';
+import { slackMappingCatalog } from './slack-mappings';
 import { mappingCatalogSchema,mappingWriteSchema } from '@chirp/shared/site-mappings';
 import { AuthFailure } from './auth';
 import { proofDestination } from './screenshot-send';
@@ -8,6 +10,9 @@ export async function siteMappings(request:Request,env:Env,session:Session,heade
  // Chrome extension GET may omit Origin; session auth still gates every read. Writes require it.
  if((request.method==='POST'||request.headers.has('Origin'))&&request.headers.get('Origin')!==env.EXTENSION_ORIGIN)throw new AuthFailure(403,'ORIGIN_DENIED','An extension origin is required.');
  if(new URL(request.url).search)throw new AuthFailure(400,'INVALID_REQUEST','Site mappings take no query.');
+ const version=request.headers.get('X-Chirp-Mapping-Version');
+ if(version!==null&&(version!=='2'||request.method!=='GET'))throw new AuthFailure(400,'INVALID_REQUEST','Check the mapping version.');
+ if(version==='2'&&env.SLACK_DIRECTORY_ENABLED==='1'){const config=slackConfiguration(env);if(config.workspaceId===session.workspaceId)return Response.json(await slackMappingCatalog(env,session),{headers});}
  if(request.method==='POST'){
   if(request.headers.get('Content-Type')?.split(';')[0]?.trim()!=='application/json')throw new AuthFailure(415,'INVALID_REQUEST','Send mapping details as JSON.');
   const reader=request.body?.getReader();let bytes=new Uint8Array(0);

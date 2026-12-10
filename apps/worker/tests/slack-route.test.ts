@@ -13,7 +13,7 @@ it('requires an authenticated active session before any Slack access',async()=>{
 });
 it('is disabled by default and refuses incomplete configuration or a different Notion workspace without calls',async()=>{
  await seedSession();const network=vi.spyOn(globalThis,'fetch');
- for(const env of [bindings,{...configured,SLACK_DIRECTORY_ENABLED:'0'},{...configured,SLACK_BOT_TOKEN:''},{...configured,SLACK_TEAM_ID:''},{...configured,SLACK_NOTION_WORKSPACE_ID:''}])expect((await call(undefined,undefined,undefined,env)).status).toBe(503);
+ for(const env of [bindings,{...configured,SLACK_DIRECTORY_ENABLED:'0'},{...configured,SLACK_BOT_TOKEN:''},{...configured,SLACK_TEAM_ID:''},{...configured,SLACK_TEAM_ID:'invalid-team'},{...configured,SLACK_NOTION_WORKSPACE_ID:''}])expect((await call(undefined,undefined,undefined,env)).status).toBe(503);
  expect((await call(undefined,undefined,undefined,{...configured,SLACK_NOTION_WORKSPACE_ID:crypto.randomUUID()})).status).toBe(403);expect(network).not.toHaveBeenCalled();
 });
 it('rejects wrong origins, methods, query parameters and invalid cursors before provider calls',async()=>{

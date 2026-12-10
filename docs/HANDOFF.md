@@ -8,11 +8,17 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Capture now pins site Slack snapshot via existing mapping lookup:** [types/build/units/three native cases](staging/slack-capture-2026-12-10/README.md).
+  Optional GET version2, exact legacy response preserved, inactive/foreign fallback; broken active
+  config fails loudly. One mapping lookup/no extra Slack call; local default/destination snapshot,
+  fresh Notion schema and credential guards, outbound request unchanged. Units47/111/142, native
+  subset14.5s/zero errors, no live or full323 claim. Next composer toggle via EDITOR_SLACK.
+  Slack still inactive; migration0006/target/rollback/approval needed before actual activation.
+
 - **Durable per-report Slack preference prepared:** [full317 local/types/build](staging/slack-draft-2026-12-10/README.md).
   Optional destination-bound snapshot, boolean-only revisioned editor mutation, frozen/identity
   guards; old drafts and outbound request/ledger unchanged. Destination change clears channel.
-  No capture seed or composer toggle yet. Next optional version negotiation on existing mapping
-  GET (no extra Slack lookup per capture), then pin matching site snapshot and wire composer.
+  Capture seed/version negotiation now implemented; composer toggle still pending.
   Keep old strict client responses/older/inactive backend behavior; Slack inactive, no deploy/grants.
 
 - **Slack Settings dropdown/default controls implemented, live inactive:** [types/build/103units/two native cases](staging/slack-settings-ui-2026-12-10/README.md).

@@ -34,3 +34,21 @@ it('accepts native extension GET without Origin only after authentication, while
  const write=request('/v1/site-mappings','POST',input,credential);write.headers.delete('Origin');expect((await worker.fetch(write,env)).status).toBe(403);
  const noAuth=request('/v1/site-mappings','GET');noAuth.headers.delete('Origin');expect((await worker.fetch(noAuth,env)).status).toBe(401);
 });
+it('negotiates optional Slack metadata on the same lookup while preserving active legacy clients',async()=>{
+ await seedSession();await call('POST',input);const slack={teamId:'T123',channel:{id:'C123',name:'qa'},enabled:false};await bindings.AUTH_DB.prepare('UPDATE site_mappings SET slack_config=?').bind(JSON.stringify(slack)).run();
+ const active={...env,SLACK_DIRECTORY_ENABLED:'1',SLACK_NOTION_WORKSPACE_ID:workspaceId,SLACK_TEAM_ID:'T123',SLACK_BOT_TOKEN:'mock-secret'};
+ const broken={...active,SLACK_BOT_TOKEN:''};expect((await worker.fetch(request('/v1/site-mappings','GET',undefined,credential,{'X-Chirp-Mapping-Version':'2'}),broken)).status).toBe(503);
+ const network=vi.spyOn(globalThis,'fetch');const old:any=await (await call('GET',undefined,credential,active)).json();expect(old.version).toBeUndefined();expect(old.mappings[0]).not.toHaveProperty('slack');
+ const req=request('/v1/site-mappings','GET',undefined,credential,{'X-Chirp-Mapping-Version':'2'});const next:any=await (await worker.fetch(req,active)).json();expect(next.version).toBe(2);expect(next.mappings[0].slack).toEqual(slack);expect(network).not.toHaveBeenCalled();
+});
+it('keeps inactive or unrelated Slack workspace negotiation on the existing legacy format',async()=>{
+ await seedSession();await call('POST',input);
+ for(const config of [env,{...env,SLACK_DIRECTORY_ENABLED:'1',SLACK_NOTION_WORKSPACE_ID:crypto.randomUUID(),SLACK_TEAM_ID:'T123',SLACK_BOT_TOKEN:'mock-secret'}]){
+  const result:any=await (await worker.fetch(request('/v1/site-mappings','GET',undefined,credential,{'X-Chirp-Mapping-Version':'2'}),config)).json();expect(result.version).toBeUndefined();expect(result.mappings).toHaveLength(1);
+ }
+});
+it('allows the negotiation header in CORS and refuses unsupported versions or negotiated writes',async()=>{
+ await seedSession();const option=await call('OPTIONS');expect(option.headers.get('Access-Control-Allow-Headers')).toContain('X-Chirp-Mapping-Version');
+ for(const req of [request('/v1/site-mappings','GET',undefined,credential,{'X-Chirp-Mapping-Version':'3'}),request('/v1/site-mappings','POST',input,credential,{'X-Chirp-Mapping-Version':'2'})])expect((await worker.fetch(req,env)).status).toBe(400);
+ expect((await (await call()).json() as any).mappings).toEqual([]);
+});

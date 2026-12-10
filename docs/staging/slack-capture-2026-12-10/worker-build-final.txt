@@ -1,0 +1,8 @@
+
+> @chirp/worker@0.0.0 build /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/apps/worker
+> esbuild src/index.ts --bundle --format=esm --platform=browser --target=es2022 --outfile=dist/index.js
+
+
+  dist/index.js  847.4kb
+
+⚡ Done in 16ms

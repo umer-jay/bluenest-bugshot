@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-10",
+  "workspaceTypes": "passed",
+  "workspaceBuild": "passed",
+  "unitCounts": {
+    "root": 47,
+    "extension": 111,
+    "worker": 142
+  },
+  "workerFinalChecks": 142,
+  "nativeTargetedCases": 3,
+  "nativeSeconds": 14.5,
+  "newUnitCases": 5,
+  "newNativeCase": 1,
+  "nativeMappingLookups": 1,
+  "nativeSlackSetupRequests": 0,
+  "nativeConsoleOrPageErrors": 0,
+  "actualProviderCalls": 0,
+  "permissionsAdded": false,
+  "liveMigrationApplied": false,
+  "deployed": false,
+  "composerToggleWired": false
+}

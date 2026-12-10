@@ -1,5 +1,17 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Pin the site's Slack default without another lookup
+
+Capture now negotiates optional metadata on the existing site lookup, keeping older response formats
+usable. A native synthetic capture stores its channel/default locally with one lookup, zero Slack
+setup calls and no new Notion payload field. Types/build, unit suites and three affected native
+cases pass; old-format capture and Retry still work. [Evidence and limits](staging/slack-capture-2026-12-10/README.md).
+
+![Actual synthetic capture with a locally saved Slack snapshot; composer control still pending.](staging/slack-capture-2026-12-10/capture.png)
+
+No live Slack/config/migration/deployment or speed/CPU acceptance claim. Next the composer toggle;
+actual posting remains Phase2 and Figma/Close/speed remain open.
+
 ## 2026-12-10 — Keep the report's Slack choice across recovery
 
 Local drafts can now retain a destination-bound channel preference, changed only through the same
