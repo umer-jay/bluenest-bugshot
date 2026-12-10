@@ -1,5 +1,11 @@
 # Dev log
 
+## 2026-12-10: Shorten recurrence again to ten minutes
+
+- Umer requests10 rather than15 minutes. Existing recurrence and prompt updated; next03:27:27UTC/
+ 08:27:27PKT. Noon stop/no overlap/one bounded task and all scope constraints retained. Smaller gaps
+  reduce quota buffer. Preferences/run/case records updated; no runtime/tests/card/deploy changes.
+
 ## 2026-12-10: Shorten overnight recurrence at Umer's request
 
 - Existing recurrence/prompt updated from30 to15 minutes; next03:31:39UTC/08:31:39PKT.

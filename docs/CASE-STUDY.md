@@ -1,5 +1,10 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Ten-minute continuation interval
+
+Umer shortened recurrence again to10 minutes. Next scheduled activation08:27PKT; noon stop and
+no overlapping tasks remain. Scheduling-only change; no product/UI/test/card/deployment change.
+
 ## 2026-12-10 — Shorter unattended work gaps
 
 At Umer's request, recurrence is now15 minutes rather than30. Work stays limited to one bounded
