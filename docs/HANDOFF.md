@@ -8,6 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Hosted cancellation failure retained; focused input evidence added:** [actual failed picker/log and probe](staging/cancel-input-2026-12-10/README.md).
+  Run48503786533 has scrollY0 after native Full page click despite popup/source-ready, no errors.
+  Cause unresolved. Synthetic event-time target membership/geometry/fonts/source scroll and failure
+  trace added; types/two affected native cases pass6.7s. Controlled export/cleanup verified, throw
+  removed. No app/retry/sleep/assertion change. Next inspect recurrence, advance independent speed.
+
 - **Slack-disabled staging rollout verified:** [deployment/rollback/native evidence](staging/slack-rollout-2026-12-10/README.md).
   Additive0006 and version6b4f1c49 at100%; bindings/runtime/counts unchanged, no Slack config.
   Retained reload/ordinary network/real Notion schema, legacy and negotiated mappings, disabled503/UI

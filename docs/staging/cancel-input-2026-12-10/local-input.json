@@ -1,0 +1,252 @@
+{
+  "scope": "credential-free native fixture",
+  "events": [
+    {
+      "elapsedMs": 54,
+      "document": "extension",
+      "type": "pointerdown",
+      "trusted": true,
+      "buttonTarget": true,
+      "fonts": "loaded",
+      "targetRect": {
+        "x": 413.1875,
+        "y": 233.5,
+        "width": 91.46875,
+        "height": 44.5
+      },
+      "target": "BUTTON",
+      "close": false,
+      "x": 458.921875,
+      "y": 255.75,
+      "button": 0,
+      "focused": true
+    },
+    {
+      "elapsedMs": 54,
+      "document": "extension",
+      "type": "mousedown",
+      "trusted": true,
+      "buttonTarget": true,
+      "fonts": "loaded",
+      "targetRect": {
+        "x": 413.1875,
+        "y": 233.5,
+        "width": 91.46875,
+        "height": 44.5
+      },
+      "target": "BUTTON",
+      "close": false,
+      "x": 458,
+      "y": 255,
+      "button": 0,
+      "focused": true
+    },
+    {
+      "elapsedMs": 55,
+      "document": "extension",
+      "type": "focus",
+      "trusted": true,
+      "buttonTarget": true,
+      "fonts": "loaded",
+      "targetRect": {
+        "x": 413.1875,
+        "y": 233.5,
+        "width": 91.46875,
+        "height": 44.5
+      },
+      "target": "BUTTON",
+      "close": false,
+      "focused": true
+    },
+    {
+      "elapsedMs": 55,
+      "document": "extension",
+      "type": "pointerup",
+      "trusted": true,
+      "buttonTarget": true,
+      "fonts": "loaded",
+      "targetRect": {
+        "x": 413.1875,
+        "y": 233.5,
+        "width": 91.46875,
+        "height": 44.5
+      },
+      "target": "BUTTON",
+      "close": false,
+      "x": 458.921875,
+      "y": 255.75,
+      "button": 0,
+      "focused": true
+    },
+    {
+      "elapsedMs": 55,
+      "document": "extension",
+      "type": "mouseup",
+      "trusted": true,
+      "buttonTarget": true,
+      "fonts": "loaded",
+      "targetRect": {
+        "x": 413.1875,
+        "y": 233.5,
+        "width": 91.46875,
+        "height": 44.5
+      },
+      "target": "BUTTON",
+      "close": false,
+      "x": 458,
+      "y": 255,
+      "button": 0,
+      "focused": true
+    },
+    {
+      "elapsedMs": 56,
+      "document": "extension",
+      "type": "click",
+      "trusted": true,
+      "buttonTarget": true,
+      "fonts": "loaded",
+      "targetRect": {
+        "x": 413.1875,
+        "y": 233.5,
+        "width": 91.46875,
+        "height": 44.5
+      },
+      "target": "BUTTON",
+      "close": false,
+      "x": 458,
+      "y": 255,
+      "button": 0,
+      "focused": true
+    },
+    {
+      "elapsedMs": 56,
+      "document": "extension",
+      "type": "blur",
+      "trusted": true,
+      "buttonTarget": true,
+      "fonts": "loaded",
+      "targetRect": {
+        "x": 413.1875,
+        "y": 233.5,
+        "width": 91.46875,
+        "height": 44.5
+      },
+      "target": "BUTTON",
+      "close": false,
+      "focused": true
+    },
+    {
+      "elapsedMs": 304,
+      "document": "source",
+      "type": "blur",
+      "trusted": true,
+      "buttonTarget": false,
+      "fonts": "loaded",
+      "target": "DIV",
+      "close": false,
+      "focused": true
+    },
+    {
+      "elapsedMs": 322,
+      "document": "source",
+      "type": "focus",
+      "trusted": true,
+      "buttonTarget": false,
+      "fonts": "loaded",
+      "target": "DIV",
+      "close": false,
+      "focused": true
+    },
+    {
+      "elapsedMs": 1200,
+      "document": "source",
+      "type": "blur",
+      "trusted": true,
+      "buttonTarget": false,
+      "fonts": "loaded",
+      "target": "DIV",
+      "close": false,
+      "focused": true
+    },
+    {
+      "elapsedMs": 1210,
+      "document": "source",
+      "type": "focus",
+      "trusted": true,
+      "buttonTarget": false,
+      "fonts": "loaded",
+      "target": "DIV",
+      "close": false,
+      "focused": true
+    },
+    {
+      "elapsedMs": 2051,
+      "document": "source",
+      "type": "blur",
+      "trusted": true,
+      "buttonTarget": false,
+      "fonts": "loaded",
+      "target": "DIV",
+      "close": false,
+      "focused": true
+    },
+    {
+      "elapsedMs": 2066,
+      "document": "source",
+      "type": "focus",
+      "trusted": true,
+      "buttonTarget": false,
+      "fonts": "loaded",
+      "target": "DIV",
+      "close": false,
+      "focused": true
+    },
+    {
+      "elapsedMs": 2901,
+      "document": "source",
+      "type": "blur",
+      "trusted": true,
+      "buttonTarget": false,
+      "fonts": "loaded",
+      "target": "DIV",
+      "close": false,
+      "focused": true
+    }
+  ],
+  "snapshots": [
+    {
+      "stage": "before-full-page",
+      "elapsedMs": 38,
+      "source": {
+        "focus": true,
+        "visibility": "visible",
+        "active": "DIV",
+        "width": 800,
+        "height": 513,
+        "x": 0,
+        "y": 0,
+        "fonts": "loaded"
+      },
+      "target": {
+        "focus": true,
+        "visibility": "visible",
+        "active": "BODY",
+        "rect": {
+          "x": 413.1875,
+          "y": 233.5,
+          "width": 91.46875,
+          "height": 44.5
+        },
+        "hit": "BUTTON",
+        "hitIsButton": true,
+        "disabled": false
+      },
+      "absoluteBox": {
+        "x": 413.1875,
+        "y": 233.5,
+        "width": 91.46875,
+        "height": 44.5
+      }
+    }
+  ]
+}

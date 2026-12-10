@@ -1,5 +1,15 @@
 # Dev log
 
+## 2026-12-10: Capture input evidence for hosted full-page cancellation failure
+
+- Hosted48503786533 scrollY0 after click; popup/source ready, no recorded errors, final picker visible.
+  [Raw artifacts and actual screenshot](staging/cancel-input-2026-12-10/README.md) preserved. No cause/fix claim.
+- Extended synthetic input probe to this case: event target membership, event-time geometry/fonts,
+  source scroll/focus and failure-only native action trace. Types/two affected native cases pass6.7s.
+  Controlled throw confirms export/input point/cleanup; removed. No runtime/retry/sleep/assertion change.
+- Next inspect a real recurrence with input evidence; independent speed/beta gaps remain.16,913 strict
+  Figma mismatch retained. Passing local input is not broad reliability or hosted failure resolution.
+
 ## 2026-12-10: Verify and deploy Slack-disabled staging preparation
 
 - Actual-target dry-run, unchanged bindings/runtime/account/D1 and retained rollback verified;

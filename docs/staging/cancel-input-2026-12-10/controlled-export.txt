@@ -1,0 +1,25 @@
+
+Running 1 test using 1 worker
+
+(node:17056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/capture-modes.spec.ts:65:1 › cancel preserves site style mutations made between full-page tiles (1.1s)
+
+
+  1) tests/e2e/capture-modes.spec.ts:65:1 › cancel preserves site style mutations made between full-page tiles 
+
+    Error: CONTROLLED_DIAGNOSTIC_EXPORT
+
+      71 |   input=await inputDiagnostics(s.context,s.fixture,frame,target,test.info(),'native-full-page');await input.snapshot('before-full-page');
+      72 |   const button=await target.boundingBox();if(!button)throw Error('Missing capture button');
+    > 73 |   s.mark('full-page-click-start');await s.fixture.mouse.click(button.x+button.width/2,button.y+button.height/2);s.mark('full-page-click-returned');throw Error('CONTROLLED_DIAGNOSTIC_EXPORT');
+         |                                                                                                                                                          ^
+      74 |   try{await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBeGreaterThan(500);}catch(error){await input.snapshot('scroll-timeout');throw error;}
+      75 |   s.mark('full-page-scroll-observed');
+      76 |   await s.fixture.locator('#fixed-once').evaluate(e=>{const s=(e as HTMLElement).style;s.setProperty('background-color','rgb(1, 2, 3)');s.setProperty('opacity','0.5');});
+        at /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/tests/e2e/capture-modes.spec.ts:73:154
+
+    Error Context: test-results/capture-modes-cancel-prese-ae0bf-ade-between-full-page-tiles/error-context.md
+
+  1 failed
+    tests/e2e/capture-modes.spec.ts:65:1 › cancel preserves site style mutations made between full-page tiles 

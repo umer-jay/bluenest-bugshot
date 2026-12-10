@@ -1,0 +1,64 @@
+{
+  "test": "cancel preserves site style mutations made between full-page tiles",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 4,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 499,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 499,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 504,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 610,
+      "stage": "frame-found:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 629,
+      "stage": "heading-ready:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 629,
+      "stage": "launch-popup-closed"
+    },
+    {
+      "elapsedMs": 631,
+      "stage": "source-front-ready"
+    },
+    {
+      "elapsedMs": 676,
+      "stage": "full-page-click-start"
+    },
+    {
+      "elapsedMs": 711,
+      "stage": "full-page-click-returned"
+    },
+    {
+      "elapsedMs": 2613,
+      "stage": "full-page-scroll-observed"
+    },
+    {
+      "elapsedMs": 3548,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 3645,
+      "stage": "browser-closed"
+    },
+    {
+      "elapsedMs": 3646,
+      "stage": "server-closed"
+    }
+  ],
+  "blobEvents": [],
+  "blobLifetimes": []
+}

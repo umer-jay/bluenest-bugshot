@@ -1,5 +1,17 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Investigate the failed foundation email
+
+Latest hosted run failed the full-page cancellation check: the page never scrolled after a native
+click, and its actual screenshot still shows the picker. Popup closure/source readiness passed.
+The new diagnostic records trusted button input and geometry on recurrence; types and both affected
+local cases pass. A deliberate failure verified trace export and cleanup, then was removed.
+[Failure, actual screenshot and diagnostic limits](staging/cancel-input-2026-12-10/README.md).
+
+![Actual hosted failure: capture picker still present.](staging/cancel-input-2026-12-10/hosted-picker.png)
+
+The historical failure remains unresolved. No runtime workaround or relaxed acceptance check.
+
 ## 2026-12-10 — Deploy preparation without activating Slack
 
 The staging Worker and additive metadata migration are live with Slack disabled. Readback confirms

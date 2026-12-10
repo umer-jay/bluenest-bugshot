@@ -1,0 +1,52 @@
+{
+  "test": "cancel preserves site style mutations made between full-page tiles",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 1,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 488,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 488,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 492,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 593,
+      "stage": "frame-found:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 613,
+      "stage": "heading-ready:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 614,
+      "stage": "launch-popup-closed"
+    },
+    {
+      "elapsedMs": 614,
+      "stage": "source-front-ready"
+    },
+    {
+      "elapsedMs": 5512,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 5582,
+      "stage": "browser-closed"
+    },
+    {
+      "elapsedMs": 5582,
+      "stage": "server-closed"
+    }
+  ],
+  "blobEvents": [],
+  "blobLifetimes": []
+}

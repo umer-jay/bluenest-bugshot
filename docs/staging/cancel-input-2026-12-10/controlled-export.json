@@ -1,0 +1,13 @@
+{
+  "controlledFailure": "CONTROLLED_DIAGNOSTIC_EXPORT",
+  "traceWritten": true,
+  "traceEntries": 5,
+  "traceHasNativeMouseClick": true,
+  "traceHasInputPoint": true,
+  "screenshotsDisabled": true,
+  "cleanupStages": [
+    "browser-closed",
+    "server-closed"
+  ],
+  "temporaryThrowRemoved": true
+}

@@ -64,17 +64,21 @@ test('canceling an active full-page capture restores the page and saves no parti
 
 test('cancel preserves site style mutations made between full-page tiles',async()=>{
  const s=await setup(1,1,10000);
+ let input:Awaited<ReturnType<typeof inputDiagnostics>>|undefined;let completed=false;
  try{
   await movingElements(s.fixture);const frame=await s.open();
-  const button=await frame.getByRole('button',{name:'Full page',exact:true}).boundingBox();if(!button)throw Error('Missing capture button');
-  await s.fixture.mouse.click(button.x+button.width/2,button.y+button.height/2);
-  await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBeGreaterThan(500);
+  const target=frame.getByRole('button',{name:'Full page',exact:true});
+  input=await inputDiagnostics(s.context,s.fixture,frame,target,test.info(),'native-full-page');await input.snapshot('before-full-page');
+  const button=await target.boundingBox();if(!button)throw Error('Missing capture button');
+  s.mark('full-page-click-start');await s.fixture.mouse.click(button.x+button.width/2,button.y+button.height/2);s.mark('full-page-click-returned');
+  try{await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBeGreaterThan(500);}catch(error){await input.snapshot('scroll-timeout');throw error;}
+  s.mark('full-page-scroll-observed');
   await s.fixture.locator('#fixed-once').evaluate(e=>{const s=(e as HTMLElement).style;s.setProperty('background-color','rgb(1, 2, 3)');s.setProperty('opacity','0.5');});
   await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBeGreaterThan(1500);
   await s.fixture.keyboard.press('Escape');await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached'});
   expect(await s.fixture.locator('#fixed-once').evaluate(e=>({opacity:(e as HTMLElement).style.opacity,background:(e as HTMLElement).style.backgroundColor,position:(e as HTMLElement).style.position}))).toEqual({opacity:'0.5',background:'rgb(1, 2, 3)',position:'fixed'});
-  expect(await s.saved()).toBeNull();
- }finally{await s.cleanup();}
+  expect(await s.saved()).toBeNull();completed=true;
+ }finally{try{await input?.save(!completed);}finally{await s.cleanup();}}
 });
 
 test('oversized pages fail visibly and immediately restore scroll and original attributes',async()=>{
