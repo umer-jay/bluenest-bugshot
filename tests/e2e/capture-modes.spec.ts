@@ -117,7 +117,19 @@ test('pending destination draft keeps its original source and warns after same-t
   s.mark('reopened-draft-read-start');const after=await s.saved();expect(after).toEqual(before);s.mark('reopened-draft-retained');
   await expect(reopened.getByText('This saved screenshot is from '+before.request.page.url+'. Its original page and destination are kept.',{exact:true})).toBeVisible();
   s.mark('source-warning-visible');await s.fixture.screenshot({path:test.info().outputPath('pending-draft-navigation.png')});s.mark('warning-screenshot-saved');
-  s.mark('close-reopened-start');await reopened.getByRole('button',{name:'Close Chirp',exact:true}).click();s.mark('close-reopened-click-returned');await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached'});s.mark('reopened-host-detached');
+  await s.context.exposeBinding('__pendingCloseClick',()=>{s.mark('close-reopened-dom-click');});
+  await reopened.getByRole('button',{name:'Close Chirp',exact:true}).evaluate(button=>{
+   button.addEventListener('click',()=>{void (globalThis as any).__pendingCloseClick().catch(()=>undefined);},{once:true,capture:true});
+  });
+  s.mark('close-reopened-start');await reopened.getByRole('button',{name:'Close Chirp',exact:true}).click();s.mark('close-reopened-click-returned');
+  const sessionPresent=await s.worker.evaluate(async tabId=>{const key='chirp:inpage:'+tabId;return Boolean((await (globalThis as any).chrome.storage.session.get(key))[key]);},s.tabId);
+  s.mark(sessionPresent?'close-page-session-present':'close-page-session-removed');
+  try{await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached',timeout:5000});}
+  catch(error){
+   const stillPresent=await s.worker.evaluate(async tabId=>{const key='chirp:inpage:'+tabId;return Boolean((await (globalThis as any).chrome.storage.session.get(key))[key]);},s.tabId);
+   s.mark(stillPresent?'close-timeout-session-present':'close-timeout-session-removed');throw error;
+  }
+  s.mark('reopened-host-detached');
   s.mark('closed-draft-read-start');expect(await s.saved()).toEqual(before);s.mark('closed-draft-retained');
   s.mark('navigation-original-start');await s.fixture.goto(before.request.page.url);s.mark('navigation-original-ready');const originalPage=await s.open('Where should this report go?');
   await expect(originalPage.locator('aside.saved-status')).toHaveCount(0);expect(await s.saved()).toEqual(before);s.mark('original-source-restored');

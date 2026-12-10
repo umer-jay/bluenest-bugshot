@@ -6,6 +6,11 @@ owned staging receipt proves its sample, not every theme/person/network conditio
 
 ## Current checkpoint
 
+Newest hosted 432c200 full249 **fails** pending-navigation at overlay removal: click returns,
+host does not detach. Types/build/231 units and17 other native pass, including pending worker
+recovery. [Exact hosted stages and added DOM-click/session diagnostics](../close-boundary-2026-12-10/README.md).
+No runtime fix; final types/one native check validate diagnostics, not historical reliability.
+
 [New pending-destination worker-restart case](../pending-worker-2026-12-10/README.md) observes CDP
 stopped/running again and exact retained report/request/PNG on the same tab. Types/new native case
 pass, total 249/18 native; no full249 claim or browser-crash recovery claim. Latest prior c98222f

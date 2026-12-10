@@ -132,6 +132,13 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
   observed CDP states, no runtime fix or timeouts/retries. Priorc98222f full248 green. No real profile/
   provider/deploy change; browser/server closed. Next hosted new case, earlier intermittency open.
 
+- Hosted432c200 full249 fails close boundary;231units/17othernative pass including pending worker.
+  Markers show click returned but no host-detached, excluding later read/return in this sample.
+  Added fixed DOM-click/Boolean session evidence; close assertion5 s leaves diagnostic cleanup time
+  within30 s, original error rethrown. Types/one native pass3.2 s, no app fix/full249 claim.
+  [Hosted screenshot/stages](staging/close-boundary-2026-12-10/README.md). Next precise input/delivery
+  evidence on recurrence; no profile/card/deploy/newgrant/reference change.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

@@ -1,5 +1,19 @@
 # Dev log
 
+## 2026-12-10: Locate hosted navigation timeout at overlay removal
+
+- [432c200 hosted artifact](staging/close-boundary-2026-12-10/README.md) proves Close click returns
+  at 1234 ms but host never detaches before 30 s. Later draft read/return navigation not reached.
+  Types/build/231units/17 other native cases pass, including new pending-worker recovery. Full249
+  fails. DOM handler/background delivery still unproven; no guessed application fix.
+- Stream fixed DOM-click marker and Boolean page-session presence after click/failure. Close host
+  assertion now5 s (matches region check), leaving failure-capture/cleanup time inside unchanged30 s.
+  Original error rethrown; no retry, new data logging or relaxed assertion. Final types/one native
+  pass3.2 s, observed click/session removed/host detached/full cleanup, zero errors. Not full249 pass.
+- Repo/Notion case study actual hosted screenshot/logs updated. No retained profile/provider/card/
+  app/deploy/grants/paid/reference/version/collector change. Next hosted click/session boundary.
+
+
 ## 2026-12-10: Verify pending destination survives an actual worker restart
 
 - [New native lifecycle case](staging/pending-worker-2026-12-10/README.md) captures an unmapped

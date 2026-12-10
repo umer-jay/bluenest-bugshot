@@ -1,0 +1,88 @@
+{
+  "test": "pending destination draft keeps its original source and warns after same-tab navigation",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 1,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 490,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 490,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 496,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 598,
+      "stage": "frame-found:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 614,
+      "stage": "heading-ready:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 965,
+      "stage": "navigation-away-start"
+    },
+    {
+      "elapsedMs": 980,
+      "stage": "navigation-away-ready"
+    },
+    {
+      "elapsedMs": 980,
+      "stage": "waiting-frame:Where should this report go?"
+    },
+    {
+      "elapsedMs": 980,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 986,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 1088,
+      "stage": "frame-found:Where should this report go?"
+    },
+    {
+      "elapsedMs": 1103,
+      "stage": "heading-ready:Where should this report go?"
+    },
+    {
+      "elapsedMs": 1103,
+      "stage": "reopened-draft-read-start"
+    },
+    {
+      "elapsedMs": 1105,
+      "stage": "reopened-draft-retained"
+    },
+    {
+      "elapsedMs": 1110,
+      "stage": "source-warning-visible"
+    },
+    {
+      "elapsedMs": 1210,
+      "stage": "warning-screenshot-saved"
+    },
+    {
+      "elapsedMs": 1210,
+      "stage": "close-reopened-start"
+    },
+    {
+      "elapsedMs": 1234,
+      "stage": "close-reopened-click-returned"
+    },
+    {
+      "elapsedMs": 29871,
+      "stage": "cleanup-start"
+    }
+  ],
+  "blobEvents": [],
+  "blobLifetimes": []
+}

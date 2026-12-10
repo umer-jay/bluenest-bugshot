@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Narrow the intermittent timeout to closing the overlay
+
+Hosted markers now prove the Close action returns but the overlay does not detach; later return
+navigation is never reached. The new worker-recovery case passes there. Added DOM-click/session
+presence evidence and a shorter close assertion so failure capture can finish within the test budget.
+
+![Actual failed hosted warning screen before the close boundary.](staging/close-boundary-2026-12-10/hosted-warning.png)
+
+[Precise hosted stages and final diagnostic validation](staging/close-boundary-2026-12-10/README.md).
+Types/one native case pass locally, but no runtime fix or historical-failure resolution is claimed.
+No retry, app change or new real report. Next distinguish input delivery from background close.
+
+
 ## 2026-12-10 — Keep an unconfigured capture through worker restart
 
 The native browser now verifies a captured report survives Chrome terminating its extension worker

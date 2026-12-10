@@ -8,9 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Latest verified hosted head:** c98222f [full 248 check/dry-run passes](staging/pending-worker-2026-12-10/previous-hosted.json).
-  Earlier [a2e783e pending-navigation timeout](staging/navigation-stall-2026-12-10/README.md) remains
-  unresolved; precise close/read/return markers are ready for recurrence. Later green is not a fix.
+- **Latest hosted 432c200 failed:** [close boundary evidence](staging/close-boundary-2026-12-10/README.md).
+  Types/build/231 units and 17 other native cases pass, including pending-worker recovery/proof;
+  full249 not green. Close click returns at1234 ms, host never detaches; later read/return not reached.
+  Added DOM-click/Boolean session markers. Host assertion5 s leaves cleanup time inside30 s; no
+  retry or runtime fix. Final types/one native pass3.2 s with click/session removal/full cleanup.
+  Next inspect hosted input-versus-close-delivery evidence. Historical c98222f full248 remains green.
 - **Pending destination worker recovery:** [new native same-tab case](staging/pending-worker-2026-12-10/README.md)
   observes real CDP stop/running again and same report/request/full PNG/pending flag. Types/new
   case pass 2.6 s, zero errors/contexts closed. Initial distinct-wrapper assumption failure retained

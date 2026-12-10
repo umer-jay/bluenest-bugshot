@@ -1,6 +1,6 @@
 # Build checklist
 
-_Last updated: 2026-12-10. Hosted 5be6bc4 full 248 checks pass; intermittent failures/acceptance gates stay open._
+_Last updated: 2026-12-10. Hosted 432c200 full249 fails overlay close; acceptance gates stay open._
 
 [SPEC.md](SPEC.md) v1.1 with D28 is the signed-off scope. This is the current route through it;
 [acceptance evidence](staging/phase1-acceptance-2026-12-10/README.md), [HANDOFF](HANDOFF.md) and
@@ -8,10 +8,11 @@ _Last updated: 2026-12-10. Hosted 5be6bc4 full 248 checks pass; intermittent fai
 
 ## Current screenshot milestone
 
-Latest [hosted 5be6bc4](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48478730871)
-full 248 check and staging dry-run pass. [Exact head/job](staging/open-editor-identity-2026-12-10/previous-hosted.json).
-Earlier a2e783e pending-navigation timeout remains unresolved; [precise markers](staging/navigation-stall-2026-12-10/README.md)
-will identify a recurrence. No retry or timeout increase. No deployment occurred.
+Latest [hosted 432c200](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48481437674)
+fails pending-navigation at overlay removal; types/build/231units and17 other native pass.
+[Precise close evidence](staging/close-boundary-2026-12-10/README.md) shows click returns/host stays.
+New DOM-click/session diagnostics pass locally; no runtime fix or full249 acceptance claim.
+Earlier hosted full248 passes remain historical; no deployment occurred.
 
 The [saved reload URL race](staging/stale-reload-2026-12-10/README.md) is fixed with a before/after
 native regression and local/hosted validation. The intermittent region pixel failure remains
