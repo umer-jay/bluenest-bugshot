@@ -557,6 +557,33 @@ test('native saved editor retains edited fields and retries the same capture aft
     await expect(editor.locator('.attachment-image[alt="evidence.png"]')).toHaveAttribute('data-preview-ready','true');
     await editor.locator('img').evaluateAll(async (images) => Promise.all(images.map((image) => (image as HTMLImageElement).decode())));
     await editor.screenshot({ path: test.info().outputPath('saved-editor-before-send.png'), caret: 'hide' });
+    let identityBoundaryRequests=0;
+    const countIdentityBoundaryRequest=(request:import('@playwright/test').Request)=>{
+      if(request.url().startsWith(api+'/')||request.url().startsWith('https://api.notion.com/'))identityBoundaryRequests++;
+    };
+    context.on('request',countIdentityBoundaryRequest);
+    for(const mode of ['person','workspace','disconnected'] as const){
+      const beforeIdentityChange=await saved(worker,true);
+      await worker.evaluate(async({identity,mode})=>{
+        const storage=(globalThis as any).chrome.storage.local;
+        if(mode==='disconnected')await storage.remove('chirp:connection');
+        else await storage.set({'chirp:connection':{credential:'a'.repeat(43),session:{...identity,
+          ...(mode==='person'?{notionUserId:'66666666-6666-4666-8666-666666666666'}:{workspaceId:'66666666-6666-4666-8666-666666666666'})}}});
+      },{identity,mode});
+      const requestsBeforeRefusal=identityBoundaryRequests;
+      await editor.locator('form').evaluate(form=>(form as HTMLFormElement).requestSubmit());
+      await expect(editor.getByRole('alert').filter({hasText:'Reconnect with the person and workspace that captured this draft.'})).toBeVisible();
+      expect(await saved(worker,true)).toEqual(beforeIdentityChange);
+      expect(identityBoundaryRequests).toBe(requestsBeforeRefusal);
+      expect(uploadCount).toBe(0);expect(outgoingBodies).toHaveLength(0);
+      await editor.screenshot({path:test.info().outputPath('open-editor-'+mode+'-refused.png'),caret:'hide'});
+      await worker.evaluate(async identity=>{await (globalThis as any).chrome.storage.local.set({'chirp:connection':{credential:'a'.repeat(43),session:identity}});},identity);
+      await editor.reload();
+      await expect(editor.getByRole('button',{name:'Create card',exact:true})).toBeEnabled();
+      await expect(editor.getByLabel('Title',{exact:true})).toHaveValue(fields.title);
+      expect(await saved(worker,true)).toEqual(beforeIdentityChange);
+    }
+    context.off('request',countIdentityBoundaryRequest);
     await editor.locator('form').evaluate(form=>{
       const root=form.getRootNode() as Document|ShadowRoot,original=URL.revokeObjectURL;
       (globalThis as any).__previewReleases=[];

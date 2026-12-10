@@ -1,6 +1,6 @@
 # Build checklist
 
-_Last updated: 2026-12-10. Latest hosted a2e783e fails pending-navigation; acceptance gates remain open._
+_Last updated: 2026-12-10. Hosted 5be6bc4 full 248 checks pass; intermittent failures/acceptance gates stay open._
 
 [SPEC.md](SPEC.md) v1.1 with D28 is the signed-off scope. This is the current route through it;
 [acceptance evidence](staging/phase1-acceptance-2026-12-10/README.md), [HANDOFF](HANDOFF.md) and
@@ -8,11 +8,10 @@ _Last updated: 2026-12-10. Latest hosted a2e783e fails pending-navigation; accep
 
 ## Current screenshot milestone
 
-Latest [hosted a2e783e](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48477330864)
-fails pending-navigation at 30 seconds; types/build/231 units and 16 other native cases pass.
-[Actual warning screenshot and stage diagnostics](staging/navigation-stall-2026-12-10/README.md)
-place the stall after reopening. New boundary markers pass locally; no runtime fix/timeout increase.
-Earlier cfa5859 full 248/dry-run pass remains historical, not the latest result. No deployment occurred.
+Latest [hosted 5be6bc4](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48478730871)
+full 248 check and staging dry-run pass. [Exact head/job](staging/open-editor-identity-2026-12-10/previous-hosted.json).
+Earlier a2e783e pending-navigation timeout remains unresolved; [precise markers](staging/navigation-stall-2026-12-10/README.md)
+will identify a recurrence. No retry or timeout increase. No deployment occurred.
 
 The [saved reload URL race](staging/stale-reload-2026-12-10/README.md) is fixed with a before/after
 native regression and local/hosted validation. The intermittent region pixel failure remains

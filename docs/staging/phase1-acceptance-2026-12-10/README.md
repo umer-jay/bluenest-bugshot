@@ -6,11 +6,12 @@ owned staging receipt proves its sample, not every theme/person/network conditio
 
 ## Current checkpoint
 
-**Newer hosted a2e783e fails pending-navigation at 30 seconds**; types/build/231 units and 16 other
-native cases pass. [Exact failed run/artifact and boundary markers](../navigation-stall-2026-12-10/README.md).
-The saved warning screenshot proves reopening succeeded, not why the later step stalled. Types/
-one affected native check validate instrumentation; no runtime fix, timeout increase or new full pass.
-The successful cfa5859 result below is historical and remains preserved.
+Newest verified hosted 5be6bc4 passes full 248/types/build/staging dry-run
+([exact head/job](../open-editor-identity-2026-12-10/previous-hosted.json)). The prior a2e783e
+pending-navigation timeout remains unresolved; [artifact and precise boundary markers](../navigation-stall-2026-12-10/README.md)
+are retained. Subsequent green is not a root-cause fix. [Native post-open identity refusal](../open-editor-identity-2026-12-10/README.md)
+now verifies person/workspace/disconnection block before requests with saved data kept; mocked-provider
+coverage only, no additional real OAuth/account-switch result or new full local suite claim.
 
 Earlier [hosted cfa5859 run](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48476140459)
 passes all 248 cases (44 root, 84 extension, 103 Worker, 17 native), typecheck/build and staging

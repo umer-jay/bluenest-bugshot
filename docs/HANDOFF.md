@@ -8,12 +8,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Latest hosted result is failed:** a2e783e [pending-navigation timeout](staging/navigation-stall-2026-12-10/README.md).
-  Types/build/231 units and 16 other native cases pass, including saved-editor URL/region checks;
-  full 248 run is not green. The actual saved warning screenshot places the stall after reopening.
-  Added fixed-string markers around close, host removal, draft read and return navigation; types/
-  one affected native case pass 3.2 s with full cleanup. No runtime fix or timeout/retry change.
-  Earlier cfa5859 full check/dry-run success remains historical. Next inspect hosted step evidence.
+- **Latest verified hosted head:** 5be6bc4 [full 248 check/dry-run passes](staging/open-editor-identity-2026-12-10/previous-hosted.json).
+  Earlier [a2e783e pending-navigation timeout](staging/navigation-stall-2026-12-10/README.md) remains
+  unresolved; precise close/read/return markers are ready for recurrence. Later green is not a fix.
+- **Open editor identity boundary:** [native person/workspace/disconnect refusal](staging/open-editor-identity-2026-12-10/README.md).
+  Each blocks submission with zero external requests and saved-state snapshot equality. Original
+  identity/reload recovers same draft; existing upload/privacy/single-card proof continues. Types/
+  one extended native case pass 10.3 s, no app change; count 248, not a new full run/live account switch.
 - **Fixed:** [saved reload](staging/stale-reload-2026-12-10/README.md) remounted a decoder with a
   screenshot URL about to be revoked. Deterministic regression fails before/passes after; local
   full check and subsequent hosted full checks pass. [Attachment preview lifetime](staging/preview-lifetime-2026-12-10/README.md),

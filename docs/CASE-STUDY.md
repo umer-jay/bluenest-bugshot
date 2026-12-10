@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Block a changed identity from sending an already-open draft
+
+The native editor now has regression coverage for switching person, switching workspace or
+removing the connection after opening a saved report. Each refuses submission before any external
+request and keeps the saved-state snapshot. Restoring the original identity/reloading recovers it.
+
+![Actual synthetic wrong-person refusal after the editor was already open.](staging/open-editor-identity-2026-12-10/open-editor-person-refused.png)
+
+[All three refusal images, exact assertions and limits](staging/open-editor-identity-2026-12-10/README.md).
+Workspace types/extended native proof pass; no app change needed. This is mocked-provider coverage,
+not a live account switch. Existing upload/privacy/retry proof continues after restoring identity.
+
+
 ## 2026-12-10 — Preserve the recurring navigation timeout
 
 A newer hosted run fails pending-draft navigation while its saved-editor proof and region cases

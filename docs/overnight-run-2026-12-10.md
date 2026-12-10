@@ -119,6 +119,12 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
   timeout/retry change. [Failure and diagnostics](staging/navigation-stall-2026-12-10/README.md).
   Current red status recorded, old green preserved. Next hosted precise stage evidence.
 
+- Open-editor identity coverage: native person/workspace/disconnect changes each block form submission
+  before staging/Notion calls and preserve saved-state snapshot; restore original identity/reload same
+  draft, existing upload/privacy/retry/single-card proof continues. Types/one extended case pass10.3 s;
+  [actual synthetic screenshots/logs](staging/open-editor-identity-2026-12-10/README.md). No app/retained
+  profile/account/card/deploy change. Hosted prior5be6bc4 full248 green, intermittent causes still open.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

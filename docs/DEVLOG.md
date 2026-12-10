@@ -1,5 +1,19 @@
 # Dev log
 
+## 2026-12-10: Verify identity refusal after the saved editor is open
+
+- [Native post-open person/workspace/disconnect checks](staging/open-editor-identity-2026-12-10/README.md)
+  attempt submission after saved fields/redacted outputs/three attachments load. Each refuses with
+  reconnect guidance, zero staging/Notion requests/uploads/cards and saved-state snapshot equal.
+  Restore original identity/reload: same draft returns; existing fault/upload/privacy/single-card
+  proof continues. Disposable mocked legacy fixture/common editor boundary, not a real account switch.
+- Types and extended native case pass, 10.3 s total/9.8 s case, zero proof errors/browser closed.
+  Count remains 248, no new full run or application change. Hosted prior 5be6bc4 full check/dry-run
+  green; earlier intermittent navigation/region/cancel causes remain open, no retry-to-green claim.
+- Repo/Notion case study updated with actual synthetic refusal screenshots/logs. Retained profile/
+  drafts untouched; no deploy/grants/paid/reference/version/collector change. Next hosted markers.
+
+
 ## 2026-12-10: Narrow the recurring hosted pending-navigation stall
 
 - [a2e783e hosted failure/artifact](staging/navigation-stall-2026-12-10/README.md): pending-navigation
