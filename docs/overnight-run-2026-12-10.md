@@ -152,6 +152,10 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
   onboarding updated, no redundant browser/provider run or UI/source/grant/deploy change. Prior
   hosted8f988c4 full249 green; all unresolved acceptance gates remain.
 
+- Native active-tab guard: real tab switch during full-page scrolling refuses, restores exact source
+  and saves no draft. Types/new native pass4.2s; total250/19native, no full250 claim. [Screenshot/logs](staging/tab-switch-2026-12-10/README.md).
+  No app/profile/card/deploy change; priorbc8f3ea hosted249 green. Outdated sticky-repeat hint noted.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

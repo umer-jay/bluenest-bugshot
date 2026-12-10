@@ -1,5 +1,16 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Stop capture when the tester changes tabs
+
+A real tab switch during full-page capture produces a visible refusal, restores the source page
+and saves no partial report. Types/the new native case pass; no application fix was needed.
+
+![Actual native refusal after tab switching.](staging/tab-switch-2026-12-10/tab-switch-refusal.png)
+
+[Exact assertions, logs and limits](staging/tab-switch-2026-12-10/README.md).
+Synthetic fixture only; no real Notion card or new full250 pass claimed.
+
+
 ## 2026-12-10 — Prevent packaging an out-of-date build
 
 The staging packager now refuses uncommitted runtime inputs, builds itself and rechecks source/HEAD.

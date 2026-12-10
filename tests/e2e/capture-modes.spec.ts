@@ -195,3 +195,22 @@ test('pending destination survives worker restart on the same tab without replac
   s.mark('pending-same-capture-recovered');
  }finally{await control?.detach().catch(()=>undefined);await s.cleanup();}
 });
+
+test('switching the active tab during full-page capture restores source and saves no partial report',async()=>{
+ const s=await setup(1,1,10000);
+ try{
+  await movingElements(s.fixture);const styles=await movingStyles(s.fixture);
+  await s.fixture.evaluate(()=>window.scrollTo({top:137,behavior:'instant'}));
+  const original=await s.fixture.evaluate(()=>({y:scrollY,style:document.documentElement.getAttribute('style')}));
+  const other=await s.context.newPage();await other.goto('about:blank');await s.fixture.bringToFront();
+  const frame=await s.open();await frame.getByRole('button',{name:'Full page',exact:true}).click();
+  await expect.poll(()=>s.fixture.evaluate(()=>scrollY)).toBeGreaterThan(500);
+  s.mark('active-tab-switch-start');await other.bringToFront();
+  await expect(frame.getByRole('alert')).toContainText('The active tab changed.');s.mark('active-tab-switch-refused');
+  expect(await s.fixture.evaluate(()=>({y:scrollY,style:document.documentElement.getAttribute('style')}))).toEqual(original);
+  expect(await movingStyles(s.fixture)).toEqual(styles);expect(await s.saved()).toBeNull();
+  await expect(frame.getByRole('button',{name:'Full page',exact:true})).toBeEnabled();
+  await s.fixture.bringToFront();await s.fixture.screenshot({path:test.info().outputPath('tab-switch-refusal.png')});
+  s.mark('active-tab-no-partial-restored');
+ }finally{await s.cleanup();}
+});

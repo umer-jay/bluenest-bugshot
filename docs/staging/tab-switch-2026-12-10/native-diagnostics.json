@@ -1,0 +1,56 @@
+{
+  "test": "switching the active tab during full-page capture restores source and saves no partial report",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 2,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 544,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 544,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 549,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 659,
+      "stage": "frame-found:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 671,
+      "stage": "heading-ready:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 2617,
+      "stage": "active-tab-switch-start"
+    },
+    {
+      "elapsedMs": 2825,
+      "stage": "active-tab-switch-refused"
+    },
+    {
+      "elapsedMs": 2867,
+      "stage": "active-tab-no-partial-restored"
+    },
+    {
+      "elapsedMs": 2867,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 2995,
+      "stage": "browser-closed"
+    },
+    {
+      "elapsedMs": 2995,
+      "stage": "server-closed"
+    }
+  ],
+  "blobEvents": [],
+  "blobLifetimes": []
+}

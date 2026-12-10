@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+(node:12549) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/capture-modes.spec.ts:199:1 › switching the active tab during full-page capture restores source and saves no partial report (3.9s)
+
+  1 passed (4.2s)

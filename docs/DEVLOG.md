@@ -1,5 +1,15 @@
 # Dev log
 
+## 2026-12-10: Verify native tab switch aborts full-page capture
+
+- [Real active-tab switch](staging/tab-switch-2026-12-10/README.md) after scroll>500 refuses visibly,
+  restores exact source scroll/inline/fixed-sticky styles, saves no draft and reenables capture.
+  Types/new native case pass4.2s (3.9s case), zero errors/browser-server closed. Total250/19native;
+  no new full250 claim. No app/profile/provider/card/grants/deploy/version/reference change.
+- Repo/Notion actual refusal screenshot/logs updated. Prior bc8f3ea hosted249 green; intermittent
+  causes/Figma/speed/beta gates remain open. Outdated repeating-sticky picker hint noted for next slice.
+
+
 ## 2026-12-10: Guard staging bundle against stale output
 
 - [Packager source guard](staging/bundle-source-2026-12-10/README.md) refuses dirty runtime/shared/
