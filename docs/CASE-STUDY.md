@@ -1,5 +1,17 @@
 # Chirp — Living case study
 
+## 2026-12-10 — A large attachment through the actual in-page flow
+
+The ordinary-network native editor sent a synthetic22MB PDF after a real worker restart preserved
+its saved attachment. All three parts completed; independent verification downloaded both screenshots
+and the entire PDF with exact hashes, and found exactly one card.35earlier reports stayed unchanged.
+
+![Actual editor with saved large PDF after worker restart.](staging/ordinary-multipart-2026-12-10/editor.png)
+
+[Native progress, receipt, actual sent screen and full-file hashes](staging/ordinary-multipart-2026-12-10/README.md).
+Hosted full246 checks/dry-run are green. Browser closed/login kept. No product/deployment change or
+CPU/speed claim; interruption during multipart remains separate from this restart-before-send proof.
+
 ## 2026-12-10 — Keep metadata fresh when the destination or workspace changes
 
 The remaining repeated schema checks happen at distinct confirmation/edit/send stages. Before

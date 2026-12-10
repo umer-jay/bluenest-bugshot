@@ -117,3 +117,6 @@ full243 checks and rebuilt native/provider receipt pass; full22.19s remains abov
 
 [Metadata invalidation](staging/metadata-invalidation-2026-12-10/README.md):84 extension tests/types
 pass, hosted036f78c full243 green. Runtime unchanged. Next audit ordinary large direct attachment evidence.
+
+[Ordinary native multipart](staging/ordinary-multipart-2026-12-10/README.md):22MB PDF/three parts,
+restart-before-send, one card/all whole files exact; hosted7a305d2 full246 green. No speed/CPU pass.

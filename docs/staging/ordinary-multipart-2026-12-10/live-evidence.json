@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-10T02:21:51.314Z",
+  "networkMode": "ordinary",
+  "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+  "ownedStagingOnly": true,
+  "realProvider": true,
+  "modes": [
+    {
+      "mode": "region",
+      "tabId": 914622363,
+      "before": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3980,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "frameBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1024
+      },
+      "afterCapture": {
+        "url": "https://pastael.co.uk/products/compressible-packing-cubes?variant=51117423788363",
+        "x": 0,
+        "y": 137,
+        "width": 1440,
+        "height": 1024,
+        "totalHeight": 3980,
+        "totalWidth": 1440,
+        "htmlStyle": "--header-height: 56px;",
+        "bodyStyle": null
+      },
+      "restored": true,
+      "chirpId": "14cc404aa5794895a2cca95d5d367da5",
+      "rawCapture": {
+        "bytes": 310452,
+        "width": 864,
+        "height": 615,
+        "sha256": "a38a911c4604b553d182763221e4e5cc01bbd4514b2e310e14768ff647b190a1"
+      },
+      "expectedFiles": [
+        {
+          "name": "ordinary-large-fixture.pdf",
+          "bytes": 22020523,
+          "sha256": "855aad71012178db3be314b3ef3727c2bc503aaa7179749f12b9395c73a26832"
+        }
+      ],
+      "attachmentSaved": true,
+      "draftBeforeRestart": {
+        "fields": {
+          "title": "[TEST] Pastael region capture acceptance",
+          "description": "Real public Pastael storefront, v2 staging only. Capture mode region. No Shopify writes, personal inputs, checkout or collector.",
+          "priority": "Medium",
+          "assigneeId": "401d872b-594c-81a8-93a1-00029135b518"
+        },
+        "captureImage": {
+          "bytes": 310452,
+          "width": 864,
+          "height": 615,
+          "sha256": "a38a911c4604b553d182763221e4e5cc01bbd4514b2e310e14768ff647b190a1"
+        },
+        "originalImage": {
+          "bytes": 310452,
+          "width": 864,
+          "height": 615,
+          "sha256": "a38a911c4604b553d182763221e4e5cc01bbd4514b2e310e14768ff647b190a1"
+        }
+      },
+      "workerStopObserved": true,
+      "workerInstanceChanged": true,
+      "workerRestartPreservesDraft": true,
+      "attachmentRestartPreserved": true,
+      "editorBounds": {
+        "x": 135,
+        "y": 174,
+        "width": 1153,
+        "height": 679
+      },
+      "multipart": {
+        "owned": true,
+        "complete": true,
+        "parts": [
+          1,
+          2,
+          3
+        ],
+        "inflight": null,
+        "bytes": 22020523
+      },
+      "sentUrl": "https://app.notion.com/p/TEST-Pastael-region-capture-acceptance-432d8c3ba7158161a4e2cf23e4cf3ede",
+      "galleryButtonClickable": true,
+      "complete": true
+    }
+  ],
+  "extensionErrors": [],
+  "siteErrors": [],
+  "startupReloadVerified": true,
+  "loginReused": true,
+  "originalReportsCompared": 35,
+  "oldReportsUnchanged": true,
+  "complete": true
+}

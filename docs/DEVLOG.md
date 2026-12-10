@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Verify an ordinary-network native22MB multipart attachment
+
+- Earlier direct large-file proof used diagnostic networking/developer editor. New bounded helper
+  selects deterministic22,020,523-byte PDF through the native in-page file input on Pastael,
+  retains staging login, verifies actual worker stop/reopen preserves the attachment, then sends.
+- [Actual screenshots/progress/receipt](staging/ordinary-multipart-2026-12-10/README.md): all3parts
+  complete/inflightnull; exactly1card, both310,452-byte PNGs and entire PDF download whole with
+  exact saved hashes.35old report summaries unchanged,0extension/site errors. Browser closed/login
+  kept. This tests restart before send, not worker loss during multipart; that gap stays explicit.
+- Helper syntax/diff and native/provider checks pass. Hosted7a305d2 full246/dry-run green; no
+  redundant local suite for diagnostic-only changes. Repo/Notion case study has actual editor shot.
+  No product/deploy/grant/paid/production/version/collector change, no CPU/speed acceptance claim.
+
 ## 2026-12-10: Guard metadata invalidation before considering broader caching
 
 - Reviewed remaining schema reads across destination preview/confirmation, field load and sending.

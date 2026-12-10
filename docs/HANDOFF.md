@@ -8,6 +8,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Ordinary multipart receipt verified:** [native in-page22MB attachment](staging/ordinary-multipart-2026-12-10/README.md).
+  Retained login, real worker restart before sending preserves exact attachment descriptor. Three
+  upload parts complete; one card/both310,452-byte screenshots and22,020,523-byte PDF independently
+  downloaded whole with exact hashes.35older reports unchanged, zero extension/site errors.
+  Hosted7a305d2 full246 checks/dry-run green. Browser closed/login kept; helpers only, no deploy.
+  Interruption during multipart upload remains a separate live scenario, not claimed by this check.
+
 - **Metadata invalidation boundaries verified:** [three new regressions](staging/metadata-invalidation-2026-12-10/README.md).
   A project/Assignee removed after editor options load blocks reserve/upload and preserves saved
   choices/files; same-person workspace switch blocks new metadata/send requests. All84 extension
@@ -61,7 +68,7 @@ belongs in [DEVLOG.md](DEVLOG.md).
   [Ordinary-network actual Pastael send](staging/ordinary-send-2026-12-10/README.md) and exact downloads
   pass; [sticky/fixed repeats](staging/sticky-full-page-2026-12-09/README.md) are fixed. Earlier network
   failures remain intermittent; successful IPv6/h2/h3 samples do not prove general reliability.
-- **Checks:** current full243 pass (44 root / 81 extension / 103 Worker / 15 native),
+- **Checks:** hosted full246 pass at7a305d2 (44 root / 84 extension / 103 Worker / 15 native),
   types/build pass. Hosted foundation CI
   and staging dry-run are verified at recorded heads. Live provider checks run separately. Current
   diagnostic-only follow-ups do not justify repeating the whole suite without new product changes.
@@ -96,9 +103,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Audit existing direct multipart live evidence; if missing, verify one large synthetic attachment
-   on ordinary networking with exact provider/download receipts. Keep all existing slow samples,
-   identity/schema invalidation, provider authorization and immutable ledger guards. No global cache.
+1. Assess a targeted native interruption during a large direct multipart upload (existing live stop
+   covered screenshot upload; existing unit coverage handles multipart uncertainty). Keep one owned
+   report ID and exact files, observe durable part progress/new-generation recovery and one card.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

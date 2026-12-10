@@ -67,6 +67,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Metadata review/regressions: post-options project/Assignee removal and workspace switch safely block sending with files kept. All84 extension tests/types pass; hosted036f78c full243 green. [Evidence](staging/metadata-invalidation-2026-12-10/README.md). No runtime cache/livecard changes. Next audit direct multipart evidence before one ordinary large-attachment proof if needed.
 
+- Ordinary native multipart: synthetic22,020,523-byte PDF survives worker restart before send; all3parts complete, exactly1card/bothscreenshots/entirePDF download whole and match hashes.35older reports unchanged,0errors. [Evidence](staging/ordinary-multipart-2026-12-10/README.md). Hosted7a305d2 full246 green. Next assess actual interruption during multipart, keeping one report ID.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.
