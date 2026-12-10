@@ -1,5 +1,19 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Wait until Chrome can receive the test’s click
+
+A controlled test shows the frame can look ready while Chrome’s temporary launch popup remains
+open. The driver now waits for popup closure and foregrounds the source before sending native input.
+Types/all15 capture cases pass; hosted confirmation is pending, without a blanket historical-fix claim.
+
+![Actual failed hosted frame before the readiness correction.](staging/launch-readiness-2026-12-10/hosted-stalled.png)
+
+[Before regression, correction and exact limits](staging/launch-readiness-2026-12-10/README.md).
+No application workaround/retry or new provider card. Continuous work has an idle safety wake-up;
+no paced gap or noon stop remains. Notion retains text/repository screenshots while inline image
+publication and independent image downloads have connector limitations.
+
+
 ## 2026-12-10 — Overlap checks without crossing the safety barrier
 
 Fresh schema/person reads now overlap, but every check must finish successfully before reservation.

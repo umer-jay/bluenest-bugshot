@@ -1,6 +1,6 @@
 # Chirp overnight run — 2026-12-10
 
-Status: Superseded by Umer’s continuous-work instruction at11:54PKT. Both recurring and noon-stop schedules disabled; active work continues without pacing gaps. The historical run record below remains.
+Status: Superseded by Umer’s continuous-work instruction at11:54PKT. Old paced recurrence and noon-stop disabled; recurrence subsequently replaced by a1minute idle safety continuation, with no deadline or paced slice. Active work continues without intentional gaps. The historical run record below remains.
 
 Historical status: In progress. User explicitly approved starting now, extended the finish to noon Pakistan time, and continuing functional screenshot-to-Notion checks after a focused visual investigation. No exact-match waiver.
 
@@ -177,6 +177,11 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
   longest concurrent429 wait retained. Full254 local pass; actual metadata overlap308ms, overall
  22.45s still above15/no general gain. [Evidence](staging/metadata-overlap-2026-12-10/README.md).
   Exactly1card/39old unchanged/zero errors. Next input-readiness fix for CI DOM-click miss.
+
+- Continuous follow-up: controlled successful bootstrap reply hold proves old driver declared input
+  ready while launch popup remained. Wait owned popup closure/source foreground; types/all15capture
+  pass45.8s. Total255; hosted pending, historical faults not universally closed. [Evidence](staging/launch-readiness-2026-12-10/README.md).
+  One-minute idle safety continuation/no deadline replaces old pacing; noon-stop stays off.
 
 ## Morning report
 

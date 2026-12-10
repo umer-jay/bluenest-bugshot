@@ -1,5 +1,20 @@
 # Dev log
 
+## 2026-12-10: Wait for the native launch popup before delivering capture input
+
+- [Controlled readiness test](staging/launch-readiness-2026-12-10/README.md) holds a successful
+  launch reply: real heading appears but old driver returns with popup still open (before-fail).
+  Driver now waits owned popup closed/source foreground before ready. Real native Cancel/Close
+  assertions remain; no sleep/retry/programmatic dismissal or app workaround.
+- Types/all15 capture cases pass45.8s; new total255, no full255local claim for test-only edit.
+  Prior ca385dd hosted failure has no DOM-click/session remains5s; readiness regression reproduced,
+  historical failure cause not conclusively closed until hosted evidence. Exact diagnostics retained.
+- One-minute idle safety continuation replaces pacing/noon stop; active work remains continuous.
+  Metadata Notion publication correction: inline image failed object_not_found; text/repo-image link
+  succeeded. Repo actual screenshots retained, download connector incident still blocks whole-file
+  proof. No app/profile/grant/paid/deploy/version/reference change. Next hosted readiness result.
+
+
 ## 2026-12-10: Overlap fresh readonly send validation with a complete barrier
 
 - [Metadata overlap/backoff guards](staging/metadata-overlap-2026-12-10/README.md): schema/person

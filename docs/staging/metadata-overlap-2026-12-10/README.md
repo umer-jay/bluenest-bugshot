@@ -45,3 +45,7 @@ https://github.com/umer-jay/bluenest-bugshot/actions/runs/48492406826 . Its new 
 DOM-click marker and page session still present after5s; input did not reach the button in that
 sample. This is separate from metadata changes. Next establish bootstrap-popup/input readiness
 with a controlled test before choosing a fix. Other region/cancel/Figma16,913/speed/beta gates stay open.
+
+Publication note: the inline image insert was rejected with object_not_found for its uploaded file ID.
+The Notion text/evidence section was then saved successfully with the actual repository image link;
+repo image remains intact. No inline-image publication pass is claimed.

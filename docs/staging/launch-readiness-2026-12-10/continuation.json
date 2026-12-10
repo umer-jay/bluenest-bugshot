@@ -1,0 +1,9 @@
+{
+  "scheduledTaskId": "scheduled-task:command:mcp:6b2dac27-60a7-4a31-bd41-d74ea57fc3e6:schedule-task:chirp-overnight-2026-12-10",
+  "enabled": true,
+  "nextRunAt": "2026-12-10T07:15:52.523Z",
+  "schedule": {
+    "type": "interval",
+    "everyMs": 60000
+  }
+}

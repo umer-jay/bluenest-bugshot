@@ -1,0 +1,172 @@
+{
+  "test": "pending destination draft keeps its original source and warns after same-tab navigation",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 1,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 396,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 396,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 401,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 503,
+      "stage": "frame-found:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 518,
+      "stage": "heading-ready:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 518,
+      "stage": "launch-popup-closed"
+    },
+    {
+      "elapsedMs": 519,
+      "stage": "source-front-ready"
+    },
+    {
+      "elapsedMs": 869,
+      "stage": "navigation-away-start"
+    },
+    {
+      "elapsedMs": 882,
+      "stage": "navigation-away-ready"
+    },
+    {
+      "elapsedMs": 882,
+      "stage": "waiting-frame:Where should this report go?"
+    },
+    {
+      "elapsedMs": 882,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 887,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 988,
+      "stage": "frame-found:Where should this report go?"
+    },
+    {
+      "elapsedMs": 997,
+      "stage": "heading-ready:Where should this report go?"
+    },
+    {
+      "elapsedMs": 997,
+      "stage": "launch-popup-closed"
+    },
+    {
+      "elapsedMs": 999,
+      "stage": "source-front-ready"
+    },
+    {
+      "elapsedMs": 999,
+      "stage": "reopened-draft-read-start"
+    },
+    {
+      "elapsedMs": 1001,
+      "stage": "reopened-draft-retained"
+    },
+    {
+      "elapsedMs": 1003,
+      "stage": "source-warning-visible"
+    },
+    {
+      "elapsedMs": 1033,
+      "stage": "warning-screenshot-saved"
+    },
+    {
+      "elapsedMs": 1043,
+      "stage": "close-reopened-start"
+    },
+    {
+      "elapsedMs": 1085,
+      "stage": "close-reopened-dom-click"
+    },
+    {
+      "elapsedMs": 1086,
+      "stage": "close-reopened-click-returned"
+    },
+    {
+      "elapsedMs": 1088,
+      "stage": "close-page-session-removed"
+    },
+    {
+      "elapsedMs": 1090,
+      "stage": "reopened-host-detached"
+    },
+    {
+      "elapsedMs": 1090,
+      "stage": "closed-draft-read-start"
+    },
+    {
+      "elapsedMs": 1091,
+      "stage": "closed-draft-retained"
+    },
+    {
+      "elapsedMs": 1091,
+      "stage": "navigation-original-start"
+    },
+    {
+      "elapsedMs": 1101,
+      "stage": "navigation-original-ready"
+    },
+    {
+      "elapsedMs": 1101,
+      "stage": "waiting-frame:Where should this report go?"
+    },
+    {
+      "elapsedMs": 1101,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 1105,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 1208,
+      "stage": "frame-found:Where should this report go?"
+    },
+    {
+      "elapsedMs": 1218,
+      "stage": "heading-ready:Where should this report go?"
+    },
+    {
+      "elapsedMs": 1218,
+      "stage": "launch-popup-closed"
+    },
+    {
+      "elapsedMs": 1219,
+      "stage": "source-front-ready"
+    },
+    {
+      "elapsedMs": 1222,
+      "stage": "original-source-restored"
+    },
+    {
+      "elapsedMs": 1222,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 1316,
+      "stage": "browser-closed"
+    },
+    {
+      "elapsedMs": 1316,
+      "stage": "server-closed"
+    }
+  ],
+  "blobEvents": [],
+  "blobLifetimes": []
+}

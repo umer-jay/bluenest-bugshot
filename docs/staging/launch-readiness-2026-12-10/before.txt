@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+(node:44109) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/capture-modes.spec.ts:219:1 › native open waits for its successful launch popup to close before declaring the frame ready (1.9s)
+
+
+  1) tests/e2e/capture-modes.spec.ts:219:1 › native open waits for its successful launch popup to close before declaring the frame ready 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      230 |   await expect.poll(()=>held&&s.stages.includes('heading-ready:Capture a screenshot')).toBe(true);
+      231 |   expect(s.context.pages().some(page=>page.url()==='chrome-extension://'+s.id+'/launch.html')).toBe(true);
+    > 232 |   expect(opened).toBe(false);
+          |                  ^
+      233 |   release();await opening;
+      234 |   expect(s.context.pages().some(page=>page.url()==='chrome-extension://'+s.id+'/launch.html')).toBe(false);
+      235 |   const frame=s.fixture.frames().find(frame=>frame.url().startsWith('chrome-extension://'+s.id+'/inpage.html?'))!;
+        at /Users/umerjaved/Desktop/BlueNest Projects/bugshot-notion-context/tests/e2e/capture-modes.spec.ts:232:18
+
+    Error Context: test-results/capture-modes-native-open--82810-e-declaring-the-frame-ready/error-context.md
+
+  1 failed
+    tests/e2e/capture-modes.spec.ts:219:1 › native open waits for its successful launch popup to close before declaring the frame ready 

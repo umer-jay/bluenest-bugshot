@@ -30,6 +30,7 @@ when someone states one.
 | Pace overnight work with idle gaps to reduce five-hour token-window pressure; use bounded slices and resumable checkpoints, without guaranteeing quota avoidance. | Umer, 2026-12-10 |
 | Overnight recurrence shortened to10 minutes (previously30, then15) at Umer's request; retain one bounded slice per activation, noon stop and no overlapping work. Smaller gaps reduce the quota buffer. | Umer, 2026-12-10 |
 | Work continuously now; remove the overnight pacing gaps and keep advancing concrete blockers. Old recurring/noon-stop schedules disabled to avoid conflicting instructions; permission/billing/release limits remain. | Umer, 2026-12-10 at11:54PKT |
+| A one-minute idle safety continuation resumes the continuous-work instruction without imposing paced slices; old noon-stop stays disabled. Active work continues between coherent checkpoints. | Implementation of Umer’s continuous-work instruction, 2026-12-10 |
 | Short, direct communication | Observed |
 | Keep one current workflow and a short build checklist; link to the signed-off spec for detail. | Umer, 2026-12-08 |
 | Plan the capture measurement redesign before proceeding to video/upload work. | Umer, 2026-12-08 |

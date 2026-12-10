@@ -1,0 +1,49 @@
+{
+  "test": "native open waits for its successful launch popup to close before declaring the frame ready",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 2,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 497,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 497,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 504,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 606,
+      "stage": "frame-found:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 620,
+      "stage": "heading-ready:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 864,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 919,
+      "kind": "screenshot-unavailable",
+      "url": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/launch.html"
+    },
+    {
+      "elapsedMs": 1010,
+      "stage": "browser-closed"
+    },
+    {
+      "elapsedMs": 1010,
+      "stage": "server-closed"
+    }
+  ],
+  "blobEvents": [],
+  "blobLifetimes": []
+}

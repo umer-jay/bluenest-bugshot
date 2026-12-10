@@ -1,0 +1,22 @@
+
+Running 15 tests using 1 worker
+
+(node:48047) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/capture-modes.spec.ts:27:150 › region preserves exact viewport pixels at DPR1 and zoom1 (2.7s)
+  ✓   2 tests/e2e/capture-modes.spec.ts:27:150 › region preserves exact viewport pixels at DPR2 and zoom1.25 (2.2s)
+  ✓   3 tests/e2e/capture-modes.spec.ts:27:150 › region preserves exact viewport pixels at DPR1 and zoom1 with a stable scrollbar gutter (2.1s)
+  ✓   4 tests/e2e/capture-modes.spec.ts:27:150 › region preserves exact viewport pixels at DPR2 and zoom1.25 with a stable scrollbar gutter (2.2s)
+  ✓   5 tests/e2e/capture-modes.spec.ts:30:1 › full-page stitching exactly matches independent full-document pixels and restores scroll/styles (5.4s)
+  ✓   6 tests/e2e/capture-modes.spec.ts:45:1 › full-page capture includes fixed and sticky content once and restores exact inline styles (5.4s)
+  ✓   7 tests/e2e/capture-modes.spec.ts:59:1 › canceling an active full-page capture restores the page and saves no partial draft (2.8s)
+  ✓   8 tests/e2e/capture-modes.spec.ts:63:1 › cancel preserves site style mutations made between full-page tiles (3.7s)
+  ✓   9 tests/e2e/capture-modes.spec.ts:78:1 › oversized pages fail visibly and immediately restore scroll and original attributes (995ms)
+  ✓  10 tests/e2e/capture-modes.spec.ts:81:1 › source watchdog restores the page after native service-worker termination without a partial draft (8.1s)
+  ✓  11 tests/e2e/capture-modes.spec.ts:109:1 › pending destination draft keeps its original source and warns after same-tab navigation (1.6s)
+  ✓  12 tests/e2e/capture-modes.spec.ts:140:1 › dismissed pending draft is hidden and cannot be overwritten by another person or workspace (1.7s)
+  ✓  13 tests/e2e/capture-modes.spec.ts:172:1 › pending destination survives worker restart on the same tab without replacing its saved capture (1.7s)
+  ✓  14 tests/e2e/capture-modes.spec.ts:200:1 › switching the active tab during full-page capture restores source and saves no partial report (3.1s)
+  ✓  15 tests/e2e/capture-modes.spec.ts:219:1 › native open waits for its successful launch popup to close before declaring the frame ready (1.4s)
+
+  15 passed (45.8s)

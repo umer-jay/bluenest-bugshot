@@ -1,0 +1,104 @@
+{
+  "test": "pending destination draft keeps its original source and warns after same-tab navigation",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 1,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 573,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 573,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 576,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 677,
+      "stage": "frame-found:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 695,
+      "stage": "heading-ready:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 1532,
+      "stage": "navigation-away-start"
+    },
+    {
+      "elapsedMs": 1550,
+      "stage": "navigation-away-ready"
+    },
+    {
+      "elapsedMs": 1550,
+      "stage": "waiting-frame:Where should this report go?"
+    },
+    {
+      "elapsedMs": 1550,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 1556,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 1656,
+      "stage": "frame-found:Where should this report go?"
+    },
+    {
+      "elapsedMs": 1671,
+      "stage": "heading-ready:Where should this report go?"
+    },
+    {
+      "elapsedMs": 1671,
+      "stage": "reopened-draft-read-start"
+    },
+    {
+      "elapsedMs": 1674,
+      "stage": "reopened-draft-retained"
+    },
+    {
+      "elapsedMs": 1678,
+      "stage": "source-warning-visible"
+    },
+    {
+      "elapsedMs": 1779,
+      "stage": "warning-screenshot-saved"
+    },
+    {
+      "elapsedMs": 1794,
+      "stage": "close-reopened-start"
+    },
+    {
+      "elapsedMs": 1820,
+      "stage": "close-reopened-click-returned"
+    },
+    {
+      "elapsedMs": 1821,
+      "stage": "close-page-session-present"
+    },
+    {
+      "elapsedMs": 6824,
+      "stage": "close-timeout-session-present"
+    },
+    {
+      "elapsedMs": 6824,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 6898,
+      "stage": "browser-closed"
+    },
+    {
+      "elapsedMs": 6898,
+      "stage": "server-closed"
+    }
+  ],
+  "blobEvents": [],
+  "blobLifetimes": []
+}

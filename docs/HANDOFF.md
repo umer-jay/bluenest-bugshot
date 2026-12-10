@@ -8,6 +8,16 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Native readiness corrected:** [controlled before-fail/types/15capture cases](staging/launch-readiness-2026-12-10/README.md).
+  Actual heading can exist while own bootstrap popup stays open; wait for popup closure and source
+  foreground before declaring ready. Native clicks/assertions unchanged, no sleeps/retries/app fix.
+  Total255/20native, no full255local claim; hosted result pending. Earlier region/cancel remain open.
+- **Continuous idle safety continuation enabled:** same prior task ID,1minute interval, no deadline,
+  new short prompt; noon-stop task stays disabled. This is idle recovery, not a pacing instruction.
+  [Exact configuration](staging/launch-readiness-2026-12-10/continuation.json). Caffeinate43623 active.
+- **Notion publication limit:** metadata inline image rejected object_not_found; text/repo-image
+  link successfully saved. Download URL incident still blocks new independent whole-image check.
+
 - **Fresh metadata overlap implemented:** [code/254checks/actual trace](staging/metadata-overlap-2026-12-10/README.md).
   Schema/person reads overlap with all-settled barrier before reserve; every permit/identity/rate/
   ledger/upload guard kept. Concurrent429 preserves longest wait. Full254 local pass, native57.6s.
@@ -18,7 +28,7 @@ belongs in [DEVLOG.md](DEVLOG.md).
   not reach button in this sample. Next controlled launch-popup/input-readiness investigation;
   possible bootstrap popup consuming click, not proven. Do not guess a runtime-close fix.
 
-- **Continuous work active (Umer11:54PKT):** old recurring/noon-stop schedules disabled; no old
+- **Continuous work active (Umer11:54PKT):** old pacing/noon-stop rules disabled; no old
   noon shutdown pending. Standing grant/billing/release/source/reference limits remain. Active
   caffeinate session43623 keeps Mac awake; old overnight assertion expired naturally.
 - **Startup catalog deferred:** [code/full250/native/actual trace](staging/lazy-catalog-2026-12-10/README.md).

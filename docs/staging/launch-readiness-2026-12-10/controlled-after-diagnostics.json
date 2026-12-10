@@ -1,0 +1,56 @@
+{
+  "test": "native open waits for its successful launch popup to close before declaring the frame ready",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 0,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 382,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 382,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 386,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 488,
+      "stage": "frame-found:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 499,
+      "stage": "heading-ready:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 855,
+      "stage": "launch-popup-closed"
+    },
+    {
+      "elapsedMs": 860,
+      "stage": "source-front-ready"
+    },
+    {
+      "elapsedMs": 924,
+      "stage": "controlled-bootstrap-ready-and-native-cancel"
+    },
+    {
+      "elapsedMs": 924,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 1007,
+      "stage": "browser-closed"
+    },
+    {
+      "elapsedMs": 1007,
+      "stage": "server-closed"
+    }
+  ],
+  "blobEvents": [],
+  "blobLifetimes": []
+}
