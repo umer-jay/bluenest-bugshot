@@ -19,7 +19,7 @@ async function setup(dpr:number,zoom:number,height=2200,gutter=false){
  const fixture=await context.newPage();await fixture.goto('http://127.0.0.1:'+port+'/');await fixture.bringToFront();const tabId=await worker.evaluate(async()=> (await (globalThis as any).chrome.tabs.query({active:true,currentWindow:true}))[0].id);await worker.evaluate(async({tabId,zoom})=>{await (globalThis as any).chrome.tabs.setZoom(tabId,zoom);},{tabId,zoom});await fixture.waitForTimeout(150);
  async function trigger(){diagnostics.mark('toolbar-trigger');await fixture.bringToFront();const targets=await debug.send('Target.getTargets',{filter:[{type:'tab'},{exclude:true}]}),target=targets.targetInfos.find(t=>t.type==='tab'&&t.url===fixture.url());if(!target)throw Error('Missing native target');await debug.send('Extensions.triggerAction',{id,targetId:target.targetId});diagnostics.mark('toolbar-trigger-returned');}
  async function open(expectedHeading='Capture a screenshot'){diagnostics.mark('waiting-frame:'+expectedHeading);await trigger();await expect.poll(()=>fixture.frames().some(f=>f.url().startsWith('chrome-extension://'+id+'/inpage.html?'))).toBe(true);const frame=fixture.frames().find(f=>f.url().startsWith('chrome-extension://'+id+'/inpage.html?'))!;diagnostics.mark('frame-found:'+expectedHeading);await frame.getByRole('heading',{name:expectedHeading,exact:true}).waitFor();diagnostics.mark('heading-ready:'+expectedHeading);return frame;}
- async function saved(){return worker.evaluate(async tabId=>{const db=await new Promise<IDBDatabase>((ok,bad)=>{const r=indexedDB.open('chirp-proof');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});try{if(!db.objectStoreNames.contains('drafts'))return null;const v:any=await new Promise(ok=>{const r=db.transaction('drafts').objectStore('drafts').get(tabId);r.onsuccess=()=>ok(r.result)});if(!v)return null;const b=new Uint8Array(await v.screenshot.arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return {png:btoa(s),request:v.request,requiresDestination:v.requiresDestination};}finally{db.close()}},tabId);}
+ async function saved(reader:Worker=worker){return reader.evaluate(async tabId=>{const db=await new Promise<IDBDatabase>((ok,bad)=>{const r=indexedDB.open('chirp-proof');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});try{if(!db.objectStoreNames.contains('drafts'))return null;const v:any=await new Promise(ok=>{const r=db.transaction('drafts').objectStore('drafts').get(tabId);r.onsuccess=()=>ok(r.result)});if(!v)return null;const b=new Uint8Array(await v.screenshot.arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return {png:btoa(s),request:v.request,requiresDestination:v.requiresDestination};}finally{db.close()}},tabId);}
  async function cleanup(){await diagnostics.finish();await context.close();diagnostics.mark('browser-closed');await diagnostics.save();await new Promise<void>(ok=>server.close(()=>ok()));diagnostics.mark('server-closed');await diagnostics.save();await rm(profile,{recursive:true,force:true});}
  return {context,fixture,worker,debug,id,tabId,open,trigger,saved,cleanup,mark:diagnostics.mark};
 }
@@ -154,4 +154,32 @@ test('dismissed pending draft is hidden and cannot be overwritten by another per
   const recovered=await s.open('Where should this report go?');expect(await s.saved()).toEqual(original);
   await recovered.getByRole('button',{name:'Close Chirp',exact:true}).click();await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached'});expect(await s.saved()).toEqual(original);
  }finally{await s.cleanup();}
+});
+
+test('pending destination survives worker restart on the same tab without replacing its saved capture',async()=>{
+ const s=await setup(1,1,1200);let control:CDPSession|undefined;
+ try{
+  const frame=await s.open();await frame.getByRole('button',{name:'Visible area',exact:true}).click();
+  await frame.getByRole('heading',{name:'Where should this report go?',exact:true}).waitFor();
+  const before=await s.saved();if(!before)throw Error('Missing pending capture');expect(before.requiresDestination).toBe(true);
+  await frame.getByRole('button',{name:'Close Chirp',exact:true}).click();
+  await s.fixture.locator('[data-chirp-host]').waitFor({state:'detached'});
+  const inspector=await s.context.newPage();await inspector.goto('chrome-extension://'+s.id+'/popup.html');
+  control=await s.context.newCDPSession(inspector);
+  const versions=new Map<string,{versionId:string;runningStatus:string;status:string}>();
+  control.on('ServiceWorker.workerVersionUpdated',data=>{for(const v of data.versions)if(v.scriptURL.startsWith('chrome-extension://'+s.id+'/'))versions.set(v.versionId,v);});
+  await control.send('ServiceWorker.enable');
+  await expect.poll(()=>[...versions.values()].some(v=>v.runningStatus==='running'&&v.status==='activated')).toBe(true);
+  const running=[...versions.values()].find(v=>v.runningStatus==='running'&&v.status==='activated');if(!running)throw Error('Missing running worker');
+  s.mark('pending-worker-stop-start');await control.send('ServiceWorker.stopWorker',{versionId:running.versionId});
+  await expect.poll(()=>versions.get(running.versionId)?.runningStatus).toBe('stopped');s.mark('pending-worker-stopped');
+  const reopened=await s.open('Where should this report go?');
+  await expect.poll(()=>[...versions.values()].some(v=>v.runningStatus==='running'&&v.status==='activated')).toBe(true);s.mark('pending-worker-running-again');
+  // CDP proves stop/restart; the Playwright Worker wrapper can survive that restart.
+  const next=s.context.serviceWorkers().find(w=>w.url().startsWith('chrome-extension://'+s.id+'/'))??await s.context.waitForEvent('serviceworker');
+  expect(await s.saved(next)).toEqual(before);
+  await expect(reopened.locator('aside.saved-status')).toHaveCount(0);
+  await s.fixture.screenshot({path:test.info().outputPath('pending-destination-recovered.png')});
+  s.mark('pending-same-capture-recovered');
+ }finally{await control?.detach().catch(()=>undefined);await s.cleanup();}
 });

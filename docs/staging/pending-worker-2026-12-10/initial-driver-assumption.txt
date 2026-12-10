@@ -1,0 +1,16 @@
+
+Running 1 test using 1 worker
+
+(node:23868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/capture-modes.spec.ts:159:1 › pending destination survives worker restart on the same tab without replacing its saved capture (30.0s)
+
+
+  1) tests/e2e/capture-modes.spec.ts:159:1 › pending destination survives worker restart on the same tab without replacing its saved capture 
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: test-results/capture-modes-pending-dest-86b61-replacing-its-saved-capture/error-context.md
+
+  1 failed
+    tests/e2e/capture-modes.spec.ts:159:1 › pending destination survives worker restart on the same tab without replacing its saved capture 

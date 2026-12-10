@@ -1,0 +1,85 @@
+{
+  "test": "pending destination survives worker restart on the same tab without replacing its saved capture",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 2,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 452,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 452,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 458,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 562,
+      "stage": "frame-found:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 575,
+      "stage": "heading-ready:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 1106,
+      "stage": "pending-worker-stop-start"
+    },
+    {
+      "elapsedMs": 1211,
+      "stage": "pending-worker-stopped"
+    },
+    {
+      "elapsedMs": 1211,
+      "stage": "waiting-frame:Where should this report go?"
+    },
+    {
+      "elapsedMs": 1211,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 1224,
+      "stage": "toolbar-trigger-returned"
+    },
+    {
+      "elapsedMs": 1327,
+      "stage": "frame-found:Where should this report go?"
+    },
+    {
+      "elapsedMs": 1337,
+      "stage": "heading-ready:Where should this report go?"
+    },
+    {
+      "elapsedMs": 1338,
+      "stage": "pending-worker-running-again"
+    },
+    {
+      "elapsedMs": 1367,
+      "stage": "pending-same-capture-recovered"
+    },
+    {
+      "elapsedMs": 1368,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 1507,
+      "stage": "browser-closed"
+    },
+    {
+      "elapsedMs": 1508,
+      "stage": "server-closed"
+    }
+  ],
+  "blobEvents": [],
+  "blobLifetimes": [
+    {
+      "url": "chrome-extension://gmknjfdedebmobcefndohefichghmdfj/popup.html",
+      "events": []
+    }
+  ]
+}

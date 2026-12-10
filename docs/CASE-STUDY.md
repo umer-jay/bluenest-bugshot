@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Keep an unconfigured capture through worker restart
+
+The native browser now verifies a captured report survives Chrome terminating its extension worker
+before a destination is chosen. Reopening on the same tab restores the pending destination screen
+and exactly the same report/request/PNG, without a Notion call or replacement capture.
+
+![Actual recovered pending destination screen in a synthetic native fixture.](staging/pending-worker-2026-12-10/pending-destination-recovered.png)
+
+[CDP stop/running evidence, initial driver correction and final checks](staging/pending-worker-2026-12-10/README.md).
+Types/new native case pass. This is worker recovery on one retained tab, not full browser restart.
+No application change needed. Test count 249; a full249 pass is not yet claimed.
+
+
 ## 2026-12-10 — Block a changed identity from sending an already-open draft
 
 The native editor now has regression coverage for switching person, switching workspace or

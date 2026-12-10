@@ -8,9 +8,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Latest verified hosted head:** 5be6bc4 [full 248 check/dry-run passes](staging/open-editor-identity-2026-12-10/previous-hosted.json).
+- **Latest verified hosted head:** c98222f [full 248 check/dry-run passes](staging/pending-worker-2026-12-10/previous-hosted.json).
   Earlier [a2e783e pending-navigation timeout](staging/navigation-stall-2026-12-10/README.md) remains
   unresolved; precise close/read/return markers are ready for recurrence. Later green is not a fix.
+- **Pending destination worker recovery:** [new native same-tab case](staging/pending-worker-2026-12-10/README.md)
+  observes real CDP stop/running again and same report/request/full PNG/pending flag. Types/new
+  case pass 2.6 s, zero errors/contexts closed. Initial distinct-wrapper assumption failure retained
+  and corrected; no app fix. Total 249/18 native, no full249 claim or browser-crash recovery claim.
 - **Open editor identity boundary:** [native person/workspace/disconnect refusal](staging/open-editor-identity-2026-12-10/README.md).
   Each blocks submission with zero external requests and saved-state snapshot equality. Original
   identity/reload recovers same draft; existing upload/privacy/single-card proof continues. Types/

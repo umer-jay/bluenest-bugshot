@@ -6,7 +6,12 @@ owned staging receipt proves its sample, not every theme/person/network conditio
 
 ## Current checkpoint
 
-Newest verified hosted 5be6bc4 passes full 248/types/build/staging dry-run
+[New pending-destination worker-restart case](../pending-worker-2026-12-10/README.md) observes CDP
+stopped/running again and exact retained report/request/PNG on the same tab. Types/new native case
+pass, total 249/18 native; no full249 claim or browser-crash recovery claim. Latest prior c98222f
+full248/dry-run passes ([exact job](../pending-worker-2026-12-10/previous-hosted.json)).
+
+Earlier verified hosted 5be6bc4 passes full 248/types/build/staging dry-run
 ([exact head/job](../open-editor-identity-2026-12-10/previous-hosted.json)). The prior a2e783e
 pending-navigation timeout remains unresolved; [artifact and precise boundary markers](../navigation-stall-2026-12-10/README.md)
 are retained. Subsequent green is not a root-cause fix. [Native post-open identity refusal](../open-editor-identity-2026-12-10/README.md)

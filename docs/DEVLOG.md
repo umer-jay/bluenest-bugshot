@@ -1,5 +1,20 @@
 # Dev log
 
+## 2026-12-10: Verify pending destination survives an actual worker restart
+
+- [New native lifecycle case](staging/pending-worker-2026-12-10/README.md) captures an unmapped
+  synthetic page, closes before destination selection, stops the real worker (CDP observed), then
+  reopens same tab. Running state returns, exact request/report ID/full PNG/pending flag are equal.
+  Notion calls refused by harness; no provider card. Not a browser-crash/tab-ID recovery claim.
+- Initial driver timed out waiting for a different Playwright Worker wrapper despite UI recovery;
+  failure/log retained. Corrected to actual CDP stopped/running evidence/current worker read, not
+  a runtime fix, timeout increase or retry. Types/new native case pass 2.6 s total/2.3 s case,
+  zero errors/browser-server closed. Count 249 with 18 native; no new full249 run claimed.
+- Latest prior c98222f full248/dry-run green. Case study repo/Notion actual recovered screenshot
+  updated. Retained login/unsent drafts untouched; no grants/paid/deploy/version/reference/collector
+  change. Next hosted new case; intermittent earlier region/cancel/navigation still open.
+
+
 ## 2026-12-10: Verify identity refusal after the saved editor is open
 
 - [Native post-open person/workspace/disconnect checks](staging/open-editor-identity-2026-12-10/README.md)

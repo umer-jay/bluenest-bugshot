@@ -125,6 +125,13 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
   [actual synthetic screenshots/logs](staging/open-editor-identity-2026-12-10/README.md). No app/retained
   profile/account/card/deploy change. Hosted prior5be6bc4 full248 green, intermittent causes still open.
 
+- Pending destination recovery: captured unmapped draft survives actual CDP worker stop/restart,
+  same tab reopens pending heading with equal report/request/full PNG. New native/types pass2.6 s,
+  count249/18native (no full249 claim). [Recovered screenshot/evidence](staging/pending-worker-2026-12-10/README.md).
+  Initial distinct-Playwright-wrapper assumption timed out after UI recovery; retained/corrected to
+  observed CDP states, no runtime fix or timeouts/retries. Priorc98222f full248 green. No real profile/
+  provider/deploy change; browser/server closed. Next hosted new case, earlier intermittency open.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.
