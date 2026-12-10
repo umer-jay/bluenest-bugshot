@@ -1,0 +1,18 @@
+{
+  "test": "native saved editor retains edited fields and retries the same capture after reload",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 1,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 8495,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 8631,
+      "stage": "browser-closed"
+    }
+  ]
+}

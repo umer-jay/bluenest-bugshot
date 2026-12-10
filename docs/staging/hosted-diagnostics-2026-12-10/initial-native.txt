@@ -1,0 +1,20 @@
+
+Running 13 tests using 1 worker
+
+(node:74724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/capture-modes.spec.ts:25:150 › region preserves exact viewport pixels at DPR1 and zoom1 (2.8s)
+  ✓   2 tests/e2e/capture-modes.spec.ts:25:150 › region preserves exact viewport pixels at DPR2 and zoom1.25 (2.2s)
+  ✓   3 tests/e2e/capture-modes.spec.ts:25:150 › region preserves exact viewport pixels at DPR1 and zoom1 with a stable scrollbar gutter (2.2s)
+  ✓   4 tests/e2e/capture-modes.spec.ts:25:150 › region preserves exact viewport pixels at DPR2 and zoom1.25 with a stable scrollbar gutter (2.2s)
+  ✓   5 tests/e2e/capture-modes.spec.ts:28:1 › full-page stitching exactly matches independent full-document pixels and restores scroll/styles (5.5s)
+  ✓   6 tests/e2e/capture-modes.spec.ts:43:1 › full-page capture includes fixed and sticky content once and restores exact inline styles (5.4s)
+  ✓   7 tests/e2e/capture-modes.spec.ts:57:1 › canceling an active full-page capture restores the page and saves no partial draft (2.9s)
+  ✓   8 tests/e2e/capture-modes.spec.ts:61:1 › cancel preserves site style mutations made between full-page tiles (3.8s)
+  ✓   9 tests/e2e/capture-modes.spec.ts:76:1 › oversized pages fail visibly and immediately restore scroll and original attributes (1.0s)
+  ✓  10 tests/e2e/capture-modes.spec.ts:79:1 › source watchdog restores the page after native service-worker termination without a partial draft (8.2s)
+  ✓  11 tests/e2e/capture-modes.spec.ts:107:1 › pending destination draft keeps its original source and warns after same-tab navigation (1.6s)
+  ✓  12 tests/e2e/capture-modes.spec.ts:126:1 › dismissed pending draft is hidden and cannot be overwritten by another person or workspace (1.8s)
+  ✓  13 tests/e2e/proof.spec.ts:113:1 › native saved editor retains edited fields and retries the same capture after reload (8.9s)
+
+  13 passed (49.1s)

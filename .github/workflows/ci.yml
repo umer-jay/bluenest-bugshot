@@ -33,6 +33,14 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium --no-shell
       - run: pnpm check
+      - name: Preserve credential-free native failure evidence
+        if: failure()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: native-failure-${{ github.run_id }}
+          path: test-results/
+          retention-days: 1
+          if-no-files-found: warn
       - name: Bundle staging template without deploying
         run: pnpm --filter @chirp/worker staging:dry-run
       - name: Live acceptance status

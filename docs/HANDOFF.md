@@ -8,6 +8,14 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Hosted native diagnostics added, cause still open:** [exact newer failure and safe records](staging/hosted-diagnostics-2026-12-10/README.md).
+  b612dcc passes cancel/navigation/popup but fails proof errors[] on ERR_FILE_NOT_FOUND with no location.
+  No past artifacts existed. Capture/proof now record resource locations/stages/cleanup and screenshots;
+  CI failure-only test-results upload has1day retention/pinned action, existing contents:read unchanged.
+  Initial13native49.1s then final2affected12.3s/workspace types pass; count248 unchanged, no new full
+  run/root-cause fix claim. Existing errors/assertions remain strict, no retry/timeouts increased.
+  Updated hosted result/artifact delivery pending. Retained profile/Notion unused; contexts closed.
+
 - **Launch error width/focus fixed:** [before-fail/actual popup/full local checks](staging/launch-error-2026-12-10/README.md).
  320px layout replaces observed80px; wrapped status/full-width Settings/focus, unchanged launch/refusal
   logic. Existing guard asserts width/no overflow/focus plus same draft/identity. Full248 local checks
@@ -158,9 +166,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Investigate hostedc32ec41 cancellation/navigation failures from recorded logs/artifacts. Check new
-   head status; use deterministic native readiness/focus evidence before changing tests or product.
-   Keep cancellation/source restoration/whole-draft assertions, no blanket retries or ignored errors.
+1. Read the new hosted result and any failure-only artifact. Identify exact ERR_FILE_NOT_FOUND
+   resource/phase or cleanup wait before changing runtime/tests. Historical cancel/navigation failures
+   remain intermittent, not fixed by a later pass. No blanket retries, ignored errors or timeouts.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

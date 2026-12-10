@@ -1,0 +1,46 @@
+{
+  "test": "dismissed pending draft is hidden and cannot be overwritten by another person or workspace",
+  "scope": "credential-free native fixture",
+  "entries": [
+    {
+      "elapsedMs": 1,
+      "stage": "context-ready"
+    },
+    {
+      "elapsedMs": 436,
+      "stage": "waiting-frame:Capture a screenshot"
+    },
+    {
+      "elapsedMs": 436,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 1475,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 1641,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 1791,
+      "stage": "waiting-frame:Where should this report go?"
+    },
+    {
+      "elapsedMs": 1791,
+      "stage": "toolbar-trigger"
+    },
+    {
+      "elapsedMs": 1938,
+      "stage": "cleanup-start"
+    },
+    {
+      "elapsedMs": 2041,
+      "stage": "browser-closed"
+    },
+    {
+      "elapsedMs": 2041,
+      "stage": "server-closed"
+    }
+  ]
+}

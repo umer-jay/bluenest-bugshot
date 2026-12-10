@@ -1,5 +1,16 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Make hosted failures diagnosable
+
+The newer hosted run passes previous cancel/navigation checks but fails proof on ERR_FILE_NOT_FOUND.
+Past runs saved no artifacts/resource locations, so no cause is guessed. Native fixtures now retain
+safe resource details, cleanup markers and snapshots; CI uploads test-results only on failure for1day.
+Error assertions remain strict. Final2affected native cases/types pass after diagnostic adjustments.
+
+[Actual failed log and safe closure records](staging/hosted-diagnostics-2026-12-10/README.md).
+No root-cause fix/full248new-run claim. No new product UI screenshot or live capture: prior actual
+shots remain evidence. Next read hosted artifacts; runtime/deploy/permissions remain unchanged.
+
 ## 2026-12-10 — Readable refusal without changing the guard
 
 The native error popup was80px wide. A launch-only stylesheet gives it320px, wrapped status text,

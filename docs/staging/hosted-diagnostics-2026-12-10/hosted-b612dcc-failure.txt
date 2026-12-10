@@ -1,0 +1,242 @@
+check	Run pnpm check	﻿2026-12-10T04:11:47.2055719Z ##[group]Run pnpm check
+check	Run pnpm check	2026-12-10T04:11:47.2055967Z ^[[36;1mpnpm check^[[0m
+check	Run pnpm check	2026-12-10T04:11:47.2094237Z shell: /usr/bin/bash -e {0}
+check	Run pnpm check	2026-12-10T04:11:47.2094459Z env:
+check	Run pnpm check	2026-12-10T04:11:47.2094628Z   CI: true
+check	Run pnpm check	2026-12-10T04:11:47.2094805Z   WRANGLER_SEND_METRICS: false
+check	Run pnpm check	2026-12-10T04:11:47.2095048Z   CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: false
+check	Run pnpm check	2026-12-10T04:11:47.2095360Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+check	Run pnpm check	2026-12-10T04:11:47.2112243Z ##[endgroup]
+check	Run pnpm check	2026-12-10T04:11:47.4228470Z 
+check	Run pnpm check	2026-12-10T04:11:47.4228906Z > chirp-workspace@0.0.0 check /home/runner/work/bluenest-bugshot/bluenest-bugshot
+check	Run pnpm check	2026-12-10T04:11:47.4229405Z > pnpm typecheck && pnpm build && pnpm test && pnpm test:e2e
+check	Run pnpm check	2026-12-10T04:11:47.4229612Z 
+check	Run pnpm check	2026-12-10T04:11:47.6453398Z 
+check	Run pnpm check	2026-12-10T04:11:47.6454179Z > chirp-workspace@0.0.0 typecheck /home/runner/work/bluenest-bugshot/bluenest-bugshot
+check	Run pnpm check	2026-12-10T04:11:47.6454728Z > pnpm -r typecheck && tsc -p tsconfig.tools.json
+check	Run pnpm check	2026-12-10T04:11:47.6454931Z 
+check	Run pnpm check	2026-12-10T04:11:47.8613899Z Scope: 3 of 4 workspace projects
+check	Run pnpm check	2026-12-10T04:11:47.8654742Z packages/shared typecheck$ tsc --noEmit
+check	Run pnpm check	2026-12-10T04:11:48.7353509Z packages/shared typecheck: Done
+check	Run pnpm check	2026-12-10T04:11:48.7361359Z apps/extension typecheck$ wxt prepare && tsc --noEmit
+check	Run pnpm check	2026-12-10T04:11:48.7364443Z apps/worker typecheck$ tsc --noEmit
+check	Run pnpm check	2026-12-10T04:11:49.0763666Z apps/extension typecheck: [log] 
+check	Run pnpm check	2026-12-10T04:11:49.0764161Z apps/extension typecheck: WXT 0.21.5
+check	Run pnpm check	2026-12-10T04:11:49.4002779Z apps/extension typecheck: [info] Generating types...
+check	Run pnpm check	2026-12-10T04:11:49.5167241Z apps/extension typecheck: [success] Finished in 442 ms
+check	Run pnpm check	2026-12-10T04:11:51.8188144Z apps/worker typecheck: Done
+check	Run pnpm check	2026-12-10T04:11:52.7557990Z apps/extension typecheck: Done
+check	Run pnpm check	2026-12-10T04:11:54.6268046Z 
+check	Run pnpm check	2026-12-10T04:11:54.6268988Z > chirp-workspace@0.0.0 build /home/runner/work/bluenest-bugshot/bluenest-bugshot
+check	Run pnpm check	2026-12-10T04:11:54.6269426Z > pnpm -r build
+check	Run pnpm check	2026-12-10T04:11:54.6269550Z 
+check	Run pnpm check	2026-12-10T04:11:54.8400084Z Scope: 3 of 4 workspace projects
+check	Run pnpm check	2026-12-10T04:11:54.8440241Z packages/shared build$ tsc --noEmit
+check	Run pnpm check	2026-12-10T04:11:55.6494038Z packages/shared build: Done
+check	Run pnpm check	2026-12-10T04:11:55.6502117Z apps/extension build$ wxt build
+check	Run pnpm check	2026-12-10T04:11:55.6509903Z apps/worker build$ esbuild src/index.ts --bundle --format=esm --platform=browser --target=es2022 --outfile=dist/index.js
+check	Run pnpm check	2026-12-10T04:11:55.7072771Z apps/worker build:   dist/index.js  832.9kb
+check	Run pnpm check	2026-12-10T04:11:55.7080058Z apps/worker build: ⚡ Done in 42ms
+check	Run pnpm check	2026-12-10T04:11:55.7102678Z apps/worker build: Done
+check	Run pnpm check	2026-12-10T04:11:55.9312316Z apps/extension build: [log] 
+check	Run pnpm check	2026-12-10T04:11:55.9312865Z apps/extension build: WXT 0.21.5
+check	Run pnpm check	2026-12-10T04:11:56.1588229Z apps/extension build: [info] Building chrome-mv3 for production with Vite 8.4.2
+check	Run pnpm check	2026-12-10T04:11:56.2432898Z apps/extension build: ^[[?25l
+check	Run pnpm check	2026-12-10T04:11:56.2489261Z apps/extension build: ⠋ Preparing...^[[K
+check	Run pnpm check	2026-12-10T04:11:56.3389734Z apps/extension build: ⠋ [1/2] background^[[K
+check	Run pnpm check	2026-12-10T04:11:56.3661705Z apps/extension build: ⠙ [1/2] background^[[K
+check	Run pnpm check	2026-12-10T04:11:56.4212634Z apps/extension build: ⠙ [2/2] editor, inpage, launch, popup, proof, settings^[[K
+check	Run pnpm check	2026-12-10T04:11:56.5012253Z apps/extension build: ⠹ [2/2] editor, inpage, launch, popup, proof, settings^[[K
+check	Run pnpm check	2026-12-10T04:11:56.5099962Z apps/extension build: ⠸ [2/2] editor, inpage, launch, popup, proof, settings^[[K
+check	Run pnpm check	2026-12-10T04:11:56.5100872Z apps/extension build: ^[[K^[[?25h
+check	Run pnpm check	2026-12-10T04:11:56.5125765Z apps/extension build: ^[[K^[[?25h[success] Built extension in 351 ms
+check	Run pnpm check	2026-12-10T04:11:56.5126931Z apps/extension build:   ├─ .output/chrome-mv3/manifest.json                        1.20 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5128124Z apps/extension build:   ├─ .output/chrome-mv3/editor.html                          773 B    
+check	Run pnpm check	2026-12-10T04:11:56.5129543Z apps/extension build:   ├─ .output/chrome-mv3/inpage.html                          799 B    
+check	Run pnpm check	2026-12-10T04:11:56.5130903Z apps/extension build:   ├─ .output/chrome-mv3/launch.html                          425 B    
+check	Run pnpm check	2026-12-10T04:11:56.5132405Z apps/extension build:   ├─ .output/chrome-mv3/popup.html                           544 B    
+check	Run pnpm check	2026-12-10T04:11:56.5134656Z apps/extension build:   ├─ .output/chrome-mv3/proof.html                           807 B    
+check	Run pnpm check	2026-12-10T04:11:56.5135967Z apps/extension build:   ├─ .output/chrome-mv3/settings.html                        756 B    
+check	Run pnpm check	2026-12-10T04:11:56.5137237Z apps/extension build:   ├─ .output/chrome-mv3/background.js                        185.91 kB
+check	Run pnpm check	2026-12-10T04:11:56.5138504Z apps/extension build:   ├─ .output/chrome-mv3/chunks/assets-DMmg15y2.js            9.63 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5139678Z apps/extension build:   ├─ .output/chrome-mv3/chunks/browser-DKnVyUgM.js           760 B    
+check	Run pnpm check	2026-12-10T04:11:56.5140605Z apps/extension build:   ├─ .output/chrome-mv3/chunks/destinations-DLiMLYdt.js      95.26 kB 
+check	Run pnpm check	2026-12-10T04:11:56.5141699Z apps/extension build:   ├─ .output/chrome-mv3/chunks/editor-7nW1IYbF.js            1.75 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5142620Z apps/extension build:   ├─ .output/chrome-mv3/chunks/inpage-DismBi0M.js            8.43 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5143588Z apps/extension build:   ├─ .output/chrome-mv3/chunks/jsxRuntime-DfIOB28t.js        13.37 kB 
+check	Run pnpm check	2026-12-10T04:11:56.5144741Z apps/extension build:   ├─ .output/chrome-mv3/chunks/launch-DBkHIAYv.js            355 B    
+check	Run pnpm check	2026-12-10T04:11:56.5146068Z apps/extension build:   ├─ .output/chrome-mv3/chunks/popup-HXoCExhF.js             954 B    
+check	Run pnpm check	2026-12-10T04:11:56.5146813Z apps/extension build:   ├─ .output/chrome-mv3/chunks/proof-lZh-gEMb.js             3.59 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5147882Z apps/extension build:   ├─ .output/chrome-mv3/chunks/proof-store-DQ3Evs64.js       14.37 kB 
+check	Run pnpm check	2026-12-10T04:11:56.5148859Z apps/extension build:   ├─ .output/chrome-mv3/chunks/SavedEditor-CGkePkVp.js       39.27 kB 
+check	Run pnpm check	2026-12-10T04:11:56.5149965Z apps/extension build:   ├─ .output/chrome-mv3/chunks/settings-CG3uCA1b.js          10.74 kB 
+check	Run pnpm check	2026-12-10T04:11:56.5150910Z apps/extension build:   ├─ .output/chrome-mv3/chunks/site-mappings-ajqKcHLl.js     1.33 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5152097Z apps/extension build:   ├─ .output/chrome-mv3/assets/launch-CXUnPGOV.css           499 B    
+check	Run pnpm check	2026-12-10T04:11:56.5153134Z apps/extension build:   ├─ .output/chrome-mv3/assets/settings-BDeF_N8z.css         2.13 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5154132Z apps/extension build:   ├─ .output/chrome-mv3/assets/style-ygZ8eT00.css            496 B    
+check	Run pnpm check	2026-12-10T04:11:56.5155137Z apps/extension build:   ├─ .output/chrome-mv3/assets/0a3c8-DROfAiJG.svg            253 B    
+check	Run pnpm check	2026-12-10T04:11:56.5156138Z apps/extension build:   ├─ .output/chrome-mv3/assets/0a7eb-BFrWJVyw.svg            254 B    
+check	Run pnpm check	2026-12-10T04:11:56.5157104Z apps/extension build:   ├─ .output/chrome-mv3/assets/142c3-DplbXIqz.svg            1.28 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5158035Z apps/extension build:   ├─ .output/chrome-mv3/assets/23c0d-CLQXTGD4.svg            3.82 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5159457Z apps/extension build:   ├─ .output/chrome-mv3/assets/26f74-BplHQcRZ.svg            496 B    
+check	Run pnpm check	2026-12-10T04:11:56.5160384Z apps/extension build:   ├─ .output/chrome-mv3/assets/3c372-BCHV_EAI.svg            2.85 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5161303Z apps/extension build:   ├─ .output/chrome-mv3/assets/40781-ChzNcmNy.svg            1.69 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5162361Z apps/extension build:   ├─ .output/chrome-mv3/assets/4876a-Ci_4ilv7.svg            1.00 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5163299Z apps/extension build:   ├─ .output/chrome-mv3/assets/4b6e8-CFMPRwz-.png            59.05 kB 
+check	Run pnpm check	2026-12-10T04:11:56.5164237Z apps/extension build:   ├─ .output/chrome-mv3/assets/51417-iAIdTVz3.svg            3.76 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5165199Z apps/extension build:   ├─ .output/chrome-mv3/assets/5da90-Do8FEGUs.svg            1.69 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5166178Z apps/extension build:   ├─ .output/chrome-mv3/assets/63e06-C-dsnenT.svg            1.94 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5167142Z apps/extension build:   ├─ .output/chrome-mv3/assets/77bcc-BjGOj8DA.svg            1.31 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5168088Z apps/extension build:   ├─ .output/chrome-mv3/assets/7b4cf-Cr73NDFF.svg            1.19 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5169002Z apps/extension build:   ├─ .output/chrome-mv3/assets/ad04a-Dwu1DIfq.svg            1.51 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5170094Z apps/extension build:   ├─ .output/chrome-mv3/assets/ba637-ysdhXpH3.svg            256 B    
+check	Run pnpm check	2026-12-10T04:11:56.5171033Z apps/extension build:   ├─ .output/chrome-mv3/assets/c1516-CJTgawP2.svg            1.18 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5172331Z apps/extension build:   ├─ .output/chrome-mv3/assets/capture-layer-CLoHfobq.png    213.77 kB
+check	Run pnpm check	2026-12-10T04:11:56.5173200Z apps/extension build:   ├─ .output/chrome-mv3/assets/f5bae-BPBREZ8v.svg            2.64 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5174152Z apps/extension build:   ├─ .output/chrome-mv3/assets/fc08a-_JdUEpkx.svg            647 B    
+check	Run pnpm check	2026-12-10T04:11:56.5175174Z apps/extension build:   ├─ .output/chrome-mv3/assets/inter-tight-400-BBdFBZlZ.ttf  298.26 kB
+check	Run pnpm check	2026-12-10T04:11:56.5176255Z apps/extension build:   ├─ .output/chrome-mv3/assets/inter-tight-500-SB3qK8yR.ttf  301.47 kB
+check	Run pnpm check	2026-12-10T04:11:56.5177184Z apps/extension build:   ├─ .output/chrome-mv3/assets/pencil-idle-BXiKBdSZ.svg      1.26 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5178176Z apps/extension build:   ├─ .output/chrome-mv3/icons/128.png                        8.93 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5179126Z apps/extension build:   └─ .output/chrome-mv3/licenses/Inter-Tight-OFL.txt         4.38 kB  
+check	Run pnpm check	2026-12-10T04:11:56.5180073Z apps/extension build: Σ Total size: 1.31 MB                                      
+check	Run pnpm check	2026-12-10T04:11:56.5180755Z apps/extension build: [success] Finished in 583 ms
+check	Run pnpm check	2026-12-10T04:11:56.5392853Z apps/extension build: Done
+check	Run pnpm check	2026-12-10T04:11:56.7663297Z 
+check	Run pnpm check	2026-12-10T04:11:56.7664273Z > chirp-workspace@0.0.0 test /home/runner/work/bluenest-bugshot/bluenest-bugshot
+check	Run pnpm check	2026-12-10T04:11:56.7665192Z > vitest run && pnpm --filter @chirp/extension test && pnpm --filter @chirp/worker test
+check	Run pnpm check	2026-12-10T04:11:56.7665688Z 
+check	Run pnpm check	2026-12-10T04:11:57.0061977Z 
+check	Run pnpm check	2026-12-10T04:11:57.0079318Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.0.4 ^[[39m^[[90m/home/runner/work/bluenest-bugshot/bluenest-bugshot^[[39m
+check	Run pnpm check	2026-12-10T04:11:57.0098095Z 
+check	Run pnpm check	2026-12-10T04:11:57.3021150Z  ^[[32m✓^[[39m packages/shared/src/database-people.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 28^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:11:57.3127045Z  ^[[32m✓^[[39m packages/shared/src/setup.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 42^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:11:57.5284911Z  ^[[32m✓^[[39m packages/shared/src/send.test.ts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[32m 15^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:11:57.6520302Z  ^[[32m✓^[[39m scripts/direct-notion.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[33m 458^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:11:57.7252290Z  ^[[32m✓^[[39m packages/shared/src/site-mappings.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 12^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:11:57.7978896Z  ^[[32m✓^[[39m scripts/pixel-diff.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 16^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:11:57.8473526Z  ^[[32m✓^[[39m scripts/manifest-policy.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 5^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:11:57.9006283Z  ^[[32m✓^[[39m scripts/live-annotation-guard.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 3^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:11:58.3547740Z  ^[[32m✓^[[39m scripts/verified-download.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 903^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:11:58.3549047Z    ^[[33m^[[2m✓^[[22m^[[39m rejects a mismatched Content-Range even when the payload length looks correct^[[33m 306^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:11:58.3550215Z    ^[[33m^[[2m✓^[[22m^[[39m rejects a truncated range body instead of accepting a partial file^[[33m 303^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:11:58.3588087Z 
+check	Run pnpm check	2026-12-10T04:11:58.3592441Z ^[[2m Test Files ^[[22m ^[[1m^[[32m9 passed^[[39m^[[22m^[[90m (9)^[[39m
+check	Run pnpm check	2026-12-10T04:11:58.3593239Z ^[[2m      Tests ^[[22m ^[[1m^[[32m44 passed^[[39m^[[22m^[[90m (44)^[[39m
+check	Run pnpm check	2026-12-10T04:11:58.3593848Z ^[[2m   Start at ^[[22m 04:11:57
+check	Run pnpm check	2026-12-10T04:11:58.3596306Z ^[[2m   Duration ^[[22m 1.34s^[[2m (tests 71%, import 17%, transform 11%, worker 2%)^[[22m
+check	Run pnpm check	2026-12-10T04:11:58.3606877Z 
+check	Run pnpm check	2026-12-10T04:11:58.5963630Z 
+check	Run pnpm check	2026-12-10T04:11:58.5964636Z > @chirp/extension@0.0.0 test /home/runner/work/bluenest-bugshot/bluenest-bugshot/apps/extension
+check	Run pnpm check	2026-12-10T04:11:58.5965468Z > vitest run
+check	Run pnpm check	2026-12-10T04:11:58.5965587Z 
+check	Run pnpm check	2026-12-10T04:11:59.2194801Z 
+check	Run pnpm check	2026-12-10T04:11:59.2198097Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.0.4 ^[[39m^[[90m/home/runner/work/bluenest-bugshot/bluenest-bugshot/apps/extension^[[39m
+check	Run pnpm check	2026-12-10T04:11:59.2198749Z 
+check	Run pnpm check	2026-12-10T04:11:59.8062695Z  ^[[32m✓^[[39m src/settings.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[32m 134^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:00.0255127Z  ^[[32m✓^[[39m src/editor-background.test.ts ^[[2m(^[[22m^[[2m21 tests^[[22m^[[2m)^[[22m^[[32m 159^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:00.0641669Z  ^[[32m✓^[[39m src/direct-send.test.ts ^[[2m(^[[22m^[[2m15 tests^[[22m^[[2m)^[[22m^[[33m 391^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:00.2093974Z  ^[[32m✓^[[39m src/inpage.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[32m 52^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:00.3533068Z  ^[[32m✓^[[39m src/auth.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[32m 65^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:00.4040283Z  ^[[32m✓^[[39m src/proof.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[32m 102^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:00.5034191Z  ^[[32m✓^[[39m src/local-attachments.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 34^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:00.5729524Z  ^[[32m✓^[[39m src/editor/annotations.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 10^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:00.5854421Z  ^[[32m✓^[[39m src/drafts.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 20^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:00.6799470Z  ^[[32m✓^[[39m src/capture-geometry.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 7^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:00.6830608Z 
+check	Run pnpm check	2026-12-10T04:12:00.6834377Z ^[[2m Test Files ^[[22m ^[[1m^[[32m10 passed^[[39m^[[22m^[[90m (10)^[[39m
+check	Run pnpm check	2026-12-10T04:12:00.6835028Z ^[[2m      Tests ^[[22m ^[[1m^[[32m84 passed^[[39m^[[22m^[[90m (84)^[[39m
+check	Run pnpm check	2026-12-10T04:12:00.6835650Z ^[[2m   Start at ^[[22m 04:11:59
+check	Run pnpm check	2026-12-10T04:12:00.6839171Z ^[[2m   Duration ^[[22m 1.46s^[[2m (tests 32%, transform 31%, import 29%, setup 6%, worker 1%)^[[22m
+check	Run pnpm check	2026-12-10T04:12:00.6849628Z 
+check	Run pnpm check	2026-12-10T04:12:00.9405438Z 
+check	Run pnpm check	2026-12-10T04:12:00.9406316Z > @chirp/worker@0.0.0 test /home/runner/work/bluenest-bugshot/bluenest-bugshot/apps/worker
+check	Run pnpm check	2026-12-10T04:12:00.9406753Z > vitest run
+check	Run pnpm check	2026-12-10T04:12:00.9406872Z 
+check	Run pnpm check	2026-12-10T04:12:01.4826351Z 
+check	Run pnpm check	2026-12-10T04:12:01.4829611Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.0.4 ^[[39m^[[90m/home/runner/work/bluenest-bugshot/bluenest-bugshot/apps/worker^[[39m
+check	Run pnpm check	2026-12-10T04:12:01.4830214Z 
+check	Run pnpm check	2026-12-10T04:12:05.1382914Z ^[[90mstderr^[[2m | tests/auth.test.ts^[[2m > ^[[22m^[[2mcallback persistence failure cannot replay a provider code or issue a session
+check	Run pnpm check	2026-12-10T04:12:05.1384125Z ^[[22m^[[39m[chirp] OAuth callback failure { phase: ^[[32m'persist_handoff'^[[39m, name: ^[[32m'Error'^[[39m }
+check	Run pnpm check	2026-12-10T04:12:05.1385374Z 
+check	Run pnpm check	2026-12-10T04:12:05.2838818Z ^[[90mstderr^[[2m | tests/auth.test.ts^[[2m > ^[[22m^[[2mprovider timeout consumes the callback state and returns a secret-safe failure
+check	Run pnpm check	2026-12-10T04:12:05.2840180Z ^[[22m^[[39m[chirp] OAuth callback failure { phase: ^[[32m'token_exchange'^[[39m, name: ^[[32m'Error'^[[39m }
+check	Run pnpm check	2026-12-10T04:12:05.2840724Z 
+check	Run pnpm check	2026-12-10T04:12:05.3166891Z  ^[[32m✓^[[39m tests/auth.test.ts ^[[2m(^[[22m^[[2m22 tests^[[22m^[[2m)^[[22m^[[33m 2113^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:05.3168478Z    ^[[33m^[[2m✓^[[22m^[[39m exchanges real Worker/D1 login flow for an opaque credential and provider-owner identity^[[33m 1133^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:05.5366244Z  ^[[32m✓^[[39m tests/attachments.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[33m 2334^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:05.5367889Z    ^[[33m^[[2m✓^[[22m^[[39m relays an exact single file and reuses a completed upload across retries^[[33m 1158^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:06.3190715Z  ^[[32m✓^[[39m tests/direct-send.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[32m 199^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:06.5428362Z  ^[[32m✓^[[39m tests/site-mappings.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 97^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:07.4290268Z  ^[[32m✓^[[39m tests/boundary.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[32m 83^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:07.7405118Z  ^[[32m✓^[[39m tests/screenshot.test.ts ^[[2m(^[[22m^[[2m52 tests^[[22m^[[2m)^[[22m^[[33m 4535^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:07.7406539Z    ^[[33m^[[2m✓^[[22m^[[39m relays original PNG directly to Notion and reuses its upload ID without any R2 binding^[[33m 1144^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:07.7407312Z    ^[[33m^[[2m✓^[[22m^[[39m concurrent asset relays preserve one immutable ID and one card^[[33m 440^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:07.7407977Z    ^[[33m^[[2m✓^[[22m^[[39m concurrent sends create one page even with separate request handlers^[[33m 443^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:07.8025102Z  ^[[32m✓^[[39m tests/direct-proof.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 629^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:07.8026444Z    ^[[33m^[[2m✓^[[22m^[[39m rechecks revocation after a queue wait, returns no secret on refresh lease or corrupt envelope^[[33m 558^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:07.8335107Z  ^[[32m✓^[[39m tests/request-runtime.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 1^[[2mms^[[22m^[[39m
+check	Run pnpm check	2026-12-10T04:12:07.8384804Z 
+check	Run pnpm check	2026-12-10T04:12:07.8388268Z ^[[2m Test Files ^[[22m ^[[1m^[[32m8 passed^[[39m^[[22m^[[90m (8)^[[39m
+check	Run pnpm check	2026-12-10T04:12:07.8389108Z ^[[2m      Tests ^[[22m ^[[1m^[[32m103 passed^[[39m^[[22m^[[90m (103)^[[39m
+check	Run pnpm check	2026-12-10T04:12:07.8389819Z ^[[2m   Start at ^[[22m 04:12:01
+check	Run pnpm check	2026-12-10T04:12:07.8393228Z ^[[2m   Duration ^[[22m 6.35s^[[2m (tests 69%, transform 23%, import 7%, worker 1%)^[[22m
+check	Run pnpm check	2026-12-10T04:12:07.8403115Z 
+check	Run pnpm check	2026-12-10T04:12:07.8403976Z ^[[2m    Isolate ^[[22m ^[[33m8 workers spawned^[[39m^[[2m · ~529ms startup each (spawn + environment, per file)^[[22m
+check	Run pnpm check	2026-12-10T04:12:07.8405382Z ^[[2m            ^[[22m ^[[2mat least ~881ms faster with ^[[22m^[[33misolate: false^[[39m^[[2m — reuses workers across files instead of one per file^[[22m
+check	Run pnpm check	2026-12-10T04:12:07.8406109Z 
+check	Run pnpm check	2026-12-10T04:12:08.1444024Z 
+check	Run pnpm check	2026-12-10T04:12:08.1444840Z > chirp-workspace@0.0.0 test:e2e /home/runner/work/bluenest-bugshot/bluenest-bugshot
+check	Run pnpm check	2026-12-10T04:12:08.1445289Z > playwright test
+check	Run pnpm check	2026-12-10T04:12:08.1445427Z 
+check	Run pnpm check	2026-12-10T04:12:08.9337104Z 
+check	Run pnpm check	2026-12-10T04:12:08.9337662Z Running 17 tests using 1 worker
+check	Run pnpm check	2026-12-10T04:12:08.9338005Z 
+check	Run pnpm check	2026-12-10T04:12:11.7557524Z   ✓   1 tests/e2e/capture-modes.spec.ts:23:150 › region preserves exact viewport pixels at DPR1 and zoom1 (2.5s)
+check	Run pnpm check	2026-12-10T04:12:14.1152290Z   ✓   2 tests/e2e/capture-modes.spec.ts:23:150 › region preserves exact viewport pixels at DPR2 and zoom1.25 (2.4s)
+check	Run pnpm check	2026-12-10T04:12:16.3121316Z   ✓   3 tests/e2e/capture-modes.spec.ts:23:150 › region preserves exact viewport pixels at DPR1 and zoom1 with a stable scrollbar gutter (2.2s)
+check	Run pnpm check	2026-12-10T04:12:19.0467838Z   ✓   4 tests/e2e/capture-modes.spec.ts:23:150 › region preserves exact viewport pixels at DPR2 and zoom1.25 with a stable scrollbar gutter (2.7s)
+check	Run pnpm check	2026-12-10T04:12:24.4101012Z   ✓   5 tests/e2e/capture-modes.spec.ts:26:1 › full-page stitching exactly matches independent full-document pixels and restores scroll/styles (5.4s)
+check	Run pnpm check	2026-12-10T04:12:29.4182160Z   ✓   6 tests/e2e/capture-modes.spec.ts:41:1 › full-page capture includes fixed and sticky content once and restores exact inline styles (5.0s)
+check	Run pnpm check	2026-12-10T04:12:32.3057779Z   ✓   7 tests/e2e/capture-modes.spec.ts:55:1 › canceling an active full-page capture restores the page and saves no partial draft (2.9s)
+check	Run pnpm check	2026-12-10T04:12:37.0640331Z   ✓   8 tests/e2e/capture-modes.spec.ts:59:1 › cancel preserves site style mutations made between full-page tiles (4.8s)
+check	Run pnpm check	2026-12-10T04:12:39.7331080Z   ✓   9 tests/e2e/capture-modes.spec.ts:74:1 › oversized pages fail visibly and immediately restore scroll and original attributes (2.7s)
+check	Run pnpm check	2026-12-10T04:12:47.9978816Z   ✓  10 tests/e2e/capture-modes.spec.ts:77:1 › source watchdog restores the page after native service-worker termination without a partial draft (8.3s)
+check	Run pnpm check	2026-12-10T04:12:49.9042136Z   ✓  11 tests/e2e/capture-modes.spec.ts:105:1 › pending destination draft keeps its original source and warns after same-tab navigation (1.9s)
+check	Run pnpm check	2026-12-10T04:12:52.4691715Z   ✓  12 tests/e2e/capture-modes.spec.ts:124:1 › dismissed pending draft is hidden and cannot be overwritten by another person or workspace (2.6s)
+check	Run pnpm check	2026-12-10T04:12:54.1715958Z   ✓  13 tests/e2e/editor.spec.ts:6:1 › editor preserves its draft, isolates styles, and uses the real bundled design assets (1.7s)
+check	Run pnpm check	2026-12-10T04:12:55.1463971Z   ✓  14 tests/e2e/foundation.spec.ts:7:1 › popup reaches its real worker before and after an extension reload (965ms)
+check	Run pnpm check	2026-12-10T04:12:56.2619004Z   ✓  15 tests/e2e/inpage.spec.ts:6:1 › native toolbar opens an isolated extension frame on the page and closes it without a new report or tab (1.1s)
+check	Run pnpm check	2026-12-10T04:13:06.7827379Z   ✘  16 tests/e2e/proof.spec.ts:112:1 › native saved editor retains edited fields and retries the same capture after reload (10.5s)
+check	Run pnpm check	2026-12-10T04:13:08.5106339Z   ✓  17 tests/e2e/restricted-pages.spec.ts:6:1 › restricted native tabs request the correct notification without injection, capture, auth or a report (1.3s)
+check	Run pnpm check	2026-12-10T04:13:08.5391771Z 
+check	Run pnpm check	2026-12-10T04:13:08.5395995Z 
+check	Run pnpm check	2026-12-10T04:13:08.5404045Z   1) tests/e2e/proof.spec.ts:112:1 › native saved editor retains edited fields and retries the same capture after reload 
+check	Run pnpm check	2026-12-10T04:13:08.5404662Z 
+check	Run pnpm check	2026-12-10T04:13:08.5404935Z     Error: expect(received).toEqual(expected) // deep equality
+check	Run pnpm check	2026-12-10T04:13:08.5405177Z 
+check	Run pnpm check	2026-12-10T04:13:08.5405272Z     - Expected  - 1
+check	Run pnpm check	2026-12-10T04:13:08.5405503Z     + Received  + 3
+check	Run pnpm check	2026-12-10T04:13:08.5405613Z 
+check	Run pnpm check	2026-12-10T04:13:08.5405699Z     - Array []
+check	Run pnpm check	2026-12-10T04:13:08.5405882Z     + Array [
+check	Run pnpm check	2026-12-10T04:13:08.5406176Z     +   "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+check	Run pnpm check	2026-12-10T04:13:08.5406447Z     + ]
+check	Run pnpm check	2026-12-10T04:13:08.5406548Z 
+check	Run pnpm check	2026-12-10T04:13:08.5406816Z       641 |     await writeFile(test.info().outputPath('protected-original.png'),protectedBytes);
+check	Run pnpm check	2026-12-10T04:13:08.5407799Z       642 |     await writeFile(test.info().outputPath('captured-original.png'),Buffer.from(first.sourcePng!,'base64'));
+check	Run pnpm check	2026-12-10T04:13:08.5408292Z     > 643 |     expect(errors).toEqual([]);
+check	Run pnpm check	2026-12-10T04:13:08.5408657Z           |                    ^
+check	Run pnpm check	2026-12-10T04:13:08.5409084Z       644 |     const finalDraft = (await saved(worker))!;
+check	Run pnpm check	2026-12-10T04:13:08.5409707Z       645 |     await writeFile(test.info().outputPath('integration-evidence.json'), JSON.stringify({
+check	Run pnpm check	2026-12-10T04:13:08.5410500Z       646 |       scope: 'Actual Chromium capture, IndexedDB, editor, background bridge and reload; synthetic session and staging HTTP responses. No new live Notion card.',
+check	Run pnpm check	2026-12-10T04:13:08.5411197Z         at /home/runner/work/bluenest-bugshot/bluenest-bugshot/tests/e2e/proof.spec.ts:643:20
+check	Run pnpm check	2026-12-10T04:13:08.5411633Z 
+check	Run pnpm check	2026-12-10T04:13:08.5411966Z     Error Context: test-results/proof-native-saved-editor--91751-e-same-capture-after-reload/error-context.md
+check	Run pnpm check	2026-12-10T04:13:08.5412318Z 
+check	Run pnpm check	2026-12-10T04:13:08.5412414Z   1 failed
+check	Run pnpm check	2026-12-10T04:13:08.5413177Z     tests/e2e/proof.spec.ts:112:1 › native saved editor retains edited fields and retries the same capture after reload 
+check	Run pnpm check	2026-12-10T04:13:08.5413640Z   16 passed (60.0s)
+check	Run pnpm check	2026-12-10T04:13:08.5659698Z  ELIFECYCLE  Command failed with exit code 1.
+check	Run pnpm check	2026-12-10T04:13:08.5947794Z  ELIFECYCLE  Command failed with exit code 1.
+check	Run pnpm check	2026-12-10T04:13:08.6130421Z ##[error]Process completed with exit code 1.

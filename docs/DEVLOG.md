@@ -1,5 +1,19 @@
 # Dev log
 
+## 2026-12-10: Preserve native hosted-failure evidence without weakening assertions
+
+- Newerb612dcc passes previous cancel/navigation and popup guards but proof fails errors[] with
+  ERR_FILE_NOT_FOUND. [Failed log/no prior artifacts](staging/hosted-diagnostics-2026-12-10/README.md).
+  Console-only strings cannot identify asset/blob; no root-cause guess or historical-fix claim.
+- Shared credential-free diagnostic helper records safe local resource path/type/error/location,
+  stages and browser/server cleanup plus up to3owned screenshots. No query/blob IDs/other origins/
+  headers/bodies/auth/cookies. Existing error arrays/assertions unchanged. CI failure-only test-results
+  artifact with1day retention, official pinned upload-artifactv6, existing contents:read unchanged.
+- Initial13native49.1s pass; after marker/format edits final2affected12.3s/types pass and diagnostic
+  JSON closure markers verified. Count248 unchanged; no full248new-run/artifact-delivery/fix claim.
+  No runtime/deploy/new grant/paid/production/version/collector/live profile or Notion. Case study
+  updated with actual logs/records, no invented UI screenshot. Next hosted artifact investigation.
+
 ## 2026-12-10: Fix cramped launch-refusal popup; retain separate hosted failures
 
 - [Actual80px before/320px after](staging/launch-error-2026-12-10/README.md), width assertion fails

@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { PNG } from 'pngjs';
 import { exerciseAnnotations } from './annotation-actions';
 import type { SendRequest } from '../../packages/shared/src/send';
+import {nativeDiagnostics} from './native-diagnostics';
 import type { AnnotationDocument } from '../../apps/extension/src/editor/annotations';
 
 declare const chrome: {
@@ -132,6 +133,7 @@ test('native saved editor retains edited fields and retries the same capture aft
     response.end(html);
   });
   let context;
+  let diagnostics:ReturnType<typeof nativeDiagnostics>|undefined;
   let listening = false;
   const errors: string[] = [];
   let uncertainCreate = true;
@@ -168,6 +170,7 @@ test('native saved editor retains edited fields and retries the same capture aft
       ignoreDefaultArgs: ['--disable-extensions'],
       args: ['--enable-unsafe-extension-debugging'],
     });
+    diagnostics=nativeDiagnostics(context,test.info());
     context.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text());
     });
@@ -656,7 +659,9 @@ test('native saved editor retains edited fields and retries the same capture aft
     }, null, 2) + '\n');
   } finally {
     releaseCreate();
+    await diagnostics?.finish();
     await context?.close();
+    diagnostics?.mark('browser-closed');await diagnostics?.save();
     if (listening) {
       server.closeAllConnections();
       await new Promise<void>((resolve, reject) =>

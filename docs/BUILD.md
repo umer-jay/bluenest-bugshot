@@ -8,9 +8,10 @@ _Last updated: 2026-12-10. Full248 checks pass locally; two previous hosted nati
 
 ## Current screenshot milestone
 
-Latest [hostedc32ec41 failure evidence](staging/launch-error-2026-12-10/README.md) records native
-cancellation/navigation failures. Local248 checks pass after the popup fix; hosted recovery is not
-claimed. Investigate without masking errors or blanket retries before advancing release claims.
+Latest [hostedb612dcc failure evidence/diagnostics](staging/hosted-diagnostics-2026-12-10/README.md)
+passes prior cancellation/navigation cases but fails saved-editor errors on ERR_FILE_NOT_FOUND.
+Earlier failures remain intermittent. New resource/screenshot/cleanup collection awaits hosted
+execution; no root-cause fix, retry or suppression. Local248 checks passed before instrumentation.
 
 
 - Native in-page region/visible/full capture, annotations/privacy, fields, destinations, setup/repair,

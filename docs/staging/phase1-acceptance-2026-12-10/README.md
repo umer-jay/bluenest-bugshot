@@ -6,7 +6,7 @@ owned staging receipt proves its sample, not every theme/person/network conditio
 
 ## Current checkpoint
 
-Latest observed hostedc32ec41 fails cancellation/navigation while identity passes; [logs/status](../launch-error-2026-12-10/README.md). Current full248 local checks pass after the launch-error layout fix, but are not a hosted fix. Earlier successful heads below remain historical evidence.
+Latest hostedb612dcc passes earlier cancel/navigation cases but fails saved-editor errors[] on ERR_FILE_NOT_FOUND; [safe diagnostic collection and logs](../hosted-diagnostics-2026-12-10/README.md). Earlier failures remain intermittent, no root-cause fix claimed. Local248 checks passed before instrumentation; earlier successful heads below remain historical evidence.
 
 
 [Hosted run48458167131](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48458167131)

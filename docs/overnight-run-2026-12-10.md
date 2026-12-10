@@ -89,6 +89,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Launch error fixed80→320px with Settings/focus/overflow guards; full248 local/types/build pass. [Before/after/evidence](staging/launch-error-2026-12-10/README.md). Previous hostedc32ec41 fails cancellation/nav, identity passes; exact logs retained. Local pass not a hosted fix. Next investigate readiness/focus/cleanup without retry/suppression.
 
+- Hostedb612dcc passes earlier cancel/nav/popup but fails proof ERR_FILE_NOT_FOUND, location absent/no old artifacts. Added safe native resource/stage/cleanup/screenshot diagnostics and1day failure-only CI upload, assertions unchanged. Initial13native then final2affected/types pass; no root fix/full248new-run claim. [Evidence](staging/hosted-diagnostics-2026-12-10/README.md). Next new hosted result/artifact investigation.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.
