@@ -8,6 +8,11 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
+- **Current acceptance reconciled:** [matrix and remaining beta gates](staging/phase1-acceptance-2026-12-10/README.md),
+  [short BUILD](BUILD.md). Removed stale planned-infrastructure/30-second timing wording, retained
+  SPEC budgets/history and all open visual/speed/Slack/beta/release/legacy gates. Hosted5e765b4 full246
+  checks/dry-run green. Docs only, no extra card/tests or fabricated screenshot.
+
 - **Actual multipart worker-loss recovery passes:** [native interruption/Retry](staging/multipart-recovery-2026-12-10/README.md).
   PDF part1 HTTP200 held with owned durable inflight1; actual worker stop/new context keeps the same
   report/files. Retry uses a new upload generation, completes all3parts, exactly one card. Both
@@ -110,9 +115,9 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
-1. Reconcile the Phase1 acceptance matrix with the new actual ordinary-network, fault/recovery,
-   multipart and hosted evidence. Keep exact Figma/speed failures and untested theme/OS/legacy
-   scenarios explicit; prepare a concise current beta/release checklist without inflating scope.
+1. Assess native recovery from a transient editor-field metadata failure: saved capture/fields kept,
+   visible retry, successful reload without new OAuth or wrong-identity reuse. Use one bounded fault
+   in an owned ordinary-network flow; do not repeat generic successful sends without a new assertion.
 2. Continue one concrete remaining Phase1 acceptance gap per slice; use the evidence matrix and do
    not invent a live guest/legacy/theme pass. Do not repeat successful receipts without a new check.
 3. Keep strict Figma failed and later-phase collection off. No requirement waived by overnight order.

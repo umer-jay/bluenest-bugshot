@@ -1,5 +1,16 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Current acceptance, without counting tests as product completion
+
+The evidence matrix now includes ordinary multipart files, actual worker-loss recovery, metadata
+invalidation and hosted full246 checks. BUILD is shortened around present gates while preserving
+historical evidence and SPEC budgets. Stale planned-CI/old30-second target wording is corrected.
+
+[Current checklist](BUILD.md) and [requirement evidence/remaining beta gates](staging/phase1-acceptance-2026-12-10/README.md).
+Strict Figma, full-flow speed, Slack setup, broader client/teammate beta and release remain open.
+No extra card or invented screenshot for this docs step; [actual prior recovery screenshots](staging/multipart-recovery-2026-12-10/README.md)
+remain the UI evidence. No runtime/deployment/scope change.
+
 ## 2026-12-10 — Recover from a worker stopping during multipart upload
 
 A real worker stop after the PDF's first part returned HTTP200 left durable progress uncertain.

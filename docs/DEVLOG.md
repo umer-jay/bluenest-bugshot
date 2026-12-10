@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Reconcile the current screenshot acceptance and shorten BUILD
+
+- Updated [Phase1 matrix](staging/phase1-acceptance-2026-12-10/README.md) with actual ordinary
+  multipart/recovery, metadata invalidation, signed-off1s/15s timing and latest hosted5e765b4 full246
+  checks/dry-run. Removed obsolete relay-rollout-pending and uncontrolled30s wording, preserving
+  actual historical heads/limits. No product-complete claim; Figma16,913/full-flow22.17–23.70s open.
+- Replaced historical BUILD progression/contradictory planned-CI wording with current short checklist,
+  preserved SPEC phase budgets/IDs/later scope/release authority, linked earlier evidence/history.
+  Slack setup, three client themes, teammate/visible OS beta, legacy faults and release remain open.
+- Local evidence links/diff checks pass. No redundant tests/provider card/UI screenshot for docs;
+  preceding actual recovery screenshots remain referenced. Repo/Notion case study updated. No runtime,
+  deploy/new grant/paid/production/version/collector change. Next native field-metadata failure/retry.
+
 ## 2026-12-10: Recover the same report after native worker loss during multipart
 
 - Diagnostic helper pauses third successful file-send response: exact PDF progress remains

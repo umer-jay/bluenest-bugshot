@@ -71,6 +71,8 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
 
 - Multipart recovery: actual worker stopped with PDFpart1 inflight after HTTP200; same-ID Retry uses new upload generation/all3parts. Exactly1card, bothwholePNGs/full22MBPDF match hashes;36older reports unchanged,0errors. [Evidence](staging/multipart-recovery-2026-12-10/README.md). Hosted79dff46 full246 green. Next acceptance matrix/beta-checklist reconciliation.
 
+- Acceptance reconciled: shorter current BUILD, updated requirement/evidence/beta gates and exact1s/15s targets; obsolete planned-CI/relay-rollout wording corrected, SPEC budgets/history retained. Hosted5e765b4 full246 green. [Matrix](staging/phase1-acceptance-2026-12-10/README.md). Docs-only; next native field-metadata transient failure/retry if not already evidenced.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.
