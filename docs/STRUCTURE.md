@@ -2,6 +2,13 @@
 
 _Last updated: 2026-12-08 (v1.6.0 and local v2 foundation)_
 
+## Prepared v2 Slack discovery
+
+`apps/worker/src/slack-directory.ts` is the readonly provider adapter;
+`apps/worker/src/slack-route.ts` gates its GET route using the authenticated Notion workspace and
+optional Slack bindings. No Slack config, scope or secret is activated. [Evidence and pending
+mapping/UI integration](staging/slack-directory-2026-12-10/README.md). Posting remains Phase2.
+
 ## Latest v2 attachments
 
 `packages/shared/src/attachments.ts` defines immutable file references/manifests and bounded parts.

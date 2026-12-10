@@ -1,0 +1,1 @@
+Initial route test helper inferred its default object as requiring every optional Slack environment key. Passing unconfigured Env failed TS2345 (exactOptionalPropertyTypes). The helper now explicitly accepts Env; runtime configuration remains optional and tested. No runtime issue or check waiver.

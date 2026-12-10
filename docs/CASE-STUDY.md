@@ -1,5 +1,14 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Keep Slack discovery inside the authorized workspace
+
+The prepared GET route requires an active Chirp session and a configured Notion-workspace match
+before consulting the matching Slack team's bot. Disabled/incomplete setup and wrong workspaces
+make zero Slack calls. Workspace types, Worker build and all118 Worker tests pass, including7 new
+D1-backed route cases. It remains unconfigured and undeployed; no new permissions or messages.
+[Route evidence/remaining integration](staging/slack-directory-2026-12-10/README.md). No UI changed,
+so the actual screenshots already retained below remain the visual evidence.
+
 ## 2026-12-10 — Prepare Slack discovery without opening access
 
 The readonly public-channel adapter is prepared with8 mocked safety cases. All111 Worker checks,

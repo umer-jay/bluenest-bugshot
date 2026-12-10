@@ -1,5 +1,15 @@
 # Dev log
 
+## 2026-12-10: Gate prepared Slack directory by authenticated workspace
+
+- Added disabled-by-default GET route with four optional (unconfigured) bindings. Existing primary
+  session/origin gates run before configured Notion-workspace match and bot Slack-team check. No
+  query strings; bounded cursor header, safe projection/no-store, sanitized429/retry/error handling.
+- Workspace types/Worker build/all118 Worker tests pass, including7 new D1-backed route cases;
+  initial test-helper Env inference failure fixed and recorded. [Evidence](staging/slack-directory-2026-12-10/README.md).
+  No live Slack calls, secret/config/scope activation, deployment or new browser claim. Next compatible
+  mapping/channel contract preparation; live activation still needs approval and delivery is Phase2.
+
 ## 2026-12-10: Prepare public Slack directory without activating it
 
 - Added an unimported readonly Worker adapter and8 mocked safety cases. Team-bound bot identity,

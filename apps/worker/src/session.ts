@@ -6,6 +6,11 @@ export interface Env extends KeyConfig {
   SCREENSHOT_SEND_ENABLED?: string;
   DIRECT_NOTION_PROOF_ENABLED?: string;
   DIRECT_SEND_ENABLED?: string;
+  // Preparation only. All four values must be explicitly configured after scope approval.
+  SLACK_DIRECTORY_ENABLED?: string;
+  SLACK_NOTION_WORKSPACE_ID?: string;
+  SLACK_TEAM_ID?: string;
+  SLACK_BOT_TOKEN?: string;
   PROOF_DATA_SOURCE_ID?: string;
   PROOF_WORKSPACE_ID?: string;
   PROOF_PROJECT?: string;

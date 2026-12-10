@@ -1,3 +1,4 @@
+import { slackDirectory } from './slack-route';
 import { siteMappings } from './site-mappings';
 import { directSendRoute } from './direct-send';
 import { directProofAccess } from './direct-proof';
@@ -56,11 +57,12 @@ export default {
     const attachmentConfig=path==='/v1/attachments/config';
     const attachmentMatch=path.match(/^\/v1\/attachments\/([a-fA-F0-9-]{36})(?:\/(parts)\/(\d+)|\/(complete))?$/);
     const assetMatch = path.match(/^\/v1\/assets\/([a-fA-F0-9-]{36})$/);
+    const slackRoute=path==='/v1/slack/channels';
     const mappingsRoute=path==='/v1/site-mappings';
     const destinationsRoute=path==='/v1/destinations';
     const destinationMatch=path.match(/^\/v1\/destinations\/([a-fA-F0-9-]{36})(\/fields)?$/);
     const fieldsRoute = path === '/v1/proof/fields';
-    const configRoute = attachmentConfig || destinationsRoute || Boolean(destinationMatch) || fieldsRoute || path === '/v1/proof/config' || path === '/v1/proof/outputs';
+    const configRoute = slackRoute || attachmentConfig || destinationsRoute || Boolean(destinationMatch) || fieldsRoute || path === '/v1/proof/config' || path === '/v1/proof/outputs';
     if (!mappingsRoute && !directRoute && !directProofRoute && path !== '/v1/chirps' && !assetMatch && !attachmentMatch && !configRoute)
       return fail('INVALID_REQUEST', 'Route not found.', 404);
     if (
@@ -91,6 +93,7 @@ export default {
           'Reconnect to Notion. Your draft is saved.',
           401,
         );
+      if (slackRoute) return await slackDirectory(request,env,session,headers);
       if (mappingsRoute) return await siteMappings(request,env,session,headers);
       if (directRoute) return await directSendRoute(request, env, session, headers);
       if (directProofRoute) return await directProofAccess(request, env, session, headers);
