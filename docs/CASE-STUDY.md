@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Deploy preparation without activating Slack
+
+The staging Worker and additive metadata migration are live with Slack disabled. Readback confirms
+unchanged bindings, stored counts and40 saved drafts; real Notion schema read and both legacy/new
+mapping requests pass after reload. The actual Settings action reports unavailable, as intended.
+[Deployment, rollback and native evidence](staging/slack-rollout-2026-12-10/README.md).
+
+![Actual deployed Slack-unavailable state.](staging/slack-rollout-2026-12-10/slack-disabled.png)
+
+No permissions, Slack activation or billing change. A new-helper wording assertion was corrected;
+latest hosted CI separately failed the existing cancellation/scroll case and remains open. Strict
+Figma16,913, speed, live Slack and beta/release acceptance are still unfinished.
+
 ## 2026-12-10 — Save the Slack choice for this report only
 
 The composer checkbox now follows its captured site default and saves on/off locally across reopen.

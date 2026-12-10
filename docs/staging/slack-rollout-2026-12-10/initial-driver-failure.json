@@ -1,0 +1,55 @@
+{
+  "startedAt": "2026-12-10T08:28:44.528Z",
+  "ordinaryNetwork": true,
+  "reloaded": true,
+  "newReports": 0,
+  "mappingOrSchemaWrites": 0,
+  "extensionErrors": 0,
+  "pass": false,
+  "api": {
+    "retainedConnection": true,
+    "checks": [
+      {
+        "path": "/health",
+        "status": 200,
+        "valid": true
+      },
+      {
+        "path": "/v1/proof/outputs",
+        "status": 200,
+        "valid": true
+      },
+      {
+        "path": "/v1/site-mappings",
+        "status": 200,
+        "valid": true
+      },
+      {
+        "path": "/v1/site-mappings",
+        "requestedVersion": "2",
+        "status": 200,
+        "valid": true
+      },
+      {
+        "path": "/v1/slack/channels",
+        "status": 503,
+        "valid": true
+      },
+      {
+        "path": "/v1/slack/mappings",
+        "status": 503,
+        "valid": true
+      }
+    ],
+    "legacyMappingBodiesEqual": true
+  },
+  "ownedSourceInspection": {
+    "ok": true,
+    "compatible": true,
+    "correctSource": true
+  },
+  "failureClass": "Error",
+  "failure": "Read-only staging assertion or network check failed; inspect locally before publishing.",
+  "browserClosed": true,
+  "finishedAt": "2026-12-10T08:29:12.482Z"
+}

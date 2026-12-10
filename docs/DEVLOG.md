@@ -1,5 +1,15 @@
 # Dev log
 
+## 2026-12-10: Verify and deploy Slack-disabled staging preparation
+
+- Actual-target dry-run, unchanged bindings/runtime/account/D1 and retained rollback verified;
+  applied additive0006 and deployed6b4f1c49 at100%. Slack bindings/preferences absent, collectorOFF.
+- [Ordinary-network native readback](staging/slack-rollout-2026-12-10/README.md) passes4.8s: reload,
+  real schema, health/capabilities/mapping formats, safe503/UI,40drafts unchanged and zero errors.
+  Initial helper wording mistake retained/corrected; no app change/new cards or data writes.
+- Hosted58cf35d run48503786533 fails existing cancel-style case scrollY0 versus>500;22others pass.
+  Next inspect raw artifact/input evidence; no generalized reliability/Figma/speed/Slack acceptance.
+
 ## 2026-12-10: Wire durable composer Slack choice and keep unavailable delivery explicit
 
 - Existing conditional checkbox now uses saved snapshot and revisioned boolean-only update; queue

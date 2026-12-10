@@ -1,0 +1,41 @@
+{
+  "versionId": "6b4f1c49-e455-4f79-b5fb-294294caa375",
+  "rollbackVersionId": "05f1c6f3-893f-40c4-834c-42502001d5ca",
+  "deployment": {
+    "id": "25ee8dc8-bca8-4f64-a8d0-18f10b966a14",
+    "versions": [
+      {
+        "version_id": "6b4f1c49-e455-4f79-b5fb-294294caa375",
+        "percentage": 100
+      }
+    ],
+    "createdAt": "2026-12-10T08:24:36.870692Z"
+  },
+  "bindingsUnchanged": true,
+  "runtimeUnchanged": true,
+  "dataCountsUnchanged": true,
+  "inventory": [
+    {
+      "table_name": "site_mappings",
+      "n": 2,
+      "revisions": 14
+    },
+    {
+      "table_name": "chirp_sends",
+      "n": 39,
+      "revisions": 0
+    },
+    {
+      "table_name": "screenshot_assets",
+      "n": 20,
+      "revisions": 0
+    },
+    {
+      "table_name": "attachment_assets",
+      "n": 3,
+      "revisions": 0
+    }
+  ],
+  "configuredSlackPreferences": 0,
+  "slackBindingsAbsent": true
+}
