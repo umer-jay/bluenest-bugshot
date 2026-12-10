@@ -6,11 +6,11 @@ owned staging receipt proves its sample, not every theme/person/network conditio
 
 ## Current checkpoint
 
-[Hosted a8ce8ce](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48487726516) passes full250
-(44root/84extension/103Worker/19native), typecheck/build and staging dry-run. [Exact job/current
-review ZIP/native extracted first-time flow](../current-review-2026-12-10/README.md). No publication,
-deployment, sign-in or independently observed teammate onboarding. Earlier heads remain dated evidence
-in DEVLOG and their linked records; current green does not erase failed samples.
+[Hosted0419537](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48508825045) passes full327
+(47root/115extension/142Worker/23native), typecheck/build and staging dry-run. [Exact internal
+review ZIP/hash/extracted native first-time flow](../current-review-2026-12-10/README.md). Olda8ce8ce
+archive preserved; no publication/deployment/sign-in or independently observed teammate onboarding.
+Current green does not erase historical failed samples or waive acceptance.
 
 [Saved reload URL race](../stale-reload-2026-12-10/README.md) has a causal before/after regression;
 [post-open identity guards](../open-editor-identity-2026-12-10/README.md), [pending worker recovery](../pending-worker-2026-12-10/README.md)

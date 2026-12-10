@@ -1,6 +1,6 @@
 # Build checklist
 
-_Last updated: 2026-12-10. Hosted a8ce8ce full250 checks pass; remaining acceptance gates stay open._
+_Last updated: 2026-12-10. Hosted0419537 full327 checks pass; remaining acceptance gates stay open._
 
 [SPEC.md](SPEC.md) v1.1 with D28 is the signed-off scope. This is the current route through it;
 [acceptance evidence](staging/phase1-acceptance-2026-12-10/README.md), [HANDOFF](HANDOFF.md) and
@@ -8,12 +8,13 @@ _Last updated: 2026-12-10. Hosted a8ce8ce full250 checks pass; remaining accepta
 
 ## Current screenshot milestone
 
-Latest [hosted a8ce8ce](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48487726516)
-passes full250 (44root/84extension/103Worker/19native), types/build and staging dry-run.
-[Current pinned review ZIP](staging/current-review-2026-12-10/README.md) has guarded build/checksum
-and actual extracted native toolbar→disconnected→Settings/overlay removal/worker verification.
-No sign-in/provider calls, release or deploy. Earlier [intermittent close failure](staging/close-boundary-2026-12-10/README.md)
-remains unresolved; later green is not a causal fix or acceptance waiver.
+Latest [hosted0419537](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48508825045)
+passes full327 (47root/115extension/142Worker/23native), types/build and staging dry-run.
+[Current pinned internal ZIP](staging/current-review-2026-12-10/README.md) includes latest Slack wiring
+(inactive) and upload safeguards, guarded build/checksum and exact extracted native worker reload/
+toolbar→disconnected→Settings/overlay removal check. Zero sign-in/provider calls; no release/deploy.
+Olda8ce8ce archive preserved. This does not resolve historical [Close input failure](staging/close-input-2026-12-10/README.md)
+or establish general visual/performance/beta acceptance.
 
 The [saved reload URL race](staging/stale-reload-2026-12-10/README.md) is fixed with a before/after
 native regression and local/hosted validation. The observed stale-picker region reference is

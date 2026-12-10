@@ -1,0 +1,2 @@
+{"scope":"actual extracted current staging ZIP in disposable native Chromium","extensionId":"gmknjfdedebmobcefndohefichghmdfj","toolbarDisconnected":true,"settingsOpened":true,"hostDetached":true,"workerResponded":true,"providerRequests":0,"errors":0}
+Owned browser/server closed; temporary extracted profile removed.

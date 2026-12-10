@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Refresh exact internal review archive and native extracted install
+
+- [Pinned0419537 candidate](staging/current-review-2026-12-10/README.md),48files/733,537bytes,
+  SHA256346350d5…fd2b26. Guarded clean-runtime/stableHEAD build and member roundtrip; hosted
+ 48508825045 passes327/types/build/template dry-run. Old a8ce8ce evidence/archives preserved.
+- New reusable review-install helper checks checksum/inventory/extraction and native exact archive:
+  expectedID/workerreload/toolbar disconnected→Settings/overlay removed,0provider/errors, fresh
+  browser/server/temp profile/extracted files cleaned. Retained profile/data untouched.
+- Internal review only, not observed teammate onboarding/distribution/release. Version/key/grants
+  unchanged, collectorOFF/Slackinactive/WorkersFree requirement. Strict16,913 and broader performance/
+  input-history/liveSlack/beta gates remain open. Build stdout trailing spaces normalized in docs;
+  ignored raw build log retained. Next concrete independent acceptance gap, no success-only reruns.
+
 ## 2026-12-10: Verify disconnect during both in-flight screenshot requests
 
 - [Controlled local integration](staging/parallel-disconnect-2026-12-10/README.md) removes connection

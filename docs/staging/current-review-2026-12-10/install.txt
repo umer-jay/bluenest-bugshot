@@ -1,2 +1,18 @@
-{"scope":"actual extracted current staging ZIP in disposable native Chromium","extensionId":"gmknjfdedebmobcefndohefichghmdfj","toolbarDisconnected":true,"settingsOpened":true,"hostDetached":true,"workerResponded":true,"providerRequests":0,"errors":0}
-Owned browser/server closed; temporary extracted profile removed.
+{
+  "sourceHead": "0419537b3ee6e080740e73e5a86ba0cc6dec8fdf",
+  "archiveSha256": "346350d5cea3cd74b789ba1c676319e1992e7641486248660cceeca740fd2b26",
+  "archiveChecked": true,
+  "providerRequests": 0,
+  "errors": 0,
+  "complete": true,
+  "membersChecked": 48,
+  "extensionId": "gmknjfdedebmobcefndohefichghmdfj",
+  "workerReloaded": true,
+  "workerResponded": true,
+  "toolbarDisconnected": true,
+  "settingsOpened": true,
+  "hostDetached": true,
+  "browserClosed": true,
+  "serverClosed": true,
+  "temporaryProfileRemoved": true
+}

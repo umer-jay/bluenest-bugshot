@@ -12,6 +12,11 @@ belongs in [DEVLOG.md](DEVLOG.md).
   Bluenest Bugshot checkout remains untouched. Commit/push each verified step; no main/history/version
   or new grants/paid/production/subagents. Continuous work supersedes noon/paced slices; one-minute
   idle safety continuation remains enabled. Owned caffeinate PID5543/session43623 active.
+- **Current review candidate refreshed:** [0419537 ZIP/checksum/extracted native check](staging/current-review-2026-12-10/README.md).
+  48files/733,537bytes/SHA256346350d5…fd2b26; hosted48508825045 full327/types/build/template green.
+  Exact extracted ID/workerreload/native toolbar→disconnected→Settings/removal pass,0provider/errors,
+  disposable browser/server/profile cleaned; retained login untouched. Olda8ce8ce archive/evidence
+  preserved. Internal review only, not independent onboarding/distribution/release approval.
 - **Disconnect boundary verified locally:** [23 direct-send cases/types](staging/parallel-disconnect-2026-12-10/README.md).
   Remove connection while both image requests held; replies may finish, but no context/claim/create.
   Request/images retained; same-person/workspace newcredential Retry reuses images/creates1card.
@@ -52,7 +57,7 @@ belongs in [DEVLOG.md](DEVLOG.md).
 - **Core path:** native visible/region/full-page capture, tools/privacy, fields/destinations/setup,
   files/drafts/direct Notion send and actual receipt/upload/multipart/rapid-input recovery have
   sample evidence. Download verification and sticky headers fixed; historical failures retained.
-  Existing pinned review ZIP is oldera8ce8ce, not the latest implementation or a release.
+  Current internal review ZIP is pinned0419537 above; older archives remain history, no release.
 - **Open acceptance:** strict Figma16,913 raw pixels (original2:17532/aligned44:14 preserved), full
   speed<15s/distribution/Free cold-quota breadth, live Slack setup, another tester's README setup,
   three real themes (only Pastael), visible restricted-page OS toast, legacy-relay fault breadth,

@@ -1,5 +1,17 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Bring the internal review package up to date
+
+New source0419537 ZIP contains current Slack wiring (still inactive) and upload safeguards. Guarded
+build, archive/member hashes and exact extracted native flow pass; hosted327 checks are green.
+Fresh profile opens the toolbar’s disconnected screen and Settings with zero provider calls/errors.
+Browser/server/temp files close; retained login/drafts stay untouched. [Package, checksum and evidence](staging/current-review-2026-12-10/README.md).
+
+![Actual exact extracted review candidate opened via native toolbar.](staging/current-review-2026-12-10/disconnected-toolbar.png)
+
+Old a8ce8ce archive/evidence preserved. This is an internal candidate, not teammate onboarding,
+distribution or release approval. Figma16,913 and broader speed/input-history/live Slack/beta remain open.
+
 ## 2026-12-10 — Disconnect safely while both screenshots are uploading
 
 A controlled local test removes the connection after both screenshot requests start. Existing calls
