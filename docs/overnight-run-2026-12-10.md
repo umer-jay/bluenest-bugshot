@@ -107,6 +107,12 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
   no output on equality. [Evidence](staging/region-artifacts-2026-12-10/README.md). Prior region cause
   remains open; next hosted result/raw failure diagnosis. No real profile/provider or runtime change.
 
+- Current acceptance records reconciled against hosted cfa5859 full 248/types/build/dry-run success.
+  HANDOFF shortened; BUILD/matrix no longer present historical blob/region failures as latest head.
+  Reproduced reload fix distinguished from still-unresolved intermittent region/cancel/navigation.
+  [Exact CI/reconciliation](staging/checkpoint-2026-12-10/README.md). Docs links/whitespace verified;
+  no extra runtime/test/browser/card action. All visual/speed/Slack/beta/release gates retained.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

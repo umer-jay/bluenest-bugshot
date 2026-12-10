@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Reconcile current acceptance records with hosted green
+
+- [Exact cfa5859 hosted checkpoint](staging/checkpoint-2026-12-10/README.md) passes full 248
+  cases/types/build/staging dry-run. Updated BUILD and acceptance checkpoint; shortened HANDOFF’s
+  current-state section instead of stacking historical failed/passing heads as simultaneous status.
+- Preserved dated failures/evidence and all open gates. Saved-reload URL race is reproduced/fixed;
+  intermittent region/cancel/navigation and broader network reliability remain unresolved. Figma,
+  speed, Slack Phase1, client/teammate beta and release are still open; no product-complete claim.
+- Documentation only: checked exact hosted head/jobs, all relative links in four reconciled docs and
+  whitespace. No extra tests/provider cards/browser/deploy/reference/grants/version change.
+  Repo/Notion case study updated; existing actual screenshots retained without inventing a new UI.
+
+
 ## 2026-12-10: Preserve exact region inputs on failure; hosted reload fix passes
 
 - Hosted 7604313 full check/staging dry-run pass. [Result and region diagnostics](staging/region-artifacts-2026-12-10/README.md).

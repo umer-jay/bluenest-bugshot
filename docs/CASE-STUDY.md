@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Make the current acceptance status unambiguous
+
+The latest hosted cfa5859 passes 248 checks/types/build and staging dry-run. HANDOFF, BUILD and the
+acceptance checkpoint now distinguish the fixed saved-reload URL race from historical intermittent
+region/cancel/navigation failures. Earlier evidence is preserved; all product gates remain open.
+
+![Existing actual passing region fixture; reused evidence, no new UI run for this documentation step.](staging/region-artifacts-2026-12-10/native-fixture.png)
+
+[Exact CI head/job and reconciliation limits](staging/checkpoint-2026-12-10/README.md).
+No extra provider card, runtime change or fabricated screenshot. Next use the remaining acceptance
+matrix for one meaningful gap; do not repeat resolved fault checks solely to accumulate passes.
+
+
 ## 2026-12-10 — Keep the evidence needed to diagnose a pixel failure
 
 The saved-reload fix passes the hosted full check. The separate intermittent region comparison

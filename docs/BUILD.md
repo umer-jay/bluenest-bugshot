@@ -1,6 +1,6 @@
 # Build checklist
 
-_Last updated: 2026-12-10. Full248 checks pass locally; two previous hosted native failures remain open._
+_Last updated: 2026-12-10. Latest hosted cfa5859 full 248 checks pass; acceptance gates below remain open._
 
 [SPEC.md](SPEC.md) v1.1 with D28 is the signed-off scope. This is the current route through it;
 [acceptance evidence](staging/phase1-acceptance-2026-12-10/README.md), [HANDOFF](HANDOFF.md) and
@@ -8,23 +8,21 @@ _Last updated: 2026-12-10. Full248 checks pass locally; two previous hosted nati
 
 ## Current screenshot milestone
 
-Current preview cleanup passes its native invariant, but the latest full check fails one DPR1 region
-pixel equality case (types/build/231units +16native pass). [Exact current evidence](staging/preview-lifetime-2026-12-10/README.md).
-Hosted2c2c0e4 previously passed248; this is not a new full-pass or historical-cause claim.
+Latest [hosted cfa5859 check](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48476140459)
+passes all 248 cases, type checks/build and staging template dry-run. This is credential-free CI,
+not deployment or a real-provider run. [Exact head/job](staging/checkpoint-2026-12-10/hosted.json).
 
-
-Latest [hostedb612dcc failure evidence/diagnostics](staging/hosted-diagnostics-2026-12-10/README.md)
-passes prior cancellation/navigation cases but fails saved-editor errors on ERR_FILE_NOT_FOUND.
-Earlier failures remain intermittent. New resource/screenshot/cleanup collection awaits hosted
-execution; no root-cause fix, retry or suppression. Local248 checks passed before instrumentation.
-
+The [saved reload URL race](staging/stale-reload-2026-12-10/README.md) is fixed with a before/after
+native regression and local/hosted validation. The intermittent region pixel failure remains
+unresolved; [raw inputs and exact first-pixel diagnostics](staging/region-artifacts-2026-12-10/README.md)
+will persist on recurrence. Earlier cancel/navigation failures remain unproven, despite later passes.
+Existing assertions stay strict; no masks, tolerance, retries or rerun-to-green claims.
 
 - Native in-page region/visible/full capture, annotations/privacy, fields, destinations, setup/repair,
   shared mappings, extra files and saved drafts have local and actual staging evidence.
 - Actual ordinary-network receipts verify complete images and a 22 MB multipart PDF. Native lost
   receipt, worker loss during screenshot/PDF upload, and rapid input retain one card and exact files.
   [Latest recovery proof](staging/multipart-recovery-2026-12-10/README.md).
-- Hosted 5e765b4 passes246 checks and staging dry-run. Live provider checks are separate.
 - Workers stays **Free**. Direct browser media delivery removes media bytes from control routes;
  44 earlier sampled controls used 1–5 ms CPU. No general CPU/cold/auth/quota guarantee. Old frozen
   drafts retain relay. Research collector stays OFF; capture research remains Inconclusive.

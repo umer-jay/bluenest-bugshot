@@ -6,14 +6,17 @@ owned staging receipt proves its sample, not every theme/person/network conditio
 
 ## Current checkpoint
 
-Latest hostedb612dcc passes earlier cancel/navigation cases but fails saved-editor errors[] on ERR_FILE_NOT_FOUND; [safe diagnostic collection and logs](../hosted-diagnostics-2026-12-10/README.md). Earlier failures remain intermittent, no root-cause fix claimed. Local248 checks passed before instrumentation; earlier successful heads below remain historical evidence.
+Latest [hosted cfa5859 run](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48476140459)
+passes all 248 cases (44 root, 84 extension, 103 Worker, 17 native), typecheck/build and staging
+template dry-run: [exact current head/job status](../checkpoint-2026-12-10/hosted.json).
+This is credential-free CI, not a deploy or automatic real-provider run. Earlier linked CI records
+remain historical; future heads require their own status.
 
-
-[Hosted run48458167131](https://github.com/umer-jay/bluenest-bugshot/actions/runs/48458167131)
-at 5e765b4 passes full 246 checks (44 root,84 extension,103 Worker,15 native), typecheck/build and
-staging dry-run: [exact head/job status](latest-ci.json). This is credential-free CI, not a deploy or
-an automatic real-provider CI run. [Initial foundation CI record](ci.json) remains historical.
-Future heads require their own status. No local full-suite rerun for this documentation reconciliation.
+The [saved-reload image URL race](../stale-reload-2026-12-10/README.md) has a deterministic
+before-fail/after-pass regression and local/hosted full validation. The earlier intermittent region
+RGBA mismatch remains unresolved; [failure-only raw images and first differing pixel](../region-artifacts-2026-12-10/README.md)
+are now retained. Earlier cancellation/navigation samples also have no proven cause. Subsequent
+passes do not erase their evidence; no masks/tolerance/retry or finalized-product claim.
 
 The core owned screenshot-to-Notion path has actual ordinary-network receipts and exact files,
 including 22 MB multipart and native fault recovery. Phase1 is **not accepted as complete**. Main
