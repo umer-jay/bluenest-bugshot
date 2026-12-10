@@ -8,9 +8,13 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Latest verified hosted head:** 6e68fc3 [full249/types/build/dry-run passes](staging/review-bundle-2026-12-10/previous-hosted.json).
+- **Latest verified hosted head:** 8f988c4 [full249/types/build/dry-run passes](staging/bundle-source-2026-12-10/previous-hosted.json).
   Earlier [432c200 close failure](staging/close-boundary-2026-12-10/README.md) remains unresolved;
   DOM-click/Boolean session markers are ready for recurrence. No runtime fix/waiver from later green.
+- **Review packager source guard:** [controlled dirty refusal/clean rebuild](staging/bundle-source-2026-12-10/README.md).
+  One command refuses dirty runtime inputs, rebuilds then checks source/HEAD again. Clean8f988c4
+  ZIP matches prior native-tested bytes/checksum; no redundant browser test. Current local ZIP path
+  and exact provenance limits linked. Not a toolchain attestation or release.
 - **Staging review ZIP ready locally:** [archive/checksum/install evidence](staging/review-bundle-2026-12-10/README.md).
   Fresh build,2policy checks and actual extracted-ZIP native install pass; same ID/Settings/worker,
   zero errors/provider calls.49files/730,460bytes, font license kept, exact round-trip inventory.

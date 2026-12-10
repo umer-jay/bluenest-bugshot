@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Guard staging bundle against stale output
+
+- [Packager source guard](staging/bundle-source-2026-12-10/README.md) refuses dirty runtime/shared/
+  manifest/build inputs, rebuilds itself, then checks source/HEAD again. Stdout stays JSON; build logs
+  stderr. Controlled untracked-file probe refuses before build and is removed. No app source edit.
+- Clean guarded8f988c4 build produces same49files/730,460byte ZIP and exact checksum as prior
+  extracted-native-install evidence. No redundant browser run; syntax/links/checksum checks pass.
+  This is not full environment/toolchain attestation, cross-platform build or secret-string audit.
+- ONBOARDING simplified to one command. Repo/Notion case study references actual prior Settings
+  screenshot for byte-identical archive. Prior hosted8f988c4 full249/dry-run green; intermittent
+  causes/Figma/speed/Slack/beta/release gates open. No grants/version/key/deploy/paid/collector change.
+
+
 ## 2026-12-10: Prepare and load a staging review ZIP
 
 - [Portable review bundle](staging/review-bundle-2026-12-10/README.md): source6e68fc3,730,460bytes/

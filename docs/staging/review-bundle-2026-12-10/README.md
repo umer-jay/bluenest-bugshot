@@ -3,7 +3,8 @@
 A locally prepared ZIP makes the current build portable for review. It has not been distributed,
 uploaded to a store, released or deployed. Source extension head: 6e68fc32a240; version/key/grants
 unchanged. Generated ZIP stays in ignored dist; packaging script, exact inventory and evidence are
-in Git. Rebuild before packaging another head; the script does not independently prove provenance.
+in Git. The current [source guard](../bundle-source-2026-12-10/README.md) rebuilds and checks clean runtime
+inputs before packaging another head; this is not independent toolchain attestation.
 
 Local archive: `dist/staging-review/6e68fc32a240/chirp-staging-review.zip`
 Size: 730,460 bytes / 49 files. [Exact inventory](inventory.json), [SHA256SUMS](SHA256SUMS).
@@ -11,8 +12,8 @@ SHA-256: `76766f92adc0d85bcf2b8ed457bd0f41b1fa59deb937afc9422e292fa538b23c`
 
 ## Prepare and install
 
-1. From the repo: `npx --yes pnpm@10.23.0 --filter @chirp/extension build`, then
-   `python3 scripts/package-staging.py` (Python3 standard library only).
+1. From the repo run `python3 scripts/package-staging.py`. It checks runtime inputs and invokes
+   the pinned pnpm extension build; Python uses only its standard library.
 2. The script prints its output directory. From there, `shasum -a 256 -c SHA256SUMS` checks the ZIP.
 3. Unzip it and keep the extracted `chirp-staging-review` folder. In an isolated Chrome profile,
    open `chrome://extensions`, enable Developer mode, choose Load unpacked, select that folder

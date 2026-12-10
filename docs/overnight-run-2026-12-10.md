@@ -146,6 +146,12 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
   Local ignored ZIP, no distribution/release/version/grants/deploy. Prior6e68fc3 hosted249 green;
   intermittent issues remain open. Next teammate review when available, no false onboarding claim.
 
+- Packager source guard now refuses dirty runtime/build inputs and rebuilds itself/rechecks HEAD.
+  Controlled untracked-file refusal probe removed, clean8f988c4 archive exactly matches prior native-
+  tested ZIP checksum. [Guard/build/evidence](staging/bundle-source-2026-12-10/README.md). One-command
+  onboarding updated, no redundant browser/provider run or UI/source/grant/deploy change. Prior
+  hosted8f988c4 full249 green; all unresolved acceptance gates remain.
+
 ## Morning report
 
 Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

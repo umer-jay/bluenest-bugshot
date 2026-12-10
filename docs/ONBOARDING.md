@@ -53,9 +53,10 @@ and loaded through Chrome Developer mode in an isolated profile. Keep the extrac
 place and select the folder containing manifest.json. It uses the existing extension ID, so use a
 separate profile from team v1. It is staging-only, includes diagnostic pages and is not release approval.
 
-Developers can rebuild and package with `npx --yes pnpm@10.23.0 --filter @chirp/extension build`,
-then `python3 scripts/package-staging.py`. The script prints an ignored dist directory with ZIP,
-inventory and SHA256SUMS. No Notion credentials, browser profile, deployment or publication is needed.
+Developers can run `python3 scripts/package-staging.py` with Python3 and Node available. It refuses
+uncommitted extension/shared/build-input changes, builds the extension with pinned pnpm, and checks
+HEAD/inputs again before packaging. The script prints an ignored dist directory with ZIP,
+inventory and SHA256SUMS; build diagnostics go to stderr. No Notion credentials, browser profile, deployment or publication is needed.
 
 ## v2 foundation development
 

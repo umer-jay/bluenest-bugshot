@@ -1,5 +1,17 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Prevent packaging an out-of-date build
+
+The staging packager now refuses uncommitted runtime inputs, builds itself and rechecks source/HEAD.
+A controlled untracked-file probe verifies refusal; clean input produces the same ZIP checksum as
+the candidate already loaded successfully in Chromium. No repeated browser run is needed for equal bytes.
+
+![Previously recorded extracted Settings for the byte-identical ZIP.](staging/review-bundle-2026-12-10/extracted-settings.png)
+
+[Guard evidence, build and checksum](staging/bundle-source-2026-12-10/README.md).
+One-command staging preparation is documented; no distribution/release or broad reproducibility claim.
+
+
 ## 2026-12-10 — Make the staging build portable for review
 
 Prepared a staging-only ZIP with exact file inventory and checksum. Its extracted files load in a

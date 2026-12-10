@@ -1,0 +1,263 @@
+{
+  "scope": "staging review only; not release approval",
+  "sourceHead": "8f988c4ec402939e96dc45548c9da2c66094c8b6",
+  "version": "1.6.0",
+  "archive": "chirp-staging-review.zip",
+  "archiveBytes": 730460,
+  "archiveSha256": "76766f92adc0d85bcf2b8ed457bd0f41b1fa59deb937afc9422e292fa538b23c",
+  "fileCount": 49,
+  "files": [
+    {
+      "path": "assets/0a3c8-DROfAiJG.svg",
+      "bytes": 253,
+      "sha256": "d177b66ed924bd7a4901a70ceced25521325fda54abbca1b2f609abb1769d4cd"
+    },
+    {
+      "path": "assets/0a7eb-BFrWJVyw.svg",
+      "bytes": 254,
+      "sha256": "f83f2c289334e74b3d54d26b3566fd9d8f74da0dd976aa8fa8b0da81ad963a03"
+    },
+    {
+      "path": "assets/142c3-DplbXIqz.svg",
+      "bytes": 1284,
+      "sha256": "fdc8a01f834b664a3dfd2bd2fe73cd9e4e269af25ad73ca937e115baf3441f3d"
+    },
+    {
+      "path": "assets/23c0d-CLQXTGD4.svg",
+      "bytes": 3823,
+      "sha256": "914a7c2ba6ff47fd992b19029f0fff6df59b88476cb4b925e964f31e79e4d9f9"
+    },
+    {
+      "path": "assets/26f74-BplHQcRZ.svg",
+      "bytes": 496,
+      "sha256": "77fbfb6705f09e5fa75e73aea45d960cd1e09e0ba81363c4e5d0255b8fb894b6"
+    },
+    {
+      "path": "assets/3c372-BCHV_EAI.svg",
+      "bytes": 2849,
+      "sha256": "b8f5707dc908e03a9f4872b19680e999effdc8432970191296cee78f32143d07"
+    },
+    {
+      "path": "assets/40781-ChzNcmNy.svg",
+      "bytes": 1687,
+      "sha256": "c73ac446d6d277c1c9322ae06a2958aea9eb08d7cd0d2c5e9fc0086dbea0529c"
+    },
+    {
+      "path": "assets/4876a-Ci_4ilv7.svg",
+      "bytes": 1000,
+      "sha256": "803ca7da988742affd8e28b3cce036228bb7015b6571c0b204f7d498a5f39519"
+    },
+    {
+      "path": "assets/4b6e8-CFMPRwz-.png",
+      "bytes": 59052,
+      "sha256": "918fd025a8676c108f96d3b7a3524d886d3998d592d97d08c89b6155984d03c6"
+    },
+    {
+      "path": "assets/51417-iAIdTVz3.svg",
+      "bytes": 3756,
+      "sha256": "27598655b78f453004629a121d71bb66e07ee3b034e4b436d7fe7b08121b6adc"
+    },
+    {
+      "path": "assets/5da90-Do8FEGUs.svg",
+      "bytes": 1694,
+      "sha256": "e0f0f24cc1f4df10950418f207860fa2a90875f1d95a64f6fdc6c238928d8432"
+    },
+    {
+      "path": "assets/63e06-C-dsnenT.svg",
+      "bytes": 1939,
+      "sha256": "2233149940baa1ccea10ad0d46571eb052c2010b846879d3f87d59b6ebb7a532"
+    },
+    {
+      "path": "assets/77bcc-BjGOj8DA.svg",
+      "bytes": 1311,
+      "sha256": "e297b40ba2673d34e3337b86126d35907a063a8ee60ce7a0674d2d264641ef18"
+    },
+    {
+      "path": "assets/7b4cf-Cr73NDFF.svg",
+      "bytes": 1190,
+      "sha256": "a614c046d7d2a2ec9cf627ea81f8682148e1fb5b61243d96b330f029aa2c9aac"
+    },
+    {
+      "path": "assets/ad04a-Dwu1DIfq.svg",
+      "bytes": 1511,
+      "sha256": "a128dab091b66c5a1ebfaeca8af29b3a8ba423f540bcb1839a9cc6fa88424ae1"
+    },
+    {
+      "path": "assets/ba637-ysdhXpH3.svg",
+      "bytes": 256,
+      "sha256": "cbcb598cfef6c1c58bf891e7b1e443990fdb83401599861a8c223b3fc5765c1d"
+    },
+    {
+      "path": "assets/c1516-CJTgawP2.svg",
+      "bytes": 1181,
+      "sha256": "9aa0d7d1c590648fd0d0ec5f2563ed1478cec9e12b99d6f9651882e8a1b1e239"
+    },
+    {
+      "path": "assets/capture-layer-CLoHfobq.png",
+      "bytes": 213766,
+      "sha256": "dc0b8fd692de1ba88b222a2156fd8b9fb75ab09e46cf76d0d821a8032ca05aa8"
+    },
+    {
+      "path": "assets/f5bae-BPBREZ8v.svg",
+      "bytes": 2644,
+      "sha256": "c8256ff406e8751613a34bcf5524c1afdac1e9be6ac04b128aec20c137d0bc35"
+    },
+    {
+      "path": "assets/fc08a-_JdUEpkx.svg",
+      "bytes": 647,
+      "sha256": "f595670d052e7f145e20f228b9537c80f2062b2df5210adb93ec594506b13da2"
+    },
+    {
+      "path": "assets/inter-tight-400-BBdFBZlZ.ttf",
+      "bytes": 298260,
+      "sha256": "27350bc95b961b9b4e1a80d872f49e903fe727f290f6b2a079e67ceb1685fb1f"
+    },
+    {
+      "path": "assets/inter-tight-500-SB3qK8yR.ttf",
+      "bytes": 301472,
+      "sha256": "c2a4bdafb30500a3bd0843f95ad659ad38492f025837803e6a8ef8672c575e8e"
+    },
+    {
+      "path": "assets/launch-CXUnPGOV.css",
+      "bytes": 499,
+      "sha256": "174c55e9c95f9e96c5a58d307eea3cdfed62bc2614461a391457c24fed8f29db"
+    },
+    {
+      "path": "assets/pencil-idle-BXiKBdSZ.svg",
+      "bytes": 1259,
+      "sha256": "6db99283fa2900f30b9806bd7ecbeaa4e530486d755d8305b8d3f88c259e8fe5"
+    },
+    {
+      "path": "assets/settings-BDeF_N8z.css",
+      "bytes": 2132,
+      "sha256": "9e115955cdfcfe04948fdad89b04257f8a0e8af8c52ff28bafb0044e573add11"
+    },
+    {
+      "path": "assets/style-ygZ8eT00.css",
+      "bytes": 496,
+      "sha256": "249364ae43468703ec02ab42940ef20428f3bcddf58a785ccc0e6afb1fa06d2d"
+    },
+    {
+      "path": "background.js",
+      "bytes": 185907,
+      "sha256": "fa370ce3a545d57c87dbfc534ec2f8598a51d7374903d58e1a40443bb7be6683"
+    },
+    {
+      "path": "chunks/SavedEditor-Cl8DgVqY.js",
+      "bytes": 39411,
+      "sha256": "ae585679e64c13bee9a32166801728ede56d66314dbc8af806c0432e4f449423"
+    },
+    {
+      "path": "chunks/assets-DMmg15y2.js",
+      "bytes": 9632,
+      "sha256": "25c260d93f12635815301daeac46db29f5d2ea21c57eb1b10e48c1d769d6a4f1"
+    },
+    {
+      "path": "chunks/browser-DKnVyUgM.js",
+      "bytes": 760,
+      "sha256": "267d3c21422e04e403b6e46b4e77124697c993b78887decc29be9c961fa901ca"
+    },
+    {
+      "path": "chunks/destinations-DLiMLYdt.js",
+      "bytes": 95264,
+      "sha256": "ecc18aea9ff5f741c86ed2f6721e24825cb6542c7812aa849b52044862065439"
+    },
+    {
+      "path": "chunks/editor-eLWion5p.js",
+      "bytes": 1748,
+      "sha256": "4bbb36e5366b101879e0a9625c195f026b1f7c14fb0001e332f5a5202cc07410"
+    },
+    {
+      "path": "chunks/inpage-CSiOEG9o.js",
+      "bytes": 8431,
+      "sha256": "ca655022ff18419edf16cc931bf189727bfddfab77fc7cae8c13a4c608d595b7"
+    },
+    {
+      "path": "chunks/jsxRuntime-DfIOB28t.js",
+      "bytes": 13373,
+      "sha256": "a13d84f7dfc9670eb3e0ad1ddd974ad9088ab967d916ec5d8479ab8016c3be2f"
+    },
+    {
+      "path": "chunks/launch-DBkHIAYv.js",
+      "bytes": 355,
+      "sha256": "0ee89f48cabebc469c93a95d97da61337fab0de96140f3ffc0cd787084d6dd0d"
+    },
+    {
+      "path": "chunks/popup-HXoCExhF.js",
+      "bytes": 954,
+      "sha256": "ff74f5752da0cb4ec22c3768030671074e68260fdc65cc204e45aa6552d18e11"
+    },
+    {
+      "path": "chunks/proof-lZh-gEMb.js",
+      "bytes": 3593,
+      "sha256": "724c7ac332525921bfcd9cea185cee962dfe6acce8b07962654ecb99bf5dac2c"
+    },
+    {
+      "path": "chunks/proof-store-DQ3Evs64.js",
+      "bytes": 14372,
+      "sha256": "ec3a6789dbf3bf60161bfa04c1c1134d175a19eee26d029c8e637d46d4d8f5b8"
+    },
+    {
+      "path": "chunks/settings-CG3uCA1b.js",
+      "bytes": 10741,
+      "sha256": "4e04c0f04eff201401b964aff482760ecc112e5b0cec2bf96704ebb80f485aef"
+    },
+    {
+      "path": "chunks/site-mappings-ajqKcHLl.js",
+      "bytes": 1328,
+      "sha256": "1c689f5832d833b6ec02ca59e57f9170b1422eac985ebad7dfba80b9672c1ba1"
+    },
+    {
+      "path": "editor.html",
+      "bytes": 773,
+      "sha256": "446f7b9bce6f983fc50602abe66ec5f59cf724edc78145d7b82abf02b3b41401"
+    },
+    {
+      "path": "icons/128.png",
+      "bytes": 8932,
+      "sha256": "db31f7c29871b4a60391a627d0c95a4fd07b4fea5a6599b67ef21b72641810b7"
+    },
+    {
+      "path": "inpage.html",
+      "bytes": 799,
+      "sha256": "a3913c8d5f22e31b38b53b2853e4ba27a4040dacf832dc25a4188e760b0d52f2"
+    },
+    {
+      "path": "launch.html",
+      "bytes": 425,
+      "sha256": "88a2fc4054684a119c4a3530a921dc12131cc5eaa7b70a01dcfe5685fae26a4f"
+    },
+    {
+      "path": "licenses/Inter-Tight-OFL.txt",
+      "bytes": 4382,
+      "sha256": "73aeb48eba2c48bb73c2b5a1718df9e0968b7f1f1f7bfd8e02cbd748766dd921"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 1200,
+      "sha256": "a30661932f2e136d29c9ea7a04b963504b623872d1a83a7ebb90ace7032df9ca"
+    },
+    {
+      "path": "popup.html",
+      "bytes": 544,
+      "sha256": "2ed317e90a741212487a85d2cf2e9acaca7f85cdfbb0545a97c54c2bbd66f9c9"
+    },
+    {
+      "path": "proof.html",
+      "bytes": 807,
+      "sha256": "85b63e8644190007506003a1175205e103e745f581e75232e69d3b32b96bfcc0"
+    },
+    {
+      "path": "settings.html",
+      "bytes": 756,
+      "sha256": "da76dfe61847016556a73a3420d491950db1db8b82ea3aa0035b54177ec339ac"
+    }
+  ],
+  "sourceChecks": "Tracked/untracked runtime inputs clean before and after a fresh build; HEAD unchanged.",
+  "limitations": [
+    "This is not a cross-platform reproducible-build or toolchain attestation.",
+    "Diagnostic pages remain in this staging build.",
+    "Filename/policy checks are not an exhaustive secret-string audit.",
+    "Do not replace the team v1 installation; use an isolated Chrome profile."
+  ]
+}

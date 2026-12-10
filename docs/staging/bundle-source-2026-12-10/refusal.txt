@@ -1,0 +1,2 @@
+PASS: an untracked runtime input refuses packaging before build/archive generation.
+Refuse packaging: commit extension/shared/build-input changes first, and keep HEAD stable during packaging.
