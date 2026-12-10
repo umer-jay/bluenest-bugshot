@@ -1,5 +1,16 @@
 # Dev log
 
+## 2026-12-10: Integrate explicit Slack Settings messages and verify real sender boundary
+
+- Strict expected-person/workspace/team Settings actions call the client before Notion metadata;
+  safe Slack retry/error state and post-result account check. Existing exact Settings sender gate
+  retained. No UI action or startup request added. Types/build/103extension checks pass (4new).
+- [Actual native receipt](staging/slack-settings-actions-2026-12-10/README.md): Settings→worker→mock API,
+  other extension page refused,0startup requests/errors,1.6s total, disposable browser closed.
+  Official Figma sessiona6bb0942-125b-4aac-8d90-45ce60c0899b reads Page1/button44:104; no Settings
+  frame/source edits/1:1 claim. Next functional Settings dropdown/default UI; strict editor16,913
+  stays failed. Hosted50b7799 green does not resolve historical Close. No live activation/deploy.
+
 ## 2026-12-10: Prepare identity-bound Slack setup client without activating UI
 
 - Added shared strict directory page/cursor schemas and unimported extension client for channel and

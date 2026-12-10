@@ -1,5 +1,7 @@
 # Extension Slack setup client preparation — 2026-12-10
 
+Checkpointc60d718. The client is now used by [explicit Settings actions](../slack-settings-actions-2026-12-10/README.md); the unimported bundle receipt below is historical.
+
 `src/slack-setup.ts` prepares typed channel-page and shared mapping requests using only the existing
 Worker host/Chirp session credential. No Slack bot token enters the extension. It is not imported by
 UI/background routes; its error marker is absent from the built runtime. No host/permission/config

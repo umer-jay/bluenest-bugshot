@@ -1,0 +1,16 @@
+{
+  "sessionId": "a6bb0942-125b-4aac-8d90-45ce60c0899b",
+  "fileKey": "wDPf3PQbym860jK1TwrA6s",
+  "page": "0:1",
+  "topFrames": [
+    "  <frame id=\"2:17532\" name=\"Desktop - 2\" x=\"1371\" y=\"2473\" width=\"1440\" height=\"1024\">",
+    "  <frame id=\"2:17667\" name=\"Desktop - 3\" x=\"1371\" y=\"3555\" width=\"1440\" height=\"1024\">",
+    "  <frame id=\"2:18903\" name=\"Desktop - 4\" x=\"1371\" y=\"4614\" width=\"1440\" height=\"1024\">",
+    "  <frame id=\"44:14\" name=\"Chirp — Approved spec reference — 2026-12-10\" x=\"3011\" y=\"2473\" width=\"1440\" height=\"1024\">"
+  ],
+  "settingsFrameInPage": false,
+  "buttonContextRead": "44:104",
+  "skill": "resource:figma-design-to-code",
+  "designEdits": false,
+  "strictEditorPixelDifferences": 16913
+}

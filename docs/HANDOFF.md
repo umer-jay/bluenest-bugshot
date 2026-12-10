@@ -8,7 +8,15 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Extension Slack client prepared, unimported:** [identity/credential/body-race guards and99extension checks](staging/slack-client-2026-12-10/README.md).
+- **Slack Settings messages now integrated, UI pending:** [103extension checks/native exact-sender receipt](staging/slack-settings-actions-2026-12-10/README.md).
+  Expected identity/team through strict Settings actions; no Notion token fetch, no automatic requests.
+  Types/build/native1.6s pass, zero startup Slack requests/errors, other extension page refused.
+  Figma read sessiona6bb0942-125b-4aac-8d90-45ce60c0899b confirms Page1 has no Settings frame;
+  button44:104 context read, references unchanged. Reuse session for ongoing setup, no1:1 claim.
+  Next Settings channel dropdown/mapping default, then per-report toggle and activation review.
+  No live config/migration/permission/deploy; hosted50b7799 passes without closing Close history.
+
+- **Extension Slack client checkpoint (now used by explicit Settings actions):** [identity/credential/body-race guards and99extension checks](staging/slack-client-2026-12-10/README.md).
   Existing Worker host only, strict paginated team/workspace contracts, safe typed stale/rate/errors,
   no retries/storage/draft changes. Workspace types/build pass; no live API/native/UI/CPU claim.
   Next check completed CI trace if available, otherwise design-backed setup/client-handler integration.

@@ -1,5 +1,15 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Connect Slack setup actions through the real extension worker
+
+Explicit Settings actions now use the prepared client with identity/team guards. All103 extension
+checks, types/build and a native Chromium test pass: exact Settings sender works, another extension
+page is refused, startup is quiet and zero errors occur. No live Slack activation or UI controls yet.
+[Evidence and Figma source](staging/slack-settings-actions-2026-12-10/README.md). Official MCP confirms
+Page1 lacks a Settings reference; no Settings1:1 or editor parity claim. Close remains open.
+
+![Actual native Settings during sender-boundary verification; controls remain pending.](staging/slack-settings-actions-2026-12-10/settings.png)
+
 ## 2026-12-10 — Reject late Slack setup replies after an account change
 
 The prepared extension client pins identity and sign-in credential even while response data is being

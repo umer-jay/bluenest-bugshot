@@ -1,0 +1,16 @@
+{
+  "scope": "credential-free mock API; actual extension Settings sender/worker",
+  "requests": [
+    {
+      "path": "/v1/slack/channels",
+      "method": "GET"
+    },
+    {
+      "path": "/v1/slack/mappings",
+      "method": "GET"
+    }
+  ],
+  "untrustedSenderAccepted": false,
+  "startupSlackRequests": 0,
+  "errors": []
+}

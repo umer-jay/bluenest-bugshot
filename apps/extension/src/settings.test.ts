@@ -68,3 +68,28 @@ it('captures a blank editable in-page draft while preserving a valid transport e
  vi.spyOn(fakeBrowser.tabs,'query').mockResolvedValue([{id:9,windowId:1,url:'https://owned.test/page?token=must-not-save#secret',width:1,height:1}] as any);vi.spyOn(fakeBrowser.tabs,'captureVisibleTab').mockImplementation(async()=>'data:image/png;base64,'+png);
  const verify=vi.fn(async()=>undefined);await captureProof({tabId:9,verify});const saved=await readProof(9);expect(saved?.editor?.fields.title).toBe('');expect(saved?.request.title).toBe('Untitled screenshot');expect(saved?.requiresDestination).toBe(true);expect(saved?.request.page.url).toBe('https://owned.test/page');expect(verify).toHaveBeenCalledTimes(2);expect(JSON.stringify(saved)).not.toMatch(/must-not-save|#secret/);expect(p.created).toBe(0);
 });
+it('routes explicit Slack channel and mapping actions without Notion token or provider discovery',async()=>{
+ const page={teamId:'T123',channels:[{id:'C123',name:'qa'}],nextCursor:'next/+='};
+ const row={domain:'example.com',pathPrefix:'/',revision:2,destination:{dataSourceId:sourceId,project:'QA'},slack:{teamId:'T123',channel:{id:'C123',name:'qa'},enabled:true}};
+ const catalog={version:2,workspaceId:identity.workspaceId,mappings:[row]};
+ const network=vi.spyOn(globalThis,'fetch').mockImplementation(async url=>Response.json(String(url).endsWith('/channels')?page:catalog));
+ const channels=await handleSettingsMessage({type:'SETTINGS_SLACK_CHANNELS',expected});expect(channels).toMatchObject({ok:true,slackChannels:page,view:{session:identity}});
+ const mappings=await handleSettingsMessage({type:'SETTINGS_SLACK_MAPPINGS',expected,teamId:'T123'});expect(mappings).toMatchObject({ok:true,slackMappings:catalog});
+ const saved=await handleSettingsMessage({type:'SETTINGS_SLACK_MAPPING_WRITE',expected,teamId:'T123',input:{domain:'example.com',pathPrefix:'/',expectedRevision:1,slack:row.slack}});expect(saved.ok).toBe(true);
+ expect(network).toHaveBeenCalledTimes(3);expect(network.mock.calls.map(([url])=>new URL(String(url)).pathname)).toEqual(['/v1/slack/channels','/v1/slack/mappings','/v1/slack/mappings']);
+ expect(JSON.stringify([channels,mappings,saved])).not.toContain('credential');
+});
+it('denies missing/stale Settings identities and malformed Slack actions before network',async()=>{
+ const network=vi.spyOn(globalThis,'fetch');
+ for(const action of [{type:'SETTINGS_SLACK_CHANNELS'},{type:'SETTINGS_SLACK_CHANNELS',expected:{...expected,notionUserId:crypto.randomUUID()}},{type:'SETTINGS_SLACK_CHANNELS',expected,cursor:'next'},{type:'SETTINGS_SLACK_MAPPING_WRITE',expected,teamId:'T123',input:{domain:'example.com',pathPrefix:'/',expectedRevision:1,slack:null,credential:'extra'}}])expect((await handleSettingsMessage(action)).ok).toBe(false);
+ expect(network).not.toHaveBeenCalled();
+});
+it('exposes safe Slack retry state without touching the Notion destination or draft storage',async()=>{
+ const before=await preferredDestination(identity),set=vi.spyOn(fakeBrowser.storage.local,'set');
+ const network=vi.spyOn(globalThis,'fetch').mockResolvedValue(new Response('synthetic-private-token',{status:429,headers:{'Retry-After':'45'}}));
+ const reply=await handleSettingsMessage({type:'SETTINGS_SLACK_CHANNELS',expected});expect(reply).toMatchObject({ok:false,slackErrorCode:'RATE_LIMITED',retryAfterSeconds:45});expect(JSON.stringify(reply)).not.toContain('synthetic-private-token');expect(network).toHaveBeenCalledTimes(1);expect(await preferredDestination(identity)).toEqual(before);expect(set).not.toHaveBeenCalled();
+});
+it('refuses a late Slack Settings response after the connected account changes',async()=>{
+ vi.spyOn(globalThis,'fetch').mockImplementation(async()=>{await fakeBrowser.storage.local.set({'chirp:connection':{credential:'b'.repeat(43),session:{...identity,notionUserId:crypto.randomUUID()}}});return Response.json({teamId:'T123',channels:[],nextCursor:''});});
+ const reply=await handleSettingsMessage({type:'SETTINGS_SLACK_CHANNELS',expected});expect(reply).toMatchObject({ok:false,slackErrorCode:'RECONNECT'});expect(reply.slackChannels).toBeUndefined();expect(reply.view).toBeUndefined();
+});
