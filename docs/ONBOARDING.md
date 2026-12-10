@@ -46,6 +46,17 @@ cd "Bluenest Bugshot"   # repo folder still has the old name
 For Worker work: `cd worker && npm install` (if needed), then `npx wrangler login` and
 `npx wrangler dev`. See `worker/README.md`.
 
+## Local v2 staging review ZIP
+
+A prepared [review bundle and checksum](staging/review-bundle-2026-12-10/README.md) can be unpacked
+and loaded through Chrome Developer mode in an isolated profile. Keep the extracted folder in
+place and select the folder containing manifest.json. It uses the existing extension ID, so use a
+separate profile from team v1. It is staging-only, includes diagnostic pages and is not release approval.
+
+Developers can rebuild and package with `npx --yes pnpm@10.23.0 --filter @chirp/extension build`,
+then `python3 scripts/package-staging.py`. The script prints an ignored dist directory with ZIP,
+inventory and SHA256SUMS. No Notion credentials, browser profile, deployment or publication is needed.
+
 ## v2 foundation development
 
 Use Node26.12.1 (tested; `.node-version`) and pnpm10.23.0. The dependency stack requires at least

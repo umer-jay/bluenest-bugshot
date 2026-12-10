@@ -8,12 +8,14 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Latest hosted 432c200 failed:** [close boundary evidence](staging/close-boundary-2026-12-10/README.md).
-  Types/build/231 units and 17 other native cases pass, including pending-worker recovery/proof;
-  full249 not green. Close click returns at1234 ms, host never detaches; later read/return not reached.
-  Added DOM-click/Boolean session markers. Host assertion5 s leaves cleanup time inside30 s; no
-  retry or runtime fix. Final types/one native pass3.2 s with click/session removal/full cleanup.
-  Next inspect hosted input-versus-close-delivery evidence. Historical c98222f full248 remains green.
+- **Latest verified hosted head:** 6e68fc3 [full249/types/build/dry-run passes](staging/review-bundle-2026-12-10/previous-hosted.json).
+  Earlier [432c200 close failure](staging/close-boundary-2026-12-10/README.md) remains unresolved;
+  DOM-click/Boolean session markers are ready for recurrence. No runtime fix/waiver from later green.
+- **Staging review ZIP ready locally:** [archive/checksum/install evidence](staging/review-bundle-2026-12-10/README.md).
+  Fresh build,2policy checks and actual extracted-ZIP native install pass; same ID/Settings/worker,
+  zero errors/provider calls.49files/730,460bytes, font license kept, exact round-trip inventory.
+  Generated ZIP ignored in dist; script/evidence committed. Not distributed/released, diagnostic
+  pages remain. No version/key/grants/deploy or independently observed teammate setup change.
 - **Pending destination worker recovery:** [new native same-tab case](staging/pending-worker-2026-12-10/README.md)
   observes real CDP stop/running again and same report/request/full PNG/pending flag. Types/new
   case pass 2.6 s, zero errors/contexts closed. Initial distinct-wrapper assumption failure retained

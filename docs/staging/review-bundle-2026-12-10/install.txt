@@ -1,0 +1,2 @@
+{"scope":"actual extracted staging ZIP in disposable Chromium profile","extensionId":"gmknjfdedebmobcefndohefichghmdfj","settingsVisible":true,"connectEnabled":true,"workerResponded":true,"errors":0}
+Owned browser closed; extracted temporary directory/profile removed.

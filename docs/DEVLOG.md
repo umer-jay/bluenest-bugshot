@@ -1,5 +1,20 @@
 # Dev log
 
+## 2026-12-10: Prepare and load a staging review ZIP
+
+- [Portable review bundle](staging/review-bundle-2026-12-10/README.md): source6e68fc3,730,460bytes/
+  49files, exact inventory/checksum. New Python standard-library packager validates identity/grants/
+  filenames, refuses symlinks, round-trips every ZIP member and preserves font license. Initial .txt
+  refusal corrected, no license omitted. Repeating same inputs yields same archive checksum.
+- Fresh extension build/two policy tests/native extracted-ZIP install pass: expected ID, visible
+  Settings/Connect enabled, real worker responds, zero console errors. No provider call or login;
+  disposable browser/extraction/profile closed/removed. No new full249 local run or broad
+  reproducibility/secret-string audit claimed. Prior hosted6e68fc3 full249/dry-run passes.
+- ONBOARDING adds unpack/keep-folder/isolated-profile steps. Repo/Notion case study actual extracted
+  Settings screenshot updated. ZIP stays local ignored dist; script/inventory/evidence committed.
+  No distribution/store/release/version/key/grant/deploy/paid/collector change. Acceptance gates open.
+
+
 ## 2026-12-10: Locate hosted navigation timeout at overlay removal
 
 - [432c200 hosted artifact](staging/close-boundary-2026-12-10/README.md) proves Close click returns

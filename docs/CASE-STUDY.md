@@ -1,5 +1,19 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Make the staging build portable for review
+
+Prepared a staging-only ZIP with exact file inventory and checksum. Its extracted files load in a
+fresh isolated Chromium profile with the expected extension identity; Settings/Connect and the
+actual worker work without provider calls. Font license and all49 built files are preserved.
+
+![Actual disconnected Settings from the extracted staging ZIP.](staging/review-bundle-2026-12-10/extracted-settings.png)
+
+[Bundle/checksum, install steps and evidence](staging/review-bundle-2026-12-10/README.md).
+No release, distribution, new sign-in or teammate-onboarding claim. The local candidate still includes
+diagnostic pages and retains all Figma/speed/reliability/beta gates. Script/evidence are committed;
+the generated ZIP is local under ignored dist.
+
+
 ## 2026-12-10 — Narrow the intermittent timeout to closing the overlay
 
 Hosted markers now prove the Close action returns but the overlay does not detach; later return
