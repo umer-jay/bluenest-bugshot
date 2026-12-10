@@ -8,9 +8,12 @@ belongs in [DEVLOG.md](DEVLOG.md).
 
 ## Where things stand
 
-- **Latest verified hosted head:** a8ce8ce [full250/types/build/dry-run passes](staging/current-review-2026-12-10/hosted.json).
+- **Latest verified hosted head:** 06cc440 [full250/types/build/dry-run passes](staging/morning-checkpoint-2026-12-10/hosted.json).
   Earlier [432c200 close failure](staging/close-boundary-2026-12-10/README.md) remains unresolved;
   DOM-click/Boolean session markers are ready for recurrence. No runtime fix/waiver from later green.
+- **Preliminary morning handoff ready:** [11:47PKT evidence/gates](overnight-morning-report-2026-12-10.md).
+  No owned Chirp browser process, ZIP hash matches, upstream aligned before docs. Final noon
+  schedule disable/run-owned caffeinate stop/Git/process checkpoint still pending; no completion claim.
 - **Current review candidate:** [pinned a8ce8ce ZIP/checksum/install](staging/current-review-2026-12-10/README.md).
   49files/730,435bytes, includes hint correction. Guarded build/extracted native toolbar disconnected
   flow→Open Settings/overlay removal/worker pass; zero errors/provider calls, owned profile closed.

@@ -1,5 +1,15 @@
 # Dev log
 
+## 2026-12-10: Prepare preliminary morning evidence handoff
+
+- [11:47PKT report](overnight-morning-report-2026-12-10.md) lists exact ready/failed/unverified
+  boundaries, current review ZIP and safe resumption. Latest06cc440 hosted250/dry-run green;
+  safe process check finds no owned Chirp browser, ZIP hash unchanged, upstream aligned before docs.
+- Final noon schedule disable/run-owned caffeinate stop/Git checkpoint explicitly pending. No new
+  tests/provider card/browser/deploy or scope waiver. Repo/Notion case study links actual earlier
+  screenshots and distinguishes synthetic guard coverage from actual provider receipts.
+
+
 ## 2026-12-10: Refresh current staging ZIP and verify disconnected toolbar flow
 
 - [Pinned a8ce8ce candidate](staging/current-review-2026-12-10/README.md),49files/730,435bytes,

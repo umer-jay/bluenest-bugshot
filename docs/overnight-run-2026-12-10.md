@@ -166,6 +166,11 @@ Finish time extended by Umer to noon Pakistan time; visual cap unchanged.
   Hosted a8ce8ce full250 green; BUILD/matrix/onboarding current, all acceptance limits preserved.
   No runtime/release/distribution/deploy/grant/version change. Next final evidence/morning checkpoint.
 
+- Preliminary11:47PKT morning handoff prepared with exact ready/failed/unverified gates and safe
+  resume steps. [Report](overnight-morning-report-2026-12-10.md)/[state](staging/morning-checkpoint-2026-12-10/state.json).
+  Latest06cc440 hosted250 green, no owned browser, archive hash unchanged; final noon stop/disable/
+  caffeinate/Git checkpoint still pending. Docs only, no new test/card/scope change.
+
 ## Morning report
 
-Pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.
+[Preliminary11:47PKT handoff](overnight-morning-report-2026-12-10.md) prepared. Final noon stop/disable/process/Git state remains pending. A finalized-product claim requires acceptance evidence; the overnight period is a work window, not a completion guarantee.

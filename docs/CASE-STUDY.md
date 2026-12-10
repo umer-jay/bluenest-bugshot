@@ -1,5 +1,17 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Prepare an evidence-based morning handoff
+
+The preliminary11:47PKT report separates the working tested staging path/current ZIP from Figma,
+speed, intermittent reliability, Slack/beta/release and later-phase work. Latest hosted250 checks
+pass, no owned browser remains, and the ZIP checksum still matches. Noon shutdown is pending.
+
+![Previously recorded actual ordinary Pastael staging receipt, reused evidence.](staging/ordinary-send-2026-12-10/sent.png)
+
+[Preliminary report and exact remaining gates](overnight-morning-report-2026-12-10.md).
+No new test/card or finalized-product claim was added for this documentation checkpoint.
+
+
 ## 2026-12-10 — Verify the current packaged first-time flow
 
 Refreshed the review ZIP from committed a8ce8ce, including the hint fix. Its actual extracted build

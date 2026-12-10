@@ -1,0 +1,11 @@
+{
+  "checkpointUtc": "2026-12-10T06:47:44Z",
+  "status": "preliminary; final noon cleanup/schedule disable pending",
+  "ownedBrowserProcesses": [],
+  "archiveSha256Matches": true,
+  "sourceRuntimeHead": "a8ce8cebedeca413a8ceb509550e9409ae55ac41",
+  "gitHeadBeforeDocs": "06cc440fbe376bfd62c6547aadb70b24ef445e2b",
+  "upstreamDifference": "0\t0",
+  "note": "Only this checkpoint HANDOFF claim is dirty at collection; final commit/push and deadline state are separate.",
+  "processCheck": "Full argv user-data-dir profile filter; collector and parent excluded, unrelated profiles untouched."
+}
