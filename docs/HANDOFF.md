@@ -97,6 +97,11 @@ See [AGENTS.md](../AGENTS.md).
 
 ## Next steps
 
+Staging Slack activation is prepared in [the permission review](staging/slack-activation-review-2026-12-10/README.md).
+Await explicit approval before app installation/scope grant/private token/config activation. Safety
+continuation and owned awake assertion stopped at this checkpoint; retained profile/drafts remain.
+Latest completed Foundations run48512324170 atc73a661 passes. Other acceptance gates above remain.
+
 1. Continue a concrete remaining performance/recovery/beta gap; inspect native input traces on a
    real Close/cancel recurrence. Region oracle fixed for the observed contamination; preserve exact
    pixels and historical failures, no blind repeats/sleeps.

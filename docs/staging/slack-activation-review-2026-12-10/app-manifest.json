@@ -1,0 +1,21 @@
+{
+  "display_information": {
+    "name": "Chirp staging directory",
+    "description": "Public-channel selection for Chirp staging setup. Message posting is unavailable."
+  },
+  "features": {
+    "bot_user": {
+      "display_name": "Chirp staging directory",
+      "always_online": false
+    }
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": ["channels:read"]
+    }
+  },
+  "settings": {
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": false
+  }
+}

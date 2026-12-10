@@ -1,5 +1,18 @@
 # Dev log
 
+## 2026-12-10: Prepare the exact staging Slack permission review
+
+- [Review, manifest and closed activation plan](staging/slack-activation-review-2026-12-10/README.md)
+  request only channels:read for a dedicated staging bot. Local JSON/policy validation passes;
+  no remote Slack import, grant, app installation, token, config or deployment occurred.
+- Records actual access boundary: any primary session in the bound Notion workspace can request
+  shared public-channel metadata; no per-person Slack membership verification. Posting stays off.
+  Activation/rollback checks and private token delivery are concrete; new permission needs approval.
+- Latest completed Foundations run48512324170 atc73a661 passes. Strict Figma16,913 and broader
+  speed/Free CPU/beta/onboarding/visible OS-toast gates remain; no finalized-product claim.
+- Checkpointing at the next live integration approval gate. Safety continuation and owned awake
+  assertion are being stopped pending a user decision; retained profile/drafts are preserved.
+
 ## 2026-12-10: Complete three actual client popup-isolation samples
 
 - [Pastael/Poubel/Lexxola cohort](staging/three-client-popup-2026-12-10/README.md) adds public Lexxola

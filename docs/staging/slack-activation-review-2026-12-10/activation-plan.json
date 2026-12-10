@@ -1,0 +1,27 @@
+{
+  "status": "proposal-only; no approval or activation performed",
+  "approvalRequiredBefore": ["creating or installing the staging Slack app", "granting channels:read", "installing its bot secret", "enabling the staging directory"],
+  "target": {
+    "accountId": "5ece423fd08e9afa3c6641223740cd57",
+    "worker": "chirp-v2-staging",
+    "notionWorkspaceId": "d6caf3b2-2c7d-453e-a7b3-091050cda9ac"
+  },
+  "disabledVars": {
+    "SLACK_DIRECTORY_ENABLED": "0",
+    "SLACK_NOTION_WORKSPACE_ID": "d6caf3b2-2c7d-453e-a7b3-091050cda9ac",
+    "SLACK_TEAM_ID": ""
+  },
+  "secretName": "SLACK_BOT_TOKEN",
+  "secretValueIncluded": false,
+  "activationRequirements": ["explicit Umer approval", "approved BlueNest Slack workspace installation", "expected Slack team ID verified independently against installation", "bot auth.test matches pinned team ID", "bot secret supplied via private secret tool", "relevant checks and fresh company target/bindings/rollback verification"],
+  "activationDeltaAfterRequirements": {
+    "SLACK_DIRECTORY_ENABLED": "1",
+    "SLACK_TEAM_ID": "<verified approved team ID>"
+  },
+  "providerMethods": ["auth.test", "conversations.list", "conversations.info"],
+  "requestedBotScopes": ["channels:read"],
+  "publicChannelsOnly": true,
+  "messagePostingEnabled": false,
+  "chromePermissionChanges": [],
+  "requiresPaidUpgrade": false
+}

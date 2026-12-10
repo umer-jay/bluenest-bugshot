@@ -1,5 +1,18 @@
 # Chirp — Living case study
 
+## 2026-12-10 — Prepare a reviewable Slack activation gate
+
+The dedicated staging app proposal requests only public-channel metadata (`channels:read`). Its
+manifest and closed configuration pass local policy checks; Slack import and live activation have
+not happened. Any Chirp session in the configured Notion workspace could access this shared
+public directory; individual Slack membership is not verified. Message posting remains unavailable.
+[Exact scope, access boundary, validation and rollback](staging/slack-activation-review-2026-12-10/README.md).
+
+The [existing disabled-state screenshot](staging/slack-rollout-2026-12-10/slack-disabled.png) remains
+the actual deployed evidence; there is no new live Slack screenshot. New permission requires
+explicit approval. Latest completed Foundations run48512324170 passes; Figma16,913 and broader
+performance/beta/release gates remain open. Continuous work checkpoints at this approval gate.
+
 ## 2026-12-10 — Check popup isolation on three actual client themes
 
 Pastael, Poubel and Lexxola now have ordinary native popup samples using the same style/scroll/

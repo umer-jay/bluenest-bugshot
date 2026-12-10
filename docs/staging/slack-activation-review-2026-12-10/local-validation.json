@@ -1,0 +1,12 @@
+{
+  "jsonAndLocalPolicyValid": true,
+  "manifestSha256": "f2f97cac761b3b6e83efe5d3df0c6df1e3e22b8155291424513f9de7cefb006d",
+  "botScopes": [
+    "channels:read"
+  ],
+  "userScopes": [],
+  "closedByDefault": true,
+  "containsSecretValue": false,
+  "slackImportOrRemoteValidation": false,
+  "activationPerformed": false
+}
